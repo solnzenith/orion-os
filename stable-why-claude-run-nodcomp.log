@@ -1,0 +1,56 @@
+
+[220:1217/135811.173:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 __growthbook_network_fetch__ listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `claude --trace-warnings ...` to show where the warning was created)
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 coworkHipaaRestricted listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 change listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 destroyed listeners added to [WebContents]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 did-navigate listeners added to [WebContents]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 31 destroyed listeners added to [WebContents]. MaxListeners is 30. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 before-input-event listeners added to [WebContents]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 12 closed listeners added to [BrowserWindow]. MaxListeners is 11. Use emitter.setMaxListeners() to increase limit
+[536:1217/135811.854:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 12 focus listeners added to [BrowserWindow]. MaxListeners is 11. Use emitter.setMaxListeners() to increase limit
+(node:220) ExperimentalWarning: vm.USE_MAIN_CONTEXT_DEFAULT_LOADER is an experimental feature and might change at any time
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 __growthbook_network_fresh__ listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 31 change listeners added to [Pzt]. MaxListeners is 30. Use emitter.setMaxListeners() to increase limit
+(node:220) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 event listeners added to [e]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+[220:1217/135814.569:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[468:1217/135815.940:ERROR:gpu\ipc\service\gles2_command_buffer_stub.cc:118] ContextResult::kFatalFailure: fail_if_major_perf_caveat + software gl
+[220:1217/135816.148:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:58:16.150] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/135816.150:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:58:16.152] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/135816.158:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:58:16.160] Bluetooth: bluetooth_adapter_winrt.cc:718 GetRadioStaticsActivationFactory failed: Error (0x13D) while retrieving error. (0x80040154)
+[468:1217/135816.934:ERROR:gpu\ipc\service\gles2_command_buffer_stub.cc:118] ContextResult::kFatalFailure: fail_if_major_perf_caveat + software gl
+[220:1217/135826.974:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
