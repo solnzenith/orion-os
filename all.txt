@@ -1,0 +1,351 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2
+996 fonts-wine:all
+44334 wine-devel:amd64
+927339 wine-devel-amd64:amd64
+812033 wine-devel-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+slimmed 1606 Windows files, left 0 as they were
+Wine: 1747 MB before, 599 MB after
+7.0.0-1018-aws
+wine-devel:
+  Candidate: 12.0~rc2~trixie-1
+ *** 12.0~rc2~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+     12.0~rc1~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+wine-devel-i386:i386:
+  Candidate: 12.0~rc2~trixie-1
+ *** 12.0~rc2~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+     12.0~rc1~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+################ devel-use-discord
+== use-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 13s
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+install 16s
+total 8828
+drwxr-xr-x 5 t t    4096 Dec 17 15:57 .
+drwxr-xr-x 6 t t    4096 Dec 17 15:56 ..
+-rwxr-xr-x 1 t t  677304 Dec 14 18:46 Discord.exe
+-rw-r--r-- 1 t t    1633 Dec 17 15:57 SquirrelSetup.log
+-rwxr-xr-x 1 t t 1596344 Dec 14 18:35 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 15:57 app-1.0.9274
+-rw-r--r-- 1 t t  285478 Dec 17 15:57 app.ico
+drwxr-xr-x 3 t t    4096 Dec 17 15:57 download-app
+-rw-r--r-- 1 t t   28672 Dec 17 15:57 installer.db
+drwxr-xr-x 3 t t    4096 Dec 17 15:57 packages
+-rwxr-xr-x 1 t t 6419384 Dec 14 18:46 updater_bootstrap.exe
+first10 windows: 
+first20 windows:  - Discord|
+first30 windows:  - Discord|
+      1 /bin/bash /repo/tests/probe.sh case use-discord 41
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --squirrel-firstrun
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\discord /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpa
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=gpu-process --user-data-dir=C:\users\t\AppData\Roaming\discord --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAAAAAAAAAAAAD
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=audio --user-data-dir=C:\users\t\AppData\Roamin
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=C:\users\t\AppData\Roa
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\modules\discord_utils-1\discord_utils\DiscordSystemHelper.exe keybinds --pid 1740 --counter 1 --admin
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\modules\discord_utils-1\discord_utils\DiscordSystemHelper.exe tools --pid 1740 --counter 1 --admin
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-discord --bind /home/t/use-discord/.local/share/orion/windows /home/t/use-discord/.local/share/orion/w
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\updater_bootstrap.exe to C:\users\t\AppData\Local\Discord\app-1.0.9274\updater_bootstrap.exe
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\resources.pak to C:\users\t\AppData\Local\Discord\app-1.0.9274\resources.pak
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\v8_context_snapshot.bin to C:\users\t\AppData\Local\Discord\app-1.0.9274\v8_context_snapshot.bin
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\updater.node to C:\users\t\AppData\Local\Discord\app-1.0.9274\updater.node
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\updater_launcher.exe to C:\users\t\AppData\Local\Discord\app-1.0.9274\updater_launcher.exe
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\vk_swiftshader_icd.json to C:\users\t\AppData\Local\Discord\app-1.0.9274\vk_swiftshader_icd.json
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\vk_swiftshader.dll to C:\users\t\AppData\Local\Discord\app-1.0.9274\vk_swiftshader.dll
+292> 2026-12-17 15:56:59> ApplyReleasesImpl: Moving file C:\users\t\AppData\Local\Discord\app-1.0.9274\lib\net45\vulkan-1.dll to C:\users\t\AppData\Local\Discord\app-1.0.9274\vulkan-1.dll
+292> 2026-12-17 15:57:00> ApplyReleasesImpl: Squirrel Enabled Apps: [C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe]
+292> 2026-12-17 15:57:00> Utility: Process Started: C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --squirrel-install 1.0.9274, pid 392
+292> 2026-12-17 15:57:02> Utility: Received exitcode 0 from process C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: ran C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe, pid 1012
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: Starting fixPinnedExecutables
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: fixPinnedExecutables: newCurrentFolder: app-1.0.9274
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: Skipping C:\users\t\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar, since it does not exist!
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: Updating shortcut C:\users\t\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Discord Inc\Discord.lnk
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: Updating shortcut C:\users\t\Desktop\Discord.lnk
+292> 2026-12-17 15:57:02> ApplyReleasesImpl: Fixing up tray icons
+292> 2026-12-17 15:57:02> IEnableLogger: : System.NullReferenceException: Object reference not set to an instance of an object
+  at Squirrel.TrayStateChanger.RemoveDeadEntries (System.Collections.Generic.List`1[T] executablesInPackage, System.String rootAppDirectory, System.String currentAppVersion) [0x0003a] in <9fab94091eb14b869cb974f40bae8a64
+  at Squirrel.UpdateManager+ApplyReleasesImpl+<>c__DisplayClass2_0.<ApplyReleases>b__5 () [0x0002c] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Utility.LogIfThrows (Splat.IFullLogger This, Splat.LogLevel level, System.String message, System.Action block) [0x00000] in <9fab94091eb14b869cb974f40bae8a64>:0 
+292> 2026-12-17 15:57:02> Unhandled exception: System.AggregateException: One or more errors occurred. (Object reference not set to an instance of an object) ---> System.NullReferenceException: Object reference not set t
+  at Squirrel.TrayStateChanger.RemoveDeadEntries (System.Collections.Generic.List`1[T] executablesInPackage, System.String rootAppDirectory, System.String currentAppVersion) [0x0003a] in <9fab94091eb14b869cb974f40bae8a64
+  at Squirrel.UpdateManager+ApplyReleasesImpl+<>c__DisplayClass2_0.<ApplyReleases>b__5 () [0x0002c] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Utility.LogIfThrows (Splat.IFullLogger This, Splat.LogLevel level, System.String message, System.Action block) [0x0006d] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Utility.ErrorIfThrows (Splat.IEnableLogger This, System.Action block, System.String message) [0x00006] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.UpdateManager+ApplyReleasesImpl.ApplyReleases (Squirrel.UpdateInfo updateInfo, System.Boolean silentInstall, System.Boolean attemptingFullInstall, System.Action`1[T] progress) [0x004aa] in <9fab94091eb14b86
+  at Squirrel.UpdateManager.FullInstall (System.Boolean silentInstall, System.Action`1[T] progress) [0x001cf] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Update.Program.Install (System.Boolean silentInstall, Squirrel.Update.ProgressSource progressSource, System.String sourceDirectory) [0x00318] in <9fab94091eb14b869cb974f40bae8a64>:0 
+   --- End of inner exception stack trace ---
+  at System.Threading.Tasks.Task.ThrowIfExceptional (System.Boolean includeTaskCanceledExceptions) [0x00011] in <7d2da231305e481c8844104d449011ab>:0 
+  at System.Threading.Tasks.Task.Wait (System.Int32 millisecondsTimeout, System.Threading.CancellationToken cancellationToken) [0x00043] in <7d2da231305e481c8844104d449011ab>:0 
+  at System.Threading.Tasks.Task.Wait () [0x00000] in <7d2da231305e481c8844104d449011ab>:0 
+  at Squirrel.Update.Program.executeCommandLine (System.String[] args) [0x004e9] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Update.Program.main (System.String[] args) [0x0006a] in <9fab94091eb14b869cb974f40bae8a64>:0 
+---> (Inner Exception #0) System.NullReferenceException: Object reference not set to an instance of an object
+  at Squirrel.TrayStateChanger.RemoveDeadEntries (System.Collections.Generic.List`1[T] executablesInPackage, System.String rootAppDirectory, System.String currentAppVersion) [0x0003a] in <9fab94091eb14b869cb974f40bae8a64
+  at Squirrel.UpdateManager+ApplyReleasesImpl+<>c__DisplayClass2_0.<ApplyReleases>b__5 () [0x0002c] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Utility.LogIfThrows (Splat.IFullLogger This, Splat.LogLevel level, System.String message, System.Action block) [0x0006d] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Utility.ErrorIfThrows (Splat.IEnableLogger This, System.Action block, System.String message) [0x00006] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.UpdateManager+ApplyReleasesImpl.ApplyReleases (Squirrel.UpdateInfo updateInfo, System.Boolean silentInstall, System.Boolean attemptingFullInstall, System.Action`1[T] progress) [0x004aa] in <9fab94091eb14b86
+  at Squirrel.UpdateManager.FullInstall (System.Boolean silentInstall, System.Action`1[T] progress) [0x001cf] in <9fab94091eb14b869cb974f40bae8a64>:0 
+  at Squirrel.Update.Program.Install (System.Boolean silentInstall, Squirrel.Update.ProgressSource progressSource, System.String sourceDirectory) [0x00318] in <9fab94091eb14b869cb974f40bae8a64>:0 <---
+
+[Desktop Entry]
+Type=Application
+Name=Discord
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord/Discord.exe"
+Icon=/home/t/use-discord/.local/share/orion/icons/win-discord.png
+Terminal=false
+StartupWMClass=discord.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord
+r1-8: discord.com/app?_=1797523088825 - Discord| graphics stops: 0 memory: 2048 MB, 76 MB of it shared pages
+r1-20: discord.com/app?_=1797523088825 - Discord| graphics stops: 0 memory: 1370 MB, 697 MB of it shared pages
+r1-40: discord.com/app?_=1797523088825 - Discord| graphics stops: 0 memory: 763 MB, 1205 MB of it shared pages
+r1-60: discord.com/app?_=1797523088825 - Discord| graphics stops: 0 memory: 758 MB, 1208 MB of it shared pages
+r1-90: discord.com/app?_=1797523088825 - Discord| graphics stops: 0 memory: 746 MB, 1205 MB of it shared pages
+r1-120: discord.com/app?_=1797523088825 - Discord| graphics stops: 0 memory: 744 MB, 1205 MB of it shared pages
+      1 /bin/bash /repo/tests/probe.sh case use-discord 41
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --disable-gpu
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\discord /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\users\
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=gpu-process --user-data-dir=C:\users\t\AppData\Roaming\discord --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAA
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-sche
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=audio --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=d
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-scheme
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\modules\discord_utils-1\discord_utils\DiscordSystemHelper.exe keybinds --pid 824 --counter 1 --admin
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\modules\discord_utils-1\discord_utils\DiscordSystemHelper.exe tools --pid 824 --counter 1 --admin
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-discord --bind /home/t/use-discord/.local/share/orion/windows /home/t/use-discord/.local/share/orion/windows --bind /home/t/use-disc
+      1 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/use-discord-links.txt','ab').write(c.recv(9000)+b'\n'
+      1 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+[Desktop Entry]
+Type=Application
+Name=Discord
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord/Discord.exe"
+Icon=/home/t/use-discord/.local/share/orion/icons/win-discord.png
+Terminal=false
+StartupWMClass=discord.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord
+r2-8: discord.com/app?_=1797523212385 - Discord| graphics stops: 0 memory: 2088 MB, 2 MB of it shared pages
+r2-20: discord.com/app?_=1797523212385 - Discord| graphics stops: 0 memory: 1238 MB, 786 MB of it shared pages
+r2-40: discord.com/app?_=1797523212385 - Discord| graphics stops: 0 memory: 761 MB, 1228 MB of it shared pages
+      1 /bin/bash /repo/tests/probe.sh case use-discord 41
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --disable-gpu
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\discord /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\users\
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=gpu-process --user-data-dir=C:\users\t\AppData\Roaming\discord --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAA
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-sche
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=audio --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=d
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-scheme
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-discord --bind /home/t/use-discord/.local/share/orion/windows /home/t/use-discord/.local/share/orion/windows --bind /home/t/use-disc
+      1 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/use-discord-links.txt','ab').write(c.recv(9000)+b'\n'
+      1 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+      1 timeout 900 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+tail: option used in invalid context -- 2
