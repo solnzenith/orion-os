@@ -1,0 +1,50 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2 (Staging)
+996 fonts-wine:all
+49150 wine-staging:amd64
+930930 wine-staging-amd64:amd64
+815040 wine-staging-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ staging-code
+== code
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 15s
+{"stage": "Installing Git", "progress": -1}
+{"done": true, "apps": [{"id": "win-git", "name": "Git"}], "kind": "windows"}
+total 311608
+drwxr-xr-x 2 t t      4096 Dec 17 13:57 .
+drwxr-xr-x 8 t t      4096 Dec 17 13:57 ..
+-rw-r--r-- 1 t t 319077536 Dec 17 13:57 claude.exe
+03fc:fixme:winediag:loader_init wine-staging 12.0-rc2 is a testing version containing experimental patches.
+03fc:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+0404:fixme:virtual:prefetch_memory (process=0xffffffffffffffff,flags=0) NtSetInformationVirtualMemory(VmPrefetchInformation) partial stub
+0404:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+2.1.351 (Claude Code)
+claude --version: 0
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+git version 2.56.1.windows.2
+MINGW64_NT-10.0-19045 62e2b9abc4e3 3.6.12-d25c02bd.x86_64 2026-11-13 15:51 UTC x86_64 Msys
+LICENSE.txt
+ReleaseNotes.html
+bin
+cmd
+dev
+git bash: 0
+git version 2.56.1.windows.2
+git: 0
