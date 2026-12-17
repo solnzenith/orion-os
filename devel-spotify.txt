@@ -1,0 +1,63 @@
+== spotify
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 14s
+native
+pid
+{"done": true, "apps": [{"id": "win-telegram", "name": "Telegram"}], "kind": "windows"}
+{"done": true, "apps": [{"id": "win-spotify", "name": "Spotify"}], "kind": "windows"}
+link spotify {'target': 'C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe', 'args': '', 'icon': 'C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe'} /home/t/spotify/.local/share/orion/windows/dosdevices/c:/users/t/AppData/Roaming/Spotify/Spotify.exe
+link telegram {'target': 'C:\\users\\t\\AppData\\Roaming\\Telegram Desktop\\Telegram.exe', 'args': '', 'icon': None} /home/t/spotify/.local/share/orion/windows/dosdevices/c:/users/t/AppData/Roaming/Telegram Desktop/Telegram.exe
+Apps Spotify.dll Spotify.dll.sig Spotify.exe Spotify.exe.sig SpotifyLauncher.exe chrome_100_percent.pak chrome_200_percent.pak chrome_elf.dll crash_reporter.cfg crashpad_handler.exe d3dcompiler_47.dll icudtl.dat libcef.dll libcef.dll.sig locales resources.pak save-to-spotify.exe spotify_cli.exe spotify_gpu_probe.exe toast_icon.png uninstall.exe v8_context_snapshot.bin vk_swiftshader.dll vk_swiftshader_icd.json vulkan-1.dll /repo/tests/probe.sh: line 52: file: command not found
+v1 [--disable-gpu]: Spotify| 8 processes
+   ended with 1
+167.215:00d8:015c:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe" cmdline L"\"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe\" --type=utility --utility-sub-type=unzip.mojom.Un
+167.242:00d8:015c:trace:process:CreateProcessInternalW started process pid 0470 tid 0474
+167.300:0470:0474:err:ole:ensure_mta Failed, hr 0x800401f0.
+173.205:0038:0050:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\svchost.exe -k netsvcs"
+173.218:0038:0050:trace:process:CreateProcessInternalW started process pid 049c tid 04a0
+178.269:00d8:015c:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe" cmdline L"\"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe\" --type=utility --utility-sub-type=unzip.mojom.Un
+178.296:00d8:015c:trace:process:CreateProcessInternalW started process pid 04e4 tid 04e8
+178.360:04e4:04e8:err:ole:ensure_mta Failed, hr 0x800401f0.
+187.850:00d8:015c:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe" cmdline L"\"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe\" --type=utility --utility-sub-type=unzip.mojom.Un
+187.877:00d8:015c:trace:process:CreateProcessInternalW started process pid 0530 tid 0534
+187.935:0530:0534:err:ole:ensure_mta Failed, hr 0x800401f0.
+188.095:00d8:015c:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe" cmdline L"\"C:\\users\\t\\AppData\\Roaming\\Spotify\\Spotify.exe\" --type=utility --utility-sub-type=unzip.mojom.Un
+188.121:00d8:015c:trace:process:CreateProcessInternalW started process pid 055c tid 0560
+188.189:055c:0560:err:ole:ensure_mta Failed, hr 0x800401f0.
+v2 []: Spotify| 7 processes
+   ended with 1
+206.787:00dc:00e8:trace:seh:dispatch_exception rsi=0000008f557bf190 rdi=0000008f557bf0b0  r8=0000000000000002  r9=0000008f557bf180
+206.787:00dc:00e8:trace:seh:dispatch_exception r10=00004a8400000000 r11=00004a84000bb7a0 r12=00004a8400133b56 r13=00004a84000bb7a0
+206.787:00dc:00e8:trace:seh:dispatch_exception r14=0000008f557bf4c8 r15=000000000000008e mxcsr=00001fa0 cs=0033 ss=002b
+206.787:00dc:00e8:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=0000008F557BF2C0 target_ip=00006FFE92A1529A
+206.787:00dc:00e8:warn:seh:dispatch_exception "[1217/152552.213:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Local\\Spotify\\User Data\\Crashpad\\attachments\\7
+206.787:00dc:00e8:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFE9277C61E (kernelbase.dll+0004c61e)
+206.787:00dc:00e8:trace:seh:dispatch_exception  info[0]=00000000000000E5
+206.787:00dc:00e8:trace:seh:dispatch_exception  info[1]=00004A8400133B00
+206.787:00dc:00e8:trace:seh:dispatch_exception rip=00006ffe9277c61e rsp=0000008f557bf060 rbp=0000000000000056 eflags=00000206
+206.787:00dc:00e8:trace:seh:dispatch_exception rax=0000008f557bf0a0 rbx=0000008f53cc4000 rcx=0000008f557bf080 rdx=0000000000000000
+206.787:00dc:00e8:trace:seh:dispatch_exception rsi=0000008f557bf190 rdi=0000008f557bf0b0  r8=0000000000000002  r9=0000008f557bf180
+206.787:00dc:00e8:trace:seh:dispatch_exception r10=00004a8400000000 r11=00004a84000bb7a0 r12=00004a8400133b56 r13=00004a84000bb7a0
+206.787:00dc:00e8:trace:seh:dispatch_exception r14=0000008f557bf4c8 r15=000000000000008e mxcsr=00001fa0 cs=0033 ss=002b
+206.787:00dc:00e8:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=0000008F557BF2C0 target_ip=00006FFE92A1529A
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/Variations
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/OptGuidePredictionModels
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/OptGuidePredictionModels/GeolocationPermissions
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/MEIPreload
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/PKIMetadata
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/Local State
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/ShaderCache
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/ShaderCache/index
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/ShaderCache/data_3
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/ShaderCache/data_2
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/ShaderCache/data_0
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/ShaderCache/data_1
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/cal_v1_ec.pb
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/hyphen-data
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/OptimizationHints
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/CertificateRevocation
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/Default
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/Default/History
+/home/t/spotify/.local/share/orion/windows/drive_c/users/t/AppData/Local/Spotify/Default/Service Worker
