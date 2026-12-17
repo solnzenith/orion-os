@@ -1,0 +1,349 @@
+[   0.0] ===== looks
+[  10.9] serial shell: True
+[  15.7] PASS overlay applied
+[  32.9] PASS earlyoom runs with our settings
+[  32.9]     /usr/bin/earlyoom -r 0 -m 5 -s 8 --avoid ^(systemd|[(]sd-pam[)]|wayfire|quickshell|Xwayland|pipewire.*|wireplumber|greetd|dbus-daemon|dbus-broker|NetworkManager|polkitd|wineserver|login|bash|sh)$ --prefer ^(Cr|chrome|.*[.]exe|.*Utili|Web.Content|Isolated)
+[  33.2] PASS idle, by program
+[  33.2]     266289 quickshell
+[  33.2]     108016 wayfire
+[  33.4]     21513 wireplumber
+[  33.5]     9699 NetworkManager
+[  33.5]     6753 udisksd
+[  33.6]     6172 systemd
+[  33.6]     6072 pipewire
+[  33.7]     4703 systemd
+[  33.7]     4546 nmcli
+[  33.9]     3849 systemd-udevd
+[  34.0]     3701 systemd-journal
+[  34.0]     3644 greetd
+[  34.0]     3347 wpa_supplicant
+[  34.1]     3191 upowerd
+[  34.1]     2985 polkitd
+[  34.1]     2347 systemd-logind
+[  34.1]     2224 pipewire-pulse
+[  34.1]     1970 (sd-pam)
+[  34.1]     1879 dbus-daemon
+[  34.1]     1859 systemd-timesyn
+[  34.1]     1788 systemd-hostnam
+[  34.1]     1315 power-profiles-
+[  34.1]                    total        used        free      shared  buff/cache   available
+[  34.1]     Mem:            3921         652        2456          31        1065        3269
+[  34.1]     Swap:           3920           0        3920
+[  48.2] PASS shell as shipped
+[  48.2]     Pss:              247967 kB
+[  48.2]     Pss_Dirty:        159752 kB
+[  48.2]     Pss_Anon:         153416 kB
+[  48.2]     Pss_File:          88215 kB
+[  48.2]     Pss_Shmem:          6336 kB
+[  48.2]     18568 45056 memory
+[  48.2]     17908 45056 memory
+[  48.2]     14348 73728 memory
+[  48.2]     14040 16384 memory
+[  48.2]     9128 14336 memory
+[  48.2]     5716 86016 memory
+[  48.2]     5540 13312 memory
+[  48.2]     5524 5544 /usr/lib/x86_64-linux-gnu/libLLVM.so.19.1
+[  48.2]     4372 13312 memory
+[  48.2]     4300 13312 memory
+[  48.2]     3756 3840 /memfd:JSGCHeap:QtQml
+[  48.2]     3448 5120 memory
+[  48.2]     3432 3584 memory
+[  48.2]     3064 20480 memory
+[  48.2]     21
+[  48.2]     Mem:            3921         650        2457          31        1066        3271
+[  48.3] PASS shares
+[  48.3]     cpu memory pids
+[  48.3]     34400 20000
+[  48.3]     500
+[  48.3]     400
+[  71.0] PASS windows support set up
+[  71.0]     {"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+[  71.0]     {"done": true}
+[  71.2]     processor while setting up Windows apps: most 89%, average 52%, 0 of 22 seconds full
+[  71.4] PASS look is set
+[  71.4]     /usr/share/fonts/truetype/orion/OrionUIDialog-selawkb.ttf: Orion UI Dialog:style=Bold
+[  71.4]     /usr/share/fonts/truetype/orion/OrionUI-selawkb.ttf: Orion UI:style=Bold
+[  71.5]     .local/share/orion/windows/orion.reg:"ActiveBorder"="211 214 219"
+[  71.5]     .local/share/orion/windows/orion.reg:"InactiveBorder"="211 214 219"
+[  71.7]     .local/share/orion/windows/orion.reg:"MS Shell Dlg"="Orion UI Dialog"
+[  71.7]     .local/share/orion/windows/orion.reg:"MS Shell Dlg 2"="Orion UI Dialog"
+[  71.8]     .local/share/orion/windows/system.reg:"MS Shell Dlg"="Tahoma"
+[  71.8]     .local/share/orion/windows/system.reg:"MS Shell Dlg 2"="Tahoma"
+[  71.9]     .local/share/orion/windows/user.reg:"ActiveBorder"="255 255 255"
+[  71.9]     .local/share/orion/windows/user.reg:"InactiveBorder"="255 255 255"
+[  72.0]     .local/share/orion/windows/user.reg:"ActiveBorder"="212 208 200"
+[  72.0]     .local/share/orion/windows/user.reg:"InactiveBorder"="212 208 200"
+[  77.2] PASS 7zip.7zip installs
+[  77.2]     {"stage": "Installing 7-Zip", "progress": -1}
+[  77.2]     {"done": true, "apps": [{"id": "win-7-zip", "name": "7-Zip"}], "kind": "windows"}
+[  77.2]     win-7-zip.desktop
+[  77.2]     processor while installing it: most 52%, average 27%, 0 of 6 seconds full
+[  88.5]     processor while starting it: most 59%, average 14%, 0 of 12 seconds full
+[  88.6] PASS its window
+[  88.6]     {"panel":"","apps":21,"windows":["win-7-zip"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","win-7-zip"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[  88.7] PASS where it runs
+[  88.7]     services.exe
+[  88.7]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p2420-i2720.scope
+[  88.7]     winedevice.exe
+[  88.7]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p2420-i2720.scope
+[  88.7]     plugplay.exe
+[  88.7]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p2420-i2720.scope
+[  88.7]     Mem:            3921         752         300          38        3153        3169
+[ 103.7]     processor while it is open: most 20%, average 11%, 0 of 15 seconds full
+[ 103.8] PASS memory of the app
+[ 103.8]     Mem:            3921         752         299          38        3154        3169
+[ 103.8]     Swap:           3920           0        3920
+[ 103.8]     1 0.65536
+[ 103.8]     17663 8592 7zFM.exe
+[ 103.8]     11353 5936 explorer.exe
+[ 103.8]     6547 2524 winedevice.exe
+[ 103.8]     5520 2408 start.exe
+[ 103.8]     3754 1692 plugplay.exe
+[ 103.8]     2848 1136 winedevice.exe
+[ 103.8]     2161 1116 services.exe
+[ 103.8]     1547 788 rpcss.exe
+[ 103.8]     9 51.4551 24.1641
+[ 121.1] PASS Notepad++.Notepad++ installs
+[ 121.1]     {"stage": "Installing Notepad++", "progress": -1}
+[ 121.1]     {"done": true, "apps": [{"id": "win-notepad", "name": "Notepad++"}], "kind": "windows"}
+[ 121.1]     win-7-zip.desktop win-notepad.desktop
+[ 121.1]     processor while installing it: most 50%, average 20%, 0 of 17 seconds full
+[ 134.3]     processor while starting it: most 80%, average 32%, 0 of 13 seconds full
+[ 134.4] PASS its window
+[ 134.4]     {"panel":"","apps":22,"windows":["win-notepad"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","win-notepad"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 134.4] PASS where it runs
+[ 134.4]     start.exe
+[ 134.4]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p2948-i3248.scope
+[ 134.4]     services.exe
+[ 134.4]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p2948-i3248.scope
+[ 134.4]     winedevice.exe
+[ 134.4]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p2948-i3248.scope
+[ 134.4]     Mem:            3921         828         193          42        3189        3092
+[ 149.5]     processor while it is open: most 29%, average 23%, 0 of 16 seconds full
+[ 149.6] PASS memory of the app
+[ 149.6]     Mem:            3921         827         194          42        3189        3093
+[ 149.6]     Swap:           3920           0        3920
+[ 149.6]     6 8.21248
+[ 149.6]     75161 50672 explorer.exe
+[ 149.6]     33107 13888 notepad++.exe
+[ 149.6]     6447 2536 winedevice.exe
+[ 149.6]     5539 2412 start.exe
+[ 149.6]     3656 1676 plugplay.exe
+[ 149.6]     2580 1060 winedevice.exe
+[ 149.6]     2276 1028 lsass.exe
+[ 149.6]     2239 1268 services.exe
+[ 149.6]     10 130.476 74.0352
+[ 175.4] PASS Discord.Discord installs
+[ 175.4]     {"stage": "Installing Discord", "progress": -1}
+[ 175.4]     {"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+[ 175.4]     win-7-zip.desktop win-discord.desktop win-notepad.desktop
+[ 175.5]     processor while installing it: most 98%, average 69%, 1 of 26 seconds full
+[ 238.9]     processor while starting it: most 99%, average 78%, 16 of 63 seconds full
+[ 239.3] PASS its window
+[ 239.4]     {"panel":"","apps":23,"windows":["firefox-esr","win-discord"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","win-discord"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 239.4] PASS where it runs
+[ 239.5]     services.exe
+[ 239.5]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p3340-i3640.scope
+[ 239.6]     winedevice.exe
+[ 239.6]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p3340-i3640.scope
+[ 239.7]     plugplay.exe
+[ 239.7]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p3340-i3640.scope
+[ 239.7]     Mem:            3921        2224         207          77        1602        1696
+[ 254.8]     processor while it is open: most 22%, average 4%, 0 of 16 seconds full
+[ 254.9] PASS memory of the app
+[ 254.9]     Mem:            3921        2132         319          77        1603        1789
+[ 254.9]     Swap:           3920          19        3901
+[ 254.9]     51 344.322
+[ 254.9]     529761 395164 CrRendererMain
+[ 254.9]     216781 140416 CrBrowserMain
+[ 254.9]     60095 48040 explorer.exe
+[ 254.9]     38287 13904 network.CrUtili
+[ 254.9]     37480 13460 CrGpuMain
+[ 254.9]     18361 7248 audio.CrUtility
+[ 254.9]     17952 7068 CrashpadMainThr
+[ 254.9]     6604 5136 explorer.exe
+[ 254.9]     16 920.397 626.875
+[ 263.3] PASS closed Discord
+[ 263.3]     {"panel":"","apps":23,"windows":["firefox-esr"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 263.3]     0
+[ 263.8] PASS and it is gone after a while
+[ 263.8]     1390 udisksd
+[ 263.8]     1428 lxc-monitord
+[ 263.8]     1441 power-profiles-
+[ 263.8]     1497 rtkit-daemon
+[ 263.8]     1685 upowerd
+[ 263.8]     1738 dconf-service
+[ 263.8]     1812 earlyoom
+[ 263.8]     2620 gvfsd
+[ 263.8]     2626 gvfsd-fuse
+[ 263.8]     3357 services.exe
+[ 263.8] PASS memory back
+[ 263.8]     total        used        free      shared  buff/cache   available
+[ 263.8]     Mem:            3921        1505        1128          51        1589        2416
+[ 263.8]     Swap:           3920          19        3901
+[ 285.2] PASS Anthropic.Claude installs
+[ 285.2]     {"stage": "Installing Claude", "progress": -1}
+[ 285.2]     {"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+[ 285.2]     win-7-zip.desktop win-claude.desktop win-discord.desktop win-notepad.desktop
+[ 285.2]     processor while installing it: most 91%, average 48%, 0 of 30 seconds full
+[ 333.6]     processor while starting it: most 90%, average 19%, 0 of 49 seconds full
+[ 333.8] PASS its window
+[ 333.8]     {"panel":"","apps":24,"windows":["win-claude"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","win-claude"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 333.8] PASS where it runs
+[ 333.8]     services.exe
+[ 333.8]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p3340-i3640.scope
+[ 333.8]     winedevice.exe
+[ 333.8]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p3340-i3640.scope
+[ 333.8]     plugplay.exe
+[ 333.8]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p3340-i3640.scope
+[ 333.8]     Mem:            3921        1744         396          49        2089        2176
+[ 348.8]     processor while it is open: most 67%, average 38%, 0 of 15 seconds full
+[ 349.0] PASS memory of the app
+[ 349.0]     Mem:            3921        1784         298          49        2147        2136
+[ 349.0]     Swap:           3920         271        3649
+[ 349.0]     78 601.842
+[ 349.0]     520088 392260 CrRendererMain
+[ 349.0]     314291 227868 CrBrowserMain
+[ 349.0]     182186 111544 CrBrowserMain
+[ 349.0]     112443 63488 CrRendererMain
+[ 349.1]     92844 68584 Update.exe
+[ 349.1]     86660 46712 CrRendererMain
+[ 349.1]     36943 13808 network.CrUtili
+[ 349.1]     36628 13396 CrGpuMain
+[ 349.1]     24 1496.69 976.82
+[ 368.0] PASS Telegram.TelegramDesktop installs
+[ 368.0]     {"stage": "Installing Telegram", "progress": -1}
+[ 368.0]     {"done": true, "apps": [{"id": "win-telegram", "name": "Telegram"}], "kind": "windows"}
+[ 368.0]     win-7-zip.desktop win-claude.desktop win-discord.desktop win-notepad.desktop win-telegram.desktop
+[ 368.0]     processor while installing it: most 83%, average 48%, 0 of 19 seconds full
+[ 385.4]     processor while starting it: most 95%, average 45%, 0 of 17 seconds full
+[ 385.5] PASS its window
+[ 385.5]     {"panel":"","apps":25,"windows":["win-telegram"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","win-telegram"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 385.5] PASS where it runs
+[ 385.5]     services.exe
+[ 385.5]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p6395-i6695.scope
+[ 385.5]     winedevice.exe
+[ 385.5]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p6395-i6695.scope
+[ 385.5]     plugplay.exe
+[ 385.5]     0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-windows.slice/run-p6395-i6695.scope
+[ 385.5]     Mem:            3921        1037         409          33        2775        2884
+[ 400.6]     processor while it is open: most 24%, average 3%, 0 of 16 seconds full
+[ 400.6] PASS memory of the app
+[ 400.6]     Mem:            3921        1036         409          33        2775        2885
+[ 400.6]     Swap:           3920         185        3735
+[ 400.6]     83 869.646
+[ 400.6]     489447 350592 Telegram.exe
+[ 400.6]     12039 6068 explorer.exe
+[ 400.6]     6109 2528 winedevice.exe
+[ 400.6]     5498 2412 start.exe
+[ 400.6]     3614 1680 plugplay.exe
+[ 400.6]     2514 1136 winedevice.exe
+[ 400.6]     2083 1184 services.exe
+[ 400.6]     2015 964 lsass.exe
+[ 400.6]     10 513.646 359.246
+[ 410.4] PASS Google.Chrome installs
+[ 410.4]     {"stage": "Downloading Google Chrome", "progress": 0.995}
+[ 410.4]     {"error": "The download doesn't match what the maker published, so Orion didn't install it. Try again later."}
+[ 410.4]     win-7-zip.desktop win-claude.desktop win-discord.desktop win-notepad.desktop win-telegram.desktop
+[ 410.4]     processor while installing it: most 63%, average 27%, 0 of 9 seconds full
+[ 433.8]     processor while starting it: most 31%, average 1%, 0 of 24 seconds full
+[ 433.9] PASS its window
+[ 433.9]     {"panel":"","apps":25,"windows":[],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 433.9] PASS where it runs
+[ 433.9]     Mem:            3921         613         828          24        2771        3308
+[ 449.0]     processor while it is open: most 5%, average 0%, 0 of 15 seconds full
+[ 449.0] PASS memory of the app
+[ 449.0]     Mem:            3921         615         826          24        2771        3306
+[ 449.0]     Swap:           3920         170        3750
+[ 449.0]     83 869.646
+[ 449.0]     0 0 0
+[ 461.7] PASS memory by the second
+[ 461.7]     406 3352052 3824972 167796 quickshell 118124 wayfire 64340 Xwayland
+[ 461.7]     408 3316216 3824972 167796 quickshell 118124 wayfire 64340 Xwayland
+[ 461.7]     410 3382008 3824972 167796 quickshell 118124 wayfire 64340 Xwayland
+[ 461.7]     412 3377048 3824972 167796 quickshell 118124 wayfire 64340 Xwayland
+[ 461.7]     414 3377048 3824972 167796 quickshell 118124 wayfire 64340 Xwayland
+[ 461.7]     416 3385856 3840824 167796 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     418 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     420 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     422 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     424 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     426 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     428 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     430 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     432 3385860 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     434 3387540 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     436 3386784 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     438 3386784 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     440 3386540 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     442 3386540 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     444 3386288 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     446 3386288 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     448 3386036 3840824 168332 quickshell 118124 wayfire 52456 xdg-desktop-por
+[ 461.7]     450 3388204 3840824 170012 quickshell 118228 wayfire 52456 xdg-desktop-por
+[ 461.7]     452 3387588 3840824 170012 quickshell 118228 wayfire 52456 xdg-desktop-por
+[ 461.7]     454 3387588 3840824 170012 quickshell 118228 wayfire 52456 xdg-desktop-por
+[ 461.7]     456 3387588 3840824 170012 quickshell 118228 wayfire 52456 xdg-desktop-por
+[ 461.7]     458 3387588 3840824 170012 quickshell 118228 wayfire 52456 xdg-desktop-por
+[ 461.7]     460 3387336 3840824 170012 quickshell 118228 wayfire 52456 xdg-desktop-por
+[ 461.7]     [   31.406914] orion systemd[1]: Stopped earlyoom.service - Early OOM Daemon.
+[ 461.7]     [   31.411136] orion systemd[1]: Started earlyoom.service - Early OOM Daemon.
+[ 461.7]     [   31.458732] orion earlyoom[1812]: earlyoom v1.8.2
+[ 461.7]     [   31.459088] orion earlyoom[1812]: Preferring to kill process names that match regex '^(Cr|chrome|.*[.]exe|.*Utili|Web.Content|Isolated)'
+[ 461.7]     [   31.459088] orion earlyoom[1812]: Will avoid killing process names that match regex '^(systemd|[(]sd-pam[)]|wayfire|quickshell|Xwayland|pipewire.*|wireplumber|greetd|dbus-daemon|dbus-broker|NetworkManager|polkitd|wineserver|login|bash|sh)$'
+[ 461.7]     [   31.459088] orion earlyoom[1812]: mem total: 3921 MiB, user mem total: 3526 MiB, swap total: 3920 MiB
+[ 461.7]     [   31.459088] orion earlyoom[1812]: sending SIGTERM when mem avail <=  5.00% and swap free <=  8.00%,
+[ 461.7]     [   31.459088] orion earlyoom[1812]:         SIGKILL when mem avail <=  2.50% and swap free <=  4.00%
+[ 472.4] PASS shell log
+[ 472.4]     [32m  INFO[0m: Launching config: "/usr/share/orion/shell/shell.qml"
+[ 472.4]     [32m  INFO[0m: Shell ID: "ed0ae15b9be06e487afe9f90f6606182" Path ID "ed0ae15b9be06e487afe9f90f6606182"
+[ 472.4]     [32m  INFO[0m: Saving logs to "/run/user/1000/quickshell/by-id/6a159g7qt/log.qslog"
+[ 472.4]     libEGL warning: egl: failed to create dri2 screen
+[ 472.4]     libEGL warning: egl: failed to create dri2 screen
+[ 472.4]     [32m  INFO[0m: Configuration Loaded
+[ 472.4]     EE 17-12-26 19:46:16.546 - [EGL] command: eglInitialize, error: EGL_NOT_INITIALIZED (0x3001), message: "DRI2: failed to create screen"
+[ 472.4]     EE 17-12-26 19:46:16.548 - [EGL] command: eglInitialize, error: EGL_NOT_INITIALIZED (0x3001), message: "DRI2: failed to create screen"
+[ 472.4]     II 17-12-26 19:46:16.564 - [render/egl.c:355] Supported EGL display extensions: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifie
+[ 472.4]     II 17-12-26 19:46:16.645 - [render/gles2/renderer.c:542] Supported GLES2 extensions: GL_EXT_blend_minmax GL_EXT_multi_draw_arrays GL_EXT_texture_filter_anisotropic GL_EXT_texture_compression_s3tc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc 
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_bdn is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_bup is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_control is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_dn is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_files is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_lock is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_monitor is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_mute is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_next is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_play is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_power is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_prev is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_settings is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_snip is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_start is neither specified nor has a default value
+[ 472.4]     EE 17-12-26 19:46:16.686 - [src/compound-option.cpp:86] The option command/always_binding_terminal is neither specified nor has a default value
+[ 472.7] PASS idle again, by program
+[ 472.7]     108555 quickshell
+[ 472.7]     66385 wayfire
+[ 472.7]     42814 Xwayland
+[ 472.7]     17133 xdg-desktop-por
+[ 472.7]     11024 wireplumber
+[ 472.7]     8881 xdg-desktop-por
+[ 472.7]     8061 foot
+[ 472.7]     6186 pipewire-pulse
+[ 472.7]     5604 xdg-desktop-por
+[ 472.7]     5532 systemd
+[ 472.7]     4515 systemd
+[ 472.7]     4380 NetworkManager
+[ 472.7]     4129 pipewire
+[ 472.7]     3488 greetd
+[ 472.7]     3377 systemd-udevd
+[ 472.7]     2881 systemd-journal
+[ 472.7]     2765 bash
+[ 472.7]     2205 python3
+[ 472.7]     1449 dbus-daemon
+[ 472.7]     1445 polkitd
+[ 472.7]     1214 upowerd
+[ 472.7]     1105 systemd-logind
+[ 472.7]                    total        used        free      shared  buff/cache   available
+[ 472.7]     Mem:            3921         642         789          27        2783        3279
+[ 472.7]     Swap:           3920         169        3751
