@@ -1,0 +1,60 @@
+== use-claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 21s
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe"
+Icon=/home/t/use-claude/.local/share/orion/icons/win-claude.png
+Terminal=false
+StartupWMClass=claude.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude
+X-Orion-Winget=Anthropic.Claude
+r1-8: Claude| graphics stops: 0 memory: 3876 MB with angle=gl: 6
+r1-20: Claude| graphics stops: 0 memory: 3931 MB with angle=gl: 6
+r1-40: Claude| graphics stops: 0 memory: 2717 MB with angle=gl: 6
+r1-60: Claude| graphics stops: 0 memory: 4104 MB with angle=gl: 5
+r1-90: Claude| graphics stops: 0 memory: 4058 MB with angle=gl: 5
+r1-120: Claude| graphics stops: 0 memory: 3483 MB with angle=gl: 5
+      1 /bin/bash /repo/tests/probe.sh case use-claude 41
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\Claude /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --type=gpu-process --gpu-recent-crash-count=0 --user-data-dir=C:\users\t\AppData\Roaming\Claude --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAAAAAAAAA
+      2 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\Claude --standard-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator,app,claude-ui,claude-
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=audio --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\Claud
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\Cl
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --type=utility --utility-sub-type=video_capture.mojom.VideoCaptureService --lang=en-US --service-sandbox-type=none --use-angle=gl --user-data-dir=C:\users\t\AppData
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.9903.1\claude.exe --use-angle=gl --disable-features=SkiaGraphite
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-claude --bind /home/t/use-claude/.local/share/orion/windows /home/t/use-claude/.local/share/orion/windows --bind /home/t/use-claude/
+      1 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/use-claude-links.txt','ab').write(c.recv(9000)+b'\n')
+      1 runuser -u t -- /repo/tests/probe.sh case use-claude 41
+      1 sh -c /usr/lib/orion/orion-windows "/home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe" 
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe"
+Icon=/home/t/use-claude/.local/share/orion/icons/win-claude.png
+Terminal=false
+StartupWMClass=claude.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude
+X-Orion-Winget=Anthropic.Claude
+r2-8: Claude| graphics stops: 0 memory: 4174 MB with angle=gl: 5
+r2-20: Claude| graphics stops: 0 memory: 3966 MB with angle=gl: 4
+r2-40: Claude| graphics stops: 0 memory: 3874 MB with angle=gl: 4
+      1 /bin/bash /repo/tests/probe.sh case use-claude 41
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.28495.1\claude.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\Claude /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.28495.1\claude.exe --type=gpu-process --gpu-recent-crash-count=0 --user-data-dir=C:\users\t\AppData\Roaming\Claude --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAAAAAAAA
+      3 C:\users\t\AppData\Local\AnthropicClaude\app-19.28495.1\claude.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\Claude --standard-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator,app,claude-ui,claude
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.28495.1\claude.exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=audio --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\Clau
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.28495.1\claude.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\C
+      1 C:\users\t\AppData\Local\AnthropicClaude\app-19.28495.1\claude.exe --use-angle=gl --disable-features=SkiaGraphite
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-claude --bind /home/t/use-claude/.local/share/orion/windows /home/t/use-claude/.local/share/orion/windows --bind /home/t/use-claude/
+      1 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/use-claude-links.txt','ab').write(c.recv(9000)+b'\n')
+      1 runuser -u t -- /repo/tests/probe.sh case use-claude 41
+      1 sh -c /usr/lib/orion/orion-windows "/home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe" 
+      1 start.exe /exec /home/t/use-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.28495.1/claude.exe --use-angle=gl
