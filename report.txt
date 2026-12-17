@@ -1,0 +1,24 @@
+[   0.0] ===== wifi
+[   7.3] serial shell: True
+[  10.3] PASS overlay applied
+[  24.8] PASS pretend router
+[  24.8]     wlan1: interface state UNINITIALIZED->ENABLED
+[  24.8]     wlan1: AP-ENABLED 
+[  24.8]     DEVICE         TYPE      STATE                   CONNECTION         
+[  24.8]     ens2           ethernet  connected               Wired connection 1 
+[  24.8]     lo             loopback  connected (externally)  lo                 
+[  24.8]     wlan0          wifi      disconnected            --                 
+[  24.8]     p2p-dev-wlan0  wifi-p2p  disconnected            --                 
+[  24.8]     hwsim0         unknown   unmanaged               --                 
+[  24.8]     	type AP
+[  36.9]     listed after 10s
+[  38.2] PASS network is listed
+[  38.2]     {"panel":"control","apps":20,"windows":[],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings"],"notes":0,"wired":true,"ssid":"","networks":["Cafe: 5"]}
+[  87.4] PASS joined by clicking
+[  87.4]     ens2:ethernet:connected:Wired connection 1
+[  87.4]     wlan0:wifi:connected:Cafe\: 5
+[  87.4]     lo:loopback:connected (externally):lo
+[  87.4]     p2p-dev-wlan0:wifi-p2p:disconnected:
+[  87.4]     hwsim0:unknown:unmanaged:
+[  87.5] PASS shell knows
+[  87.5]     {"panel":"control","apps":20,"windows":[],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings"],"notes":0,"wired":true,"ssid":"Cafe: 5","networks":["Cafe: 5"]}
