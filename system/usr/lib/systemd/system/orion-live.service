@@ -1,0 +1,12 @@
+[Unit]
+Description=Sign in to the trial session automatically
+ConditionPathExists=/run/live/medium
+After=live-config.service
+Before=greetd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/orion/orion-live
+
+[Install]
+WantedBy=multi-user.target

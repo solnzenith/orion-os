@@ -8,6 +8,7 @@ Image {
     source: name === "" ? "" : /^(https?|file|image):/.test(name) ? name : Sys.icon(name)
     smooth: true
     mipmap: true
-    asynchronous: true
+    // Theme lookups are not thread-safe, so only web icons load in the background.
+    asynchronous: /^https?:/.test(name)
     fillMode: Image.PreserveAspectFit
 }

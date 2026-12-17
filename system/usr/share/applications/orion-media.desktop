@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Media Player
+Comment=Play music and video
+Exec=mpv --player-operation-mode=pseudo-gui --wayland-app-id=orion-media %U
+Icon=orion-media
+Categories=AudioVideo;Player;
+Terminal=false
+StartupWMClass=orion-media
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;audio/mpeg;audio/flac;audio/ogg;audio/x-wav;audio/mp4;audio/aac;audio/x-vorbis+ogg;
+Keywords=music;video;movies;audio;

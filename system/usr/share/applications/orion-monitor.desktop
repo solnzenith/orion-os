@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Comment=See what's using your PC
+Exec=orion-app monitor
+Icon=orion-monitor
+Categories=System;Monitor;
+Terminal=false
+StartupWMClass=orion-monitor
+Keywords=processes;cpu;memory;ram;activity monitor;

@@ -1,0 +1,431 @@
+#!/usr/bin/python3 -I
+"""Installs any app file Orion understands. Prints one JSON object per line.
+
+  orion-installer inspect <file>          what is it, and can it run here?
+  orion-installer install <file>          install or run it
+  orion-installer fetch <url> <name>      download to ~/Downloads, then install
+  orion-installer setup windows|android   prepare a compatibility layer
+  orion-installer apps                    everything the user can remove
+  orion-installer remove <desktop id>
+"""
+import configparser, hashlib, json, os, pathlib, re, shutil, struct, subprocess, sys, tempfile, time, urllib.request, zipfile
+
+HOME = pathlib.Path.home()
+DATA = HOME / ".local/share"
+PREFIX = DATA / "orion/windows"
+ENTRIES = DATA / "applications"
+ADMIN = ["pkexec", "/usr/lib/orion/orion-admin"]
+SKIP = re.compile(r"uninstall|readme|read me|help|manual|website|documentation|release notes|license|support", re.I)
+
+def say(**kw): print(json.dumps(kw), flush=True)
+class Stop(Exception): pass
+
+def env_windows():
+    e = dict(os.environ, WINEPREFIX=str(PREFIX), WINEDEBUG=os.environ.get("ORION_WINEDEBUG", "-all"), WINEDLLOVERRIDES="winemenubuilder.exe=d")
+    return e
+
+def run(cmd, label=None, progress=None, env=None):
+    """Run a command, turning its output into progress. Returns (code, last lines)."""
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, stdin=subprocess.DEVNULL)
+    tail, buf, last = [], b"", -1
+    while True:
+        chunk = p.stdout.read1(4096)
+        if not chunk: break
+        buf += chunk
+        parts = re.split(rb"[\r\n]", buf); buf = parts.pop()
+        for raw in parts:
+            line = raw.decode("utf-8", "replace").strip()
+            if not line: continue
+            tail = (tail + [line])[-12:]
+            if progress and (v := progress(line)) is not None and abs(v - last) >= 0.01: last = v; say(stage=label, progress=round(v, 3))
+    if buf.strip(): tail.append(buf.decode("utf-8", "replace").strip())
+    return p.wait(), tail
+
+def percent(line):
+    m = re.search(r"(\d{1,3})%", line)
+    if not m: return None
+    n = re.search(r"(\d+)/(\d+)", line)
+    v = int(m[1]) / 100
+    return (int(n[1]) - 1 + v) / int(n[2]) if n and int(n[2]) else v
+
+# ── What is this file? ──────────────────────────────────────────────────────
+KINDS = {".exe": "windows", ".msi": "windows", ".bat": "windows", ".lnk": "windows", ".apk": "android", ".xapk": "android", ".apks": "android", ".apkm": "android",
+         ".deb": "deb", ".rpm": "rpm", ".appimage": "appimage", ".flatpakref": "flatpak", ".flatpak": "flatpak", ".jar": "java", ".run": "script", ".sh": "script",
+         ".dmg": "mac", ".pkg": "mac", ".app": "mac", ".ipa": "ios", ".snap": "snap", ".msix": "msix", ".appx": "msix", ".msixbundle": "msix", ".appxbundle": "msix"}
+NOPE = {"mac": "Mac apps can't run on Orion. There's no dependable way to run them outside macOS.", "ios": "iPhone and iPad apps can't run on Orion. Apple only lets them run on its own devices.",
+        "snap": "Orion uses Flatpak instead of Snap. The same app is probably in the Store.", "msix": "Microsoft Store packages can't be installed here. Get the normal .exe or .msi version of this app."}
+
+def nice(name):
+    stem = re.sub(r"\.(exe|msi|apk|xapk|apks|apkm|deb|rpm|appimage|flatpakref|flatpak|jar|run|sh|dmg|pkg|ipa|snap|msix|appx|msixbundle|appxbundle|bat|lnk)$", "", name, flags=re.I)
+    stem = re.sub(r"[-_. ]?(setup|installer|install|x64|x86_64|x86|amd64|win64|win32|win|windows|64-?bit|32-?bit|full|latest|release|universal|arm64-v8a)(?=$|[-_. \d(])", "", stem, flags=re.I)
+    stem = re.sub(r"(setup|installer)$", "", stem, flags=re.I)
+    stem = re.sub(r"[-_ ]v?\d+([._]\d+)*.*$", "", stem)
+    stem = re.sub(r"\s*\(\d+\)$", "", re.sub(r"[-_.]+", " ", stem)).strip()
+    return (stem[:1].upper() + stem[1:]) or name
+
+def exe_facts(path):
+    """Architecture and whether it looks like an installer, from the file itself."""
+    with open(path, "rb") as f:
+        head = f.read(64)
+        if head[:2] != b"MZ": return {"arch": None, "setup": False}
+        off = struct.unpack("<I", head[60:64])[0]
+        f.seek(off); pe = f.read(6)
+        arch = {0x14C: "x86", 0x8664: "x64", 0xAA64: "arm64"}.get(struct.unpack("<H", pe[4:6])[0]) if pe[:4] == b"PE\0\0" else None
+        f.seek(0); blob = f.read(6 << 20)
+    marks = (b"Nullsoft", b"Inno Setup", b"Squirrel", b"InstallShield", b"WiX", b"S\0e\0t\0u\0p\0", b"I\0n\0s\0t\0a\0l\0l\0e\0r\0")
+    return {"arch": arch, "setup": any(m in blob for m in marks) or bool(re.search(r"setup|install", path.name, re.I))}
+
+def apk_abis(path):
+    """ABIs with native code. An empty set means the app runs on any processor."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist(); abis = {n.split("/")[1] for n in names if n.startswith("lib/") and n.count("/") >= 2}
+            for n in names:
+                if m := re.search(r"config\.(arm64_v8a|armeabi_v7a|x86_64|x86)\.apk$", n): abis.add(m[1].replace("arm64_v8a", "arm64-v8a").replace("armeabi_v7a", "armeabi-v7a"))
+            return abis
+    except zipfile.BadZipFile: raise Stop("This Android file is damaged. Download it again.")
+
+def android_ready():
+    cfg = pathlib.Path("/var/lib/waydroid/waydroid.cfg"); img = pathlib.Path("/var/lib/waydroid/images/system.img")
+    return cfg.exists() and (img.exists() or pathlib.Path("/usr/share/waydroid-extra/images/system.img").exists())
+
+def field(path, *names):
+    out = {}
+    for n in names:
+        r = subprocess.run(["dpkg-deb", "-f", str(path), n], capture_output=True, text=True); out[n] = r.stdout.strip()
+    return out
+
+def inspect(path):
+    if not path.exists(): raise Stop("That file isn't there any more.")
+    kind = KINDS.get(path.suffix.lower())
+    if not kind:
+        with open(path, "rb") as f: magic = f.read(11)
+        kind = "windows" if magic[:2] == b"MZ" else "appimage" if magic[:4] == b"\x7fELF" and magic[8:10] == b"AI" else None
+    info = {"file": str(path), "name": nice(path.name), "kind": kind, "size": path.stat().st_size, "ok": True, "action": "Install", "note": "", "setup": None, "warn": ""}
+    if kind is None: return {**info, "ok": False, "note": "Orion doesn't recognise this as an app."}
+    if kind in NOPE: return {**info, "ok": False, "note": NOPE[kind]}
+    if kind == "windows":
+        info["label"] = "Windows app"
+        if path.suffix.lower() == ".exe":
+            f = exe_facts(path)
+            if f["arch"] is None: return {**info, "ok": False, "note": "This isn't a valid Windows program, or the download is incomplete."}
+            if f["arch"] == "arm64": return {**info, "ok": False, "note": "This is for ARM Windows PCs. Download the x64 version."}
+            info["portable"] = not f["setup"]
+            if not f["setup"]: info["action"] = "Open"
+        if not (PREFIX / "system.reg").exists(): info["setup"] = "windows"
+    elif kind == "android":
+        info["label"] = "Android app"; abis = apk_abis(path)
+        if abis and not abis & {"x86_64", "x86"}:
+            info["warn"] = "This app only includes code for ARM phones, so it probably won't start on this PC. If the maker offers an x86_64 or universal version, use that."
+        if not android_ready(): info["setup"] = "android"
+    elif kind == "deb":
+        info["label"] = "Debian package"; f = field(path, "Package", "Version", "Description", "Architecture")
+        if not f["Package"]: return {**info, "ok": False, "note": "This package is damaged. Download it again."}
+        if f["Architecture"] not in ("amd64", "all", "i386"): return {**info, "ok": False, "note": f"This is for {f['Architecture']} computers, not this PC."}
+        info.update(name=f["Package"].replace("-", " ").title(), version=f["Version"], note=f["Description"].split("\n")[0])
+    elif kind == "flatpak":
+        info["label"] = "Flatpak app"
+        if path.suffix.lower() == ".flatpakref":
+            c = configparser.ConfigParser(strict=False); c.read_string(path.read_text(errors="replace")); info["name"] = c.get("Flatpak Ref", "Title", fallback=info["name"])
+    elif kind == "script": info.update(label="Script", action="Run in Terminal", warn="Scripts can change anything in your files. Only run one you trust.")
+    else: info["label"] = {"rpm": "Fedora package", "appimage": "AppImage", "java": "Java app"}[kind]
+    return info
+
+# ── Windows ─────────────────────────────────────────────────────────────────
+def setup_windows():
+    if (PREFIX / "system.reg").exists(): return
+    PREFIX.mkdir(parents=True, exist_ok=True)
+    say(stage="Setting up Windows app support. This happens once.", progress=-1)
+    code, tail = run(["wineboot", "--init"], env=env_windows())
+    subprocess.run(["wineserver", "--wait"], env=env_windows(), timeout=300)
+    if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
+    reg = PREFIX / "orion.reg"
+    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n')
+    subprocess.run(["wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def unix_path(win):
+    """C:\\Program Files\\X -> real path, ignoring case like Windows does."""
+    m = re.match(r"([A-Za-z]):\\(.*)", win or "")
+    if not m: return None
+    cur = PREFIX / "dosdevices" / (m[1].lower() + ":")
+    for part in filter(None, m[2].split("\\")):
+        nxt = cur / part
+        if not nxt.exists():
+            try: nxt = next((c for c in cur.iterdir() if c.name.lower() == part.lower()), None)
+            except OSError: nxt = None
+            if nxt is None: return None
+        cur = nxt
+    return cur
+
+def read_lnk(path):
+    d = path.read_bytes(); out = {"target": None, "args": "", "icon": None}
+    if len(d) < 76 or d[:4] != b"L\0\0\0": return out
+    flags = struct.unpack_from("<I", d, 20)[0]; o = 76
+    if flags & 1: o += 2 + struct.unpack_from("<H", d, o)[0]
+    if flags & 2:
+        size, hs, lf, _, base = struct.unpack_from("<5I", d, o)
+        if lf & 1 and base:
+            if hs >= 0x24 and (u := struct.unpack_from("<I", d, o + 28)[0]):
+                e = o + u
+                while d[e:e + 2] not in (b"\0\0", b""): e += 2
+                out["target"] = d[o + u:e].decode("utf-16-le", "replace")
+            else: out["target"] = d[o + base:d.index(b"\0", o + base)].decode("cp1252", "replace")
+        o += size
+    for bit, key in ((4, None), (8, None), (16, None), (32, "args"), (64, "icon")):
+        if flags & bit:
+            n = struct.unpack_from("<H", d, o)[0]; w = 2 if flags & 128 else 1
+            if key: out[key] = d[o + 2:o + 2 + n * w].decode("utf-16-le" if w == 2 else "cp1252", "replace")
+            o += 2 + n * w
+    return out
+
+def links():
+    c = PREFIX / "drive_c"; roots = [c / "ProgramData/Microsoft/Windows/Start Menu", c / "users/Public/Desktop"]
+    for u in (c / "users").glob("*"): roots += [u / "AppData/Roaming/Microsoft/Windows/Start Menu", u / "Desktop"]
+    found = {}
+    for r in roots:
+        for l in (r.rglob("*.lnk") if r.exists() else ()):
+            if not SKIP.search(l.stem) and l.stem.lower() not in found: found[l.stem.lower()] = l
+    return found
+
+def extract_icon(source, slug):
+    """Biggest picture inside an .exe or .ico, saved as PNG."""
+    if not source or not source.exists(): return None
+    with tempfile.TemporaryDirectory() as t:
+        ico = pathlib.Path(t) / "a.ico"
+        if source.suffix.lower() == ".ico": shutil.copy(source, ico)
+        else:
+            subprocess.run(["wrestool", "-x", "-t14", "-o", t, str(source)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            got = sorted(pathlib.Path(t).glob("*.ico"), key=lambda p: -p.stat().st_size)
+            if not got: return None
+            ico = got[0]
+        subprocess.run(["icotool", "-x", "-o", t, str(ico)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        pngs = sorted(pathlib.Path(t).glob("*.png"), key=lambda p: -p.stat().st_size)
+        if not pngs: return None
+        out = DATA / f"orion/icons/{slug}.png"; out.parent.mkdir(parents=True, exist_ok=True); shutil.copy(pngs[0], out)
+        return str(out)
+
+def q(s): return '"' + re.sub(r'(["\\`$])', r"\\\1", str(s)).replace("%", "%%") + '"'
+
+def entry(slug, name, command, icon, comment, wmclass=None, extra=()):
+    ENTRIES.mkdir(parents=True, exist_ok=True)
+    lines = ["[Desktop Entry]", "Type=Application", f"Name={name}", f"Comment={comment}", f"Exec={command}", f"Icon={icon}", "Terminal=false"]
+    if wmclass: lines.append(f"StartupWMClass={wmclass}")
+    (ENTRIES / f"{slug}.desktop").write_text("\n".join([*lines, *extra]) + "\n")
+    return slug
+
+def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "app"
+
+def add_windows_entry(name, path):
+    slug = "win-" + slugify(name); target, wm, icon = path, None, None
+    if path.suffix.lower() == ".lnk":
+        l = read_lnk(path); target = unix_path(l["target"])
+        m = re.search(r'--processStart[ =]"?([^"\s]+)', l["args"]); wm = (m[1] if m else (l["target"] or "").split("\\")[-1]).lower() or None
+        if l["icon"]: icon = extract_icon(unix_path(l["icon"]), slug)
+    else: wm = path.name.lower()
+    icon = icon or extract_icon(target, slug) or "orion-windows"
+    return entry(slug, name, f"/usr/lib/orion/orion-windows {q(path)}", icon, "Windows app", wm, ["X-Orion-Kind=windows"])
+
+def install_windows(path, info):
+    setup_windows()
+    if info.get("portable"):
+        say(stage=f"Opening {info['name']}", progress=-1)
+        keep = PREFIX / "drive_c/Orion Apps" / slugify(path.stem); keep.mkdir(parents=True, exist_ok=True)
+        dest = keep / path.name
+        if path.parent != keep: shutil.copy2(path, dest)
+        slug = add_windows_entry(info["name"], dest)
+        subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return [(slug, info["name"])]
+    before = links()
+    say(stage=f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
+    cmd = ["wine", "msiexec", "/i", str(path)] if path.suffix.lower() == ".msi" else ["wine", str(path)]
+    log = open(DATA / "orion/windows-install.log", "wb")
+    p = subprocess.Popen(cmd, env=env_windows(), cwd=str(path.parent), stdout=log, stderr=log)
+    ended, fresh, stable = None, {}, 0
+    while True:
+        time.sleep(1)
+        now = {k: v for k, v in links().items() if k not in before}
+        stable = stable + 1 if now and now.keys() == fresh.keys() else 0; fresh = now
+        if p.poll() is not None: ended = ended or time.time()
+        # Some installers (Discord) hand over to the app and never exit, so settle on the shortcuts instead.
+        if fresh and stable >= (3 if ended else 12): break
+        if ended and time.time() - ended > 25: break
+    if fresh: return [(add_windows_entry(l.stem, l), l.stem) for l in fresh.values()]
+    if p.returncode: raise Stop("The installer closed before it finished. If you cancelled it, you can open the file again.")
+    return []
+
+# ── Android ─────────────────────────────────────────────────────────────────
+def setup_android():
+    if not android_ready():
+        say(stage="Downloading Android. This happens once and is about 1 GB.", progress=-1)
+        def prog(line):
+            m = re.search(r"([\d.]+) ?MB ?/ ?([\d.]+) ?MB", line); return float(m[1]) / float(m[2]) if m and float(m[2]) else None
+        code, tail = run([*ADMIN, "android-setup"], "Downloading Android. This happens once and is about 1 GB.", prog)
+        if code == 126 or code == 127: raise Stop("Android support needs your permission to be set up.")
+        if code or not android_ready(): raise Stop("Android couldn't be set up. " + (tail[-1] if tail else "Check your connection and try again."))
+    say(stage="Starting Android", progress=-1)
+    status = lambda: subprocess.run(["waydroid", "status"], capture_output=True, text=True).stdout
+    if not re.search(r"Session:\s*RUNNING", status()):
+        subprocess.Popen(["waydroid", "session", "start"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(120):
+        r = subprocess.run(["waydroid", "app", "list"], capture_output=True, text=True)
+        if "packageName" in r.stdout: break
+        time.sleep(1)
+    else: raise Stop("Android didn't start. Restart the PC and try again.")
+    subprocess.run(["waydroid", "prop", "set", "persist.waydroid.multi_windows", "true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def android_apps():
+    out = subprocess.run(["waydroid", "app", "list"], capture_output=True, text=True).stdout
+    return dict(zip(re.findall(r"packageName:\s*(\S+)", out), re.findall(r"Name:\s*(.+)", out)))
+
+def install_android(path, info):
+    setup_android(); before = android_apps(); say(stage=f"Installing {info['name']}", progress=-1)
+    with tempfile.TemporaryDirectory() as t:
+        files = [path]
+        if path.suffix.lower() != ".apk":   # bundles hold several APKs: keep the base and the pieces this PC can use
+            with zipfile.ZipFile(path) as z:
+                want = [n for n in z.namelist() if n.endswith(".apk") and ".." not in n and not re.search(r"config\.(arm|armeabi|mips)", n)]
+                files = [pathlib.Path(z.extract(n, t)) for n in want]
+            files.sort(key=lambda f: "config." in f.name)
+        for f in files:
+            code, tail = run(["waydroid", "app", "install", str(f)])
+            if code: raise Stop("Android refused this app. " + (tail[-1] if tail else ""))
+    for _ in range(25):
+        fresh = {k: v for k, v in android_apps().items() if k not in before}
+        if fresh: return [(f"waydroid.{k}", v) for k, v in fresh.items()]
+        time.sleep(1)
+    raise Stop("Android didn't accept this app. It may need an ARM phone or a newer Android version.")
+
+# ── Linux ───────────────────────────────────────────────────────────────────
+def admin(label, *args):
+    say(stage=label, progress=-1)
+    code, tail = run([*ADMIN, *args], label, percent)
+    if code in (126, 127): raise Stop("This needs your permission, and the request was cancelled.")
+    if code: raise Stop(next((l for l in reversed(tail) if l.startswith("E:")), tail[-1] if tail else "The package manager reported an error."))
+
+def desktop_ids():
+    out = {}
+    for d in (ENTRIES, pathlib.Path("/usr/share/applications"), DATA / "flatpak/exports/share/applications"):
+        for f in d.glob("*.desktop"):
+            t = f.read_text(errors="replace")
+            if "NoDisplay=true" not in t and (m := re.search(r"^Name=(.+)$", t, re.M)): out[f.stem] = m[1]
+    return out
+
+def install_deb(path, info): admin(f"Installing {info['name']}", "install-deb", str(path.resolve()))
+
+def install_rpm(path, info):
+    say(stage="Converting the package", progress=-1)
+    with tempfile.TemporaryDirectory() as t:
+        root = pathlib.Path(t) / "root"; root.mkdir()
+        a = subprocess.Popen(["rpm2cpio", str(path)], stdout=subprocess.PIPE)
+        if subprocess.run(["cpio", "-idm", "--no-absolute-filenames", "--quiet"], stdin=a.stdout, cwd=root).returncode: raise Stop("This package is damaged or uses a format Orion can't read.")
+        for lib64 in (root / "usr/lib64", root / "lib64"):
+            if lib64.exists(): shutil.copytree(lib64, root / "usr/lib/x86_64-linux-gnu", symlinks=True, dirs_exist_ok=True); shutil.rmtree(lib64)
+        (root / "DEBIAN").mkdir()
+        (root / "DEBIAN/control").write_text(f"Package: {slugify(info['name'])}-rpm\nVersion: 1.0\nArchitecture: amd64\nMaintainer: Orion\nDescription: {info['name']} (converted from {path.name})\n")
+        deb = pathlib.Path(t) / "converted.deb"; subprocess.run(["dpkg-deb", "--root-owner-group", "-b", str(root), str(deb)], check=True, stdout=subprocess.DEVNULL)
+        os.chmod(t, 0o755); admin(f"Installing {info['name']}", "install-deb", str(deb))
+
+def install_appimage(path, info):
+    say(stage=f"Adding {info['name']}", progress=-1)
+    dest = HOME / "Applications" / path.name; dest.parent.mkdir(exist_ok=True)
+    if path.resolve() != dest.resolve(): shutil.copy2(path, dest)
+    dest.chmod(0o755); name, icon, wm = info["name"], "application-x-executable", None
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run([str(dest), "--appimage-extract"], cwd=t, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sq = pathlib.Path(t) / "squashfs-root"
+        for d in sq.glob("*.desktop"):
+            txt = d.read_text(errors="replace"); name = (re.search(r"^Name=(.+)$", txt, re.M) or [0, name])[1]; wm = (re.search(r"^StartupWMClass=(.+)$", txt, re.M) or [0, None])[1]
+            ic = (re.search(r"^Icon=(.+)$", txt, re.M) or [0, ""])[1]
+            art = [p for e in ("svg", "png") for p in sq.glob(f"{ic}.{e}")] or [p for p in sq.rglob(f"{ic}.png")]
+            if art: icon = DATA / f"orion/icons/{slugify(name)}{art[0].suffix}"; icon.parent.mkdir(parents=True, exist_ok=True); shutil.copy(art[0].resolve(), icon)
+            break
+    return [(entry("appimage-" + slugify(name), name, q(dest), icon, "AppImage", wm, ["X-Orion-Kind=appimage", f"X-Orion-File={dest}"]), name)]
+
+def flathub():
+    subprocess.run(["flatpak", "remote-add", "--user", "--if-not-exists", "flathub", "/usr/share/orion/flathub.flatpakrepo"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def install_flatpak(ref, name):
+    flathub(); label = f"Installing {name}"; say(stage=label, progress=-1)
+    args = ["--from", str(ref)] if str(ref).endswith(".flatpakref") else ["--bundle", str(ref)] if str(ref).endswith(".flatpak") else ["flathub", str(ref)]
+    code, tail = run(["flatpak", "install", "--user", "-y", "--or-update", *args], label, percent)
+    if code: raise Stop(next((l for l in reversed(tail) if "rror" in l), "The app couldn't be downloaded. Check your connection."))
+
+def install_java(path, info):
+    if not shutil.which("java"): admin("Getting Java", "apt-install", "default-jre")
+    dest = HOME / "Applications" / path.name; dest.parent.mkdir(exist_ok=True)
+    if path.resolve() != dest.resolve(): shutil.copy2(path, dest)
+    slug = entry("java-" + slugify(info["name"]), info["name"], f"java -jar {q(dest)}", "application-x-java-archive", "Java app", None, ["X-Orion-Kind=java", f"X-Orion-File={dest}"])
+    subprocess.Popen(["java", "-jar", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return [(slug, info["name"])]
+
+def install_script(path, info):
+    subprocess.Popen(["foot", "-H", "sh", "-c", 'chmod u+x "$1"; cd "$(dirname "$1")"; "$1"', "sh", str(path.resolve())], start_new_session=True)
+    return []
+
+def install(path):
+    info = inspect(path)
+    if not info["ok"]: raise Stop(info["note"])
+    k, before = info["kind"], desktop_ids()
+    if k == "flatpak": install_flatpak(path, info["name"]); got = None
+    else: got = globals()["install_" + k](path, info)
+    if got is None: got = [(i, n) for i, n in desktop_ids().items() if i not in before]
+    return {"apps": [{"id": i, "name": n} for i, n in got], "kind": k}
+
+def fetch(url, name):
+    if not url.startswith("https://"): raise Stop("Orion only downloads apps over a secure connection.")
+    dl = HOME / "Downloads"; dl.mkdir(exist_ok=True); dest = dl / re.sub(r"[^\w.\- ()]", "_", name); part = dest.with_name(dest.name + ".part")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) OrionStore/1.0"}); label = f"Downloading {name}"
+    with urllib.request.urlopen(req, timeout=60) as r, open(part, "wb") as f:
+        total, have, last = int(r.headers.get("Content-Length") or 0), 0, -1
+        while b := r.read(1 << 18):
+            f.write(b); have += len(b); v = have / total if total else -1
+            if v < 0 or v - last >= 0.01: last = v; say(stage=label, progress=round(v, 3))
+    if total and have != total: part.unlink(); raise Stop("The download was cut short. Try again.")
+    part.rename(dest); return dest
+
+# ── Installed apps ──────────────────────────────────────────────────────────
+CORE = {"firefox-esr", "foot", "footclient", "foot-server", "org.gnome.DiskUtility", "calamares-install-debian", "install-debian", "wayfire"}
+def installed():
+    out = []
+    for d, kind in ((ENTRIES, None), (DATA / "flatpak/exports/share/applications", "flatpak"), (pathlib.Path("/usr/share/applications"), "system")):
+        for f in sorted(d.glob("*.desktop")):
+            t = f.read_text(errors="replace"); g = lambda k: (re.search(rf"^{k}=(.+)$", t, re.M) or [0, ""])[1]
+            if "NoDisplay=true" in t or f.stem.startswith("orion-") or f.stem in CORE or not g("Name"): continue
+            k = g("X-Orion-Kind") or ("android" if f.stem.startswith("waydroid.") else kind)
+            if k: out.append({"id": f.stem, "name": g("Name"), "icon": g("Icon"), "kind": k})
+    return sorted(out, key=lambda a: a["name"].lower())
+
+def remove(app):
+    f = ENTRIES / f"{app}.desktop"; t = f.read_text(errors="replace") if f.exists() else ""
+    if app.startswith("waydroid."): subprocess.run(["waydroid", "app", "remove", app[9:]], check=True)
+    elif "X-Orion-Kind=windows" in t:
+        say(stage="Choose the app in the list and select Remove", progress=-1)
+        subprocess.run(["wine", "uninstaller"], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        m = re.search(r'^Exec=\S+ "(.+)"$', t, re.M); target = pathlib.Path(re.sub(r"\\(.)", r"\1", m[1]).replace("%%", "%")) if m else None
+        if target and target.exists() and "/Orion Apps/" in str(target): shutil.rmtree(target.parent); target = None
+        if target and target.exists() and target.suffix.lower() == ".lnk" and (w := unix_path(read_lnk(target)["target"])) and w.exists(): raise Stop("The app is still installed.")
+        f.unlink(missing_ok=True)
+    elif m := re.search(r"^X-Orion-File=(.+)$", t, re.M): pathlib.Path(m[1]).unlink(missing_ok=True); f.unlink()
+    elif (DATA / f"flatpak/app/{app}").exists():
+        code, tail = run(["flatpak", "uninstall", "--user", "-y", app], f"Removing {app}", percent)
+        if code: raise Stop(tail[-1] if tail else "It couldn't be removed.")
+    else:
+        r = subprocess.run(["dpkg-query", "-S", f"/usr/share/applications/{app}.desktop"], capture_output=True, text=True)
+        if r.returncode: raise Stop("Orion can't find where this app came from.")
+        admin("Removing", "apt-remove", r.stdout.split(":")[0])
+
+def main(a):
+    if a[0] == "inspect": return inspect(pathlib.Path(a[1]).expanduser())
+    if a[0] == "install": return {"done": True, **install(pathlib.Path(a[1]).expanduser().resolve())}
+    if a[0] == "flathub": install_flatpak(a[1], a[2] if len(a) > 2 else a[1]); return {"done": True, "apps": [{"id": a[1], "name": a[2] if len(a) > 2 else a[1]}]}
+    if a[0] == "fetch": return {"done": True, **install(fetch(a[1], a[2]))}
+    if a[0] == "setup": (setup_windows if a[1] == "windows" else setup_android)(); return {"done": True}
+    if a[0] == "apps": return {"apps": installed()}
+    if a[0] == "remove": remove(a[1]); return {"done": True}
+    raise Stop("Unknown command")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2: sys.exit(__doc__)
+    try: say(**main(sys.argv[1:]))
+    except Stop as e: say(error=str(e)); sys.exit(1)
+    except (OSError, subprocess.SubprocessError, IndexError) as e: say(error=f"Something went wrong: {e}"); sys.exit(1)

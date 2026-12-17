@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Camera
+Comment=Take photos
+Exec=orion-camera
+Icon=orion-camera
+Categories=AudioVideo;
+Terminal=false
+StartupWMClass=orion-camera
+Keywords=webcam;photo;

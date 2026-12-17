@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -I
+"""pid, cpu ticks, private memory in bytes, owned by me, name. One line per process, kernel threads left out."""
+import os
+page, me = os.sysconf("SC_PAGE_SIZE"), os.getuid()
+for pid in filter(str.isdigit, os.listdir("/proc")):
+    try:
+        s = open(f"/proc/{pid}/stat").read(); name = s[s.index("(") + 1:s.rindex(")")]; f = s[s.rindex(")") + 2:].split()
+        m = open(f"/proc/{pid}/statm").read().split(); cmd = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+        if not cmd[0]: continue
+        if name in ("orion-app", "python3", "wine-preloader", "wine64-preloader") and len(cmd) > 1 and cmd[1]: name = ("orion " + cmd[1].decode("utf-8", "replace")) if name == "orion-app" else cmd[1].decode("utf-8", "replace").replace("\\", "/").split("/")[-1]
+        print(pid, int(f[11]) + int(f[12]), (int(m[1]) - int(m[2])) * page, int(os.stat(f"/proc/{pid}").st_uid == me), name, sep="\t")
+    except (OSError, ValueError, IndexError): pass

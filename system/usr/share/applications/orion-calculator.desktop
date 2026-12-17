@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Comment=Do sums
+Exec=orion-app calculator
+Icon=orion-calculator
+Categories=Utility;Calculator;
+Terminal=false
+StartupWMClass=orion-calculator
+Keywords=math;sum;

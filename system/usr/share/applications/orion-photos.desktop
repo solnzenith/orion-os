@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Photos
+Comment=Look at pictures
+Exec=orion-app photos %f
+Icon=orion-photos
+Categories=Graphics;Viewer;
+Terminal=false
+StartupWMClass=orion-photos
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/svg+xml;image/tiff;image/avif;
+Keywords=images;pictures;viewer;gallery;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Paint
+Comment=Draw and mark up pictures
+Exec=orion-app paint %f
+Icon=orion-paint
+Categories=Graphics;
+Terminal=false
+StartupWMClass=orion-paint
+Keywords=draw;sketch;

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Shows the full Android home screen, setting Android up first if needed.
+if [ ! -f /var/lib/waydroid/images/system.img ]; then exec orion-app install --setup android; fi
+/usr/lib/orion/orion-installer setup android >/dev/null && exec waydroid show-full-ui

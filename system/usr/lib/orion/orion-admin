@@ -1,0 +1,37 @@
+#!/usr/bin/python3 -I
+"""The only Orion code that runs as root, through polkit. Every verb checks its own input."""
+import os, pathlib, re, subprocess, sys
+os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
+APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Progress-Fancy=0"]
+def sh(*c): sys.exit(subprocess.run(c).returncode)
+def pkg(n):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9+.\-]{1,80}", n): sys.exit("E: not a package name")
+    return n
+def refresh():
+    lists = pathlib.Path("/var/lib/apt/lists")
+    if not any(lists.glob("*_Packages*")): subprocess.run(["apt-get", "update", "-q"])
+KEEP = re.compile(r"^(orion.*|linux-image.*|systemd.*|wayfire|quickshell|apt|dpkg|libc6|network-manager|greetd|grub.*|sudo|polkitd)$")
+v, a = sys.argv[1], sys.argv[2:]
+if v == "install-deb":
+    p = pathlib.Path(a[0]).resolve()
+    if p.suffix != ".deb" or not p.is_file(): sys.exit("E: not a package file")
+    refresh(); sh(*APT, "install", str(p))
+elif v == "apt-install": refresh(); sh(*APT, "install", *map(pkg, a))
+elif v == "apt-remove":
+    if KEEP.match(pkg(a[0])): sys.exit("E: Orion needs this package")
+    sh(*APT, "remove", "--autoremove", a[0])
+elif v == "update":
+    if subprocess.run(["apt-get", "update", "-q"]).returncode: sys.exit("E: Couldn't reach the update servers")
+    sh(*APT, "full-upgrade")
+elif v == "android-setup":
+    subprocess.run(["modprobe", "binder_linux"], stderr=subprocess.DEVNULL)
+    r = subprocess.run(["waydroid", "init", "-s", "VANILLA"]).returncode
+    if r: sys.exit(r)
+    sh("systemctl", "enable", "--now", "waydroid-container.service")
+elif v == "timezone":
+    if not re.fullmatch(r"[A-Za-z0-9_+\-/]+", a[0]) or ".." in a[0]: sys.exit("E: bad time zone")
+    sh("timedatectl", "set-timezone", a[0])
+elif v == "hostname":
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9\-]{0,62}", a[0]): sys.exit("E: use letters, numbers and dashes")
+    sh("hostnamectl", "set-hostname", a[0])
+else: sys.exit("E: unknown request")

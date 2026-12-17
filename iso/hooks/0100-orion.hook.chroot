@@ -1,0 +1,56 @@
+#!/bin/sh
+# Runs inside the image after the packages are in.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+echo "== Windows app support (64-bit and 32-bit)"
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends wine wine64 wine32:i386 fonts-wine libgl1-mesa-dri:i386 libgl1:i386 libvulkan1:i386 mesa-vulkan-drivers:i386 libasound2-plugins:i386 libgnutls30t64:i386 libfreetype6:i386
+
+echo "== Identity"
+dpkg-divert --add --rename --divert /usr/lib/os-release.debian /usr/lib/os-release
+cat >/usr/lib/os-release <<EOF
+PRETTY_NAME="Orion OS 1.0"
+NAME="Orion OS"
+VERSION="1.0"
+VERSION_ID="1.0"
+VERSION_CODENAME=trixie
+ID=orion
+ID_LIKE=debian
+LOGO=orion-logo
+EOF
+printf 'Orion OS \\n \\l\n' >/etc/issue
+
+echo "== Permissions and services"
+chmod 755 /usr/lib/orion/* /usr/bin/orion-*
+for s in greetd NetworkManager bluetooth earlyoom orion-live power-profiles-daemon systemd-timesyncd; do systemctl enable "$s.service" || true; done
+for s in NetworkManager-wait-online.service waydroid-container.service e2scrub_reap.service apt-daily.timer apt-daily-upgrade.timer man-db.timer ModemManager.service; do systemctl disable "$s" 2>/dev/null || true; done
+systemctl set-default graphical.target
+systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service || true
+
+echo "== Boot animation"
+plymouth-set-default-theme orion
+sed -i 's/^MODULES=.*/MODULES=most/; s/^COMPRESS=.*/COMPRESS=zstd/' /etc/initramfs-tools/initramfs.conf
+update-initramfs -u -k all
+
+echo "== Launchers people should not have to see"
+for f in foot footclient foot-server wine waydroid Waydroid calamares calamares-install-debian mpv org.gnome.DiskUtility.hidden lxpolkit; do
+    p=/usr/share/applications/$f.desktop; [ -f "$p" ] || continue
+    dpkg-divert --add --rename --divert "$p.orig" "$p"
+done
+sed -i 's/^Name=.*/Name=Disks/' /usr/share/applications/org.gnome.DiskUtility.desktop || true
+gtk-update-icon-cache -f /usr/share/icons/Orion || true
+update-desktop-database /usr/share/applications || true
+glib-compile-schemas /usr/share/glib-2.0/schemas || true
+fc-cache -f || true
+echo "en_US.UTF-8 UTF-8" >>/etc/locale.gen; locale-gen; update-locale LANG=en_US.UTF-8
+
+echo "== Slim down"
+apt-get clean
+rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /usr/share/icons/ePapirus* /var/cache/apt/*.bin
+find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'hi' ! -name 'es*' ! -name 'fr*' ! -name 'de*' ! -name 'pt*' ! -name 'ar' ! -name 'zh*' ! -name 'ja' ! -name 'ru' ! -name locale.alias -exec rm -rf {} +
+echo "== Facts for the build log"
+for p in wayfire quickshell waydroid wine flatpak calamares linux-image-amd64; do dpkg-query -W "$p"; done
+ls /usr/lib/x86_64-linux-gnu/wayfire/ | tr '\n' ' '
+grep -E 'BINDER' /boot/config-* || true

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+Comment=Capture part of the screen
+Exec=orion-snip
+Icon=orion-snip
+Categories=Utility;
+Terminal=false
+StartupWMClass=orion-snip
+Keywords=snipping tool;capture;screen;

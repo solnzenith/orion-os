@@ -1,0 +1,9 @@
+#!/bin/sh
+# Only in the trial session: skip the sign-in screen.
+grep -q initial_session /etc/greetd/config.toml && exit 0
+cat >>/etc/greetd/config.toml <<EOF
+
+[initial_session]
+command = "/usr/bin/orion-session"
+user = "orion"
+EOF

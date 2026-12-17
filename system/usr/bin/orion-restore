@@ -1,0 +1,15 @@
+#!/usr/bin/python3 -I
+"""Puts trashed items back where they came from, or deletes them with --purge. Works by name inside the trash."""
+import pathlib, shutil, sys, urllib.parse
+base = pathlib.Path.home() / ".local/share/Trash"; names = sys.argv[1:]; purge = names[:1] == ["--purge"]
+for n in names[1:] if purge else names:
+    if "/" in n or n in ("", ".", ".."): sys.exit("Not a trashed item")
+    item, info = base / "files" / n, base / "info" / (n + ".trashinfo")
+    if purge: shutil.rmtree(item) if item.is_dir() and not item.is_symlink() else item.unlink()
+    else:
+        line = next((l for l in info.read_text().splitlines() if l.startswith("Path=")), None) if info.exists() else None
+        if not line: sys.exit(f"Orion doesn't know where {n} came from. Drag it out instead.")
+        dest = pathlib.Path(urllib.parse.unquote(line[5:]))
+        if dest.exists(): sys.exit(f"There's already a {dest.name} in {dest.parent.name}")
+        dest.parent.mkdir(parents=True, exist_ok=True); shutil.move(item, dest)
+    info.unlink(missing_ok=True)

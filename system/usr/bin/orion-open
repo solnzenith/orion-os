@@ -1,0 +1,15 @@
+#!/usr/bin/python3 -I
+"""Opens a file or link with the right app and remembers it for Start's Recommended list."""
+import json, os, pathlib, subprocess, sys, time
+for target in sys.argv[1:]:
+    if "://" in target and not target.startswith("file://"): subprocess.Popen(["xdg-open", target]); continue
+    p = pathlib.Path(target.removeprefix("file://")).expanduser().resolve()
+    if p.is_file():
+        log = pathlib.Path.home() / ".local/state/orion/recent.json"; log.parent.mkdir(parents=True, exist_ok=True)
+        try: seen = json.loads(log.read_text())
+        except (OSError, ValueError): seen = []
+        log.write_text(json.dumps([{"path": str(p), "at": time.time()}] + [r for r in seen if r["path"] != str(p)][:30]))
+    ext = p.suffix.lower()
+    if ext in {".exe", ".msi", ".apk", ".xapk", ".apks", ".apkm", ".deb", ".rpm", ".appimage", ".flatpakref", ".flatpak", ".jar", ".run", ".dmg", ".pkg", ".ipa", ".snap", ".msix", ".appx"}: cmd = ["orion-app", "install", str(p)]
+    else: cmd = ["orion-app", "files", str(p)] if p.is_dir() else ["gio", "open", str(p)]
+    subprocess.Popen(cmd, start_new_session=True)

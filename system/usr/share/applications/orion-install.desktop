@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=App Installer
+Comment=Installs app files
+Exec=orion-app install %f
+Icon=orion-install
+Categories=System;
+Terminal=false
+StartupWMClass=orion-install
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;application/vnd.android.package-archive;application/vnd.debian.binary-package;application/x-deb;application/x-rpm;application/vnd.appimage;application/x-iso9660-appimage;application/vnd.flatpak.ref;application/vnd.flatpak;application/java-archive;application/x-java-archive;application/x-apple-diskimage;
+NoDisplay=true

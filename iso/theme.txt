@@ -1,0 +1,20 @@
+title-text: ""
+desktop-image: "../splash.png"
+desktop-color: "#0b0d12"
+terminal-left: "10%"
+terminal-top: "10%"
+terminal-width: "80%"
+terminal-height: "80%"
+
++ boot_menu {
+  left = 50%-200
+  top = 50%
+  width = 400
+  height = 30%
+  item_color = "#a0a7b4"
+  selected_item_color = "#ff8552"
+  item_height = 34
+  item_padding = 10
+  item_spacing = 4
+  scrollbar = false
+}

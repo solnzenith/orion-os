@@ -1,0 +1,4 @@
+#!/bin/sh
+[ -e /dev/video0 ] || exec notify-send -i orion-camera "No camera found" "Connect a camera and open this again."
+mkdir -p "$HOME/Pictures/Camera"
+exec mpv av://v4l2:/dev/video0 --profile=low-latency --untimed --vf=hflip --title="Camera: press S to take a photo" --wayland-app-id=orion-camera --screenshot-directory="$HOME/Pictures/Camera" --osd-playing-msg="Press S to take a photo"

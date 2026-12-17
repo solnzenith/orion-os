@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Orion
+Description=Orion's belt lights up star by star
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/orion
+ScriptFile=/usr/share/plymouth/themes/orion/orion.script

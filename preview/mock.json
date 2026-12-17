@@ -1,1 +1,180 @@
-{"run": [], "files": {}, "dirs": {}, "icons": {"firefox-esr": "web-browser", "x-office-spreadsheet": "sheet", "image-x-generic": "image", "x-office-document": "document"}}
+{
+ "icons": {
+  "firefox-esr": "web-browser",
+  "x-office-spreadsheet": "sheet",
+  "image-x-generic": "image",
+  "x-office-document": "document"
+ },
+ "files": {
+  "/proc/stat": [
+   "cpu  100 0 50 800 10 0 0 0",
+   "cpu0 1",
+   "cpu1 1",
+   "cpu2 1",
+   "cpu3 1"
+  ],
+  "/proc/meminfo": [
+   "MemTotal: 4000000 kB",
+   "MemAvailable: 3400000 kB",
+   "SwapTotal: 2000000 kB",
+   "SwapFree: 1990000 kB"
+  ],
+  "/proc/net/dev": [
+   "a",
+   "b",
+   " eth0: 1000 1 0 0 0 0 0 0 2000 1 0 0 0 0 0 0"
+  ],
+  "/home/sam/Documents/Reading list.txt": [
+   "Reading list",
+   "",
+   "The Left Hand of Darkness",
+   "Piranesi",
+   "A Psalm for the Wild-Built",
+   "",
+   "Return the library copy of Piranesi by Friday."
+  ],
+  "/home/sam/Downloads/DiscordSetup.exe": [
+   ""
+  ]
+ },
+ "dirs": {
+  "/home/sam": [
+   [
+    "Desktop",
+    4096,
+    "inode/directory",
+    "folder",
+    "Folder"
+   ],
+   [
+    "Documents",
+    4096,
+    "inode/directory",
+    "folder",
+    "Folder"
+   ],
+   [
+    "Downloads",
+    4096,
+    "inode/directory",
+    "folder",
+    "Folder"
+   ],
+   [
+    "Music",
+    4096,
+    "inode/directory",
+    "folder",
+    "Folder"
+   ],
+   [
+    "Pictures",
+    4096,
+    "inode/directory",
+    "folder",
+    "Folder"
+   ],
+   [
+    "Videos",
+    4096,
+    "inode/directory",
+    "folder",
+    "Folder"
+   ],
+   [
+    "Cover letter.docx",
+    18400,
+    "application/vnd.x",
+    "x-office-document",
+    "Word document"
+   ],
+   [
+    "Trip budget.xlsx",
+    9800,
+    "application/vnd.y",
+    "x-office-spreadsheet",
+    "Spreadsheet"
+   ],
+   [
+    "Reading list.txt",
+    412,
+    "text/plain",
+    "x-office-document",
+    "Text"
+   ],
+   [
+    "DiscordSetup.exe",
+    98213888,
+    "application/x-ms-dos-executable",
+    "orion-windows",
+    "Windows program"
+   ],
+   [
+    "Lecture recording.mp3",
+    45213888,
+    "audio/mpeg",
+    "orion-media",
+    "Audio"
+   ]
+  ],
+  "/home/sam/Pictures": []
+ },
+ "run": [
+  {
+   "cmd": "df",
+   "out": [
+    "Avail",
+    "114572001280"
+   ]
+  },
+  {
+   "cmd": "lsblk",
+   "out": "{\"blockdevices\": [{\"path\": \"/dev/sda\", \"children\": [{\"path\": \"/dev/sda2\", \"label\": \"Windows\", \"size\": 200000000000.0, \"fstype\": \"ntfs\", \"mountpoint\": null}]}]}"
+  },
+  {
+   "cmd": "/usr/lib/orion/orion-installer inspect",
+   "out": "{\"file\": \"x\", \"name\": \"Discord\", \"kind\": \"windows\", \"size\": 98213888, \"ok\": true, \"action\": \"Install\", \"note\": \"\", \"setup\": \"windows\", \"warn\": \"\", \"label\": \"Windows app\", \"portable\": false}"
+  },
+  {
+   "cmd": "/usr/lib/orion/orion-installer install",
+   "out": "{\"stage\": \"Running the Discord installer. Follow its steps if a window opens.\", \"progress\": -1}"
+  },
+  {
+   "cmd": "/usr/lib/orion/orion-installer apps",
+   "out": "{\"apps\": [{\"id\": \"com.discordapp.Discord\", \"name\": \"Discord\", \"icon\": \"orion-windows\", \"kind\": \"windows\"}, {\"id\": \"org.gimp.GIMP\", \"name\": \"GIMP\", \"icon\": \"orion-paint\", \"kind\": \"flatpak\"}]}"
+  },
+  {
+   "cmd": "orion-procs",
+   "out": [
+    "812\t400\t183500800\t1\tfirefox-esr",
+    "640\t220\t96468992\t1\tquickshell",
+    "601\t180\t71303168\t1\twayfire",
+    "900\t40\t52428800\t1\torion files",
+    "1\t90\t9437184\t0\tsystemd",
+    "410\t12\t14680064\t0\tNetworkManager"
+   ]
+  },
+  {
+   "cmd": "sh -c for z",
+   "out": [
+    "Europe/London +0000",
+    "America/New_York -0500",
+    "Asia/Tokyo +0900",
+    "Asia/Kolkata +0530"
+   ]
+  },
+  {
+   "cmd": "sh -c . /etc/os-release",
+   "out": [
+    "version=Orion OS 1.0",
+    "host=orion",
+    "cpu=Intel(R) Core(TM) i3-3227U CPU @ 1.90GHz",
+    "mem=3.9 GB",
+    "gpu=Intel HD Graphics 4000",
+    "disk=107G free of 223G",
+    "kernel=6.12.117-amd64",
+    "up=2 hours, 4 minutes"
+   ]
+  }
+ ]
+}

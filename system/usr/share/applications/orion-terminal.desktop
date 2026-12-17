@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Command line
+Exec=foot
+Icon=orion-terminal
+Categories=System;TerminalEmulator;
+Terminal=false
+StartupWMClass=foot
+Keywords=console;shell;cmd;powershell;command prompt;

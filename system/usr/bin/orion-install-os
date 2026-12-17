@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts the OS installer. Only the trial session may do this without a password.
+[ -d /run/live/medium ] || exec notify-send -i orion-setup "Orion is already installed" "The installer runs from the Orion USB drive."
+run=$(mktemp -d); sock="$XDG_RUNTIME_DIR/${WAYLAND_DISPLAY:-wayland-1}"
+exec sudo env QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY="$sock" XDG_RUNTIME_DIR="$run" QT_STYLE_OVERRIDE=Fusion HOME=/root LANG="${LANG:-en_US.UTF-8}" calamares

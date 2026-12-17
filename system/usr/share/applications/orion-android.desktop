@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Android
+Comment=Open the Android home screen
+Exec=/usr/lib/orion/orion-android
+Icon=orion-android
+Categories=System;
+Terminal=false
+StartupWMClass=orion-android
+Keywords=waydroid;apk;phone;

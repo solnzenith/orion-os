@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+Comment=Get apps
+Exec=orion-app store
+Icon=orion-store
+Categories=System;PackageManager;
+Terminal=false
+StartupWMClass=orion-store
+MimeType=x-scheme-handler/appstream;
+Keywords=app store;install;download;software;

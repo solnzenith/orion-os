@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Clock
+Comment=Timer, stopwatch and world clock
+Exec=orion-app clock
+Icon=orion-clock
+Categories=Utility;Clock;
+Terminal=false
+StartupWMClass=orion-clock
+Keywords=timer;stopwatch;alarm;time;

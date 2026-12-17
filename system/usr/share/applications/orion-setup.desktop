@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install Orion
+Comment=Put Orion on this PC
+Exec=orion-install-os
+Icon=orion-setup
+Categories=System;
+Keywords=install;setup;disk;usb;
+TryExec=calamares
+StartupWMClass=calamares

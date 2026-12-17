@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Wi-Fi, display, sound, apps and more
+Exec=orion-app settings
+Icon=orion-settings
+Categories=Settings;
+Terminal=false
+StartupWMClass=orion-settings
+Keywords=control panel;preferences;wifi;bluetooth;wallpaper;display;sound;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Apps
+Comment=Browse files inside Windows app support
+Exec=/usr/lib/orion/orion-windows
+Icon=orion-windows
+Categories=System;
+Terminal=false
+StartupWMClass=orion-windows
+Keywords=wine;exe;

@@ -1,0 +1,6 @@
+#!/bin/sh
+# The sign-in screen: one full-screen window in a tiny kiosk compositor.
+export XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland XCURSOR_THEME=Adwaita WLR_RENDERER_ALLOW_SOFTWARE=1 HOME=/tmp/orion-greeter
+mkdir -p "$HOME"
+systemd-detect-virt -q && export WLR_NO_HARDWARE_CURSORS=1
+exec cage -s -d -- quickshell -p /usr/share/orion/greeter/shell.qml >/tmp/orion-greeter/log 2>&1

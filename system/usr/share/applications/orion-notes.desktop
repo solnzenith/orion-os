@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Notes
+Comment=Write and edit text
+Exec=orion-app notes %f
+Icon=orion-notes
+Categories=Utility;TextEditor;
+Terminal=false
+StartupWMClass=orion-notes
+MimeType=text/plain;text/markdown;application/json;text/x-python;text/x-shellscript;text/css;text/x-c;text/csv;application/xml;text/x-log;text/x-ini;application/x-yaml;
+Keywords=notepad;text;editor;
