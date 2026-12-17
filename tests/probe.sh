@@ -113,6 +113,7 @@ apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri 
 m=11.3.0; [ "$FLAVOUR" = stable ] && m=10.4.1; [ "$FLAVOUR" = deb ] && m=9.4.0; mkdir -p /usr/share/wine/mono /usr/share/wine/gecko
 curl -fsSL "https://dl.winehq.org/wine/wine-mono/$m/wine-mono-$m-x86.msi" -o "/usr/share/wine/mono/wine-mono-$m-x86.msi"; for a in x86 x86_64; do curl -fsSL "https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-$a.msi" -o "/usr/share/wine/gecko/wine-gecko-2.47.4-$a.msi"; done
 cp -r system/usr/lib/orion /usr/lib/; cp -r system/usr/share/orion /usr/share/; chmod 755 /usr/lib/orion/*; PATH=/opt/wine-$FLAVOUR/bin:$PATH wine --version; dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep -i wine; ls /opt/wine-*/lib/wine 2>/dev/null
+[ "$FLAVOUR" = deb ] || { chmod 755 iso/slim-wine.sh; iso/slim-wine.sh /opt/wine-$FLAVOUR; }
 # "open" cases run without the sandbox, to tell its effects from Wine's
 mv /usr/lib/orion/orion-wine /usr/lib/orion/orion-wine.real
 printf '#!/bin/sh\nif [ -n "$NOBOX" ]; then export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES=winemenubuilder.exe=d; for d in /opt/wine-*/bin; do [ -d "$d" ] && PATH=$d:$PATH; done; exec "$@"; fi\nexec /usr/lib/orion/orion-wine.real "$@"\n' >/usr/lib/orion/orion-wine; chmod 755 /usr/lib/orion/orion-wine; sed -i "s/winemenubuilder.exe=d/winemenubuilder.exe=d/" /usr/lib/orion/orion-wine /usr/lib/orion/orion-wine.real

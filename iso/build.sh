@@ -47,7 +47,7 @@ echo force-unsafe-io >config/includes.chroot_before_packages/etc/dpkg/dpkg.cfg.d
 install -m755 "$repo"/iso/hooks/*.hook.chroot config/hooks/normal/
 mkdir -p config/includes.chroot/usr/share config/includes.chroot/etc config/includes.chroot/var/cache/orion/current
 rsync -a $overlay/usr/share/wine config/includes.chroot/usr/share/; rsync -a $overlay/etc/calamares config/includes.chroot/etc/
-cp "$out"/orion-desktop_*.deb config/includes.chroot/var/cache/orion/current/
+cp "$out"/orion-desktop_*.deb config/includes.chroot/var/cache/orion/current/; install -m755 "$repo"/iso/slim-wine.sh config/includes.chroot/var/cache/orion/
 # Boot menu: Orion's own entries, colours and a short wait, laid over live-build's templates.
 mkdir -p config/bootloaders/grub-pc/live-theme
 cp "$repo"/iso/grub/*.cfg config/bootloaders/grub-pc/

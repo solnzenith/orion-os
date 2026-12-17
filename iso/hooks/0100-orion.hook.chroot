@@ -13,6 +13,10 @@ cp /tmp/orion/usr/share/orion/etc/apt/preferences.d/orion-wine /etc/apt/preferen
 apt-get update
 apt-get install -y --no-install-recommends wine-staging fonts-wine libgl1-mesa-dri:i386 libgl1:i386 libvulkan1:i386 mesa-vulkan-drivers:i386 libasound2-plugins:i386 libgnutls30t64:i386 libfreetype6:i386
 
+apt-get install -y --no-install-recommends binutils binutils-mingw-w64-x86-64 binutils-mingw-w64-i686
+/var/cache/orion/slim-wine.sh /opt/wine-staging; rm /var/cache/orion/slim-wine.sh
+apt-get purge -y binutils-mingw-w64-x86-64 binutils-mingw-w64-i686
+
 echo "== Broadcom Wi-Fi"
 apt-get install -y --no-install-recommends broadcom-sta-dkms dkms linux-headers-amd64 gcc make
 for f in $(dpkg -L broadcom-sta-dkms | grep 'modprobe.d/.*\.conf$'); do dpkg-divert --add --rename --divert "$f.orig" "$f"; done
