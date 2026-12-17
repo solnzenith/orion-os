@@ -121,6 +121,10 @@
  },
  "run": [
   {
+   "cmd": "/usr/lib/orion/orion-update check",
+   "out": "{\"orion\": {\"have\": \"1.0.4\", \"new\": \"1.0.5\", \"notes\": \"Faster Start menu\", \"online\": true}, \"packages\": 12, \"apps\": 2, \"live\": false, \"back\": true}"
+  },
+  {
    "cmd": "df",
    "out": [
     "Avail",

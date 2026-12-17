@@ -98,7 +98,7 @@ ShellRoot {
             let wired = false, ssid = ""
             for (const l of out.split("\n")) {
                 const f = cells(l)
-                if (f[1] !== "connected") continue
+                if (!(f[1] || "").startsWith("connected")) continue
                 if (f[0] === "ethernet") wired = true
                 if (f[0] === "wifi") ssid = f[2]
             }
@@ -145,6 +145,7 @@ ShellRoot {
         Sys.run(["powerprofilesctl", "get"], (c, o) => { if (c === 0) st.powerMode = o.trim() })
         Sys.run(["brightnessctl", "-m", "-c", "backlight"], (c, o) => { const f = o.split(","); if (c === 0 && f.length > 4) { st.hasBacklight = true; st.brightness = parseInt(f[3]) / 100 } })
         applyTheme()
+        Quickshell.watchFiles = false   // an update replaces these files while they are in use
     }
 
     // Keep GTK, Flatpak and browser apps on the same light or dark theme.
@@ -259,7 +260,8 @@ ShellRoot {
         screen: shell.mainScreen
         anchors { top: true; bottom: true; left: true; right: true }
         color: "transparent"
-        visible: rs.visible || rc.visible || rk.visible || rm.visible
+        // Follows the panel itself: an item inside a hidden window never counts as visible.
+        visible: ["start", "control", "calendar", "system"].includes(st.panel) || rs.p + rc.p + rk.p + rm.p > 0
         WlrLayershell.namespace: "orion-panel"
         WlrLayershell.keyboardFocus: st.panel !== "" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         MouseArea { anchors.fill: parent; onClicked: st.panel = "" }
@@ -288,7 +290,7 @@ ShellRoot {
         anchors { top: true; bottom: true; left: true; right: true }
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
-        visible: rp.visible
+        visible: st.panel === "power" || rp.p > 0
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "orion-power"
         WlrLayershell.keyboardFocus: st.panel === "power" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None

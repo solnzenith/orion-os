@@ -1,8 +1,8 @@
 #!/usr/bin/python3 -I
 """The only Orion code that runs as root, through polkit. Every verb checks its own input."""
-import os, pathlib, re, subprocess, sys
+import hashlib, json, os, pathlib, re, shutil, subprocess, sys, urllib.request
 os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
-APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Progress-Fancy=0"]
+APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Progress-Fancy=0", "-o", "DPkg::Lock::Timeout=180"]
 def sh(*c): sys.exit(subprocess.run(c).returncode)
 def pkg(n):
     if not re.fullmatch(r"[a-z0-9][a-z0-9+.\-]{1,80}", n): sys.exit("E: not a package name")
@@ -11,6 +11,48 @@ def refresh():
     lists = pathlib.Path("/var/lib/apt/lists")
     if not any(lists.glob("*_Packages*")): subprocess.run(["apt-get", "update", "-q"])
 KEEP = re.compile(r"^(orion.*|linux-image.*|systemd.*|wayfire|quickshell|apt|dpkg|libc6|network-manager|greetd|grub.*|sudo|polkitd)$")
+AWAKE = ["systemd-inhibit", "--what=shutdown:sleep:handle-lid-switch", "--who=Orion", "--why=Installing updates"]
+CACHE, LIVE = pathlib.Path("/var/cache/orion"), "/run/live/medium"
+def apt(*c):
+    """apt with machine-readable progress, kept safe from a closed lid or a shutdown."""
+    return subprocess.run([*AWAKE, *APT, "-o", "APT::Status-Fd=1", *c], stdin=subprocess.DEVNULL).returncode
+def say(s): print(s, flush=True)
+def newest():
+    """Orion's own newest package, checked against the size and checksum its makers published."""
+    src = pathlib.Path("/usr/share/orion/update-source").read_text().strip()
+    if not src.startswith("https://"): sys.exit("E: updates must come over a secure connection")
+    with urllib.request.urlopen(src + "update.json", timeout=30) as r: m = json.load(r)
+    have = subprocess.run(["dpkg-query", "-W", "-f", "${Version}", "orion-desktop"], capture_output=True, text=True).stdout
+    if subprocess.run(["dpkg", "--compare-versions", str(m["version"]), "gt", have or "0"]).returncode: return None
+    if not re.fullmatch(r"orion-desktop_[0-9.]+_amd64\.deb", m["deb"]) or not 0 < int(m["size"]) < 300 << 20: sys.exit("E: the update list looks wrong")
+    say("@step Downloading Orion " + m["version"])
+    with urllib.request.urlopen(src + m["deb"], timeout=60) as r: data = r.read(int(m["size"]) + 1)
+    if len(data) != int(m["size"]) or hashlib.sha256(data).hexdigest() != m["sha256"]: sys.exit("E: the Orion update was damaged on the way. Try again.")
+    new = CACHE / "new"; shutil.rmtree(new, ignore_errors=True); new.mkdir(parents=True, mode=0o755); (new / m["deb"]).write_bytes(data); return new / m["deb"]
+def update():
+    if os.path.isdir(LIVE): sys.exit("E: This is the trial session. Install Orion first, then it can update itself.")
+    if shutil.disk_usage("/").free < 1 << 30: sys.exit("E: There isn't enough free space. Free up at least 1 GB and try again.")
+    say("@step Checking for updates"); subprocess.run(["dpkg", "--configure", "-a", "--force-confold"], stdout=subprocess.DEVNULL)   # finish anything a power cut interrupted
+    if subprocess.run(["apt-get", "update", "-q", "-o", "DPkg::Lock::Timeout=180"], stdout=subprocess.DEVNULL).returncode: sys.exit("E: Couldn't reach the update servers. Check your connection.")
+    kernels = set(os.listdir("/lib/modules")); say("@step Updating system software")
+    if apt("--fix-broken", "full-upgrade"): sys.exit("E: Some system software couldn't be updated. Nothing was lost; try again.")
+    restart = set(os.listdir("/lib/modules")) != kernels
+    try: deb = newest()
+    except (OSError, ValueError, KeyError): sys.exit("E: System software is up to date, but Orion's own update couldn't be reached. Try again later.")
+    if deb:
+        say("@step Installing the new Orion")
+        if apt("install", str(deb)): apt("--fix-broken", "install"); sys.exit("E: The new Orion couldn't be installed. Your files are safe; try again.")
+        cur, old = CACHE / "current", CACHE / "previous"; shutil.rmtree(old, ignore_errors=True)
+        if cur.exists(): cur.rename(old)
+        (CACHE / "new").rename(cur); restart = True
+    if restart: say("@restart")
+def back():
+    """Return to the Orion that was here before the last update."""
+    debs = list((CACHE / "previous").glob("*.deb"))
+    if not debs: sys.exit("E: There's no earlier version to go back to.")
+    say("@step Going back to the earlier Orion")
+    if apt("--allow-downgrades", "install", str(debs[0])): sys.exit("E: The earlier version couldn't be put back.")
+    shutil.rmtree(CACHE / "current", ignore_errors=True); (CACHE / "previous").rename(CACHE / "current"); say("@restart")
 v, a = sys.argv[1], sys.argv[2:]
 if v == "install-deb":
     p = pathlib.Path(a[0]).resolve()
@@ -20,13 +62,17 @@ elif v == "apt-install": refresh(); sh(*APT, "install", *map(pkg, a))
 elif v == "apt-remove":
     if KEEP.match(pkg(a[0])): sys.exit("E: Orion needs this package")
     sh(*APT, "remove", "--autoremove", a[0])
-elif v == "update":
-    if subprocess.run(["apt-get", "update", "-q"]).returncode: sys.exit("E: Couldn't reach the update servers")
-    sh(*APT, "full-upgrade")
+elif v == "update": update()
+elif v == "orion-back": back()
 elif v == "android-setup":
     subprocess.run(["modprobe", "binder_linux", "devices=binder,hwbinder,vndbinder"], stderr=subprocess.DEVNULL)
     r = subprocess.run(["waydroid", "init", "-s", "VANILLA"]).returncode
     if r: sys.exit(r)
+    if not list(pathlib.Path("/dev/dri").glob("renderD*")):   # no usable graphics chip: let Android draw in software
+        cfg = pathlib.Path("/var/lib/waydroid/waydroid.cfg"); t = cfg.read_text()
+        if "swiftshader" not in t:
+            add = "ro.hardware.gralloc = default\nro.hardware.egl = swiftshader\n"
+            cfg.write_text(t.replace("[properties]\n", "[properties]\n" + add) if "[properties]" in t else t + "\n[properties]\n" + add); subprocess.run(["waydroid", "upgrade", "--offline"])
     sh("systemctl", "enable", "--now", "waydroid-container.service")
 elif v == "timezone":
     if not re.fullmatch(r"[A-Za-z0-9_+\-/]+", a[0]) or ".." in a[0]: sys.exit("E: bad time zone")

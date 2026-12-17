@@ -1,0 +1,24 @@
+#!/usr/bin/python3 -I
+"""Looks for updates without changing anything, and without needing a password.
+  orion-update check     one JSON object: Orion's version, the new one if any, and how many packages and apps can update
+  orion-update notify    shows a notification when a new Orion is out"""
+import json, os, pathlib, re, subprocess, sys, urllib.request
+share = pathlib.Path("/usr/share/orion")
+def out(*c, t=60):
+    try: return subprocess.run(c, capture_output=True, text=True, timeout=t).stdout
+    except (OSError, subprocess.SubprocessError): return ""
+def orion():
+    have = (share / "version").read_text().strip(); r = {"have": have, "new": "", "notes": "", "online": False}
+    try:
+        with urllib.request.urlopen((share / "update-source").read_text().strip() + "update.json", timeout=20) as f: m = json.load(f)
+        r["online"] = True
+        if subprocess.run(["dpkg", "--compare-versions", str(m["version"]), "gt", have]).returncode == 0: r.update(new=m["version"], notes=m.get("notes", ""))
+    except (OSError, ValueError, KeyError): pass
+    return r
+if sys.argv[1:] == ["notify"]:
+    o = orion()
+    if o["new"]: subprocess.run(["notify-send", "-i", "orion-settings", "A new version of Orion is ready", "Open Settings, then Updates, to install it. Your files stay as they are."])
+else:
+    print(json.dumps({"orion": orion(), "packages": len(re.findall(r"^Inst ", out("apt-get", "-s", "full-upgrade"), re.M)),
+                      "apps": len([l for l in out("flatpak", "remote-ls", "--user", "--updates", "--columns=application").splitlines() if "." in l]),
+                      "live": os.path.isdir("/run/live/medium"), "back": any(pathlib.Path("/var/cache/orion/previous").glob("*.deb"))}))

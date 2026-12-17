@@ -21,6 +21,7 @@ install -d $overlay/usr/share/wine/mono $overlay/usr/share/wine/gecko
 curl -fsSL https://dl.winehq.org/wine/wine-mono/9.4.0/wine-mono-9.4.0-x86.msi -o $overlay/usr/share/wine/mono/wine-mono-9.4.0-x86.msi
 for a in x86 x86_64; do curl -fsSL https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-$a.msi -o $overlay/usr/share/wine/gecko/wine-gecko-2.47.4-$a.msi; done
 tar -C $overlay --exclude=usr/share/wine -czf "$out/overlay.tar.gz" .
+bash iso/make_deb.sh $overlay "1.0.${ORION_BUILD:-0}" "$out" "${ORION_REPO:-orion-os/orion-os}"
 [ "${OVERLAY_ONLY:-}" = 1 ] && exit 0
 
 echo "== Image"
@@ -34,7 +35,9 @@ lb config noauto --distribution trixie --architectures amd64 --archive-areas "ma
 grep -v '^#' "$repo/iso/packages.list" | tr ' ' '\n' | sed '/^$/d' >config/package-lists/orion.list.chroot
 mkdir -p config/hooks/normal config/includes.chroot config/bootloaders
 install -m755 "$repo"/iso/hooks/*.hook.chroot config/hooks/normal/
-rsync -a $overlay/ config/includes.chroot/
+mkdir -p config/includes.chroot/usr/share config/includes.chroot/etc config/includes.chroot/var/cache/orion/current
+rsync -a $overlay/usr/share/wine config/includes.chroot/usr/share/; rsync -a $overlay/etc/calamares config/includes.chroot/etc/
+cp "$out"/orion-desktop_*.deb config/includes.chroot/var/cache/orion/current/
 # Boot menu: Orion's own entries, colours and a short wait, laid over live-build's templates.
 mkdir -p config/bootloaders/grub-pc/live-theme
 cp "$repo"/iso/grub/*.cfg config/bootloaders/grub-pc/

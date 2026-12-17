@@ -1,0 +1,21 @@
+#!/usr/bin/python3 -I
+"""Puts Orion's system settings into /etc. A file the owner has changed since is left alone,
+and the new version goes next to it as <name>.orion-new."""
+import hashlib, json, os, pathlib, shutil
+src, etc, book = pathlib.Path("/usr/share/orion/etc"), pathlib.Path("/etc"), pathlib.Path("/var/lib/orion/etc.json")
+try: seen = json.loads(book.read_text())
+except (OSError, ValueError): seen = None      # first install: these files replace the packages' defaults
+digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+done = {}
+for f in sorted(p for p in src.rglob("*") if p.is_file()):
+    name = str(f.relative_to(src)); dest = etc / name; new = digest(f); done[name] = new
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        have = digest(dest)
+        if have == new: continue
+        if seen is not None and have != seen.get(name):
+            if seen.get(name) != new: shutil.copyfile(f, f"{dest}.orion-new")
+            continue
+    elif seen is not None and name in seen: continue      # the owner removed it
+    tmp = dest.with_name(dest.name + ".orion-tmp"); shutil.copyfile(f, tmp); os.chmod(tmp, 0o644); os.replace(tmp, dest)
+book.parent.mkdir(parents=True, exist_ok=True); book.write_text(json.dumps(done))

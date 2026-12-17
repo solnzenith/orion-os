@@ -16,7 +16,7 @@ AppWindow {
     Component.onCompleted: open(tab)
     function open(t) {
         tab = t; page.contentY = 0; msg.text = ""
-        if (t === "network") net(); if (t === "bluetooth") bt(false); if (t === "display") disp(); if (t === "sound") snd(); if (t === "apps") lsApps(); if (t === "time") tz(); if (t === "about") about()
+        if (t === "network") net(); if (t === "bluetooth") bt(false); if (t === "display") disp(); if (t === "sound") snd(); if (t === "apps") lsApps(); if (t === "time") tz(); if (t === "about") about(); if (t === "update" && !["work", "look", "restart"].includes(upd)) lookForUpdates()
     }
 
     Rectangle {
@@ -132,10 +132,17 @@ AppWindow {
             }
             Page { tab: "update"
                 Card { width: parent.width; pad: 18; Column { width: parent.width; spacing: 12
-                    Label { text: win.upd === "work" ? "Updating" : win.upd === "done" ? "You're up to date" : win.upd === "fail" ? "The update didn't finish" : "Update Orion and your apps"; font.pixelSize: 17; font.weight: Font.DemiBold }
-                    Label { width: parent.width; text: win.updLine || "Gets the latest fixes from Debian and Flathub. You can keep working while it runs."; dim: true; wrapMode: Text.Wrap; maximumLineCount: 3 }
-                    Meter { visible: win.upd === "work"; width: parent.width; value: -1 }
-                    Btn { visible: win.upd !== "work"; text: win.upd === "fail" ? "Try again" : "Update now"; primary: win.upd !== "done"; icon: "update"; onClicked: win.update() } } }
+                    Label { text: win.updTitle; font.pixelSize: 17; font.weight: Font.DemiBold }
+                    Label { width: parent.width; text: win.updText; dim: win.upd !== "fail"; color: win.upd === "fail" ? Theme.bad : Theme.dim; wrapMode: Text.Wrap; lineHeight: 1.3; maximumLineCount: 5 }
+                    Meter { visible: win.upd === "work" || win.upd === "look"; width: parent.width; value: win.updAt }
+                    Row { visible: win.upd !== "work" && win.upd !== "look"; spacing: 8
+                        Btn { visible: win.upd === "restart"; text: "Restart now"; primary: true; icon: "restart"; onClicked: Sys.run(["systemctl", "reboot"]) }
+                        Btn { visible: win.upd !== "restart" && !win.upds.live; text: win.upd === "fail" ? "Try again" : "Update now"; primary: win.updCount > 0 || win.upd === "fail"; icon: "update"; onClicked: win.update() }
+                        Btn { visible: win.upd !== "restart"; text: "Check again"; onClicked: win.lookForUpdates() } } } }
+                Card { width: parent.width
+                    SettingRow { icon: "info"; title: "Orion version"; note: win.upds.orion && win.upds.orion.new ? "Version " + win.upds.orion.new + " is ready" + (win.upds.orion.notes ? ": " + win.upds.orion.notes : "") : ""; Label { text: win.upds.orion ? win.upds.orion.have : ""; dim: true } }
+                    SettingRow { icon: "lock"; title: "Your files are safe"; note: "Updates replace Orion's own files only. Your files, apps and settings stay where they are, and you don't need a USB drive." }
+                    SettingRow { visible: !!win.upds.back && win.upd !== "work"; icon: "undo"; title: "Something wrong after an update?"; note: "Puts back the Orion you had before. System software stays updated."; Btn { text: "Go back"; onClicked: gb.open() } } }
             }
             Page { tab: "about"
                 Card { width: parent.width; pad: 22; Row { spacing: 22; Logo { size: 72 } Column { spacing: 4; anchors.verticalCenter: parent.verticalCenter; Label { text: "Orion OS"; font.pixelSize: 24; font.weight: Font.Bold } Label { text: win.facts.version || ""; dim: true } } } }
@@ -188,15 +195,50 @@ AppWindow {
     property string zone: ""
     function tz() { Sys.run(["timedatectl", "show", "-p", "Timezone", "--value"], (c, o) => zone = o.trim()) }
     Sheet { id: zn; title: "Time zone"; body: "For example Asia/Kolkata or Europe/London."; ask: true; okText: "Set"; onAccepted: v => win.admin(["timezone", v], c => { msg.text = c ? "That time zone isn't known. Check the spelling." : ""; win.tz() }) }
-    property string upd: ""
+    property string upd: ""                 // "", look, work, done, restart, fail
     property string updLine: ""
-    function update() {
-        upd = "work"; updLine = "Checking for updates"; let ok = true
-        Sys.stream(["pkexec", "/usr/lib/orion/orion-admin", "update"], l => updLine = l, c => { ok = c === 0; updLine = "Updating apps"
-            Sys.stream(["flatpak", "update", "--user", "-y", "--noninteractive"], l => updLine = l, c2 => { upd = ok ? "done" : "fail"; updLine = ok ? "Everything is current as of " + Theme.clock(new Date()) + "." : "System updates couldn't be installed. Check your connection and try again." }) })
+    property real updAt: -1
+    property var upds: ({})
+    readonly property int updCount: (upds.orion && upds.orion.new ? 1 : 0) + (upds.packages || 0) + (upds.apps || 0)
+    readonly property string updTitle: ({ look: "Checking for updates", work: "Updating", restart: "Restart to finish", fail: "The update didn't finish", done: "You're up to date" })[upd]
+        || (upds.live ? "Install Orion to get updates" : upds.orion && upds.orion.new ? "A new version of Orion is ready" : updCount ? "Updates are ready" : upds.orion && upds.orion.online ? "You're up to date" : "Couldn't check for updates")
+    readonly property string updText: upd === "look" ? "This takes a few seconds." : upd === "work" || upd === "fail" ? updLine : upd === "restart" ? "The update is installed. It takes effect when you restart." : upd === "done" ? updLine
+        : upds.live ? "You're running Orion from the USB drive, where nothing is kept. Once it's installed, updates arrive here." : updCount ? [upds.orion && upds.orion.new ? "Orion " + upds.orion.new : "", upds.packages ? upds.packages + (upds.packages === 1 ? " system package" : " system packages") : "", upds.apps ? upds.apps + (upds.apps === 1 ? " app" : " apps") : ""].filter(s => s).join(", ") + ". You can keep working while they install."
+        : upds.orion && upds.orion.online ? "Security fixes also install by themselves once a day." : "Check your internet connection, then try again."
+    function lookForUpdates() {
+        upd = "look"; updAt = -1
+        Sys.run(["/usr/lib/orion/orion-update", "check"], (c, o) => { try { upds = JSON.parse(o) } catch (e) { upds = ({}) } upd = "" })
     }
+    function updRead(l) {
+        let m
+        if (l.startsWith("@step ")) { updLine = l.slice(6); updAt = -1 }
+        else if (l === "@restart") updRestart = true
+        else if ((m = /^(dl|pm)status:[^:]*:([\d.]+):/.exec(l))) updAt = Number(m[2]) / 100
+        else if (l.startsWith("E:")) updError = l.slice(2).trim()
+    }
+    property bool updRestart: false
+    property string updError: ""
+    function runUpdate(verb, next) {
+        upd = "work"; updAt = -1; updLine = "Waiting for your permission"; updRestart = false; updError = ""
+        Sys.stream(["sh", "-c", 'exec pkexec /usr/lib/orion/orion-admin "$1" 2>&1', "sh", verb], updRead, c => {
+            if (c === 126 || c === 127) { upd = ""; return }
+            if (c) { updLine = updError || "Something went wrong. Nothing was lost; try again."; upd = "fail"; return }
+            next()
+        })
+    }
+    function update() {
+        runUpdate("update", () => {
+            updLine = "Updating apps"; updAt = -1
+            Sys.stream(["flatpak", "update", "--user", "-y", "--noninteractive"], l => {}, c => {
+                updLine = c ? "Orion is current, but some Store apps couldn't be updated." : "Everything is current as of " + Theme.clock(new Date()) + "."
+                upd = updRestart ? "restart" : "done"
+                Sys.run(["/usr/lib/orion/orion-update", "check"], (c2, o) => { try { upds = JSON.parse(o) } catch (e) {} })
+            })
+        })
+    }
+    Sheet { id: gb; title: "Go back to the earlier Orion?"; body: "Your files and apps stay as they are. You'll need to restart afterwards."; okText: "Go back"; onAccepted: win.runUpdate("orion-back", () => { win.upd = "restart" }) }
     property var facts: ({})
     function about() {
-        Sys.run(["sh", "-c", ". /etc/os-release; echo \"version=$PRETTY_NAME\"; echo \"host=$(hostname)\"; echo \"cpu=$(sed -n 's/^model name.*: //p' /proc/cpuinfo | head -1)\"; echo \"mem=$(awk '/MemTotal/{printf \"%.1f GB\", $2/1048576}' /proc/meminfo)\"; echo \"gpu=$(lspci 2>/dev/null | sed -n 's/.*\\(VGA\\|3D\\|Display\\)[^:]*: //p' | head -1)\"; echo \"disk=$(df -h --output=avail,size / | awk 'NR==2{print $1\" free of \"$2}')\"; echo \"kernel=$(uname -r)\"; echo \"up=$(uptime -p | sed 's/^up //')\""], (c, o) => { const f = {}; for (const l of o.split("\n")) { const i = l.indexOf("="); if (i > 0) f[l.slice(0, i)] = l.slice(i + 1) } facts = f })
+        Sys.run(["sh", "-c", ". /etc/os-release; echo \"version=$NAME $(cat /usr/share/orion/version)\"; echo \"host=$(hostname)\"; echo \"cpu=$(sed -n 's/^model name.*: //p' /proc/cpuinfo | head -1)\"; echo \"mem=$(awk '/MemTotal/{printf \"%.1f GB\", $2/1048576}' /proc/meminfo)\"; echo \"gpu=$(lspci 2>/dev/null | sed -n 's/.*\\(VGA\\|3D\\|Display\\)[^:]*: //p' | head -1)\"; echo \"disk=$(df -h --output=avail,size / | awk 'NR==2{print $1\" free of \"$2}')\"; echo \"kernel=$(uname -r)\"; echo \"up=$(uptime -p | sed 's/^up //')\""], (c, o) => { const f = {}; for (const l of o.split("\n")) { const i = l.indexOf("="); if (i > 0) f[l.slice(0, i)] = l.slice(i + 1) } facts = f })
     }
 }

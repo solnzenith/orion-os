@@ -1,4 +1,7 @@
 #!/bin/sh
 # Runs once the desktop is up.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY 2>/dev/null
+systemctl --user reset-failed 2>/dev/null
 systemctl --user start --no-block xdg-desktop-portal.service 2>/dev/null
 if [ -d /run/live/medium ]; then sleep 1; exec orion-app welcome; fi
+sleep 150; exec /usr/lib/orion/orion-update notify

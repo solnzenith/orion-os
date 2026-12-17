@@ -27,6 +27,11 @@ AppWindow {
         { id: "win:telegram", name: "Telegram", summary: "Fast messaging", icon: "orion-windows", file: "TelegramSetup.exe", url: "https://telegram.org/dl/desktop/win64" },
         { id: "win:epic", name: "Epic Games", summary: "PC games", icon: "orion-windows", file: "EpicGamesLauncherInstaller.msi", url: "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi" }]
 
+    readonly property var tools: [
+        { id: "tool-claude-code", name: "Claude Code", summary: "Anthropic's coding assistant, in the terminal", icon: "orion-terminal" },
+        { id: "tool-codex", name: "Codex", summary: "OpenAI's coding assistant, in the terminal", icon: "orion-terminal" }]
+    function realId(id) { return id.startsWith("win:") ? "win-" + id.slice(4) : id.startsWith("apk:") ? "waydroid." + id.slice(4) : id }
+    function extras(q) { q = q.trim().toLowerCase(); return q.length < 2 ? [] : tools.concat(winApps).filter(a => a.name.toLowerCase().includes(q)).map(a => a.id.startsWith("win:") ? Object.assign({}, a, { summary: a.summary + " (Windows version)" }) : a) }
     function get(url, ok, body) {
         const x = new XMLHttpRequest()
         x.onreadystatechange = () => {
@@ -53,10 +58,10 @@ AppWindow {
         query = q; app = null
         if (!q.trim()) { results = []; return }
         if (tab === "android") return droid(q)
-        get(api + "search", r => { if (query === q) results = r.hits.slice(0, 40).map(tidy) }, { query: q.trim() })
+        get(api + "search", r => { if (query === q) results = extras(q).concat(r.hits.slice(0, 40).map(tidy)) }, { query: q.trim() })
     }
     function show(a) {
-        if (a.id.includes(":")) return
+        if (a.id.includes(":") || a.id.startsWith("tool-")) return
         app = a
         get(api + "appstream/" + a.id, d => {
             const shots = (d.screenshots || []).map(s => { const z = s.sizes.slice().sort((p, q) => p.width - q.width); return (z.find(v => Number(v.width) >= 700) || z[z.length - 1]).src })
@@ -82,6 +87,7 @@ AppWindow {
         }, () => { if (jobs[id] && !jobs[id].error) job(id, null) })
     }
     function install(a) {
+        if (a.id.startsWith("tool-")) return work(a.id, ["tool", a.id.slice(5)])
         if (a.id.startsWith("win:")) return work(a.id, ["fetch", a.url, a.file])
         if (a.id.startsWith("apk:")) {
             const p = a.id.slice(4); job(a.id, { progress: -1, stage: "Finding the latest version" })
@@ -119,9 +125,9 @@ AppWindow {
         id: g
         property var a
         readonly property var j: win.jobs[a.id] || null
-        readonly property bool have: !!win.installed[a.id]
+        readonly property bool have: !!win.installed[win.realId(a.id)]
         implicitWidth: 84; implicitHeight: 32
-        Btn { anchors.fill: parent; visible: !g.j || !!g.j.error; text: g.have ? "Open" : g.j ? "Retry" : "Get"; primary: !g.have; implicitHeight: 32; onClicked: g.have ? Sys.launch(["gtk-launch", g.a.id]) : win.install(g.a) }
+        Btn { anchors.fill: parent; visible: !g.j || !!g.j.error; text: g.have ? "Open" : g.j ? "Retry" : "Get"; primary: !g.have; implicitHeight: 32; onClicked: g.have ? Sys.launch(["gtk-launch", win.realId(g.a.id)]) : win.install(g.a) }
         Column { visible: !!g.j && !g.j.error; anchors.centerIn: parent; width: parent.width; spacing: 5
             Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; font.pixelSize: 11; dim: true; text: g.j && g.j.progress >= 0 ? Math.round(g.j.progress * 100) + "%" : "Working" }
             Meter { width: parent.width; height: 4; value: g.j ? g.j.progress : 0 } }
@@ -173,6 +179,10 @@ AppWindow {
                 Shelf { visible: apps.length > 0; title: "Most popular"; apps: win.lists.popular || [] }
                 Shelf { visible: apps.length > 0; title: "Fresh updates"; apps: win.lists["recently-updated"] || [] }
             }
+            Column {
+                visible: !win.query && win.tab === "Development"; width: parent.width; spacing: 8
+                Shelf { title: "Coding assistants"; apps: win.tools }
+            }
             Shelf { visible: !win.query && !["home", "windows", "android", "mine"].includes(win.tab); title: (win.cats.find(c => c[0] === win.tab) || ["", ""])[1]; apps: win.lists[win.tab] || [] }
             Column {
                 visible: !win.query && win.tab === "windows"; width: parent.width; spacing: 12
@@ -192,7 +202,7 @@ AppWindow {
                 Label { visible: !win.mine.length; text: "Apps you install will be listed here."; dim: true }
                 Card { visible: win.mine.length > 0; width: parent.width
                     Repeater { model: win.mine
-                        SettingRow { id: mr; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: win.jobs[modelData.id] ? win.jobs[modelData.id].error || win.jobs[modelData.id].stage : { windows: "Windows app", android: "Android app", flatpak: "From the Store", appimage: "AppImage", java: "Java app", system: "Linux package" }[modelData.kind] || ""
+                        SettingRow { id: mr; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: win.jobs[modelData.id] ? win.jobs[modelData.id].error || win.jobs[modelData.id].stage : { windows: "Windows app", android: "Android app", flatpak: "From the Store", appimage: "AppImage", java: "Java app", tool: "Coding assistant", system: "Linux package" }[modelData.kind] || ""
                             Row { spacing: 6; Btn { text: "Open"; implicitHeight: 30; onClicked: Sys.launch(["gtk-launch", mr.modelData.id]) } Btn { text: "Remove"; danger: true; implicitHeight: 30; busy: !!win.jobs[mr.modelData.id] && !win.jobs[mr.modelData.id].error; onClicked: { gone.target = mr.modelData; gone.open() } } } } } }
             }
         }

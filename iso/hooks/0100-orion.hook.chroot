@@ -14,6 +14,10 @@ for f in $(dpkg -L broadcom-sta-dkms | grep 'modprobe.d/.*\.conf$'); do dpkg-div
 for k in /lib/modules/*; do k=${k##*/}; dkms autoinstall -k "$k"; modinfo -k "$k" wl | head -3; done
 rm -f /var/lib/dkms/mok.key /var/lib/dkms/mok.pub   # never ship one signing key to everyone
 
+echo "== Orion itself"
+apt-get install -y --no-install-recommends /var/cache/orion/current/orion-desktop_*.deb
+test -x /usr/bin/orion-app && test -e /etc/modprobe.d/orion-wifi.conf
+
 echo "== Identity"
 dpkg-divert --add --rename --divert /usr/lib/os-release.debian /usr/lib/os-release
 cat >/usr/lib/os-release <<EOF
