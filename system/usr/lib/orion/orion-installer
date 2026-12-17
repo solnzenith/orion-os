@@ -20,9 +20,20 @@ SKIP = re.compile(r"uninstall|readme|read me|help|manual|website|documentation|r
 def say(**kw): print(json.dumps(kw), flush=True)
 class Stop(Exception): pass
 
-def env_windows():
-    e = dict(os.environ, WINEPREFIX=str(PREFIX), WINEDEBUG=os.environ.get("ORION_WINEDEBUG", "-all"), WINEDLLOVERRIDES="winemenubuilder.exe=d")
-    return e
+WINE = "/usr/lib/orion/orion-wine"   # every Windows program goes through this sandbox
+def env_windows(share=""): return dict(os.environ, WINEDEBUG=os.environ.get("ORION_WINEDEBUG", "-all"), ORION_SHARE=str(share))
+
+def own_folders():
+    """Wine links its user folders to the real home, which programs can't see. Give them real places instead."""
+    links = {"Documents": HOME / "Documents/Windows apps", "Downloads": HOME / "Downloads"}
+    for u in (PREFIX / "drive_c/users").glob("*"):
+        if u.name.lower() == "public" or not u.is_dir(): continue
+        for name in ("Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos", "Templates"):
+            p = u / name
+            if p.is_symlink(): p.unlink()
+            if p.exists(): continue
+            if name in links: p.symlink_to(links[name])
+            else: p.mkdir()
 
 def run(cmd, label=None, progress=None, env=None):
     """Run a command, turning its output into progress. Returns (code, last lines)."""
@@ -136,12 +147,13 @@ def setup_windows():
     if (PREFIX / "system.reg").exists(): return
     PREFIX.mkdir(parents=True, exist_ok=True)
     say(stage="Setting up Windows app support. This happens once.", progress=-1)
-    code, tail = run(["wineboot", "--init"], env=env_windows())
-    subprocess.run(["wineserver", "--wait"], env=env_windows(), timeout=300)
+    code, tail = run([WINE, "wineboot", "--init"], env=env_windows())
+    subprocess.run([WINE, "wineserver", "--wait"], env=env_windows(), timeout=300)
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
+    own_folders()
     reg = PREFIX / "orion.reg"
     reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n')
-    subprocess.run(["wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def unix_path(win):
     """C:\\Program Files\\X -> real path, ignoring case like Windows does."""
@@ -237,9 +249,9 @@ def install_windows(path, info):
         return [(slug, info["name"])]
     before = links()
     say(stage=f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
-    cmd = ["wine", "msiexec", "/i", str(path)] if path.suffix.lower() == ".msi" else ["wine", str(path)]
+    cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path)]
     log = open(DATA / "orion/windows-install.log", "wb")
-    p = subprocess.Popen(cmd, env=env_windows(), cwd=str(path.parent), stdout=log, stderr=log)
+    p = subprocess.Popen(cmd, env=env_windows(path), cwd=str(path.parent), stdout=log, stderr=log)
     ended, fresh, stable = None, {}, 0
     while True:
         time.sleep(1)
@@ -400,7 +412,7 @@ def remove(app):
     if app.startswith("waydroid."): subprocess.run(["waydroid", "app", "remove", app[9:]], check=True)
     elif "X-Orion-Kind=windows" in t:
         say(stage="Choose the app in the list and select Remove", progress=-1)
-        subprocess.run(["wine", "uninstaller"], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([WINE, "wine", "uninstaller"], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         m = re.search(r'^Exec=\S+ "(.+)"$', t, re.M); target = pathlib.Path(re.sub(r"\\(.)", r"\1", m[1]).replace("%%", "%")) if m else None
         if target and target.exists() and "/Orion Apps/" in str(target): shutil.rmtree(target.parent); target = None
         if target and target.exists() and target.suffix.lower() == ".lnk" and (w := unix_path(read_lnk(target)["target"])) and w.exists(): raise Stop("The app is still installed.")

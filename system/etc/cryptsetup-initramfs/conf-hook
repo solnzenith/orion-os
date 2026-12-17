@@ -1,0 +1,2 @@
+# The installer puts this key inside the encrypted disk, so the password is asked for once, not twice.
+KEYFILE_PATTERN="/crypto_keyfile.bin"

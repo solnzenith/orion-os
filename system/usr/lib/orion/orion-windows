@@ -1,10 +1,11 @@
 #!/bin/sh
 # Opens a Windows program or shortcut inside Orion's Windows environment.
-export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES="winemenubuilder.exe=d" WINEDEBUG="${WINEDEBUG:--all}"
-[ -f "$WINEPREFIX/system.reg" ] || /usr/lib/orion/orion-installer setup windows >/dev/null
-[ $# -gt 0 ] || set -- "$WINEPREFIX/drive_c"
-[ -d "$1" ] && exec wine explorer
+c="$HOME/.local/share/orion/windows"; w=/usr/lib/orion/orion-wine
+[ -f "$c/system.reg" ] || /usr/lib/orion/orion-installer setup windows >/dev/null
+[ $# -gt 0 ] || set -- "$c/drive_c"
+[ -d "$1" ] && { cd "$c"; exec $w wine explorer; }
+export ORION_SHARE="$1"
 case "$1" in
-    *.lnk|*.LNK|*.msi|*.MSI) exec wine start /unix "$@" ;;
-    *) cd "$(dirname "$1")" && exec wine "$@" ;;
+    *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;;
+    *) cd "$(dirname "$1")" && exec $w wine "$@" ;;
 esac

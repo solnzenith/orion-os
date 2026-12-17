@@ -92,6 +92,8 @@ def live():
     time.sleep(8); check("idle memory", v.sh("pkill -f 'orion-app welcome'; sleep 4; free -m; ps -eo rss,comm --sort=-rss | head -14"), 20)
     check("nothing listens on the network", v.sh("ss -Hltunp; ! ss -Hltn | awk '{print $4}' | grep -vE '^(127\\.|\\[::1\\])' | grep -q ."))
     check("apparmor on", v.sh("cat /sys/module/apparmor/parameters/enabled; grep -q Y /sys/module/apparmor/parameters/enabled"))
+    check("firewall", v.sh("nft list table inet orion | grep -q 'policy drop' && systemctl is-active nftables && curl -fsI https://deb.debian.org | head -1"))
+    check("broadcom wl driver loads", v.sh("modinfo wl | head -4; modprobe wl && lsmod | grep '^wl '; modprobe -r wl"))
     check("failed units", v.sh("systemctl --failed --no-legend; ! systemctl --failed --no-legend | grep -q ."))
     v.shot("clean"); v.keys("meta_l"); time.sleep(1.5); v.shot("start"); v.type("calc"); time.sleep(1); v.shot("search"); v.keys("ret"); time.sleep(3); v.shot("calculator")
     check("calculator opened", v.user("/usr/lib/orion/orion-ipc state | grep -q orion-calculator"))
@@ -117,7 +119,7 @@ def apps(v):
         if i % 3 == 1: v.shot(f"discord-{i}")
         if v.sh("grep -qE '\"(done|error)\"' /tmp/discord.jsonl")[0] == 0: break
     check("discord .exe installed", v.user("cat /tmp/discord.jsonl; grep -q '\"done\"' /tmp/discord.jsonl && ls .local/share/applications && cat .local/share/applications/win-discord.desktop"), 24); time.sleep(40); v.shot("discord-running")
-    check("discord process", v.user("pgrep -af -i discord | cut -c1-160 | head; pgrep -i discord >/dev/null; tail -5 .local/share/orion/windows-install.log")); v.user("wineserver -k; WINEPREFIX=$HOME/.local/share/orion/windows wineserver -k"); time.sleep(2); v.shot("after-discord")
+    check("discord process", v.user("pgrep -af -i discord | cut -c1-160 | head; pgrep -i discord >/dev/null; tail -5 .local/share/orion/windows-install.log")); check("windows sandbox hides home", v.user("echo secret > ~/private.txt; /usr/lib/orion/orion-wine sh -c 'ls -A ~; ! test -e ~/private.txt && ! test -e $XDG_RUNTIME_DIR/bus && echo x > ~/Downloads/w.txt' && cat ~/Downloads/w.txt")); v.user("/usr/lib/orion/orion-wine wineserver -k"); time.sleep(2); v.shot("after-discord")
     log("== Android apps")
     check("binder", v.sh("modprobe binder_linux && grep binder /proc/filesystems"))
     t = time.time(); check("android image download", v.sh("/usr/lib/orion/orion-admin android-setup 2>&1 | tail -4", 900)); log(f"    took {time.time() - t:.0f}s")

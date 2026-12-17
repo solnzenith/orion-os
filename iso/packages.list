@@ -1,5 +1,5 @@
 # Base and live boot
-apparmor unattended-upgrades live-boot live-config live-config-systemd linux-image-amd64 systemd-sysv systemd-timesyncd libpam-systemd dbus-user-session sudo polkitd pkexec locales console-setup kbd ca-certificates
+apparmor unattended-upgrades nftables bubblewrap live-boot live-config live-config-systemd linux-image-amd64 systemd-sysv systemd-timesyncd libpam-systemd dbus-user-session sudo polkitd pkexec locales console-setup kbd ca-certificates
 plymouth plymouth-themes plymouth-label zstd systemd-zram-generator earlyoom
 # Hardware
 firmware-linux-free firmware-misc-nonfree firmware-amd-graphics firmware-intel-graphics firmware-intel-misc firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 firmware-mediatek firmware-sof-signed firmware-intel-sound
@@ -19,4 +19,4 @@ flatpak waydroid libfuse2t64 rpm2cpio cpio icoutils
 # Apps
 firefox-esr mpv python3 pciutils procps iproute2 curl nano bash-completion less
 # Installer
-calamares squashfs-tools rsync os-prober efibootmgr grub2-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed
+cryptsetup cryptsetup-initramfs calamares squashfs-tools rsync os-prober efibootmgr grub2-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed

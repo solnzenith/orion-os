@@ -1,0 +1,9 @@
+#!/bin/sh
+# Gives one PCI device to the wl driver, taking it from bcma if that got there first.
+dev=/sys/bus/pci/devices/$1
+[ -e "$dev/driver_override" ] || exit 0
+[ "$(basename "$(readlink "$dev/driver")")" = wl ] && exit 0
+echo wl >"$dev/driver_override"
+[ -e "$dev/driver" ] && echo "$1" >"$dev/driver/unbind"
+/sbin/modprobe wl || exit 0
+[ -e "$dev/driver" ] || echo "$1" >/sys/bus/pci/drivers_probe

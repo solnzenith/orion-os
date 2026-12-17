@@ -1,0 +1,24 @@
+#!/bin/sh
+# Runs a Wine command in a sandbox. Windows programs see their own C: drive, Downloads and
+# "Documents/Windows apps". The rest of the home folder, other drives and the desktop's
+# control sockets are not there for them.   ORION_SHARE=<file> also shows that file's folder, read-only.
+export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES="winemenubuilder.exe=d" WINEDEBUG="${WINEDEBUG:--all}"
+run=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"
+mkdir -p "$WINEPREFIX" "$HOME/Downloads" "$docs" "$shaders" "$run/orion-wine"
+share=; here=$WINEPREFIX
+if [ -n "$ORION_SHARE" ]; then
+    dir=$(dirname "$ORION_SHARE"); here=$dir
+    case "$dir/" in
+        "$WINEPREFIX"/*|"$HOME/Downloads"/*|"$docs"/*) ;;
+        "$HOME/"|/tmp/|/) share=$ORION_SHARE ;;
+        *) share=$dir ;;
+    esac
+fi
+set -- env -u DBUS_SESSION_BUS_ADDRESS -u WAYLAND_DISPLAY "$@"
+[ -n "$share" ] && set -- --ro-bind "$share" "$share" "$@"
+for d in /media /mnt /run/media /run/dbus; do [ -d "$d" ] && [ "${share#"$d"}" = "$share" ] && set -- --tmpfs "$d" "$@"; done
+exec bwrap --unshare-user --new-session --dev-bind / / \
+    --tmpfs "$HOME" --bind "$WINEPREFIX" "$WINEPREFIX" --bind "$HOME/Downloads" "$HOME/Downloads" --bind "$docs" "$docs" --bind "$shaders" "$shaders" \
+    --bind "$run/orion-wine" /tmp --ro-bind-try /tmp/.X11-unix /tmp/.X11-unix \
+    --tmpfs "$run" --bind-try "$run/pulse" "$run/pulse" --bind-try "$run/pipewire-0" "$run/pipewire-0" \
+    --chdir "$here" "$@"

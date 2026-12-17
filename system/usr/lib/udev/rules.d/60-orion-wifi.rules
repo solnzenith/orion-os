@@ -1,0 +1,2 @@
+# Broadcom Wi-Fi chips that only Broadcom's own "wl" driver supports (BCM43142, 4352, 4360).
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x14e4", ATTR{device}=="0x4365|0x43b1|0x43a0|0x4360", RUN+="/usr/lib/orion/orion-wl %k"
