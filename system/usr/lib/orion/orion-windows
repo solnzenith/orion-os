@@ -1,9 +1,18 @@
 #!/bin/sh
-# Opens a Windows program or shortcut inside Orion's Windows environment.
+# Opens a Windows program, shortcut or link inside Orion's Windows environment.
 c="$HOME/.local/share/orion/windows"; w=/usr/lib/orion/orion-wine
 [ -f "$c/system.reg" ] || /usr/lib/orion/orion-installer setup windows >/dev/null
 [ $# -gt 0 ] || set -- "$c/drive_c"
+if [ "$1" = --link ]; then
+    case "$2" in http:*|https:*|file:*|"") exit 1 ;; [a-zA-Z]*:*) cd "$c" && exec $w wine start "$2" ;; *) exit 1 ;; esac
+fi
 [ -d "$1" ] && { cd "$c"; exec $w wine explorer; }
+# Apps that update themselves move to a new app-<version> folder. Follow them there.
+case "$1" in */app-[0-9]*/*)
+    root=${1%/app-*}; exe=${1##*/}
+    new=$(find "$root" -mindepth 2 -maxdepth 2 -iname "$exe" -path '*/app-*' | sort -V | tail -1)
+    [ -n "$new" ] && { shift; set -- "$new" "$@"; } ;;
+esac
 export ORION_SHARE="$1"
 case "$1" in
     *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;;

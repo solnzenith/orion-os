@@ -3,4 +3,4 @@ python3 polkitd pkexec bubblewrap nftables apparmor unattended-upgrades curl ca-
 wayfire quickshell xwayland cage greetd foot swayidle wlr-randr gammastep grim slurp wl-clipboard
 qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-shapes qml6-module-qtquick-effects qml6-module-qtqml-workerscript qt6-svg-plugins qt6-wayland
 fonts-inter fonts-jetbrains-mono papirus-icon-theme plymouth plymouth-label
-network-manager bluez pipewire pipewire-pulse wireplumber mpv flatpak wine waydroid icoutils rpm2cpio cpio
+network-manager bluez pipewire pipewire-pulse wireplumber mpv flatpak wine waydroid icoutils python3-yaml rpm2cpio cpio

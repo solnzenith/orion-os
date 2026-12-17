@@ -1,0 +1,75 @@
+#!/usr/bin/python3 -I
+"""Windows apps for the Store, from Microsoft's public winget catalogue. Installers come straight from each app's maker.
+  orion-catalog shelf <category|home>   picks, as JSON
+  orion-catalog search <words>          matches from the whole catalogue
+  orion-catalog show <id>               details and the right installer for this PC"""
+import json, os, pathlib, re, sqlite3, sys, tempfile, time, urllib.parse, urllib.request, zipfile
+import yaml
+CACHE = pathlib.Path.home() / ".cache/orion"; DB = CACHE / "winget.db"
+INDEX = "https://cdn.winget.microsoft.com/cache/source2.msix"; RAW = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/"
+def get(url, t=40):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "OrionStore/1.0"}), timeout=t) as r: return r.read()
+def db():
+    """The catalogue is a 4 MB list, fetched at most once a day."""
+    if not DB.exists() or time.time() - DB.stat().st_mtime > 86400:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        try:
+            with tempfile.NamedTemporaryFile(dir=CACHE) as t:
+                t.write(get(INDEX)); t.flush()
+                with zipfile.ZipFile(t.name) as z: data = z.read(next(n for n in z.namelist() if n.lower().endswith("index.db")))
+            new = DB.with_suffix(".new"); new.write_bytes(data); sqlite3.connect(new).execute("select id from packages limit 1").fetchone(); new.replace(DB)
+        except (OSError, sqlite3.Error, zipfile.BadZipFile, StopIteration):
+            if not DB.exists(): raise SystemExit(json.dumps({"error": "The Store can't be reached. Check your internet connection."}))
+    return sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+PICKS = json.loads(pathlib.Path(__file__).resolve().parents[2].joinpath("share/orion/windows-apps.json").read_text())
+KNOWN = {a["id"].lower(): a for a in PICKS["apps"]}; NO = {k.lower(): v for k, v in PICKS["blocked"].items()}
+def blocked(i): return next((why for k, why in NO.items() if i.lower() == k or i.lower().startswith(k + ".")), "")
+def icon(site): return "https://www.google.com/s2/favicons?sz=128&domain=" + urllib.parse.quote(site) if site else ""
+def card(i, name, version):
+    k = KNOWN.get(i.lower(), {}); maker = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", i.split(".")[0])
+    return {"id": "winget:" + i, "name": k.get("name") or name, "summary": k.get("about") or "From " + maker, "icon": icon(k.get("site", "")), "version": version, "tested": k.get("tested", False), "blocked": blocked(i), "dev": maker}
+def shelf(cat):
+    want = [a["id"] for a in PICKS["apps"] if (a.get("top") if cat == "home" else a["cat"] == cat) and not blocked(a["id"])]
+    c = db(); out = []
+    for i in want:
+        r = c.execute("select id, name, latest_version from packages where id = ? collate nocase", (i,)).fetchone()
+        if r: out.append(card(*r))
+    return out
+def search(q):
+    q = q.strip().lower(); like = "%" + q.replace("%", "").replace("_", " ") + "%"; rows = []
+    for i, name, mon, ver in db().execute("select id, name, ifnull(moniker,''), latest_version from packages where name like ? or id like ? or moniker like ? limit 600", (like, like.replace(" ", "%"), like)):
+        n = name.lower(); s = 100 if n == q or mon.lower() == q else 70 if n.startswith(q) else 50 if re.search(r"\b" + re.escape(q), n) else 20
+        if i.lower() in KNOWN: s += 40
+        if re.search(r"\b(beta|canary|nightly|dev|alpha|preview|insiders|ptb|rc|language|sdk|runtime|cli)\b", (i + " " + name).lower().replace(".", " ")): s -= 35
+        rows.append((-s, len(name), card(i, name, ver)))
+    return [r[2] for r in sorted(rows, key=lambda r: r[:2])[:40]]
+QUIET = {"inno": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART", "nullsoft": "/S", "burn": "/quiet /norestart", "msi": "/qn /norestart", "wix": "/qn /norestart"}
+ORDER = ["nullsoft", "inno", "exe", "msi", "wix", "burn", "zip", "portable", "msix", "appx"]
+def show(i):
+    r = db().execute("select id, name, latest_version from packages where id = ? collate nocase", (i,)).fetchone()
+    if not r: raise SystemExit(json.dumps({"error": "This app isn't in the catalogue any more."}))
+    i, name, ver = r; base = RAW + urllib.parse.quote(f"{i[0].lower()}/{i.replace('.', '/')}/{ver}/{i}")
+    try:
+        loc = (yaml.safe_load(get(base + ".yaml")) or {}).get("DefaultLocale", "en-US"); m = yaml.safe_load(get(base + ".installer.yaml"))
+        try: d = yaml.safe_load(get(f"{base}.locale.{loc}.yaml")) or {}
+        except OSError: d = {}
+    except (OSError, yaml.YAMLError): raise SystemExit(json.dumps({"error": "The maker's download page couldn't be reached. Try again."}))
+    best = None
+    for x in m.get("Installers", []):
+        x = {**{k: m[k] for k in ("InstallerType", "NestedInstallerType", "NestedInstallerFiles", "Scope") if k in m}, **x}; x["InstallerSwitches"] = {**(m.get("InstallerSwitches") or {}), **(x.get("InstallerSwitches") or {})}
+        kind, arch = x.get("InstallerType", "exe"), x.get("Architecture", "x64")
+        if arch not in ("x64", "x86", "neutral") or kind not in ORDER: continue
+        rank = (("x64", "neutral", "x86").index(arch), ORDER.index(kind), not str(x.get("InstallerLocale", "en")).lower().startswith("en"), x.get("Scope") == "machine")
+        if best is None or rank < best[0]: best = (rank, x, kind)
+    c = card(i, name, ver); site = urllib.parse.urlparse(d.get("PackageUrl") or d.get("PublisherUrl") or "").hostname or ""
+    out = {**c, "icon": c["icon"] or icon(site), "dev": d.get("Publisher") or c["dev"], "summary": d.get("ShortDescription") or c["summary"], "about": (d.get("Description") or d.get("ShortDescription") or "").strip(), "license": d.get("License", ""), "site": d.get("PackageUrl", "")}
+    if best:
+        _, x, kind = best; sw = x["InstallerSwitches"]; inner = x.get("NestedInstallerType") if kind == "zip" else None
+        url = x["InstallerUrl"]; tail = urllib.parse.unquote(urllib.parse.urlparse(url).path.rsplit("/", 1)[-1]); ext = {"msi": ".msi", "wix": ".msi", "zip": ".zip", "msix": ".msix", "appx": ".msix"}.get(kind, ".exe")
+        out["get"] = {"url": url, "sha256": x["InstallerSha256"].lower(), "type": kind, "inner": inner, "files": x.get("NestedInstallerFiles") or [], "quiet": " ".join(filter(None, [sw.get("Silent") or QUIET.get(inner or kind, ""), sw.get("Custom", "")])),
+                      "file": tail if tail.lower().endswith(ext) else re.sub(r"[^\w.-]+", "-", name) + ext, "links": m.get("Protocols") or x.get("Protocols") or []}
+    elif not out["blocked"]: out["blocked"] = "There's no version of this app for this kind of PC."
+    return out
+if __name__ == "__main__":
+    v, a = sys.argv[1], " ".join(sys.argv[2:])
+    print(json.dumps({"shelf": shelf, "search": search, "show": show}[v](a)))

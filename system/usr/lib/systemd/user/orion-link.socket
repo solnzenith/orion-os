@@ -1,0 +1,9 @@
+[Unit]
+Description=Web links from Windows apps
+[Socket]
+ListenStream=%t/orion-wine/link
+SocketMode=0600
+Accept=yes
+MaxConnections=8
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Open a web link from a Windows app
+[Service]
+ExecStart=/usr/lib/orion/orion-link --serve
+StandardInput=socket
+KillMode=process
+RuntimeMaxSec=30

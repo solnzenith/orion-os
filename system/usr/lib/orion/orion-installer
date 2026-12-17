@@ -4,12 +4,13 @@
   orion-installer inspect <file>          what is it, and can it run here?
   orion-installer install <file>          install or run it
   orion-installer fetch <url> <name>      download to ~/Downloads, then install
+  orion-installer winget <app id>         get a Windows app from the Store catalogue
   orion-installer setup windows|android   prepare a compatibility layer
   orion-installer tool claude-code|codex  a coding assistant for the terminal
   orion-installer apps                    everything the user can remove
   orion-installer remove <desktop id>
 """
-import base64, configparser, hashlib, json, os, pathlib, re, shutil, struct, subprocess, sys, tarfile, tempfile, time, urllib.request, zipfile
+import base64, configparser, hashlib, json, mmap, os, pathlib, re, shlex, shutil, struct, subprocess, sys, tarfile, tempfile, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
 
 HOME = pathlib.Path.home()
 DATA = HOME / ".local/share"
@@ -63,9 +64,9 @@ def percent(line):
 # ── What is this file? ──────────────────────────────────────────────────────
 KINDS = {".exe": "windows", ".msi": "windows", ".bat": "windows", ".lnk": "windows", ".apk": "android", ".xapk": "android", ".apks": "android", ".apkm": "android",
          ".deb": "deb", ".rpm": "rpm", ".appimage": "appimage", ".flatpakref": "flatpak", ".flatpak": "flatpak", ".jar": "java", ".run": "script", ".sh": "script",
-         ".dmg": "mac", ".pkg": "mac", ".app": "mac", ".ipa": "ios", ".snap": "snap", ".msix": "msix", ".appx": "msix", ".msixbundle": "msix", ".appxbundle": "msix"}
+         ".dmg": "mac", ".pkg": "mac", ".app": "mac", ".ipa": "ios", ".snap": "snap", ".msix": "windows", ".appx": "windows", ".msixbundle": "windows", ".appxbundle": "windows"}
 NOPE = {"mac": "Mac apps can't run on Orion. There's no dependable way to run them outside macOS.", "ios": "iPhone and iPad apps can't run on Orion. Apple only lets them run on its own devices.",
-        "snap": "Orion uses Flatpak instead of Snap. The same app is probably in the Store.", "msix": "Microsoft Store packages can't be installed here. Get the normal .exe or .msi version of this app."}
+        "snap": "Orion uses Flatpak instead of Snap. Look for a Windows version of this app in the Store."}
 
 def nice(name):
     stem = re.sub(r"\.(exe|msi|apk|xapk|apks|apkm|deb|rpm|appimage|flatpakref|flatpak|jar|run|sh|dmg|pkg|ipa|snap|msix|appx|msixbundle|appxbundle|bat|lnk)$", "", name, flags=re.I)
@@ -131,16 +132,16 @@ def inspect(path):
             info["warn"] = "This app only includes code for ARM phones, so it probably won't start on this PC. If the maker offers an x86_64 or universal version, use that."
         if not android_ready(): info["setup"] = "android"
     elif kind == "deb":
-        info["label"] = "Debian package"; f = field(path, "Package", "Version", "Description", "Architecture")
+        info["label"] = "Linux app (Debian package)"; f = field(path, "Package", "Version", "Description", "Architecture")
         if not f["Package"]: return {**info, "ok": False, "note": "This package is damaged. Download it again."}
         if f["Architecture"] not in ("amd64", "all", "i386"): return {**info, "ok": False, "note": f"This is for {f['Architecture']} computers, not this PC."}
         info.update(name=f["Package"].replace("-", " ").title(), version=f["Version"], note=f["Description"].split("\n")[0])
     elif kind == "flatpak":
-        info["label"] = "Flatpak app"
+        info["label"] = "Linux app (Flatpak)"
         if path.suffix.lower() == ".flatpakref":
             c = configparser.ConfigParser(strict=False); c.read_string(path.read_text(errors="replace")); info["name"] = c.get("Flatpak Ref", "Title", fallback=info["name"])
-    elif kind == "script": info.update(label="Script", action="Run in Terminal", warn="Scripts can change anything in your files. Only run one you trust.")
-    else: info["label"] = {"rpm": "Fedora package", "appimage": "AppImage", "java": "Java app"}[kind]
+    elif kind == "script": info.update(label="Linux script", action="Run in Terminal", warn="Scripts can change anything in your files. Only run one you trust.")
+    else: info["label"] = {"rpm": "Linux app (Fedora package)", "appimage": "Linux app (AppImage)", "java": "Java app"}[kind]
     return info
 
 # ── Windows ─────────────────────────────────────────────────────────────────
@@ -153,7 +154,7 @@ def setup_windows():
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
     own_folders()
     reg = PREFIX / "orion.reg"
-    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n')
+    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n')
     subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def unix_path(win):
@@ -228,7 +229,7 @@ def entry(slug, name, command, icon, comment, wmclass=None, extra=()):
 
 def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "app"
 
-def add_windows_entry(name, path):
+def add_windows_entry(name, path, extra=()):
     slug = "win-" + slugify(name); target, wm, icon = path, None, None
     if path.suffix.lower() == ".lnk":
         l = read_lnk(path); target = unix_path(l["target"])
@@ -236,21 +237,157 @@ def add_windows_entry(name, path):
         if l["icon"]: icon = extract_icon(unix_path(l["icon"]), slug)
     else: wm = path.name.lower()
     icon = icon or extract_icon(target, slug) or "orion-windows"
-    return entry(slug, name, f"/usr/lib/orion/orion-windows {q(path)}", icon, "Windows app", wm, ["X-Orion-Kind=windows"])
+    return entry(slug, name, f"/usr/lib/orion/orion-windows {q(path)}", icon, "Windows app", wm, ["X-Orion-Kind=windows", *extra])
 
-def install_windows(path, info):
-    setup_windows()
+def local_appdata():
+    users = [u for u in (PREFIX / "drive_c/users").glob("*") if u.name.lower() != "public"]
+    return (users[0] if users else PREFIX / "drive_c/users" / HOME.name) / "AppData/Local"
+
+def unpack(z, names, root, strip, label):
+    """Extract names into root. Package paths are percent-encoded; nothing may land outside root."""
+    total = sum(z.getinfo(n).file_size for n in names) or 1; have, last, base = 0, 0.0, root.resolve()
+    for n in names:
+        rel = urllib.parse.unquote(n).split("/", strip)[-1]; dest = (root / rel).resolve()
+        if not dest.is_relative_to(base): raise Stop("This package is unsafe, so Orion didn't install it.")
+        if n.endswith("/"): dest.mkdir(parents=True, exist_ok=True); continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with z.open(n) as a, open(dest, "wb") as b: shutil.copyfileobj(a, b, 1 << 20)
+        have += z.getinfo(n).file_size
+        if have / total - last > 0.01: last = have / total; say(stage=label, progress=round(last, 3))
+
+def main_exe(folder, *hints):
+    exes = [e for e in folder.glob("*.exe") if not re.search(r"squirrel|update|uninst|crash|helper", e.name, re.I)]
+    if not exes: raise Stop("This installer is packed in a way Orion doesn't know yet.")
+    want = [h.lower().replace(" ", "") for h in hints if h]
+    return max(exes, key=lambda e: (any(e.stem.lower() in (h, ) or e.stem.lower() in h for h in want), e.stat().st_size))
+
+def squirrel(path, info):
+    """Discord, Claude, Slack and many others wrap a ready-to-run app in a small installer. Take the app out directly: quicker, and it can't get stuck."""
+    if path.suffix.lower() != ".exe" or path.stat().st_size < 2 << 20: return None
+    with tempfile.TemporaryDirectory(dir=PREFIX) as t:
+        arc = None
+        with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+            if m.find(b"SquirrelSetup") < 0 and m.find("SquirrelTemp".encode("utf-16-le")) < 0: return None
+            end = len(m)
+            for _ in range(8):
+                e = m.rfind(b"PK\5\6", 0, end)
+                if e < 0: break
+                size, off = struct.unpack_from("<II", m, e + 12); start = e - size - off
+                if start >= 0 and m[start:start + 2] == b"PK":
+                    arc = pathlib.Path(t) / "payload.zip"
+                    with open(arc, "wb") as o:
+                        for p in range(start, e + 22, 8 << 20): o.write(m[p:min(p + (8 << 20), e + 22)])
+                    try:
+                        with zipfile.ZipFile(arc) as z: ok = any(n.endswith(".nupkg") for n in z.namelist())
+                    except zipfile.BadZipFile: ok = False
+                    if ok: break
+                    arc = None
+                end = e
+        if not arc: return None
+        label = f"Installing {info['name']}"; say(stage=label, progress=-1)
+        with zipfile.ZipFile(arc) as z:
+            names = [n for n in z.namelist() if n.endswith(".nupkg")]; pkg = z.extract(next((n for n in names if "full" in n), names[0]), t)
+            with zipfile.ZipFile(pkg) as p:
+                spec = ET.fromstring(p.read(next(n for n in p.namelist() if n.endswith(".nuspec")))); g = lambda k: next((x.text or "" for x in spec.iter() if x.tag.split("}")[-1] == k), "")
+                ident, version, title = g("id"), g("version"), g("title") or g("id")
+                if not re.fullmatch(r"[\w.\- ]+", ident) or not re.fullmatch(r"[\w.\-+]+", version): return None
+                root = local_appdata() / ident; dest = root / f"app-{version}"; shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True)
+                unpack(p, [n for n in p.namelist() if n.startswith("lib/") and n.count("/") >= 2], dest, 2, label)
+            for n in z.namelist():
+                if n.lower() == "update.exe": z.extract(n, root)
+                if n == "RELEASES": z.extract(n, root / "packages")
+    exe = main_exe(dest, ident, title, info["name"])
+    for old in root.glob("app-*"):
+        if old != dest: shutil.rmtree(old, ignore_errors=True)
+    return title, exe, root
+
+def msix(path, info):
+    """Microsoft's newer packages are zip files with a manifest. Works for ordinary desktop programs, not for Store-only ones."""
+    label = f"Installing {info['name']}"
+    with tempfile.TemporaryDirectory(dir=PREFIX) as t:
+        with zipfile.ZipFile(path) as z:
+            if path.suffix.lower().endswith("bundle"):
+                inner = [n for n in z.namelist() if re.search(r"\.(msix|appx)$", n, re.I)]; pick = next((n for k in ("x64", "x86", "neutral") for n in inner if k in n.lower()), None)
+                if not pick: raise Stop("This package has no version for this PC.")
+                return msix(pathlib.Path(z.extract(pick, t)), info)
+            man = ET.fromstring(z.read("AppxManifest.xml")); tag = lambda k: [x for x in man.iter() if x.tag.split("}")[-1] == k]
+            app = next((x for x in tag("Application") if x.get("Executable") and "FullTrust" in (x.get("EntryPoint") or "") + str(x.attrib)), None)
+            if app is None: raise Stop("This app only runs through the Microsoft Store on Windows. Look for an .exe version.")
+            ident = tag("Identity")[0].get("Name"); shown = next((x.text for x in tag("DisplayName") if x.text and not x.text.startswith("ms-resource")), info["name"])
+            root = PREFIX / "drive_c/Orion Apps" / slugify(ident); shutil.rmtree(root, ignore_errors=True); root.mkdir(parents=True)
+            unpack(z, [n for n in z.namelist() if not re.match(r"Appx(Metadata|BlockMap|Signature)|\[Content", n)], root, 0, label)
+    exe = root / urllib.parse.unquote(app.get("Executable")).replace("\\", "/")
+    if not exe.exists(): raise Stop("This package is packed in a way Orion doesn't know yet.")
+    return shown, exe, root
+
+def reg_apps():
+    """Programs that registered themselves the way Windows expects: name -> main program."""
+    out = {}
+    for f in ("system.reg", "user.reg"):
+        try: text = (PREFIX / f).read_text(errors="replace")
+        except OSError: continue
+        for sec in re.split(r"\n\[", text):
+            if "\\Uninstall\\" not in sec.split("\n", 1)[0]: continue
+            g = lambda k: (re.search(rf'^"{k}"="(.*)"$', sec, re.M) or [0, ""])[1].replace("\\\\", "\\").replace('\\"', '"')
+            name, ico = g("DisplayName"), re.sub(r",-?\d+$", "", g("DisplayIcon")).strip('"')
+            if name and ico.lower().endswith(".exe") and not re.search(r"unins", ico, re.I): out[name] = ico
+    return out
+
+LINKS = ENTRIES / "orion-windows-links.desktop"
+def add_links(names):
+    """Let the browser hand links such as discord:// or claude:// to the Windows app. Sign-in needs this."""
+    names = {n.lower() for n in names if re.fullmatch(r"[A-Za-z][A-Za-z0-9+.\-]{2,40}", n)} - {"http", "https", "file", "mailto", "ftp"}
+    if not names: return
+    old = set(re.findall(r"x-scheme-handler/([^;\s]+)", LINKS.read_text())) if LINKS.exists() else set()
+    if names <= old: return
+    ENTRIES.mkdir(parents=True, exist_ok=True)
+    LINKS.write_text("[Desktop Entry]\nType=Application\nName=Windows app links\nNoDisplay=true\nExec=/usr/lib/orion/orion-windows --link %u\nMimeType=" + "".join(f"x-scheme-handler/{n};" for n in sorted(old | names)) + "\n")
+    for n in names: subprocess.run(["xdg-mime", "default", LINKS.name, f"x-scheme-handler/{n}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["update-desktop-database", str(ENTRIES)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def winget(ident):
+    """One click from the Store: find the maker's installer, check it, install it without questions."""
+    r = subprocess.run(["/usr/lib/orion/orion-catalog", "show", ident], capture_output=True, text=True)
+    try: a = json.loads(r.stdout)
+    except ValueError: raise Stop("The Store can't be reached. Check your internet connection.")
+    if a.get("error") or a.get("blocked"): raise Stop(a.get("error") or a["blocked"])
+    g = a["get"]; (HOME / ".cache").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=(HOME / ".cache")) as t:
+        f = download(g["url"], pathlib.Path(t) / re.sub(r"[^\w.\-]", "_", g["file"]), f"Downloading {a['name']}")
+        with open(f, "rb") as h:
+            if hashlib.file_digest(h, "sha256").hexdigest() != g["sha256"]: raise Stop("The download doesn't match what the maker published, so Orion didn't install it. Try again later.")
+        kind, quiet = g["inner"] or g["type"], g["quiet"]
+        info = {"name": a["name"], "kind": "windows", "portable": kind == "portable"}
+        if g["type"] == "zip":
+            d = pathlib.Path(t) / "x"; d.mkdir()
+            with zipfile.ZipFile(f) as z: unpack(z, z.namelist(), d, 0, f"Unpacking {a['name']}")
+            rel = (g["files"] or [{}])[0].get("RelativeFilePath", "").replace("\\", "/"); f = d / rel
+            if not f.is_file(): raise Stop("This app is packed in a way Orion doesn't know yet.")
+            if kind == "portable":
+                setup_windows(); keep = PREFIX / "drive_c/Orion Apps" / slugify(ident); shutil.rmtree(keep, ignore_errors=True); shutil.copytree(d, keep)
+                return {"apps": [{"id": add_windows_entry(a["name"], keep / rel, [f"X-Orion-Winget={a['id'][7:]}", f"X-Orion-Folder={keep}"]), "name": a["name"]}], "kind": "windows"}
+        got = install_windows(f, info, shlex.split(quiet, posix=False), [f"X-Orion-Winget={a['id'][7:]}"])
+        add_links(g["links"])
+    if not got: raise Stop("The installer finished without adding an app. It may not work on Orion.")
+    return {"apps": [{"id": i, "name": n} for i, n in got], "kind": "windows"}
+
+def install_windows(path, info, quiet=(), extra=()):
+    setup_windows(); known = reg_apps()
+    direct = msix(path, info) if re.search(r"\.(msix|appx)(bundle)?$", path.name, re.I) else squirrel(path, info)
+    if direct:
+        name, exe, root = direct; add_links([slugify(name).split("-")[0]])
+        return [(add_windows_entry(name, exe, [f"X-Orion-Folder={root}", *extra]), name)]
     if info.get("portable"):
         say(stage=f"Opening {info['name']}", progress=-1)
         keep = PREFIX / "drive_c/Orion Apps" / slugify(path.stem); keep.mkdir(parents=True, exist_ok=True)
         dest = keep / path.name
         if path.parent != keep: shutil.copy2(path, dest)
-        slug = add_windows_entry(info["name"], dest)
-        subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        slug = add_windows_entry(info["name"], dest, extra)
+        if not extra: subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return [(slug, info["name"])]
     before = links()
-    say(stage=f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
-    cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path)]
+    say(stage=f"Installing {info['name']}" if quiet else f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
+    cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path), *quiet]
     log = open(DATA / "orion/windows-install.log", "wb")
     p = subprocess.Popen(cmd, env=env_windows(path), cwd=str(path.parent), stdout=log, stderr=log)
     ended, fresh, stable = None, {}, 0
@@ -262,7 +399,12 @@ def install_windows(path, info):
         # Some installers (Discord) hand over to the app and never exit, so settle on the shortcuts instead.
         if fresh and stable >= (3 if ended else 12): break
         if ended and time.time() - ended > 25: break
+    if fresh and extra:   # from the Store: one app, so one entry
+        l = max(fresh.values(), key=lambda l: (info["name"].lower() in l.stem.lower(), -len(l.stem)))
+        return [(add_windows_entry(info["name"], l, extra), info["name"])]
     if fresh: return [(add_windows_entry(l.stem, l), l.stem) for l in fresh.values()]
+    new = {k: unix_path(v) for k, v in reg_apps().items() if k not in known}
+    if any(new.values()): return [(add_windows_entry(info["name"], next(v for v in new.values() if v), extra), info["name"])]
     if p.returncode: raise Stop("The installer closed before it finished. If you cancelled it, you can open the file again.")
     return []
 
@@ -386,8 +528,12 @@ def install(path):
 
 def fetch(url, name):
     if not url.startswith("https://"): raise Stop("Orion only downloads apps over a secure connection.")
-    dl = HOME / "Downloads"; dl.mkdir(exist_ok=True); dest = dl / re.sub(r"[^\w.\- ()]", "_", name); part = dest.with_name(dest.name + ".part")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) OrionStore/1.0"}); label = f"Downloading {name}"
+    dl = HOME / "Downloads"; dl.mkdir(exist_ok=True); dest = dl / re.sub(r"[^\w.\- ()]", "_", name)
+    return download(url, dest, f"Downloading {name}")
+
+def download(url, dest, label):
+    if not url.startswith("https://"): raise Stop("Orion only downloads apps over a secure connection.")
+    part = dest.with_name(dest.name + ".part"); req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) OrionStore/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r, open(part, "wb") as f:
         total, have, last = int(r.headers.get("Content-Length") or 0), 0, -1
         while b := r.read(1 << 18):
@@ -447,6 +593,7 @@ def remove_tool(key):
 
 # ── Installed apps ──────────────────────────────────────────────────────────
 CORE = {"firefox-esr", "foot", "footclient", "foot-server", "org.gnome.DiskUtility", "calamares-install-debian", "install-debian", "wayfire"}
+HIDDEN = re.compile(r"waydroid\.(com\.android\.|org\.lineageos\.|org\.chromium\.webview)")   # Android's own spare parts; Orion has these apps already
 def installed():
     out = []
     for d, kind in ((ENTRIES, None), (DATA / "flatpak/exports/share/applications", "flatpak"), (pathlib.Path("/usr/share/applications"), "system")):
@@ -454,12 +601,15 @@ def installed():
             t = f.read_text(errors="replace"); g = lambda k: (re.search(rf"^{k}=(.+)$", t, re.M) or [0, ""])[1]
             if "NoDisplay=true" in t or f.stem.startswith("orion-") or f.stem in CORE or not g("Name"): continue
             k = g("X-Orion-Kind") or ("android" if f.stem.startswith("waydroid.") else kind)
-            if k: out.append({"id": f.stem, "name": g("Name"), "icon": g("Icon"), "kind": k})
+            if k == "android" and HIDDEN.match(f.stem): continue
+            if k: out.append({"id": f.stem, "name": g("Name"), "icon": g("Icon"), "kind": k, "winget": g("X-Orion-Winget")})
     return sorted(out, key=lambda a: a["name"].lower())
 
 def remove(app):
     f = ENTRIES / f"{app}.desktop"; t = f.read_text(errors="replace") if f.exists() else ""
     if app.startswith("waydroid."): subprocess.run(["waydroid", "app", "remove", app[9:]], check=True)
+    elif (m := re.search(r"^X-Orion-Folder=(.+)$", t, re.M)) and pathlib.Path(m[1]).resolve().is_relative_to((PREFIX / "drive_c").resolve()):
+        shutil.rmtree(m[1], ignore_errors=True); f.unlink(missing_ok=True)
     elif "X-Orion-Kind=windows" in t:
         say(stage="Choose the app in the list and select Remove", progress=-1)
         subprocess.run([WINE, "wine", "uninstaller"], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -483,6 +633,7 @@ def main(a):
     if a[0] == "flathub": install_flatpak(a[1], a[2] if len(a) > 2 else a[1]); return {"done": True, "apps": [{"id": a[1], "name": a[2] if len(a) > 2 else a[1]}]}
     if a[0] == "fetch": return {"done": True, **install(fetch(a[1], a[2]))}
     if a[0] == "setup": (setup_windows if a[1] == "windows" else setup_android)(); return {"done": True}
+    if a[0] == "winget": return {"done": True, **winget(a[1])}
     if a[0] == "tool": return {"done": True, **install_tool(a[1])}
     if a[0] == "apps": return {"apps": installed()}
     if a[0] == "remove": remove(a[1]); return {"done": True}

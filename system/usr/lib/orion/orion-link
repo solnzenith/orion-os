@@ -1,0 +1,10 @@
+#!/usr/bin/python3 -I
+"""Lets sandboxed Windows apps open web pages in your browser, and nothing else.
+Inside the sandbox it sends one address through a socket. Outside, --serve checks it and opens it."""
+import re, socket, subprocess, sys
+OK = re.compile(r"(https?://|mailto:)[^\s\x00-\x1f\"'`<>\\]{1,8000}")
+if sys.argv[1:] == ["--serve"]:
+    url = sys.stdin.buffer.read(8200).decode("utf-8", "replace").strip()
+    if OK.fullmatch(url): subprocess.run(["xdg-open", url])
+else:
+    with socket.socket(socket.AF_UNIX) as s: s.connect("/tmp/link"); s.sendall(" ".join(sys.argv[1:]).encode())

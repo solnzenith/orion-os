@@ -1,0 +1,448 @@
+{
+"apps": [
+{
+"id": "Discord.Discord",
+"name": "Discord",
+"about": "Chat, voice and video",
+"cat": "Internet",
+"site": "discord.com",
+"top": true
+},
+{
+"id": "Telegram.TelegramDesktop",
+"name": "Telegram",
+"about": "Fast messaging",
+"cat": "Internet",
+"site": "telegram.org",
+"top": true
+},
+{
+"id": "Zoom.Zoom",
+"name": "Zoom",
+"about": "Video meetings",
+"cat": "Internet",
+"site": "zoom.us"
+},
+{
+"id": "SlackTechnologies.Slack",
+"name": "Slack",
+"about": "Chat for teams",
+"cat": "Internet",
+"site": "slack.com"
+},
+{
+"id": "OpenWhisperSystems.Signal",
+"name": "Signal",
+"about": "Private messaging",
+"cat": "Internet",
+"site": "signal.org"
+},
+{
+"id": "Google.Chrome",
+"name": "Google Chrome",
+"about": "Web browser",
+"cat": "Internet",
+"site": "google.com",
+"top": true
+},
+{
+"id": "Mozilla.Firefox",
+"name": "Firefox",
+"about": "Web browser",
+"cat": "Internet",
+"site": "firefox.com"
+},
+{
+"id": "Brave.Brave",
+"name": "Brave",
+"about": "Browser with ad blocking",
+"cat": "Internet",
+"site": "brave.com"
+},
+{
+"id": "Opera.Opera",
+"name": "Opera",
+"about": "Web browser",
+"cat": "Internet",
+"site": "opera.com"
+},
+{
+"id": "Mozilla.Thunderbird",
+"name": "Thunderbird",
+"about": "Email and calendar",
+"cat": "Internet",
+"site": "thunderbird.net"
+},
+{
+"id": "qBittorrent.qBittorrent",
+"name": "qBittorrent",
+"about": "Torrent downloads",
+"cat": "Internet",
+"site": "qbittorrent.org"
+},
+{
+"id": "WinSCP.WinSCP",
+"name": "WinSCP",
+"about": "Move files to and from servers",
+"cat": "Internet",
+"site": "winscp.net"
+},
+{
+"id": "AnyDesk.AnyDesk",
+"name": "AnyDesk",
+"about": "Use another PC from here",
+"cat": "Internet",
+"site": "anydesk.com"
+},
+{
+"id": "Valve.Steam",
+"name": "Steam",
+"about": "PC games",
+"cat": "Game",
+"site": "steampowered.com",
+"top": true
+},
+{
+"id": "EpicGames.EpicGamesLauncher",
+"name": "Epic Games",
+"about": "PC games",
+"cat": "Game",
+"site": "epicgames.com",
+"top": true
+},
+{
+"id": "GOG.Galaxy",
+"name": "GOG Galaxy",
+"about": "PC games without copy protection",
+"cat": "Game",
+"site": "gog.com"
+},
+{
+"id": "Ubisoft.Connect",
+"name": "Ubisoft Connect",
+"about": "Ubisoft's games",
+"cat": "Game",
+"site": "ubisoft.com"
+},
+{
+"id": "PrismLauncher.PrismLauncher",
+"name": "Prism Launcher",
+"about": "Play Minecraft",
+"cat": "Game",
+"site": "prismlauncher.org"
+},
+{
+"id": "Libretro.RetroArch",
+"name": "RetroArch",
+"about": "Classic game emulators",
+"cat": "Game",
+"site": "retroarch.com"
+},
+{
+"id": "Playnite.Playnite",
+"name": "Playnite",
+"about": "All your games in one list",
+"cat": "Game",
+"site": "playnite.link"
+},
+{
+"id": "TheDocumentFoundation.LibreOffice",
+"name": "LibreOffice",
+"about": "Documents, spreadsheets and slides",
+"cat": "Office",
+"site": "libreoffice.org",
+"top": true
+},
+{
+"id": "ONLYOFFICE.DesktopEditors",
+"name": "ONLYOFFICE",
+"about": "Works with Word, Excel and PowerPoint files",
+"cat": "Office",
+"site": "onlyoffice.com"
+},
+{
+"id": "Notion.Notion",
+"name": "Notion",
+"about": "Notes and projects",
+"cat": "Office",
+"site": "notion.so",
+"top": true
+},
+{
+"id": "Obsidian.Obsidian",
+"name": "Obsidian",
+"about": "Linked notes",
+"cat": "Office",
+"site": "obsidian.md"
+},
+{
+"id": "Notepad++.Notepad++",
+"name": "Notepad++",
+"about": "Text and code editor",
+"cat": "Office",
+"site": "notepad-plus-plus.org",
+"top": true
+},
+{
+"id": "SumatraPDF.SumatraPDF",
+"name": "Sumatra PDF",
+"about": "Small, fast PDF reader",
+"cat": "Office",
+"site": "sumatrapdfreader.org"
+},
+{
+"id": "Foxit.FoxitReader",
+"name": "Foxit PDF Reader",
+"about": "Read and sign PDFs",
+"cat": "Office",
+"site": "foxit.com"
+},
+{
+"id": "7zip.7zip",
+"name": "7-Zip",
+"about": "Open and make zip files",
+"cat": "Office",
+"site": "7-zip.org",
+"top": true
+},
+{
+"id": "RARLab.WinRAR",
+"name": "WinRAR",
+"about": "Open and make archives",
+"cat": "Office",
+"site": "win-rar.com"
+},
+{
+"id": "GIMP.GIMP.3",
+"name": "GIMP",
+"about": "Photo editor",
+"cat": "Graphics",
+"site": "gimp.org",
+"top": true
+},
+{
+"id": "KDE.Krita",
+"name": "Krita",
+"about": "Digital painting",
+"cat": "Graphics",
+"site": "krita.org"
+},
+{
+"id": "Inkscape.Inkscape",
+"name": "Inkscape",
+"about": "Vector drawing",
+"cat": "Graphics",
+"site": "inkscape.org"
+},
+{
+"id": "BlenderFoundation.Blender",
+"name": "Blender",
+"about": "3D modelling and animation",
+"cat": "Graphics",
+"site": "blender.org"
+},
+{
+"id": "dotPDN.PaintDotNet",
+"name": "Paint.NET",
+"about": "Simple photo editor",
+"cat": "Graphics",
+"site": "getpaint.net"
+},
+{
+"id": "Figma.Figma",
+"name": "Figma",
+"about": "Interface design",
+"cat": "Graphics",
+"site": "figma.com"
+},
+{
+"id": "IrfanSkiljan.IrfanView",
+"name": "IrfanView",
+"about": "Fast picture viewer",
+"cat": "Graphics",
+"site": "irfanview.com"
+},
+{
+"id": "Canva.Canva",
+"name": "Canva",
+"about": "Design made quick",
+"cat": "Graphics",
+"site": "canva.com"
+},
+{
+"id": "Spotify.Spotify",
+"name": "Spotify",
+"about": "Music and podcasts",
+"cat": "AudioVideo",
+"site": "spotify.com",
+"top": true
+},
+{
+"id": "VideoLAN.VLC",
+"name": "VLC",
+"about": "Plays almost any video",
+"cat": "AudioVideo",
+"site": "videolan.org",
+"top": true
+},
+{
+"id": "Audacity.Audacity",
+"name": "Audacity",
+"about": "Record and edit sound",
+"cat": "AudioVideo",
+"site": "audacityteam.org"
+},
+{
+"id": "OBSProject.OBSStudio",
+"name": "OBS Studio",
+"about": "Record and stream",
+"cat": "AudioVideo",
+"site": "obsproject.com"
+},
+{
+"id": "HandBrake.HandBrake",
+"name": "HandBrake",
+"about": "Convert videos",
+"cat": "AudioVideo",
+"site": "handbrake.fr"
+},
+{
+"id": "PeterPawlowski.foobar2000",
+"name": "foobar2000",
+"about": "Light music player",
+"cat": "AudioVideo",
+"site": "foobar2000.org"
+},
+{
+"id": "KDE.Kdenlive",
+"name": "Kdenlive",
+"about": "Video editor",
+"cat": "AudioVideo",
+"site": "kdenlive.org"
+},
+{
+"id": "Anthropic.Claude",
+"name": "Claude",
+"about": "Claude, with Claude Code inside",
+"cat": "Development",
+"site": "claude.ai",
+"top": true
+},
+{
+"id": "Microsoft.VisualStudioCode",
+"name": "Visual Studio Code",
+"about": "Code editor",
+"cat": "Development",
+"site": "code.visualstudio.com",
+"top": true
+},
+{
+"id": "Anysphere.Cursor",
+"name": "Cursor",
+"about": "AI code editor",
+"cat": "Development",
+"site": "cursor.com"
+},
+{
+"id": "Git.Git",
+"name": "Git",
+"about": "Version control, needed by Claude Code",
+"cat": "Development",
+"site": "git-scm.com"
+},
+{
+"id": "GitHub.GitHubDesktop",
+"name": "GitHub Desktop",
+"about": "GitHub without the command line",
+"cat": "Development",
+"site": "desktop.github.com"
+},
+{
+"id": "Python.Python.3.13",
+"name": "Python",
+"about": "Programming language",
+"cat": "Development",
+"site": "python.org"
+},
+{
+"id": "OpenJS.NodeJS.LTS",
+"name": "Node.js",
+"about": "JavaScript runtime",
+"cat": "Development",
+"site": "nodejs.org"
+},
+{
+"id": "SublimeHQ.SublimeText.4",
+"name": "Sublime Text",
+"about": "Fast text editor",
+"cat": "Development",
+"site": "sublimetext.com"
+},
+{
+"id": "Postman.Postman",
+"name": "Postman",
+"about": "Test web APIs",
+"cat": "Development",
+"site": "postman.com"
+},
+{
+"id": "PuTTY.PuTTY",
+"name": "PuTTY",
+"about": "Connect to servers",
+"cat": "Development",
+"site": "putty.org"
+},
+{
+"id": "Anki.Anki",
+"name": "Anki",
+"about": "Flash cards that stick",
+"cat": "Education",
+"site": "apps.ankiweb.net"
+},
+{
+"id": "Stellarium.Stellarium",
+"name": "Stellarium",
+"about": "The night sky on your screen",
+"cat": "Education",
+"site": "stellarium.org"
+},
+{
+"id": "GeoGebra.Classic",
+"name": "GeoGebra",
+"about": "Maths, drawn",
+"cat": "Education",
+"site": "geogebra.org"
+},
+{
+"id": "Google.EarthPro",
+"name": "Google Earth Pro",
+"about": "Explore the planet",
+"cat": "Education",
+"site": "earth.google.com"
+},
+{
+"id": "DigitalScholar.Zotero",
+"name": "Zotero",
+"about": "Collect and cite sources",
+"cat": "Education",
+"site": "zotero.org"
+}
+],
+"blocked": {
+"Roblox.Roblox": "Its anti-cheat needs real Windows.",
+"RiotGames.Valorant": "Its anti-cheat needs real Windows.",
+"RiotGames.LeagueOfLegends": "Its anti-cheat needs real Windows.",
+"Microsoft.Office": "Microsoft 365's desktop apps need real Windows. They work in the browser at office.com.",
+"Adobe.CreativeCloud": "Adobe's installer doesn't work outside Windows. Photopea in the browser opens Photoshop files.",
+"Docker.DockerDesktop": "It needs Windows' own virtual machines.",
+"Oracle.VirtualBox": "It installs its own Windows drivers, which Orion can't load.",
+"VMware.WorkstationPro": "It installs its own Windows drivers, which Orion can't load.",
+"Microsoft.WSL": "It's a part of Windows itself.",
+"Microsoft.PowerToys": "It changes parts of Windows that Orion doesn't have.",
+"Microsoft.WindowsTerminal": "It only runs on Windows.",
+"NordSecurity.NordVPN": "It installs its own Windows drivers, which Orion can't load.",
+"ExpressVPN.ExpressVPN": "It installs its own Windows drivers, which Orion can't load.",
+"ProtonTechnologies.ProtonVPN": "It installs its own Windows drivers, which Orion can't load.",
+"Microsoft.Edge": "Edge is tied to Windows. Chrome and Firefox are in the Store."
+}
+}

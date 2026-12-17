@@ -1,0 +1,23 @@
+name: Try Windows apps
+on:
+  push:
+    branches: [probe]
+concurrency: { group: probe, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; mkdir -p results; chmod 755 tests/probe.sh
+          docker run --rm --privileged --shm-size=1g -v "$PWD:/repo" -w /repo -e CASES="$(cat tests/probe-cases)" debian:trixie bash tests/probe.sh 2>&1 | tail -c 400000
+          sudo chown -R "$USER" results; find results -name '*-run*.log' -size +200k -exec truncate -s 200k {} +
+      - name: Save results
+        if: always()
+        run: |
+          cd results; git init -q -b probe-results; git config user.name "Orion OS Builder"; git config user.email builder@orion-os.invalid
+          echo "${{ github.sha }} ${{ job.status }}" > status.txt; git add -A; git commit -qm "Probe ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-results
