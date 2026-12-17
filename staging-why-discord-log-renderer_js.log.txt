@@ -1,0 +1,8 @@
+[2026-12-17 13:57:32.526] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:57:32.566] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[2026-12-17 13:58:00.101] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:58:00.120] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[2026-12-17 13:58:27.978] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:58:27.999] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[2026-12-17 13:58:54.539] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:58:54.564] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}

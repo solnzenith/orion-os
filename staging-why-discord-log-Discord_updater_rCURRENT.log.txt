@@ -1,0 +1,69 @@
+[2026-12-17 13:57:31.852841 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:57:31.907392 +00:00] INFO [updater]: Determined platform version: "10.0.19045"
+[2026-12-17 13:57:31.907960 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\Default\\AppData\\Local\\Discord"
+[2026-12-17 13:57:31.913584 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:57:31.916983 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:57:31.917065 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:57:31.917099 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:57:31.972699 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:57:31.977329 +00:00] INFO [updater_client::db]: Set install_id Some("62bd5ee4-f5de-48c7-af21-ae1765a12374")
+[2026-12-17 13:57:31.978387 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:57:31.983326 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:57:33.950569 +00:00] INFO [updater_client::install]: hosts_req_modules_installed: false
+[2026-12-17 13:57:33.950637 +00:00] INFO [updater_client::install]: update_optional: false
+[2026-12-17 13:57:33.950671 +00:00] INFO [updater_client::install]: allow_optional_updates: true, manifest required_update state: Some(true)
+[2026-12-17 13:57:33.950688 +00:00] INFO [updater_client::install]: needs_host, None manifest HostUpdatePackage { host_version: HostVersionTriple(1, 0, 9274), package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:57:33.950739 +00:00] ERROR [updater_client::install]: Failed to validate install plan at HostTaskIdentifier { version: HostVersionIdentifier { host: HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, version: HostVersionTriple(1, 0, 9274) }, from_version: None, package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:57:33.950788 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:57:33.950816 +00:00] ERROR [updater_client]: Failed 0: InconsistentInstallerState(Attempt to install host that is currently running. current_exe_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" host_install_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274")
+[2026-12-17 13:57:59.353678 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:57:59.410039 +00:00] INFO [updater]: Determined platform version: "10.0.19045"
+[2026-12-17 13:57:59.413700 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\Default\\AppData\\Local\\Discord"
+[2026-12-17 13:57:59.423861 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:57:59.423920 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:57:59.423993 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:57:59.424037 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:57:59.425805 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:57:59.428767 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:57:59.434727 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:57:59.761484 +00:00] INFO [updater_client::install]: hosts_req_modules_installed: false
+[2026-12-17 13:57:59.761567 +00:00] INFO [updater_client::install]: update_optional: false
+[2026-12-17 13:57:59.761589 +00:00] INFO [updater_client::install]: allow_optional_updates: true, manifest required_update state: Some(true)
+[2026-12-17 13:57:59.761612 +00:00] INFO [updater_client::install]: needs_host, None manifest HostUpdatePackage { host_version: HostVersionTriple(1, 0, 9274), package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:57:59.761677 +00:00] ERROR [updater_client::install]: Failed to validate install plan at HostTaskIdentifier { version: HostVersionIdentifier { host: HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, version: HostVersionTriple(1, 0, 9274) }, from_version: None, package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:57:59.761745 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:57:59.761769 +00:00] ERROR [updater_client]: Failed 0: InconsistentInstallerState(Attempt to install host that is currently running. current_exe_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" host_install_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274")
+[2026-12-17 13:58:26.612019 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:58:26.650203 +00:00] INFO [updater]: Determined platform version: "10.0.19045"
+[2026-12-17 13:58:26.650613 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\Default\\AppData\\Local\\Discord"
+[2026-12-17 13:58:26.658213 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:58:26.658260 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:58:26.658326 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:58:26.658358 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:58:26.659439 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:58:26.659792 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:58:26.660154 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:58:27.049132 +00:00] INFO [updater_client::install]: hosts_req_modules_installed: false
+[2026-12-17 13:58:27.049211 +00:00] INFO [updater_client::install]: update_optional: false
+[2026-12-17 13:58:27.049233 +00:00] INFO [updater_client::install]: allow_optional_updates: true, manifest required_update state: Some(true)
+[2026-12-17 13:58:27.049255 +00:00] INFO [updater_client::install]: needs_host, None manifest HostUpdatePackage { host_version: HostVersionTriple(1, 0, 9274), package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:58:27.049305 +00:00] ERROR [updater_client::install]: Failed to validate install plan at HostTaskIdentifier { version: HostVersionIdentifier { host: HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, version: HostVersionTriple(1, 0, 9274) }, from_version: None, package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:58:27.049361 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:58:27.049389 +00:00] ERROR [updater_client]: Failed 0: InconsistentInstallerState(Attempt to install host that is currently running. current_exe_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" host_install_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274")
+[2026-12-17 13:58:53.896066 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:58:53.970616 +00:00] INFO [updater]: Determined platform version: "10.0.19045"
+[2026-12-17 13:58:53.975702 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\Default\\AppData\\Local\\Discord"
+[2026-12-17 13:58:53.986577 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:58:53.986656 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:58:53.986721 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:58:53.986764 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:58:53.990055 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:58:53.990668 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:58:53.990888 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:58:55.667155 +00:00] INFO [updater_client::install]: hosts_req_modules_installed: false
+[2026-12-17 13:58:55.667233 +00:00] INFO [updater_client::install]: update_optional: false
+[2026-12-17 13:58:55.667250 +00:00] INFO [updater_client::install]: allow_optional_updates: true, manifest required_update state: Some(true)
+[2026-12-17 13:58:55.667268 +00:00] INFO [updater_client::install]: needs_host, None manifest HostUpdatePackage { host_version: HostVersionTriple(1, 0, 9274), package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://dl.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:58:55.667320 +00:00] ERROR [updater_client::install]: Failed to validate install plan at HostTaskIdentifier { version: HostVersionIdentifier { host: HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, version: HostVersionTriple(1, 0, 9274) }, from_version: None, package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://dl.discordapp.net/distro/app/stable/win/x64/1.0.9274/full.distro" }
+[2026-12-17 13:58:55.667363 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:58:55.667382 +00:00] ERROR [updater_client]: Failed 0: InconsistentInstallerState(Attempt to install host that is currently running. current_exe_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" host_install_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274")
