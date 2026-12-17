@@ -31,6 +31,7 @@ alive() { p=$(inside); [ -n "$p" ] && [ "$(cat "/proc/$p/comm" 2>/dev/null)" = s
 # bwrap writes the note outside the sandbox, where the programs inside can't change it.
 if [ "$1" = --hold ]; then find "$ORION_SHARED" -type f -atime +10 -delete 2>/dev/null; exec 3>"$note"; box --info-fd 3 --chdir / -- sleep infinity; fi
 
+[ -z "$DISPLAY" ] || timeout 15 /usr/lib/orion/orion-xarea "$run/orion-workarea" 2>/dev/null
 here=$WINEPREFIX
 if [ -n "$ORION_SHARE" ]; then
     here=$(dirname "$ORION_SHARE")

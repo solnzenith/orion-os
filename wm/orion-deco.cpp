@@ -6,6 +6,7 @@
 // Copyright (c) 2018 Ilia Bozhinov and the Wayfire contributors, MIT licence.
 #include <cairo.h>
 #include <cmath>
+#include <fstream>
 #include <linux/input-event-codes.h>
 #include <pango/pangocairo.h>
 #include <wayfire/core.hpp>
@@ -13,6 +14,7 @@
 #include <wayfire/nonstd/wlroots-full.hpp>
 #include <wayfire/opengl.hpp>
 #include <wayfire/output.hpp>
+#include <wayfire/output-layout.hpp>
 #include <wayfire/plugin.hpp>
 #include <wayfire/plugins/common/cairo-util.hpp>
 #include <wayfire/plugins/common/simple-texture.hpp>
@@ -528,8 +530,11 @@ class orion_decorator_t : public wf::custom_data_t
             auto key = [&] (int x, int y) { auto p = pixel(x, y); return (std::abs(p[0] - WINE_KEY[0]) < 3) && (std::abs(p[1] - WINE_KEY[1]) < 3) && (std::abs(p[2] - WINE_KEY[2]) < 3); };
             auto wines = [&] (int x, int y, int dx, int dy) { return key(x, y) && !key(x + dx * 4, y + dy * 4); };
             const int a = w / 3, b = w * 3 / 4, c = h / 3, d = h * 3 / 4;
-            const sides_t now{wines(2, c, 1, 0) || wines(2, d, 1, 0) ? WINE_EDGE : 0, wines(a, 2, 0, 1) || wines(b, 2, 0, 1) ? WINE_EDGE : 0,
+            sides_t now{wines(2, c, 1, 0) || wines(2, d, 1, 0) ? WINE_EDGE : 0, wines(a, 2, 0, 1) || wines(b, 2, 0, 1) ? WINE_EDGE : 0,
                 wines(w - 3, c, -1, 0) || wines(w - 3, d, -1, 0) ? WINE_EDGE : 0, wines(a, h - 3, 0, -1) || wines(b, h - 3, 0, -1) ? WINE_EDGE : 0};
+            // Chrome-like apps leave a few black lines between their picture and the frame when they are maximised.
+            auto black = [&] (int y) { return (pixel(a, y) == rgb{0, 0, 0}) && (pixel(b, y) == rgb{0, 0, 0}); };
+            if (now[3]) { int n = now[3]; while ((n < 12) && black(h - 1 - n)) n++; if (n < 12) now[3] = n; }
             if (now != over) { over = now; known()[{view->get_app_id(), state.tiled_edges != 0}] = now; resync.run_once([=] () { sync(); }); }
         }
         // Windows programs like to put themselves under the top bar, where nobody can reach their buttons.
@@ -655,6 +660,21 @@ class orion_deco_t : public wf::plugin_interface_t
         if (s && wlr_xwayland_surface_try_from_wlr_surface(s) && (std::min(s->current.width, s->current.height) <= 24)) ev->carried_out = true;
     };
 
+    // Which part of each screen is free, for orion-xarea to pass on to Windows programs.
+    void write_area()
+    {
+        const char *dir = getenv("XDG_RUNTIME_DIR");
+        if (!dir) return;
+        std::ofstream out(std::string(dir) + "/orion-workarea");
+        for (auto o : wf::get_core().output_layout->get_outputs())
+        {
+            const auto a = o->workarea->get_workarea() + wf::origin(o->get_layout_geometry());
+            out << a.x << " " << a.y << " " << a.width << " " << a.height << "\n";
+        }
+    }
+    wf::signal::connection_t<wf::workarea_changed_signal> on_area = [=] (auto) { write_area(); };
+    wf::signal::connection_t<wf::output_added_signal> on_output = [=] (wf::output_added_signal *ev) { ev->output->connect(&on_area); write_area(); };
+
     bool wants_bar(wayfire_toplevel_view v) { return v->should_be_decorated() && !ignore.matches(v); }
     bool wants_frame(wayfire_toplevel_view v)   // programs from the Windows and old Linux world that draw their own bar
     {
@@ -716,6 +736,9 @@ class orion_deco_t : public wf::plugin_interface_t
         wf::get_core().connect(&on_state);
         wf::get_core().connect(&on_map);
         wf::get_core().connect(&on_focus);
+        wf::get_core().output_layout->connect(&on_output);
+        for (auto o : wf::get_core().output_layout->get_outputs()) o->connect(&on_area);
+        write_area();
         wf::get_core().tx_manager->connect(&on_tx);
         for (auto& v : wf::get_core().get_all_views()) update(v);
     }

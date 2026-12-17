@@ -226,11 +226,12 @@ def edges():
         c, t = v.user(f"rm -f /tmp/g.png; python3 /tmp/xgrab.py {who} /tmp/g.png && base64 -w0 /tmp/g.png", 40); last = t.strip().splitlines()[-1:] or [""]
         try: v.n += 1; (out / f"{v.name}-{v.n:02d}-{n}-DRAWN.png").write_bytes(base64.b64decode(last[0], validate=True))
         except Exception as e: log("    no grab", t[-200:], e)
-    for ident, slug, wait, extra in (("Telegram.TelegramDesktop", "win-telegram", 14, ""), ("Google.Chrome", "win-google-chrome", 22, ""), ("Anthropic.Claude", "win-claude", 40, ""), ("Discord.Discord", "win-discord", 60, ""), ("Spotify.Spotify", "win-spotify", 45, ""), ("Microsoft.VisualStudioCode", "win-*visual-studio-code", 40, "")):
+    for ident, slug, wait, extra in (("Spotify.Spotify", "win-spotify", 45, ""), ("7zip.7zip", "win-7-zip", 8, ""), ("Anthropic.Claude", "win-claude", 40, ""), ("Discord.Discord", "win-discord", 60, ""), ("Telegram.TelegramDesktop", "win-telegram", 14, "")):
         if ident: check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -1", 600))
         n = slug[4:].strip("*") + ("-inproc" if extra else ""); who = {"win-google-chrome": "chrome", "win-claude": "claude", "win-telegram": "telegram"}.get(slug, "")
         c, t = v.user(f"f=$(ls .local/share/applications/{slug}*.desktop | head -1); e=$(sed -n 's/^Exec=//p' $f | head -1 | sed 's/ %[a-zA-Z]//g'); echo \"$e\"; eval \"setsid $e {extra} >/dev/null 2>&1 &\""); log(f"  {n}: {t.strip()[:200]}"); time.sleep(wait); v.shot(n)
         if slug == "win-discord": v.user("pkill firefox"); time.sleep(2)
+        check("free part of the screen", v.user("cat $XDG_RUNTIME_DIR/orion-workarea; ls -l /usr/lib/orion/orion-xarea"))
         check("memory", v.sh("free -m | sed -n 2p; pgrep -u orion -cf '[.]exe'"))
         for label in ("big", "again", "big2", "again2"):
             v.sh(f"echo == {n} {label} >>/run/user/1000/wayfire.log"); v.keys("meta_l", "shift", "m"); t = time.time()

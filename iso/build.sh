@@ -14,7 +14,8 @@ DESTDIR=$overlay cmake --install /tmp/core >/dev/null
 rsync -a --exclude boot-theme system/ $overlay/
 gcc -O2 -fPIC -shared -Wall -o $overlay/usr/lib/orion/liborion-share.so core/wine/share.c
 echo "== Title bars"
-apt-get install -yq --no-install-recommends wayfire-dev libpango1.0-dev >/tmp/wm.log 2>&1 || tail -20 /tmp/wm.log
+apt-get install -yq --no-install-recommends wayfire-dev libpango1.0-dev libxcb1-dev >/tmp/wm.log 2>&1 || tail -20 /tmp/wm.log
+gcc -O2 -Wall -o $overlay/usr/lib/orion/orion-xarea core/wine/area.c -lxcb
 sh wm/build.sh $overlay
 qmldir=$overlay/usr/lib/x86_64-linux-gnu/qt6/qml/Orion; mkdir -p "$qmldir"; rsync -a qml/Orion/ "$qmldir/"
 cp system/usr/share/icons/Orion/scalable/apps/orion-logo.svg $overlay/etc/calamares/branding/orion/logo.svg
