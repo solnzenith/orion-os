@@ -1,0 +1,122 @@
+[   0.0] ===== install
+[  32.8] serial shell: True
+[  35.3] PASS overlay applied
+[  41.4] PASS uefi
+[  41.4]     NAME  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+[  41.4]     fd0     2:0    1    4K  0 disk 
+[  41.4]     loop0   7:0    0  1.7G  1 loop /run/live/rootfs/filesystem.squashfs
+[  41.4]     sr0    11:0    1  1.8G  1 rom  /run/live/medium
+[  41.4]     zram0 253:0    0  3.8G  0 disk [SWAP]
+[  41.4]     vda   254:0    0   30G  0 disk
+[ 690.9] PASS installer log
+[ 690.9]     2026-12-17 - 15:01:12 [2]:     WARNING: system is EFI but no EFI system partitions found. 
+[ 690.9]     2026-12-17 - 15:01:12 [2]:     WARNING: Invalid osprober count, labels and buttons not updated. 
+[ 690.9]     2026-12-17 - 15:01:12 [2]:     WARNING: System is EFI but there's no EFI system partition, DISABLING alongside and replace features. 
+[ 690.9]     2026-12-17 - 10:01:35 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x5654c04321b0) without calling endResetModel first
+[ 690.9]     2026-12-17 - 10:01:35 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x5654c04321b0) without calling beginResetModel first
+[ 690.9]     2026-12-17 - 10:01:35 [2]:     WARNING: system is EFI but no EFI system partitions found. 
+[ 690.9]     2026-12-17 - 10:01:35 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x5654c04321b0) without calling endResetModel first
+[ 690.9]     2026-12-17 - 10:01:35 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x5654c04321b0) without calling beginResetModel first
+[ 690.9]     2026-12-17 - 10:01:35 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x5654c04321b0) without calling endResetModel first
+[ 690.9]     2026-12-17 - 10:01:35 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x5654c04321b0) without calling beginResetModel first
+[ 690.9]     2026-12-17 - 10:01:47 [2]: WARNING (Qt): QObject::setParent: Cannot set parent, new parent is in a different thread
+[ 690.9]     2026-12-17 - 10:01:47 [2]: WARNING (Qt): QLayout: Attempting to add QLayout "" to QWidget "", which already has a layout
+[ 690.9]     2026-12-17 - 10:01:47 [2]: WARNING (Qt): QObject::setParent: Cannot set parent, new parent is in a different thread
+[ 690.9]     2026-12-17 - 10:01:55 [6]:     Starting job "Managing auto-mount settings…" ( 1 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:55 [6]:     Starting job "Clearing all temporary mounts…" ( 2 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:55 [6]:     Starting job "Clear mounts for partitioning operations on /dev/vda" ( 3 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:55 [2]:     WARNING: this system does not seem to have LVM2 tools. 
+[ 690.9]     2026-12-17 - 10:01:55 [2]:     WARNING: this system does not seem to have LVM2 tools. 
+[ 690.9]     2026-12-17 - 10:01:55 [6]:     Starting job "Creating new gpt partition table on /dev/vda…" ( 4 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:55 [6]:     Starting job "Create new 300MiB partition on /dev/vda (vda)" ( 5 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:57 [6]:     Starting job "Set flags on partition /dev/vda1" ( 6 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:57 [6]:     Starting job "Create new 30417MiB partition on /dev/vda (vda) with entries root" ( 7 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:59 [6]:     Starting job "Set partition information" ( 8 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:59 [6]:     Starting job "Managing auto-mount settings…" ( 9 / 30 ) 
+[ 690.9]     2026-12-17 - 10:01:59 [6]:     Starting job "mount" ( 10 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:00 [6]:     Starting job "unpackfs" ( 11 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:40 [6]:     Starting job "Generate machine-id." ( 12 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:40 [6]:     Starting job "fstab" ( 13 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:40 [6]:     Starting job "Setting timezone to America/New_York…" ( 14 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:40 [6]:     Starting job "Setting keyboard model to pc105, layout as us-…" ( 15 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:40 [6]:     Starting job "localecfg" ( 16 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:41 [6]:     Starting job "Configuring <pre>sudo</pre> users…" ( 17 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:41 [6]:     Starting job "Preparing groups…" ( 18 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:41 [6]:     Starting job "Create user sam" ( 19 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:41 [6]:     Starting job "Set password for user sam" ( 20 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:41 [6]:     Starting job "Set password for user root" ( 21 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:42 [6]:     Starting job "Set hostname orion" ( 22 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:42 [6]:     Starting job "networkcfg" ( 23 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:42 [6]:     Starting job "hwclock" ( 24 / 30 ) 
+[ 690.9]     2026-12-17 - 10:02:42 [6]:     Starting job "Running shell processes…" ( 25 / 30 ) 
+[ 690.9]     2026-12-17 - 10:03:17 [6]:     Starting job "Configuring LUKS key file." ( 26 / 30 ) 
+[ 690.9]     2026-12-17 - 10:03:17 [6]:     Starting job "Running shell processes…" ( 27 / 30 ) 
+[ 690.9]     2026-12-17 - 10:03:27 [6]:     Starting job "grubcfg" ( 28 / 30 ) 
+[ 690.9]     2026-12-17 - 10:03:27 [6]:     Starting job "bootloader" ( 29 / 30 ) 
+[ 690.9]     2026-12-17 - 10:03:28 [6]:     Starting job "Unmounting file systems…" ( 30 / 30 ) 
+[ 690.9]     NAME   FSTYPE   FSVER            LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+[ 690.9]     fd0                                                                                        
+[ 690.9]     loop0  squashfs 4.0                                                               0   100% /run/live/rootfs/filesystem.squashfs
+[ 690.9]     sr0    iso9660  Joliet Extension ORION 2026-12-17-14-42-33-00                     0   100% /run/live/medium
+[ 690.9]     zram0  swap     1                zram0 cdf1dd0d-bec7-4bf4-acda-894d0df29776                [SWAP]
+[ 690.9]     vda                                                                                        
+[ 690.9]     ├─vda1 vfat     FAT32                  9644-B876                                           
+[ 690.9]     └─vda2 ext4     1.0                    e8fb5baa-bbf6-4e32-8b83-dd7dcdc0a51e
+[ 739.6] PASS installed system
+[ 739.7] PASS what is installed
+[ 739.7]     PRETTY_NAME="Orion OS 1.0"
+[ 739.7]     NAME="Orion OS"
+[ 739.7]     VERSION="1.0"
+[ 739.7]     NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+[ 739.7]     fd0                                                                           
+[ 739.7]     sr0                                                                           
+[ 739.7]     zram0  swap   1     zram0 e3f72e22-e6bf-4b1a-8108-9c546da81d9c                [SWAP]
+[ 739.7]     vda                                                                           
+[ 739.7]     ├─vda1 vfat   FAT32       9644-B876                             292.3M     2% /boot/efi
+[ 739.7]     └─vda2 ext4   1.0         e8fb5baa-bbf6-4e32-8b83-dd7dcdc0a51e   22.9G    16% /
+[ 739.7]     Filesystem      Size  Used Avail Use% Mounted on
+[ 739.7]     /dev/vda2        30G  4.7G   23G  17% /
+[ 739.7]     sam:x:1000:1000:Sam:/home/sam:/bin/bash
+[ 739.7]     orion
+[ 739.7]     LANG=en_US.UTF-8
+[ 739.7]     LC_ADDRESS=en_US.UTF-8
+[ 739.7]     LC_IDENTIFICATION=en_US.UTF-8
+[ 739.7]     LC_MEASUREMENT=en_US.UTF-8
+[ 739.7]     LC_MONETARY=en_US.UTF-8
+[ 739.7]     LC_NAME=en_US.UTF-8
+[ 739.7]     LC_NUMERIC=en_US.UTF-8
+[ 739.7]     LC_PAPER=en_US.UTF-8
+[ 739.7]     LC_TELEPHONE=en_US.UTF-8
+[ 739.7]     LC_TIME=en_US.UTF-8
+[ 739.7]     active
+[ 739.7]     Startup finished in 2.409s (kernel) + 2.214s (userspace) = 4.624s 
+[ 739.7]     graphical.target reached after 2.214s in userspace.
+[ 739.7]     orion-desktop	1.0.6
+[ 739.7]     boot
+[ 739.7]     Orion
+[ 739.7]     NAME       TYPE      SIZE USED PRIO
+[ 739.7]     /dev/zram0 partition 3.8G   0B  100
+[ 739.8] PASS sign-in screen log
+[ 739.8]     libEGL warning: egl: failed to create dri2 screen
+[ 739.8]     00:00:00.081 [ERROR] [EGL] command: eglInitialize, error: EGL_NOT_INITIALIZED (0x3001), message: "DRI2: failed to create screen"
+[ 739.8]     libEGL warning: egl: failed to create dri2 screen
+[ 739.8]     00:00:00.083 [ERROR] [EGL] command: eglInitialize, error: EGL_NOT_INITIALIZED (0x3001), message: "DRI2: failed to create screen"
+[ 739.8]     libEGL warning: NEEDS EXTENSION: falling back to kms_swrast
+[ 739.8]     [32m  INFO[0m: Launching config: "/usr/share/orion/greeter/shell.qml"
+[ 739.8]     [32m  INFO[0m: Shell ID: "fa0a3570683fe6f8edfd2c5e274e0942" Path ID "fa0a3570683fe6f8edfd2c5e274e0942"
+[ 739.8]     [32m  INFO[0m: Saving logs to "/run/user/101/quickshell/by-id/qr7k37qt/log.qslog"
+[ 739.8]     libEGL warning: egl: failed to create dri2 screen
+[ 739.8]     libEGL warning: egl: failed to create dri2 screen
+[ 739.8]     [34m DEBUG[97m quickshell.service.greetd[0m: Connected to greetd socket.
+[ 739.8]     [32m  INFO[0m: Configuration Loaded
+[ 739.8]     Starting greetd.service - Greeter daemon...
+[ 739.8]     Started greetd.service - Greeter daemon.
+[ 739.8]     pam_unix(greetd-greeter:session): session opened for user _greetd(uid=101) by _greetd(uid=0)
+[ 766.8] PASS signed in as the new person
+[ 766.8]     1176
+[ 766.8]     3 1000 sam seat0 1086 user    tty1 no -
+[ 766.8]     4 1000 sam -     1112 manager -    no -
+[ 766.8]     I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[ 766.8]                    total        used        free      shared  buff/cache   available
+[ 766.8]     Mem:            3915         750        2959          36         457        3165
+[ 766.8]     Swap:           3914           0        3914
