@@ -21,14 +21,15 @@ apps = [  # id, name, exec, comment, categories, mime, keywords
     ("camera", "Camera", "orion-camera", "Take photos", "AudioVideo;", "", "webcam;photo"),
     ("windows", "Windows Apps", "/usr/lib/orion/orion-windows", "Browse files inside Windows app support", "System;", "", "wine;exe"),
     ("android", "Android", "/usr/lib/orion/orion-android", "Open the Android home screen", "System;", "", "waydroid;apk;phone"),
+    ("welcome", "Welcome", "orion-app welcome", "First steps with Orion", "System;", "", ""),
     ("install", "App Installer", "orion-app install %f", "Installs app files", "System;", PKG, ""),
 ]
 wm = {"terminal": "foot"}
 for i, name, ex, com, cat, mime, kw in apps:
-    t = f"[Desktop Entry]\nType=Application\nName={name}\nComment={com}\nExec={ex}\nIcon=orion-{i}\nCategories={cat}\nTerminal=false\nStartupWMClass={wm.get(i, 'orion-' + i)}\n"
+    t = f"[Desktop Entry]\nType=Application\nName={name}\nComment={com}\nExec={ex}\nIcon=orion-{"logo" if i == "welcome" else i}\nCategories={cat}\nTerminal=false\nStartupWMClass={wm.get(i, 'orion-' + i)}\n"
     if mime: t += f"MimeType={mime};\n"
     if kw: t += f"Keywords={kw};\n"
-    if i == "install": t += "NoDisplay=true\n"
+    if i in ("install", "welcome"): t += "NoDisplay=true\n"
     (d / f"orion-{i}.desktop").write_text(t, newline="\n")
 out = ["[Default Applications]"]
 for i, *_, mime, _kw in apps:

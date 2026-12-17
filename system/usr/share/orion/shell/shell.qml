@@ -44,7 +44,10 @@ ShellRoot {
             return p && p.trackTitle ? { title: p.trackTitle, artist: p.trackArtist || "", playing: p.isPlaying, raw: p } : null
         }
 
-        onLaunchApp: a => a.raw.execute()
+        onLaunchApp: a => {
+            starting(a)
+            a.id.startsWith("waydroid.") && a.id !== "waydroid." ? Sys.launch(["/usr/lib/orion/orion-android", "launch", a.id.slice(9)]) : a.raw.execute()
+        }
         onActivateWindow: w => { w.raw.minimized = false; w.raw.activate() }
         onMinimizeWindow: w => w.raw.minimized = true
         onCloseWindow: w => w.raw.close()
@@ -73,16 +76,19 @@ ShellRoot {
     function readApps(list) {
         const seen = {}, out = []
         for (const e of list) {
-            if (e.noDisplay || !e.name || seen[e.id]) continue
+            if (e.noDisplay || !e.name || seen[e.id] || /^(waydroid\.(com\.android\.|org\.lineageos\.|org\.chromium\.webview)|waydroid$)/i.test(e.id)) continue
             seen[e.id] = true
-            const l = e.name.charAt(0).toUpperCase()
-            out.push({ id: e.id, name: e.name, generic: e.genericName || e.comment || "", icon: e.icon, keywords: (e.keywords || []).join(" "), categories: (e.categories || []).join(" "), letter: /[A-Z]/.test(l) ? l : "#", raw: e })
+            const name = e.id === "firefox-esr" ? "Firefox" : e.name, l = name.charAt(0).toUpperCase()
+            const os = e.id.startsWith("waydroid.") ? "Android" : /^(orion-|win-|firefox-esr$|org\.gnome\.DiskUtility$)/.test(e.id) ? "" : "Linux"
+            out.push({ id: e.id, name: name, os: os, wm: (e.startupClass || "").toLowerCase(), generic: e.genericName || e.comment || "", icon: e.icon, keywords: (e.keywords || []).join(" "), categories: (e.categories || []).join(" "), letter: /[A-Z]/.test(l) ? l : "#", raw: e })
         }
         return out.sort((a, b) => a.name.localeCompare(b.name))
     }
     function idFor(appId) {
         if (!appId) return "unknown"
         if (DesktopEntries.byId(appId)) return appId
+        const low = appId.toLowerCase(), own = st.apps.find(a => a.wm === low)
+        if (own) return own.id
         const e = DesktopEntries.heuristicLookup(appId)
         return e ? e.id : appId
     }
@@ -249,10 +255,14 @@ ShellRoot {
         property string name
         property real slide: 18
         property bool open: st.panel === name
+        property int origin: Item.Top
         property real p: open ? 1 : 0
-        Behavior on p { NumberAnimation { duration: Theme.normal; easing.type: Easing.OutCubic } }
+        // Opens with a soft landing, closes quickly and gets out of the way.
+        Behavior on p { NumberAnimation { duration: open ? Theme.slow : Theme.fast; easing.type: open ? Easing.OutQuint : Easing.InQuad } }
         visible: p > 0
-        opacity: p
+        opacity: Math.min(1, p * 1.6)
+        scale: slide === 0 ? 1 : 0.965 + 0.035 * p
+        transformOrigin: origin
         transform: Translate { y: (1 - p) * slide }
     }
     PanelWindow {
@@ -269,11 +279,11 @@ ShellRoot {
             anchors.fill: parent
             focus: true
             Keys.onEscapePressed: st.panel = ""
-            Reveal { id: rs; name: "start"; width: start.width; height: start.height; anchors.horizontalCenter: parent.horizontalCenter; y: Math.max(10, parent.height - height - 6)
+            Reveal { id: rs; name: "start"; slide: 26; origin: Item.Bottom; width: start.width; height: start.height; anchors.horizontalCenter: parent.horizontalCenter; y: Math.max(10, parent.height - height - 6)
                 StartMenu { id: start; st: st; height: Math.min(620, sheet.height - 20) } }
-            Reveal { id: rc; name: "control"; slide: -18; width: control.width; height: control.height; x: parent.width - width - 10; y: 10; ControlCenter { id: control; st: st } }
-            Reveal { id: rk; name: "calendar"; slide: -18; width: cal.width; height: cal.height; x: parent.width - width - 10; y: 10; CalendarPanel { id: cal; st: st } }
-            Reveal { id: rm; name: "system"; slide: -18; width: sys.width; height: sys.height; x: 8; y: 8; SystemMenu { id: sys; st: st } }
+            Reveal { id: rc; name: "control"; slide: -16; origin: Item.TopRight; width: control.width; height: control.height; x: parent.width - width - 10; y: 10; ControlCenter { id: control; st: st } }
+            Reveal { id: rk; name: "calendar"; slide: -16; origin: Item.TopRight; width: cal.width; height: cal.height; x: parent.width - width - 10; y: 10; CalendarPanel { id: cal; st: st } }
+            Reveal { id: rm; name: "system"; slide: -16; origin: Item.TopLeft; width: sys.width; height: sys.height; x: 8; y: 8; SystemMenu { id: sys; st: st } }
         }
     }
     Connections {

@@ -20,3 +20,5 @@ Sheet 1.0 Sheet.qml
 AppWindow 1.0 AppWindow.qml
 AppIcon 1.0 AppIcon.qml
 Shadow 1.0 Shadow.qml
+Badge 1.0 Badge.qml
+AppArt 1.0 AppArt.qml

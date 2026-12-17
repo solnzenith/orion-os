@@ -70,11 +70,16 @@ elif v == "android-setup":
     subprocess.run(["modprobe", "binder_linux", "devices=binder,hwbinder,vndbinder"], stderr=subprocess.DEVNULL)
     r = subprocess.run(["waydroid", "init", "-s", "VANILLA"]).returncode
     if r: sys.exit(r)
-    if not list(pathlib.Path("/dev/dri").glob("renderD*")):   # no usable graphics chip: let Android draw in software
-        cfg = pathlib.Path("/var/lib/waydroid/waydroid.cfg"); t = cfg.read_text()
-        if "swiftshader" not in t:
-            add = "ro.hardware.gralloc = default\nro.hardware.egl = swiftshader\n"
-            cfg.write_text(t.replace("[properties]\n", "[properties]\n" + add) if "[properties]" in t else t + "\n[properties]\n" + add); subprocess.run(["waydroid", "upgrade", "--offline"])
+    import configparser
+    cfg = pathlib.Path("/var/lib/waydroid/waydroid.cfg"); c = configparser.ConfigParser(); c.optionxform = str; c.read(cfg)
+    if not c.has_section("properties"): c.add_section("properties")
+    # Each app gets its own window, starts without Android's boot film, and is compiled when installed instead of while you use it.
+    want = {"persist.waydroid.multi_windows": "true", "debug.sf.nobootanimation": "1", "pm.dexopt.install": "speed", "pm.dexopt.first-boot": "verify", "dalvik.vm.dex2oat-threads": str(os.cpu_count() or 2)}
+    drivers = {(d / "device/driver").resolve().name for d in pathlib.Path("/sys/class/drm").glob("renderD*")}
+    if not drivers & {"i915", "xe", "amdgpu", "radeon", "nouveau"}: want.update({"ro.hardware.gralloc": "default", "ro.hardware.egl": "swiftshader"})   # no graphics chip Android can use: draw in software
+    for k, val in want.items(): c.set("properties", k, val)
+    with open(cfg, "w") as f: c.write(f)
+    subprocess.run(["waydroid", "upgrade", "--offline"])
     sh("systemctl", "enable", "--now", "waydroid-container.service")
 elif v == "timezone":
     if not re.fullmatch(r"[A-Za-z0-9_+\-/]+", a[0]) or ".." in a[0]: sys.exit("E: bad time zone")

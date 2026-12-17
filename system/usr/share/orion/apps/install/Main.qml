@@ -15,7 +15,6 @@ AppWindow {
     property real progress: -1
     property string error: ""
     property var result: []
-    property var alt: null
     Component.onCompleted: setupOnly ? begin() : file ? look() : (phase = "error", error = "Open an app file from Files to install it.")
 
     function look() {
@@ -24,18 +23,7 @@ AppWindow {
             try { r = JSON.parse(out.trim().split("\n").pop()) } catch (e) { r = { error: "This file couldn't be read." } }
             if (r.error) { error = r.error; phase = "error"; return }
             info = r; phase = "ready"
-            if (r.kind === "windows" || !r.ok) findNative(r.name)
         })
-    }
-    // Windows apps often have a lighter Linux version. Offer it; never force it.
-    function findNative(name) {
-        const x = new XMLHttpRequest()
-        x.onreadystatechange = () => {
-            if (x.readyState !== XMLHttpRequest.DONE || x.status !== 200) return
-            const hit = (JSON.parse(x.responseText).hits || []).find(h => h.name.toLowerCase() === name.toLowerCase())
-            if (hit) alt = hit
-        }
-        x.open("POST", "https://flathub.org/api/v2/search"); x.setRequestHeader("Content-Type", "application/json"); x.send(JSON.stringify({ query: name }))
     }
     function begin() {
         phase = "work"; stage = "Getting ready"; progress = -1
@@ -76,13 +64,6 @@ AppWindow {
             width: parent.width; height: wl.implicitHeight + 22; radius: 10; color: Theme.hover
             Icon { x: 13; y: 12; name: win.info && win.info.warn ? "alert" : "info"; size: 18; color: win.info && win.info.warn ? Theme.warn : Theme.dim }
             Label { id: wl; x: 42; y: 11; width: parent.width - 56; wrapMode: Text.Wrap; lineHeight: 1.2; text: win.info ? win.info.warn || (win.info.setup === "android" ? "The first Android app also downloads Android itself, about 1 GB." : "The first Windows app takes about a minute longer while support is set up.") : "" }
-        }
-        Rectangle {
-            visible: win.alt !== null && win.phase === "ready"
-            width: parent.width; height: 58; radius: 10; color: Theme.hover
-            AppIcon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 34; name: win.alt ? win.alt.icon : "" }
-            Column { x: 58; width: parent.width - 150; anchors.verticalCenter: parent.verticalCenter; Label { width: parent.width; text: win.alt ? win.alt.name + " for Linux" : ""; font.weight: Font.Medium } Label { width: parent.width; text: "Uses less memory than the Windows one"; dim: true; font.pixelSize: 12 } }
-            Btn { anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter } text: "Get it"; onClicked: { Sys.launch(["orion-app", "store", "--app", win.alt.app_id]); win.close() } }
         }
     }
     Row {

@@ -1,7 +1,9 @@
 #!/bin/sh
-# Runs once the desktop is up.
+# Runs once the desktop is up. Everything else starts when something asks for it.
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY 2>/dev/null
 systemctl --user reset-failed 2>/dev/null
-systemctl --user start --no-block xdg-desktop-portal.service 2>/dev/null
-if [ -d /run/live/medium ]; then sleep 1; exec orion-app welcome; fi
+systemctl --user start --no-block orion-link.socket 2>/dev/null
+if [ -d /run/live/medium ] || [ ! -e "$HOME/.config/orion/welcomed" ]; then (sleep 1; exec orion-app welcome) & fi
+[ -d /run/live/medium ] && exit 0
+(sleep 20; exec /usr/lib/orion/orion-android warm) &
 sleep 150; exec /usr/lib/orion/orion-update notify

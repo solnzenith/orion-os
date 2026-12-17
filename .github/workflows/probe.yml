@@ -1,23 +1,42 @@
-name: Try Windows apps
+name: Quick trials
 on:
   push:
     branches: [probe]
 concurrency: { group: probe, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
-  probe:
+  windows:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    if: contains(github.event.head_commit.message, '[windows]')
+    strategy: { fail-fast: false, matrix: { include: [ { flavour: deb, cases: "claude claude-open discord discord-open code" }, { flavour: hq, cases: "claude claude-open discord discord-open code" }, { flavour: hq, cases: "several", tag: b } ] } }
     steps:
       - uses: actions/checkout@v4
       - name: Run
         run: |
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; mkdir -p results; chmod 755 tests/probe.sh
-          docker run --rm --privileged --shm-size=1g -v "$PWD:/repo" -w /repo -e CASES="$(cat tests/probe-cases)" debian:trixie bash tests/probe.sh 2>&1 | tail -c 400000
+          docker run --rm --privileged --shm-size=1g -v "$PWD:/repo" -w /repo -e FLAVOUR=${{ matrix.flavour }} -e CASES="${{ matrix.cases }}" debian:trixie bash tests/probe.sh 2>&1 | tee results/all.txt | tail -c 300000
           sudo chown -R "$USER" results; find results -name '*-run*.log' -size +200k -exec truncate -s 200k {} +
-      - name: Save results
-        if: always()
+      - if: always()
+        run: bash tests/save.sh probe-${{ matrix.flavour }}${{ matrix.tag }} "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    if: contains(github.event.head_commit.message, '[desktop]')
+    strategy: { fail-fast: false, matrix: { step: [ live, android, install ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Overlay and the last ISO
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          cd results; git init -q -b probe-results; git config user.name "Orion OS Builder"; git config user.email builder@orion-os.invalid
-          echo "${{ github.sha }} ${{ job.status }}" > status.txt; git add -A; git commit -qm "Probe ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-results
+          mkdir -p build results
+          (gh release download nightly -D build --clobber; cat build/*.iso.part* > build/orion-os-1.0-amd64.iso 2>/dev/null && rm build/*.part*; true) &
+          set -o pipefail; docker run --rm --privileged -v "$PWD:/repo" -w /repo -e OVERLAY_ONLY=1 -e ORION_BUILD=0 debian:trixie bash iso/build.sh 2>&1 | tee results/build.txt | tail -60
+          wait; sudo chown -R "$USER" build
+      - name: Boot it in a VM
+        run: |
+          sudo chmod 666 /dev/kvm; sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends qemu-system-x86 ovmf imagemagick
+          APPLY_OVERLAY=1 python3 tests/vm.py ${{ matrix.step }} || true
+          mogrify -format jpg -quality 82 results/*.png && rm results/*.png || true
+      - if: always()
+        run: bash tests/save.sh probe-${{ matrix.step }} "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"

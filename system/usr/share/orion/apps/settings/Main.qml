@@ -9,6 +9,8 @@ AppWindow {
     readonly property var s: Sys.settings
     readonly property var tabs: [["look", "Appearance", "palette"], ["desktop", "Desktop and dock", "desktop"], ["network", "Network", "wifi"], ["bluetooth", "Bluetooth", "bluetooth"], ["display", "Display", "sun"], ["sound", "Sound", "volume"],
         ["input", "Keyboard and mouse", "keyboard"], ["apps", "Apps", "grid"], ["account", "Account", "user"], ["time", "Date and time", "clock"], ["update", "Updates", "update"], ["about", "About", "info"]]
+    readonly property bool droid: Sys.exists("/var/lib/waydroid/waydroid.cfg")
+    readonly property bool roomy: { const m = /MemTotal:\s+(\d+)/.exec(Sys.read("/proc/meminfo")); return !!m && Number(m[1]) > 5242880 }
     function set(k, v) { Sys.setSetting(k, v) }
     function wm(k, v) { Sys.setSetting(k, v); Sys.run(["/usr/lib/orion/orion-wm-config"]) }
     function admin(args, done) { Sys.run(["pkexec", "/usr/lib/orion/orion-admin", ...args], done) }
@@ -113,9 +115,14 @@ AppWindow {
                     SettingRow { required property var modelData; implicitHeight: 42; title: modelData[1]; clickable: true; onClicked: win.wm("kbLayout", modelData[0]); Icon { name: "check"; visible: win.opt("kbLayout", "us") === modelData[0]; color: Theme.accentText } } } }
             }
             Page { tab: "apps"
+                Card { width: parent.width
+                    SettingRow { icon: "window"; title: "Windows apps"; note: "Open any .exe or .msi, or pick one in the Store"; Btn { text: "Open the Store"; onClicked: Sys.launch(["orion-app", "store"]) } }
+                    SettingRow { icon: "phone"; title: "Android apps"; note: win.droid ? "Ready" : "Downloads Android once, about 1 GB"; Btn { text: win.droid ? "Open Android" : "Turn on"; onClicked: Sys.launch(win.droid ? ["/usr/lib/orion/orion-android"] : ["orion-app", "install", "--setup", "android"]) } }
+                    SettingRow { visible: win.droid; icon: "leaf"; title: "Keep Android ready"; note: "Android apps open faster, but it uses about 700 MB of memory"; Toggle { on: win.opt("androidReady", win.roomy); onToggled: v => win.set("androidReady", v) } } }
+                Head { text: "Installed" }
                 Label { visible: !win.mine.length; text: "Apps you install will be listed here."; dim: true }
                 Card { width: parent.width; visible: win.mine.length > 0; Repeater { model: win.mine
-                    SettingRow { id: ar; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: ({ windows: "Windows app", android: "Android app", flatpak: "From the Store", appimage: "AppImage", java: "Java app", system: "Linux package" })[modelData.kind] || ""
+                    SettingRow { id: ar; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: ({ windows: "Windows app", android: "Android app", java: "Java app" })[modelData.kind] || "Linux app"
                         color: Sys.args[1] === modelData.id ? Theme.tint(Theme.accent, 0.12) : "transparent"
                         Btn { text: "Remove"; danger: true; implicitHeight: 30; busy: win.removing === ar.modelData.id; onClicked: { rm.target = ar.modelData; rm.open() } } } } }
             }

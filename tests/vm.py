@@ -9,12 +9,13 @@ def log(*a):
 class VM:
     def __init__(self, args, name, mem=2048):
         self.name = name; self.n = 0
-        for s in ("qmp", "ser"): pathlib.Path(f"/tmp/{s}").unlink(missing_ok=True)
+        qmp, ser = f"/tmp/qmp-{name}", f"/tmp/ser-{name}"
+        for s in (qmp, ser): pathlib.Path(s).unlink(missing_ok=True)
         base = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "2", "-m", str(mem), "-vga", "none", "-device", "virtio-vga,xres=1366,yres=768", "-display", "none", "-device", "qemu-xhci", "-device", "usb-tablet", "-device", "usb-kbd",
-                "-nic", "user,model=virtio-net-pci", "-audiodev", "none,id=a", "-device", "intel-hda", "-device", "hda-duplex,audiodev=a", "-qmp", "unix:/tmp/qmp,server,nowait", "-serial", "unix:/tmp/ser,server,nowait"]
+                "-nic", "user,model=virtio-net-pci", "-audiodev", "none,id=a", "-device", "intel-hda", "-device", "hda-duplex,audiodev=a", "-qmp", f"unix:{qmp},server,nowait", "-serial", f"unix:{ser},server,nowait"]
         self.p = subprocess.Popen(base + args, stderr=open(out / f"{name}-qemu.txt", "wb")); self.t = time.time(); time.sleep(1.5)
-        self.q = socket.socket(socket.AF_UNIX); self.q.connect("/tmp/qmp"); self.qf = self.q.makefile("rw"); self.qf.readline(); self.qmp("qmp_capabilities")
-        self.s = socket.socket(socket.AF_UNIX); self.s.connect("/tmp/ser"); self.buf = b""
+        self.q = socket.socket(socket.AF_UNIX); self.q.connect(qmp); self.qf = self.q.makefile("rw"); self.qf.readline(); self.qmp("qmp_capabilities")
+        self.s = socket.socket(socket.AF_UNIX); self.s.connect(ser); self.buf = b""
     def qmp(self, cmd, **a):
         self.qf.write(json.dumps({"execute": cmd, "arguments": a}) + "\n"); self.qf.flush()
         while True:
@@ -25,7 +26,7 @@ class VM:
         self.qmp("screendump", filename=str(f.resolve()), format="png"); return f
     def keys(self, *ks): self.qmp("send-key", keys=[{"type": "qcode", "data": k} for k in ks]); time.sleep(0.15)
     def type(self, text):
-        m = {" ": "spc", ".": "dot", "-": "minus", "/": "slash", "*": ("shift", "8"), "+": ("shift", "equal")}
+        m = {"\t": "tab", "\n": "ret", " ": "spc", ".": "dot", "-": "minus", "/": "slash", "*": ("shift", "8"), "+": ("shift", "equal")}
         for c in text: k = m.get(c, ("shift", c.lower()) if c.isupper() else c); self.keys(*(k if isinstance(k, tuple) else (k,)))
     def move(self, x, y): self.qmp("input-send-event", events=[{"type": "abs", "data": {"axis": a, "value": int(v * 32767)}} for a, v in (("x", x / 1366), ("y", y / 768))]); time.sleep(0.12)
     def click(self, x, y, b="left"):
@@ -73,14 +74,29 @@ APPEND = "boot=live components quiet splash loglevel=3 systemd.show_status=false
 def check(label, res, show=12):
     c, t = res; log(("PASS " if c == 0 else "FAIL ") + label); [log("    " + l[:260]) for l in t.strip().splitlines()[-show:]]; return c == 0
 
+def overlay(v):
+    """Lay this commit's files over an older ISO, for quick trials."""
+    if os.environ.get("APPLY_OVERLAY") != "1": return
+    srv = subprocess.Popen(["python3", "-m", "http.server", "8098", "-d", str(build)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    check("overlay applied", v.sh("until curl -fs http://10.0.2.2:8098/overlay.tar.gz -o /tmp/o.tgz; do sleep 1; done; systemctl stop greetd; tar -C / -xzf /tmp/o.tgz; chmod 755 /usr/lib/orion/* /usr/bin/orion-*; systemctl --global enable orion-link.socket; systemctl daemon-reload; systemd-tmpfiles --create orion.conf; systemctl restart NetworkManager; (apt-get update -q; apt-get install -yq python3-yaml) >/dev/null 2>&1; /usr/lib/orion/orion-live; rm -f /run/greetd.run; systemctl start greetd", 240)); srv.terminate()
+
+def boot(name, mem=4096, disk="26G", extra=()):
+    """A PC running Orion from the ISO, with a disk to keep things on."""
+    args = ["-kernel", str(build / "vmlinuz"), "-initrd", str(build / "initrd"), "-append", APPEND + (" persistence" if disk else ""), "-cdrom", str(next(build.glob("*.iso"))), *extra]
+    if disk:
+        img, conf = pathlib.Path(f"/tmp/{name}.img"), pathlib.Path(f"/tmp/{name}-conf"); conf.mkdir(exist_ok=True); (conf / "persistence.conf").write_text("/ union\n")
+        subprocess.run(["truncate", "-s", disk, str(img)], check=True); subprocess.run(["mkfs.ext4", "-q", "-L", "persistence", "-d", str(conf), str(img)], check=True)
+        args += ["-drive", f"file={img},format=raw,if=virtio,cache=unsafe"]
+    v = VM(args, name, mem); log("serial shell:", v.ready()); overlay(v)
+    for _ in range(60):
+        if v.sh("pgrep -u orion -x quickshell")[0] == 0: break
+        time.sleep(1)
+    time.sleep(5); v.user("pkill -f 'orion-app welcome'"); return v
+
 def live():
-    iso = next(build.glob("*.iso")); v = VM(["-kernel", str(build / "vmlinuz"), "-initrd", str(build / "initrd"), "-append", APPEND, "-cdrom", str(iso)], "live")
-    for i in range(7): time.sleep(1.6); v.shot(f"boot{i}")
-    log("serial shell:", v.ready())
-    ov = build / "overlay.tar.gz"
-    if os.environ.get("APPLY_OVERLAY") == "1":
-        srv = subprocess.Popen(["python3", "-m", "http.server", "8099", "-d", str(build)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        check("overlay applied", v.sh("until curl -fs http://10.0.2.2:8099/overlay.tar.gz -o /tmp/o.tgz; do sleep 1; done; systemctl stop greetd; tar -C / -xzf /tmp/o.tgz; chmod 755 /usr/lib/orion/* /usr/bin/orion-*; systemctl daemon-reload; /usr/lib/orion/orion-live; rm -f /run/greetd.run; systemctl start greetd", 120)); srv.terminate()
+    v = VM(["-kernel", str(build / "vmlinuz"), "-initrd", str(build / "initrd"), "-append", APPEND, "-cdrom", str(next(build.glob("*.iso")))], "live")
+    for i in range(5): time.sleep(1.6); v.shot(f"boot{i}")
+    log("serial shell:", v.ready()); overlay(v)
     up = False
     for _ in range(60):
         if v.sh("pgrep -u orion -x quickshell")[0] == 0: up = True; break
@@ -91,6 +107,7 @@ def live():
     if not up:
         check("session files", v.sh("cat /etc/greetd/config.toml; getent passwd | tail -4; ls -la /run/orion-greeter; cat /run/orion-greeter/log; cat /run/user/*/wayfire.log | tail -40; cat /run/user/*/orion-shell.log | tail -40"), 90); v.stop(); return
     (out / "desktop-ok").write_text("yes\n")
+    if "smoke" in sys.argv: check("idle memory", v.sh("free -m")); check("shell log", v.user("tail -20 $XDG_RUNTIME_DIR/orion-shell.log"), 20); v.stop(); return
     check("boot time", v.sh("systemd-analyze; systemd-analyze blame | head -12"), 14)
     check("shell answers", v.user("/usr/lib/orion/orion-ipc state"))
     check("shell log", v.user("tail -40 $XDG_RUNTIME_DIR/orion-shell.log"), 40)
@@ -108,58 +125,76 @@ def live():
     for p in ("control", "calendar", "system", "power"): v.user(f"/usr/lib/orion/orion-ipc panel {p}"); time.sleep(1.2); v.shot(p); v.keys("esc"); time.sleep(0.5)
     for a in ("files", "settings", "store", "notes", "monitor", "photos", "clock", "paint"):
         v.user(f"setsid orion-app {a} >/tmp/app-{a}.log 2>&1 &"); time.sleep(6 if a == "store" else 3.5); v.shot("app-" + a); c, t = v.user(f"cat /tmp/app-{a}.log; pgrep -f 'orion-app {a}' >/dev/null"); log(("PASS " if c == 0 else "FAIL ") + "app " + a, t.strip()[-600:]); v.user(f"pkill -f 'orion-app {a}'"); time.sleep(0.5)
+    check("title bars load", v.user("grep -iE 'orion-deco|plugin' $XDG_RUNTIME_DIR/wayfire.log | tail -4; ! grep -iE 'orion-deco.*(fail|error|not)|(fail|error).*orion-deco' $XDG_RUNTIME_DIR/wayfire.log")); check("network shown", v.sh("nmcli -t -f TYPE,STATE device | grep '^ethernet:connected'"))
     v.user("setsid orion-app files & setsid foot & sleep 4"); v.shot("two-windows"); v.keys("meta_l", "m"); time.sleep(0.15); v.shot("minimise-anim"); time.sleep(1); v.keys("meta_l", "tab"); time.sleep(1); v.shot("overview"); v.keys("esc"); v.user("pkill foot; pkill -f orion-app")
     v.user("notify-send -i orion-store 'Update finished' 'Everything is current.'"); time.sleep(1.2); v.shot("notification")
     v.user("setsid firefox-esr https://example.com >/dev/null 2>&1 &"); time.sleep(14); v.shot("firefox"); v.user("pkill firefox"); time.sleep(1)
     v.user("/usr/lib/orion/orion-ipc lock"); time.sleep(2); v.keys("spc"); time.sleep(1); v.shot("lock"); v.keys("backspace"); v.type("live"); v.keys("ret"); time.sleep(3); v.shot("unlocked")
     v.stop()
 
-def apps():
-    """App installers, coding tools and updates, on a PC with 4 GB of memory and a real disk."""
-    disk, conf = pathlib.Path("/tmp/persist.img"), pathlib.Path("/tmp/persist"); conf.mkdir(exist_ok=True); (conf / "persistence.conf").write_text("/ union\n")
-    subprocess.run(["truncate", "-s", "26G", str(disk)], check=True); subprocess.run(["mkfs.ext4", "-q", "-L", "persistence", "-d", str(conf), str(disk)], check=True)
-    iso = next(build.glob("*.iso")); v = VM(["-kernel", str(build / "vmlinuz"), "-initrd", str(build / "initrd"), "-append", APPEND + " persistence", "-cdrom", str(iso), "-drive", f"file={disk},format=raw,if=virtio,cache=unsafe"], "apps", 4096)
-    log("serial shell:", v.ready())
-    for _ in range(60):
-        if v.sh("pgrep -u orion -x quickshell")[0] == 0: break
-        time.sleep(1)
-    time.sleep(6); check("test disk in use", v.sh("df -h / | tail -1; test $(df --output=avail / | tail -1) -gt 9000000")); v.user("pkill -f 'orion-app welcome'")
-    log("== Orion updates")
-    check("orion is a package", v.sh("dpkg-query -W orion-desktop; cat /var/lib/orion/etc.json | head -c 200; ls /etc/*/*.orion-new /etc/*.orion-new 2>/dev/null; true"))
-    check("looks for updates", v.user("/usr/lib/orion/orion-update check", 90)); updates(v)
-    log("== Coding tools")
-    for key, cmd in (("claude-code", "claude"), ("codex", "codex")):
-        t = time.time(); check(f"{key} installed", v.user(f"/usr/lib/orion/orion-installer tool {key} | tail -2; export PATH=$HOME/.local/bin:$PATH; timeout 60 {cmd} --version", 700), 4); log(f"    took {time.time() - t:.0f}s")
-        v.user(f"setsid gtk-launch tool-{key} >/dev/null 2>&1 &"); time.sleep(14); v.shot("tool-" + key); v.user("pkill foot"); time.sleep(1)
-    check("links open the browser", v.user("xdg-settings get default-web-browser; xdg-mime query default x-scheme-handler/https | grep -q firefox")); check("git", v.user("git --version"))
-    log("== Windows apps")
+def update():
+    v = boot("update", 3072)
+    check("orion is a package", v.sh("dpkg-query -W orion-desktop; ls /etc/*/*.orion-new /etc/*.orion-new 2>/dev/null; true"))
+    check("looks for updates", v.user("/usr/lib/orion/orion-update check", 90)); updates(v); v.stop()
+
+def windows():
+    v = boot("windows")
     t = time.time(); check("windows support set up", v.user("/usr/lib/orion/orion-installer setup windows", 400)); log(f"    took {time.time() - t:.0f}s")
-    check("windows folders", v.user("ls -la .local/share/orion/windows/drive_c/users/orion | cut -c1-150"), 16)
-    v.user("mkdir -p Downloads; cd Downloads; curl -fsSL -o 7z-x64.exe https://www.7-zip.org/a/7z2409-x64.exe; curl -fsSL -o DiscordSetup.exe 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'", 300)
-    check("downloads", v.user("ls -la Downloads"))
-    v.user("setsid /usr/lib/orion/orion-installer install Downloads/7z-x64.exe >/tmp/7z.jsonl 2>&1 &"); time.sleep(12); v.shot("7zip-installer"); v.keys("ret"); time.sleep(8); v.shot("7zip-installed"); v.keys("ret"); time.sleep(16)
-    check("7-Zip .exe installed", v.user("cat /tmp/7z.jsonl; grep -q '\"done\"' /tmp/7z.jsonl && ls .local/share/applications | grep -i 7-zip"))
-    v.user("setsid gtk-launch $(ls .local/share/applications | grep -i 7-zip | head -1 | sed s/.desktop//) >/dev/null 2>&1 &"); time.sleep(9); v.shot("7zip-running"); v.user("/usr/lib/orion/orion-wine wineserver -k"); time.sleep(2)
-    v.user("setsid orion-open Downloads/DiscordSetup.exe >/dev/null 2>&1 &"); time.sleep(6); v.shot("discord-installer"); v.user("pkill -f 'orion-app install'")
-    v.user("setsid sh -c '/usr/lib/orion/orion-installer install Downloads/DiscordSetup.exe' >/tmp/discord.jsonl 2>&1 &")
-    for i in range(24):
-        time.sleep(12)
-        if i % 4 == 1: v.shot(f"discord-{i}")
-        if v.sh("grep -qE '\"(done|error)\"' /tmp/discord.jsonl")[0] == 0: break
-    check("discord .exe installed", v.user("cat /tmp/discord.jsonl; grep -q '\"done\"' /tmp/discord.jsonl && ls .local/share/applications && cat .local/share/applications/win-discord.desktop"), 24)
-    for i in range(3): time.sleep(30); v.shot(f"discord-running{i}")
-    check("discord process", v.user("ps -eo rss,args | grep -i '[d]iscord.exe' | cut -c1-120; ps -eo args | grep -qi '[d]iscord.exe'; r=$?; tail -5 .local/share/orion/windows-install.log; exit $r"))
-    check("memory with Discord open", v.sh("free -m"))
-    check("windows sandbox hides home", v.user("echo secret > ~/private.txt; /usr/lib/orion/orion-wine sh -c 'ls -A ~; ! test -e ~/private.txt && ! test -e $XDG_RUNTIME_DIR/bus && echo x > ~/Downloads/w.txt' && cat ~/Downloads/w.txt")); v.user("/usr/lib/orion/orion-wine wineserver -k"); time.sleep(2)
-    log("== Android apps")
+    check("store opens", v.user("/usr/lib/orion/orion-catalog shelf home | head -c 300", 60)); v.user("setsid orion-app store >/dev/null 2>&1 &"); time.sleep(6); v.shot("store"); v.user("pkill -f 'orion-app store'")
+    for ident, slug, wait in (("7zip.7zip", "win-7-zip", 9), ("Anthropic.Claude", "win-claude", 45)):
+        t = time.time(); check(f"{ident} installs from the Store", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -2", 600)); log(f"    took {time.time() - t:.0f}s")
+        v.user(f"setsid gtk-launch {slug} >/dev/null 2>&1 &"); time.sleep(2); v.shot(slug + "-starting"); time.sleep(wait); v.shot(slug)
+        check(f"{ident} window", v.user("/usr/lib/orion/orion-ipc state")); check("memory", v.sh("free -m")); v.user("/usr/lib/orion/orion-wine wineserver -k"); time.sleep(2)
+    v.user("mkdir -p Downloads; curl -fsSL -o Downloads/DiscordSetup.exe 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'", 300)
+    v.user("setsid orion-open Downloads/DiscordSetup.exe >/dev/null 2>&1 &"); time.sleep(5); v.shot("discord-installer"); v.user("pkill -f 'orion-app install'")
+    check("discord .exe installed", v.user("/usr/lib/orion/orion-installer install Downloads/DiscordSetup.exe | tail -2", 600))
+    v.user("setsid gtk-launch win-discord >/dev/null 2>&1 &")
+    for i in range(3): time.sleep(25); v.shot(f"discord{i}")
+    check("discord running", v.user("ps -eo rss,args | grep -i '[d]iscord.exe' | cut -c1-120; /usr/lib/orion/orion-ipc state | grep win-discord")); check("memory with Discord open", v.sh("free -m"))
+    check("windows sandbox hides home", v.user("echo secret > ~/private.txt; /usr/lib/orion/orion-wine sh -c 'ls -A ~; ! test -e ~/private.txt && ! test -e $XDG_RUNTIME_DIR/bus && ! umount ~ 2>/dev/null && echo x > ~/Downloads/w.txt' && cat ~/Downloads/w.txt"))
+    check("links from Windows open the browser", v.user("/usr/lib/orion/orion-wine wine winebrowser https://example.com; sleep 8; pgrep -f firefox | head -1")); v.shot("link"); v.stop()
+
+def android():
+    v = boot("android")
     check("binder", v.sh("modprobe binder_linux; ls /dev/*binder; grep binder /proc/filesystems; test -e /dev/vndbinder || grep -q binder /proc/filesystems"))
-    t = time.time(); check("android image download", v.sh("set -o pipefail; /usr/lib/orion/orion-admin android-setup 2>&1 | tr '\\r' '\\n' | tail -6; ls -la /var/lib/waydroid/images", 900)); log(f"    took {time.time() - t:.0f}s")
-    t = time.time(); check("android .apk installed", v.user("p=org.fossify.calendar; c=$(curl -fsS https://f-droid.org/api/v1/packages/$p | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"suggestedVersionCode\"])'); /usr/lib/orion/orion-installer fetch https://f-droid.org/repo/${p}_$c.apk $p.apk | tail -4; waydroid app list | grep -q $p", 500)); log(f"    took {time.time() - t:.0f}s"); v.shot("android-installed")
+    t = time.time(); check("android image download", v.sh("set -o pipefail; /usr/lib/orion/orion-admin android-setup 2>&1 | tr '\\r' '\\n' | tail -4; sed -n '/properties/,$p' /var/lib/waydroid/waydroid.cfg", 900), 20); log(f"    took {time.time() - t:.0f}s")
+    t = time.time(); check("android .apk installed", v.user("p=org.fossify.calendar; c=$(curl -fsS https://f-droid.org/api/v1/packages/$p | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"suggestedVersionCode\"])'); /usr/lib/orion/orion-installer fetch https://f-droid.org/repo/${p}_$c.apk $p.apk | tail -4; waydroid app list | grep -q $p", 700)); log(f"    took {time.time() - t:.0f}s"); v.shot("installed")
     check("waydroid", v.sh("waydroid status; tail -25 /var/lib/waydroid/waydroid.log; systemctl is-active waydroid-container"), 40)
-    v.user("setsid waydroid app launch org.fossify.calendar >/dev/null 2>&1 &"); time.sleep(40); v.shot("android-app"); check("memory with Android open", v.sh("free -m")); v.user("waydroid session stop")
-    log("== Linux apps")
-    check("flatpak from Flathub", v.user("set -o pipefail; /usr/lib/orion/orion-installer flathub org.gnome.clocks Clocks | tail -3; flatpak list --user --app", 600)); v.user("setsid flatpak run org.gnome.clocks >/dev/null 2>&1 &"); time.sleep(10); v.shot("flatpak-app")
-    check("installed list", v.user("/usr/lib/orion/orion-installer apps"), 4); check("free space", v.sh("df -h /; free -m")); v.stop()
+    v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/tmp/al.log 2>&1 &")
+    for i, s in enumerate((4, 8, 15)): time.sleep(s); v.shot(f"app{i}")
+    check("android app has its own window", v.user("cat /tmp/al.log; /usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar"))
+    v.user("/usr/lib/orion/orion-ipc start"); time.sleep(1.5); v.shot("start"); v.keys("esc"); v.user("/usr/lib/orion/orion-wine true")
+    for i in range(2):   # closing and opening again is what people do all day
+        v.keys("alt", "f4"); time.sleep(3); v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/dev/null 2>&1 &"); t = time.time()
+        while time.time() - t < 40 and v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")[0]: time.sleep(0.2)
+        log(f"    opened again in {time.time() - t:.1f}s")
+    v.shot("again"); check("android log", v.sh("waydroid logcat -d 2>/dev/null | grep -iE 'fatal|crash' | tail -8; true")); check("memory with Android open", v.sh("free -m")); v.stop()
+
+def linux():
+    v = boot("linux")
+    check("flatpak from Flathub", v.user("set -o pipefail; /usr/lib/orion/orion-installer flathub org.gnome.clocks Clocks | tail -3; flatpak list --user --app", 600)); v.user("setsid flatpak run org.gnome.clocks >/dev/null 2>&1 &"); time.sleep(10); v.shot("flatpak")
+    check("installed list", v.user("/usr/lib/orion/orion-installer apps"), 4); v.stop()
+
+OVMF = ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd"]
+def install():
+    """Installs Orion to an empty disk the way a person would, then starts the PC from that disk."""
+    disk, nv = "/tmp/target.img", "/tmp/vars.fd"; subprocess.run(["truncate", "-s", "30G", disk], check=True); subprocess.run(["cp", "/usr/share/OVMF/OVMF_VARS_4M.fd", nv], check=True)
+    fw = [*OVMF, "-drive", f"if=pflash,format=raw,file={nv}"]; target = ["-drive", f"file={disk},format=raw,if=virtio,cache=unsafe"]
+    v = boot("install", 4096, None, [*fw, *target]); check("uefi", v.sh("test -d /sys/firmware/efi && lsblk"))
+    v.user("setsid orion-install-os >/tmp/cal.log 2>&1 &"); time.sleep(10); v.shot("welcome")
+    for step in ("locale", "keyboard", "partition"): v.keys("alt", "n"); time.sleep(5); v.shot(step)
+    v.keys("alt", "k"); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
+    v.type("Sam\t"); time.sleep(0.5); v.type("\t\torion123\torion123"); time.sleep(1.5); v.shot("users-filled")
+    v.keys("alt", "n"); time.sleep(4); v.shot("summary"); v.keys("alt", "i"); time.sleep(3); v.shot("confirm"); v.keys("alt", "i"); t = time.time()
+    for i in range(60):
+        time.sleep(10)
+        if i % 6 == 2: v.shot(f"installing{i}")
+        if v.sh("grep -q 'ViewManager::onInstallationFailed\\|Installation failed\\|Setup failed' /root/.cache/calamares/session.log")[0] == 0: log("FAIL the installer reported an error"); break
+        if v.sh("tail -3 /root/.cache/calamares/session.log | grep -qiE 'all jobs done|finished'; a=$?; mount | grep -q /tmp/calamares; b=$?; test $a = 0 -a $b = 1")[0] == 0: log(f"    installed in {time.time() - t:.0f}s"); break
+    v.shot("finished"); check("installer log", v.sh("grep -iE 'error|fail|warn|Starting job' /root/.cache/calamares/session.log | tail -45; lsblk -f"), 60); v.stop()
+    v = VM([*fw, *target], "installed", 4096)
+    for i, s in enumerate((5, 5, 8, 12, 15)): time.sleep(s); v.shot(f"boot{i}")
+    v.type("orion123\n"); time.sleep(14); v.shot("desktop"); time.sleep(10); v.shot("later"); v.stop()
 
 def updates(v):
     """Publish a newer Orion on this machine, update to it, then go back. Files in the home folder must survive."""
@@ -196,13 +231,13 @@ def cpu():
     check("Codex on Ivy Bridge", sh("cd /tmp; r=https://registry.npmjs.org/@openai/codex; v=$(curl -fsS $r/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"version\"])'); mkdir -p cx; curl -fsSL $(curl -fsS $r/$v-linux-x64 | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"dist\"][\"tarball\"])') | tar -xz -C cx; e=$(find cx -type f -name codex | head -1); echo $e; chmod +x $e; HOME=/tmp/h timeout 240 qemu-x86_64 -cpu IvyBridge $e --version 2>&1 | tail -5; exit ${PIPESTATUS[0]}"))
 
 def firmware(kind):
-    iso = next(build.glob("*.iso")); extra = ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd"] if kind == "uefi" else []
+    iso = next(build.glob("*.iso")); extra = OVMF if kind == "uefi" else []
     v = VM(["-cdrom", str(iso), "-boot", "d", *extra], kind)
     for at in (6, 4, 8, 12, 30): time.sleep(at); v.shot("t")
     v.stop()
 if __name__ == "__main__":
     for step in sys.argv[1:]:
         log("=====", step)
-        try: {"live": live, "apps": apps, "cpu": cpu}.get(step, lambda: firmware(step))()
+        try: {"live": live, "smoke": live, "update": update, "windows": windows, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
         except Exception as e:
             import traceback; log("HARNESS ERROR", traceback.format_exc())

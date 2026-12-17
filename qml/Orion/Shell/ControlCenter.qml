@@ -44,7 +44,7 @@ Panel {
         visible: root.page === ""
         Grid {
             columns: 2; spacing: 10
-            Quick { icon: st.wired ? "ethernet" : "wifi"; title: st.wired ? "Wired" : "Wi-Fi"; note: st.wired ? "Connected" : !st.wifiOn ? "Off" : st.ssid || "Not connected"; on: st.wired || st.wifiOn; more: st.wifiOn; onClicked: st.setWifi(!st.wifiOn); onExpand: { st.scanWifi(); root.page = "wifi" } }
+            Quick { icon: st.wired ? "ethernet" : "wifi"; title: st.wired ? "Wired" : "Wi-Fi"; note: st.wired ? "Connected" : !st.wifiOn ? "Off" : st.ssid || "No network"; on: st.wired || st.wifiOn; more: st.wifiOn; onClicked: st.setWifi(!st.wifiOn); onExpand: { st.scanWifi(); root.page = "wifi" } }
             Quick { icon: "bluetooth"; title: "Bluetooth"; note: !st.hasBt ? "Not available" : st.btOn ? "On" : "Off"; on: st.btOn; enabled: st.hasBt; opacity: enabled ? 1 : 0.5; more: st.btOn; onClicked: st.setBluetooth(!st.btOn); onExpand: { st.panel = ""; Sys.launch(["orion-app", "settings", "bluetooth"]) } }
             Quick { icon: "moon"; title: "Dark mode"; note: Theme.dark ? "On" : "Off"; on: Theme.dark; onClicked: Sys.setSetting("dark", !Theme.dark) }
             Quick { icon: "night"; title: "Night light"; note: st.nightOn ? "Warmer colours" : "Off"; on: st.nightOn; onClicked: st.setNight(!st.nightOn) }

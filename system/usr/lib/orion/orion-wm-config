@@ -20,8 +20,11 @@ vals = {
     "LAYOUT": layout, "VARIANT": variant, "SCALE": s.get("scale", 1.0), "SPEED": s.get("pointerSpeed", 0.0),
     "NATURAL": str(s.get("naturalScroll", True)).lower(), "TAP": str(s.get("tapToClick", True)).lower(),
     "LOCK": lock * 60 if lock else 10 ** 7, "DPMS": lock * 60 + 60 if lock else -1,
-    "OPEN": "zoom" if motion else "none", "MINIMIZE": "squeezimize" if motion else "none", "DURATION": 210 if motion else 1,
+    "OPEN": "zoom" if motion else "none", "MINIMIZE": "squeezimize" if motion else "none", "DURATION": 190 if motion else 1,
     "DECO": r"\#1B1E24FF" if dark else r"\#E8EAEDFF", "DECOI": r"\#15171CFF" if dark else r"\#F3F4F6FF",
+    "DTEXT": r"\#ECEEF2FF" if dark else r"\#1A1D24FF", "DFAINT": r"\#7C8390FF" if dark else r"\#737A87FF",
+    "DEDGE": r"\#34373DFF" if dark else r"\#CDD0D5FF", "DBTN": r"\#42454BFF" if dark else r"\#C4C8CEFF",
+    "DECOPLUGIN": "orion-deco" if list(pathlib.Path("/usr/lib").glob("*/wayfire/liborion-deco.so")) else "decoration",
 }
 text = pathlib.Path("/usr/share/orion/wayfire.ini").read_text()
 for k, v in vals.items(): text = text.replace(f"@{k}@", str(v))

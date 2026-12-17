@@ -45,9 +45,9 @@ QtObject {
     readonly property int radius: 12
     readonly property int small: 8
 
-    readonly property int fast: motion ? 130 : 0
-    readonly property int normal: motion ? 220 : 0
-    readonly property int slow: motion ? 340 : 0
+    readonly property int fast: motion ? 120 : 0
+    readonly property int normal: motion ? 210 : 0
+    readonly property int slow: motion ? 360 : 0
 
     function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
     function clock(d) { return s.clock24 ? Qt.formatTime(d, "HH:mm") : (d.getHours() + 11) % 12 + 1 + Qt.formatTime(d, ":mm") }

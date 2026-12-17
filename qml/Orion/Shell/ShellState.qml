@@ -70,17 +70,29 @@ QtObject {
         Sys.setSetting(list, cur)
     }
 
+    // Apps on their way: the dock keeps their icon hopping until the first window shows.
+    property var launching: ({})
+    function starting(a) { const l = Object.assign({}, launching); l[a.id] = Date.now(); launching = l }
+    onWindowsChanged: if (Object.keys(launching).some(id => windows.some(w => w.id === id))) tidyLaunching()
+    function tidyLaunching() {
+        const l = {}, now = Date.now()
+        for (const id in launching) if (now - launching[id] < (/^(win-|waydroid)/.test(id) ? 40000 : 9000) && !windows.some(w => w.id === id)) l[id] = launching[id]
+        launching = l
+    }
+    property Timer launchTimer: Timer { interval: 1500; repeat: true; running: Object.keys(st.launching).length > 0; onTriggered: st.tidyLaunching() }
+
     // Pinned apps first, then anything else that is running.
     readonly property var dockItems: {
         const out = [], seen = {}
         const add = (id, pin) => {
             const a = app(id), wins = windows.filter(w => w.id === id)
-            if (seen[id] || (!a && !wins.length)) return
+            if (seen[id] || (!a && !wins.length) || (!pin && !wins.length && !launching[id])) return
             seen[id] = true
-            out.push({ id: id, name: a ? a.name : (wins[0].title || id), icon: a ? a.icon : (wins[0].icon || id), pinned: pin, wins: wins, active: wins.some(w => w.active), app: a })
+            out.push({ id: id, name: a ? a.name : (wins[0].title || id), icon: a ? a.icon : (wins[0].icon || id), pinned: pin, wins: wins, starting: !!launching[id] && !wins.length, active: wins.some(w => w.active), app: a })
         }
         for (const id of dock) add(id, true)
         for (const w of windows) add(w.id, false)
+        for (const id in launching) add(id, false)
         return out
     }
     function dockClick(item) {
@@ -107,7 +119,7 @@ QtObject {
             const n = a.name.toLowerCase()
             let s = n === q ? 100 : n.startsWith(q) ? 80 : n.split(/\s+/).some(w => w.startsWith(q)) ? 60 : n.includes(q) ? 40
                   : (a.generic + " " + a.keywords).toLowerCase().includes(q) ? 20 : 0
-            if (s) hits.push({ s: s, kind: "app", name: a.name, note: a.generic || "App", icon: a.icon, app: a })
+            if (s) hits.push({ s: s, kind: "app", name: a.name, note: a.generic || "App", icon: a.icon, os: a.os || "", app: a })
         }
         hits.sort((x, y) => y.s - x.s || x.name.localeCompare(y.name))
         for (const h of hits.slice(0, 6)) out.push(h)

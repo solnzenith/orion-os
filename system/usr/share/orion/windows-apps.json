@@ -444,5 +444,26 @@
 "ExpressVPN.ExpressVPN": "It installs its own Windows drivers, which Orion can't load.",
 "ProtonTechnologies.ProtonVPN": "It installs its own Windows drivers, which Orion can't load.",
 "Microsoft.Edge": "Edge is tied to Windows. Chrome and Firefox are in the Store."
+},
+"alias": {
+"vs code": "Microsoft.VisualStudioCode",
+"vscode": "Microsoft.VisualStudioCode",
+"claude code": "Anthropic.Claude",
+"word": "TheDocumentFoundation.LibreOffice",
+"excel": "TheDocumentFoundation.LibreOffice",
+"powerpoint": "TheDocumentFoundation.LibreOffice",
+"microsoft office": "Microsoft.Office",
+"photoshop": "Adobe.CreativeCloud",
+"illustrator": "Adobe.CreativeCloud",
+"premiere": "Adobe.CreativeCloud",
+"minecraft": "PrismLauncher.PrismLauncher",
+"valorant": "RiotGames.Valorant",
+"roblox": "Roblox.Roblox",
+"photo editor": "GIMP.GIMP.3",
+"video editor": "KDE.Kdenlive",
+"email": "Mozilla.Thunderbird",
+"browser": "Google.Chrome",
+"pdf": "SumatraPDF.SumatraPDF",
+"zip": "7zip.7zip"
 }
 }

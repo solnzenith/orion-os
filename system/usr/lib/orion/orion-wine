@@ -1,24 +1,43 @@
 #!/bin/sh
 # Runs a Wine command in a sandbox. Windows programs see their own C: drive, Downloads and
 # "Documents/Windows apps". The rest of the home folder, other drives and the desktop's
-# control sockets are not there for them.   ORION_SHARE=<file> also shows that file's folder, read-only.
+# control sockets are not there for them.
+# All of them share one sandbox per sign-in, because Windows programs need to reach each other.
+#   ORION_SHARE=<file on a USB drive or disc>  also shows that file's folder, read-only.
 export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES="winemenubuilder.exe=d" WINEDEBUG="${WINEDEBUG:--all}"
-run=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"
+run=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"; note="$run/orion-box"
 mkdir -p "$WINEPREFIX" "$HOME/Downloads" "$docs" "$shaders" "$run/orion-wine"
-share=; here=$WINEPREFIX
+unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY
+[ -d /opt/wine-stable/bin ] && PATH="/opt/wine-stable/bin:$PATH"
+
+box() {   # box <more bwrap options> -- <command>
+    hide=; for d in /media /mnt /run/media /run/dbus; do [ -d "$d" ] && hide="$hide --tmpfs $d"; done
+    # shellcheck disable=SC2086
+    exec bwrap --unshare-user --new-session --dev-bind / / $hide --tmpfs "$HOME" \
+        --bind "$WINEPREFIX" "$WINEPREFIX" --bind "$HOME/Downloads" "$HOME/Downloads" --bind "$docs" "$docs" --bind "$shaders" "$shaders" \
+        --bind "$run/orion-wine" /tmp --ro-bind-try /tmp/.X11-unix /tmp/.X11-unix \
+        --tmpfs "$run" --bind-try "$run/pulse" "$run/pulse" --bind-try "$run/pipewire-0" "$run/pipewire-0" "$@"
+}
+inside() { sed -n 's/.*"child-pid": *\([0-9]*\).*/\1/p' "$note" 2>/dev/null; }
+alive() { p=$(inside); [ -n "$p" ] && [ "$(cat "/proc/$p/comm" 2>/dev/null)" = sleep ] && [ -O "/proc/$p" ]; }
+
+# bwrap writes the note outside the sandbox, where the programs inside can't change it.
+if [ "$1" = --hold ]; then exec 3>"$note"; box --info-fd 3 --chdir / -- sleep infinity; fi
+
+here=$WINEPREFIX
 if [ -n "$ORION_SHARE" ]; then
-    dir=$(dirname "$ORION_SHARE"); here=$dir
-    case "$dir/" in
-        "$WINEPREFIX"/*|"$HOME/Downloads"/*|"$docs"/*) ;;
-        "$HOME/"|/tmp/|/) share=$ORION_SHARE ;;
-        *) share=$dir ;;
-    esac
+    here=$(dirname "$ORION_SHARE")
+    # Something outside the shared folders gets a sandbox of its own that can also read that one folder.
+    case "$here/" in "$WINEPREFIX"/*|"$HOME/Downloads"/*|"$docs"/*) ;; *) box --ro-bind "$here" "$here" --chdir "$here" -- "$@" ;; esac
 fi
-set -- env -u DBUS_SESSION_BUS_ADDRESS -u WAYLAND_DISPLAY "$@"
-[ -n "$share" ] && set -- --ro-bind "$share" "$share" "$@"
-for d in /media /mnt /run/media /run/dbus; do [ -d "$d" ] && [ "${share#"$d"}" = "$share" ] && set -- --tmpfs "$d" "$@"; done
-exec bwrap --unshare-user --new-session --dev-bind / / \
-    --tmpfs "$HOME" --bind "$WINEPREFIX" "$WINEPREFIX" --bind "$HOME/Downloads" "$HOME/Downloads" --bind "$docs" "$docs" --bind "$shaders" "$shaders" \
-    --bind "$run/orion-wine" /tmp --ro-bind-try /tmp/.X11-unix /tmp/.X11-unix \
-    --tmpfs "$run" --bind-try "$run/pulse" "$run/pulse" --bind-try "$run/pipewire-0" "$run/pipewire-0" \
-    --chdir "$here" "$@"
+if ! alive; then
+    exec 9>"$note.lock"; flock 9
+    if ! alive; then
+        rm -f "$note"
+        systemd-run --user --quiet --collect "$0" --hold 2>/dev/null 9>&- || setsid "$0" --hold >/dev/null 2>&1 9>&- &
+        i=0; while ! alive && [ $i -lt 60 ]; do sleep 0.1; i=$((i + 1)); done
+    fi
+    exec 9>&-
+fi
+# Step inside. Starting a program there drops every special right that entering the namespace gave.
+exec nsenter --target "$(inside)" --user --mount --preserve-credentials -- setpriv --no-new-privs sh -c 'cd "$1" && shift && exec "$@"' sh "$here" "$@"

@@ -179,6 +179,18 @@
     "kernel=6.12.117-amd64",
     "up=2 hours, 4 minutes"
    ]
+  },
+  {
+   "cmd": "/usr/lib/orion/orion-catalog shelf",
+   "out": "[{\"id\": \"winget:Discord.Discord\", \"name\": \"Discord\", \"summary\": \"Chat, voice and video\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Discord\"}, {\"id\": \"winget:Telegram.TelegramDesktop\", \"name\": \"Telegram\", \"summary\": \"Fast messaging\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Telegram\"}, {\"id\": \"winget:Google.Chrome\", \"name\": \"Google Chrome\", \"summary\": \"Web browser\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Google\"}, {\"id\": \"winget:Valve.Steam\", \"name\": \"Steam\", \"summary\": \"PC games\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Valve\"}, {\"id\": \"winget:EpicGames.EpicGamesLauncher\", \"name\": \"Epic Games\", \"summary\": \"PC games\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"EpicGames\"}, {\"id\": \"winget:TheDocumentFoundation.LibreOffice\", \"name\": \"LibreOffice\", \"summary\": \"Documents, spreadsheets and slides\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"TheDocumentFoundation\"}, {\"id\": \"winget:Notion.Notion\", \"name\": \"Notion\", \"summary\": \"Notes and projects\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Notion\"}, {\"id\": \"winget:Notepad++.Notepad++\", \"name\": \"Notepad++\", \"summary\": \"Text and code editor\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Notepad++\"}, {\"id\": \"winget:7zip.7zip\", \"name\": \"7-Zip\", \"summary\": \"Open and make zip files\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"7zip\"}, {\"id\": \"winget:GIMP.GIMP.3\", \"name\": \"GIMP\", \"summary\": \"Photo editor\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"GIMP\"}, {\"id\": \"winget:Spotify.Spotify\", \"name\": \"Spotify\", \"summary\": \"Music and podcasts\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Spotify\"}, {\"id\": \"winget:VideoLAN.VLC\", \"name\": \"VLC\", \"summary\": \"Plays almost any video\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"VideoLAN\"}, {\"id\": \"winget:Anthropic.Claude\", \"name\": \"Claude\", \"summary\": \"Claude, with Claude Code inside\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Anthropic\"}, {\"id\": \"winget:Microsoft.VisualStudioCode\", \"name\": \"Visual Studio Code\", \"summary\": \"Code editor\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Microsoft\"}]"
+  },
+  {
+   "cmd": "/usr/lib/orion/orion-catalog search",
+   "out": "[{\"id\": \"winget:Discord.Discord\", \"name\": \"Discord\", \"summary\": \"Chat, voice and video\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"\", \"dev\": \"Discord\"}, {\"id\": \"winget:Roblox.Roblox\", \"name\": \"Roblox\", \"summary\": \"Play games made by others\", \"icon\": \"\", \"version\": \"1.0\", \"blocked\": \"Its anti-cheat needs real Windows.\", \"dev\": \"Discord\"}]"
+  },
+  {
+   "cmd": "/usr/lib/orion/orion-catalog show",
+   "out": "{\"id\": \"winget:Discord.Discord\", \"name\": \"Discord\", \"summary\": \"Chat, voice and video\", \"icon\": \"\", \"version\": \"1.0.9274\", \"blocked\": \"\", \"dev\": \"Discord Inc.\", \"about\": \"Talk, chat and hang out.\\n\\nCreate a home for your communities and friends.\", \"license\": \"Proprietary\"}"
   }
  ]
 }

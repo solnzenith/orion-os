@@ -12,10 +12,14 @@ cmake --build /tmp/core -j"$(nproc)"
 overlay=/tmp/overlay; rm -rf $overlay; mkdir -p $overlay
 DESTDIR=$overlay cmake --install /tmp/core >/dev/null
 rsync -a --exclude boot-theme system/ $overlay/
+echo "== Title bars"
+apt-get install -yq --no-install-recommends wayfire-dev libpango1.0-dev >/tmp/wm.log 2>&1 || tail -20 /tmp/wm.log
+sh wm/build.sh $overlay
 qmldir=$overlay/usr/lib/x86_64-linux-gnu/qt6/qml/Orion; mkdir -p "$qmldir"; rsync -a qml/Orion/ "$qmldir/"
 cp system/usr/share/icons/Orion/scalable/apps/orion-logo.svg $overlay/etc/calamares/branding/orion/logo.svg
 python3 tools/make_desktop.py $overlay
 curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o $overlay/usr/share/orion/flathub.flatpakrepo
+python3 tools/app_art.py $overlay
 chmod 755 $overlay/usr/lib/orion/* $overlay/usr/bin/*
 install -d $overlay/usr/share/wine/mono $overlay/usr/share/wine/gecko
 curl -fsSL https://dl.winehq.org/wine/wine-mono/9.4.0/wine-mono-9.4.0-x86.msi -o $overlay/usr/share/wine/mono/wine-mono-9.4.0-x86.msi

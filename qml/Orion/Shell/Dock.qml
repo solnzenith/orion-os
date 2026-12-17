@@ -79,11 +79,15 @@ Item {
                 signal clicked(var mouse)
                 width: (root.base * k + 12) * born
                 height: parent ? parent.height : 0
-                function bounce() { if (Theme.motion) hopper.restart() }
+                property bool starting: false
+                function bounce() { if (Theme.motion && !hopper.running) hopper.restart() }
+                onStartingChanged: if (starting) bounce()
                 SequentialAnimation {
                     id: hopper
                     NumberAnimation { target: s; property: "hop"; to: 18; duration: 190; easing.type: Easing.OutQuad }
                     NumberAnimation { target: s; property: "hop"; to: 0; duration: 420; easing.type: Easing.OutBounce }
+                    PauseAnimation { duration: 260 }
+                    onFinished: if (s.starting) hopper.restart()
                 }
                 Item {
                     id: artBox
@@ -91,7 +95,9 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: parent.height - height - 10 - s.hop
                     transformOrigin: Item.Bottom
-                    scale: s.k * (sm.pressed ? 0.92 : 1) * s.born
+                    property real push: sm.pressed ? 0.9 : 1
+                    Behavior on push { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+                    scale: s.k * push * s.born
                     opacity: s.born
                 }
                 Rectangle {
@@ -132,11 +138,12 @@ Item {
                     id: slot
                     required property int index
                     required property string key
-                    readonly property var item: root.byId[key] || ({ name: "", icon: "", wins: [], active: false })
+                    readonly property var item: root.byId[key] || ({ name: "", icon: "", wins: [], active: false, starting: false })
                     pos: index + 1
                     tip: item.name
                     dots: item.wins.length
                     active: item.active
+                    starting: !!item.starting
                     NumberAnimation on born { from: 0; to: 1; duration: Theme.slow; easing.type: Easing.OutBack; running: true }
                     onClicked: m => {
                         if (m.button === Qt.RightButton) return menu.openFor(slot)

@@ -24,10 +24,11 @@ def db():
 PICKS = json.loads(pathlib.Path(__file__).resolve().parents[2].joinpath("share/orion/windows-apps.json").read_text())
 KNOWN = {a["id"].lower(): a for a in PICKS["apps"]}; NO = {k.lower(): v for k, v in PICKS["blocked"].items()}
 def blocked(i): return next((why for k, why in NO.items() if i.lower() == k or i.lower().startswith(k + ".")), "")
-def icon(site): return "https://www.google.com/s2/favicons?sz=128&domain=" + urllib.parse.quote(site) if site else ""
+ART = pathlib.Path(__file__).resolve().parents[2] / "share/orion/app-art"   # comes with Orion, so browsing the Store tells nobody what you look at
+def icon(i): f = ART / (i.lower() + ".png"); return str(f) if f.exists() else ""
 def card(i, name, version):
     k = KNOWN.get(i.lower(), {}); maker = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", i.split(".")[0])
-    return {"id": "winget:" + i, "name": k.get("name") or name, "summary": k.get("about") or "From " + maker, "icon": icon(k.get("site", "")), "version": version, "tested": k.get("tested", False), "blocked": blocked(i), "dev": maker}
+    return {"id": "winget:" + i, "name": k.get("name") or name, "summary": k.get("about") or "From " + maker, "icon": icon(i), "version": version, "tested": k.get("tested", False), "blocked": blocked(i), "dev": maker}
 def shelf(cat):
     want = [a["id"] for a in PICKS["apps"] if (a.get("top") if cat == "home" else a["cat"] == cat) and not blocked(a["id"])]
     c = db(); out = []
@@ -36,24 +37,32 @@ def shelf(cat):
         if r: out.append(card(*r))
     return out
 def search(q):
-    q = q.strip().lower(); like = "%" + q.replace("%", "").replace("_", " ") + "%"; rows = []
+    q = q.strip().lower(); first = []
+    for word, i in PICKS["alias"].items():
+        if len(q) >= 3 and (word.startswith(q) or q.startswith(word)) and (r := db().execute("select id, name, latest_version from packages where id = ? collate nocase", (i,)).fetchone()) and r[0] not in [f["id"][7:] for f in first]: first.append(card(*r))
+    like = "%" + q.replace("%", "").replace("_", " ") + "%"; rows = []
     for i, name, mon, ver in db().execute("select id, name, ifnull(moniker,''), latest_version from packages where name like ? or id like ? or moniker like ? limit 600", (like, like.replace(" ", "%"), like)):
         n = name.lower(); s = 100 if n == q or mon.lower() == q else 70 if n.startswith(q) else 50 if re.search(r"\b" + re.escape(q), n) else 20
         if i.lower() in KNOWN: s += 40
         if re.search(r"\b(beta|canary|nightly|dev|alpha|preview|insiders|ptb|rc|language|sdk|runtime|cli)\b", (i + " " + name).lower().replace(".", " ")): s -= 35
         rows.append((-s, len(name), card(i, name, ver)))
-    return [r[2] for r in sorted(rows, key=lambda r: r[:2])[:40]]
+    best = [r[2] for r in sorted(rows, key=lambda r: r[:2]) if r[2]["id"] not in [f["id"] for f in first]]
+    exact = [b for b in best if b["name"].lower() == q]; return (exact + first + [b for b in best if b not in exact])[:40]
 QUIET = {"inno": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART", "nullsoft": "/S", "burn": "/quiet /norestart", "msi": "/qn /norestart", "wix": "/qn /norestart"}
 ORDER = ["nullsoft", "inno", "exe", "msi", "wix", "burn", "zip", "portable", "msix", "appx"]
 def show(i):
     r = db().execute("select id, name, latest_version from packages where id = ? collate nocase", (i,)).fetchone()
     if not r: raise SystemExit(json.dumps({"error": "This app isn't in the catalogue any more."}))
-    i, name, ver = r; base = RAW + urllib.parse.quote(f"{i[0].lower()}/{i.replace('.', '/')}/{ver}/{i}")
+    i, name, ver = r; folder = f"{i[0].lower()}/{i.replace('.', '/')}"; where = lambda: RAW + urllib.parse.quote(f"{folder}/{ver}/{i}"); base = where()
     try:
+        try: get(base + ".yaml")
+        except OSError:   # the catalogue is a few hours behind the maker: ask which versions there are
+            have = [f["name"] for f in json.loads(get("https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/" + urllib.parse.quote(folder))) if f["type"] == "dir" and f["name"][:1].isdigit()]
+            ver = max(have, key=lambda v: [int(n) for n in re.findall(r"\d+", v)]); base = where()
         loc = (yaml.safe_load(get(base + ".yaml")) or {}).get("DefaultLocale", "en-US"); m = yaml.safe_load(get(base + ".installer.yaml"))
         try: d = yaml.safe_load(get(f"{base}.locale.{loc}.yaml")) or {}
         except OSError: d = {}
-    except (OSError, yaml.YAMLError): raise SystemExit(json.dumps({"error": "The maker's download page couldn't be reached. Try again."}))
+    except (OSError, ValueError, yaml.YAMLError): raise SystemExit(json.dumps({"error": "The maker's download page couldn't be reached. Try again."}))
     best = None
     for x in m.get("Installers", []):
         x = {**{k: m[k] for k in ("InstallerType", "NestedInstallerType", "NestedInstallerFiles", "Scope") if k in m}, **x}; x["InstallerSwitches"] = {**(m.get("InstallerSwitches") or {}), **(x.get("InstallerSwitches") or {})}
@@ -61,8 +70,8 @@ def show(i):
         if arch not in ("x64", "x86", "neutral") or kind not in ORDER: continue
         rank = (("x64", "neutral", "x86").index(arch), ORDER.index(kind), not str(x.get("InstallerLocale", "en")).lower().startswith("en"), x.get("Scope") == "machine")
         if best is None or rank < best[0]: best = (rank, x, kind)
-    c = card(i, name, ver); site = urllib.parse.urlparse(d.get("PackageUrl") or d.get("PublisherUrl") or "").hostname or ""
-    out = {**c, "icon": c["icon"] or icon(site), "dev": d.get("Publisher") or c["dev"], "summary": d.get("ShortDescription") or c["summary"], "about": (d.get("Description") or d.get("ShortDescription") or "").strip(), "license": d.get("License", ""), "site": d.get("PackageUrl", "")}
+    c = card(i, name, ver)
+    out = {**c, "dev": d.get("Publisher") or c["dev"], "summary": d.get("ShortDescription") or c["summary"], "about": (d.get("Description") or d.get("ShortDescription") or "").strip(), "license": d.get("License", ""), "site": d.get("PackageUrl", "")}
     if best:
         _, x, kind = best; sw = x["InstallerSwitches"]; inner = x.get("NestedInstallerType") if kind == "zip" else None
         url = x["InstallerUrl"]; tail = urllib.parse.unquote(urllib.parse.urlparse(url).path.rsplit("/", 1)[-1]); ext = {"msi": ".msi", "wix": ".msi", "zip": ".zip", "msix": ".msix", "appx": ".msix"}.get(kind, ".exe")

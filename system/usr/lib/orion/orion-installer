@@ -351,8 +351,8 @@ def winget(ident):
     try: a = json.loads(r.stdout)
     except ValueError: raise Stop("The Store can't be reached. Check your internet connection.")
     if a.get("error") or a.get("blocked"): raise Stop(a.get("error") or a["blocked"])
-    g = a["get"]; (HOME / ".cache").mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=(HOME / ".cache")) as t:
+    g = a["get"]; setup_windows(); room = PREFIX / "incoming"; room.mkdir(exist_ok=True)   # inside the sandbox's own disk
+    with tempfile.TemporaryDirectory(dir=room) as t:
         f = download(g["url"], pathlib.Path(t) / re.sub(r"[^\w.\-]", "_", g["file"]), f"Downloading {a['name']}")
         with open(f, "rb") as h:
             if hashlib.file_digest(h, "sha256").hexdigest() != g["sha256"]: raise Stop("The download doesn't match what the maker published, so Orion didn't install it. Try again later.")
@@ -385,6 +385,8 @@ def install_windows(path, info, quiet=(), extra=()):
         slug = add_windows_entry(info["name"], dest, extra)
         if not extra: subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return [(slug, info["name"])]
+    if path.is_relative_to(HOME) and not any(path.is_relative_to(d) for d in (PREFIX, HOME / "Downloads", HOME / "Documents/Windows apps")):
+        room = PREFIX / "incoming"; room.mkdir(exist_ok=True); path = pathlib.Path(shutil.copy2(path, room))   # other folders are out of sight for Windows programs
     before = links()
     say(stage=f"Installing {info['name']}" if quiet else f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
     cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path), *quiet]
@@ -421,12 +423,13 @@ def setup_android():
     status = lambda: subprocess.run(["waydroid", "status"], capture_output=True, text=True).stdout
     if not re.search(r"Session:\s*RUNNING", status()):
         subprocess.Popen(["waydroid", "session", "start"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    for _ in range(120):
-        r = subprocess.run(["waydroid", "app", "list"], capture_output=True, text=True)
-        if "packageName" in r.stdout: break
+    prop = lambda k: subprocess.run(["waydroid", "prop", "get", k], capture_output=True, text=True, timeout=20).stdout.strip()
+    for _ in range(180):
+        try:
+            if prop("sys.boot_completed") == "1" and "packageName" in subprocess.run(["waydroid", "app", "list"], capture_output=True, text=True, timeout=20).stdout: break
+        except subprocess.TimeoutExpired: pass
         time.sleep(1)
     else: raise Stop("Android didn't start. Restart the PC and try again.")
-    subprocess.run(["waydroid", "prop", "set", "persist.waydroid.multi_windows", "true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def android_apps():
     out = subprocess.run(["waydroid", "app", "list"], capture_output=True, text=True).stdout
@@ -444,7 +447,8 @@ def install_android(path, info):
         for f in files:
             code, tail = run(["waydroid", "app", "install", str(f)])
             if code: raise Stop("Android refused this app. " + (tail[-1] if tail else ""))
-    for _ in range(25):
+    say(stage=f"Preparing {info['name']} so it opens quickly", progress=-1)
+    for _ in range(150):
         fresh = {k: v for k, v in android_apps().items() if k not in before}
         if fresh: return [(f"waydroid.{k}", v) for k, v in fresh.items()]
         time.sleep(1)

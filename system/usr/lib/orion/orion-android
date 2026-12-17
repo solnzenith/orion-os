@@ -1,4 +1,23 @@
 #!/bin/sh
-# Shows the full Android home screen, setting Android up first if needed.
-if [ ! -f /var/lib/waydroid/images/system.img ]; then exec orion-app install --setup android; fi
-/usr/lib/orion/orion-installer setup android >/dev/null && exec waydroid show-full-ui
+# Android on Orion.   orion-android            the Android home screen
+#                     orion-android launch PKG  one app in its own window
+#                     orion-android warm        start Android quietly after sign-in, so apps open at once
+ready() { [ -f /var/lib/waydroid/waydroid.cfg ] && [ -e /var/lib/waydroid/images/system.img ]; }
+running() { waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING'; }
+case "$1" in
+    launch)
+        ready || exec orion-app install --setup android
+        running || { notify-send -a Android -i orion-android "Starting Android" "The first app after a restart takes a little longer."; /usr/lib/orion/orion-installer setup android >/dev/null; }
+        exec waydroid app launch "$2" ;;
+    warm)
+        ready || exit 0
+        ls "$HOME"/.local/share/applications/waydroid.*.desktop >/dev/null 2>&1 || exit 0
+        want=$(python3 -Ic 'import json,pathlib; print(json.loads((pathlib.Path.home()/".config/orion/settings.json").read_text()).get("androidReady"))' 2>/dev/null)
+        # Unless you choose in Settings: yes with 6 GB of memory or more, no below that.
+        [ "$want" = False ] && exit 0
+        [ "$want" = True ] || [ "$(awk '/MemTotal/{print int($2/1048576)}' /proc/meminfo)" -ge 5 ] || exit 0
+        running || exec nice -n 15 /usr/lib/orion/orion-installer setup android >/dev/null ;;
+    *)
+        ready || exec orion-app install --setup android
+        /usr/lib/orion/orion-installer setup android >/dev/null && exec waydroid show-full-ui ;;
+esac

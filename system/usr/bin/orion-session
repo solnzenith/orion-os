@@ -6,6 +6,7 @@ export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/
 # Virtual machines and very old GPUs fall back to software drawing.
 export WLR_RENDERER_ALLOW_SOFTWARE=1
 systemd-detect-virt -q && export WLR_NO_HARDWARE_CURSORS=1
+mkdir -p "$HOME/.local/share/applications" "$HOME/.local/bin"   # the shell watches this folder for new apps, so it must exist first
 /usr/lib/orion/orion-wm-config
 dbus-update-activation-environment --systemd XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_DATA_DIRS PATH LANG QT_QPA_PLATFORM MOZ_ENABLE_WAYLAND 2>/dev/null
 exec wayfire -c "$HOME/.config/orion/wayfire.ini" >"${XDG_RUNTIME_DIR:-/tmp}/wayfire.log" 2>&1
