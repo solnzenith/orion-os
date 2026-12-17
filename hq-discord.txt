@@ -1,0 +1,3 @@
+== discord
+
+Session terminated, killing shell... ...killed.
