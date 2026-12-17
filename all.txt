@@ -1,0 +1,303 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2
+996 fonts-wine:all
+44334 wine-devel:amd64
+927339 wine-devel-amd64:amd64
+812033 wine-devel-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+slimmed 1606 Windows files, left 0 as they were
+Wine: 1747 MB before, 599 MB after
+7.0.0-1020-azure
+wine-devel:
+  Candidate: 12.0~rc2~trixie-1
+ *** 12.0~rc2~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+     12.0~rc1~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main amd64 Packages
+wine-devel-i386:i386:
+  Candidate: 12.0~rc2~trixie-1
+ *** 12.0~rc2~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+     12.0~rc1~trixie-1 990
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+        -10 https://dl.winehq.org/wine-builds/debian trixie/main i386 Packages
+################ devel-rest
+== rest
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 18s
+-- Spotify.Spotify
+{"stage": "Downloading Spotify", "progress": 0.989}
+{"stage": "Downloading Spotify", "progress": 1.0}
+{"stage": "Installing Spotify", "progress": -1}
+{"done": true, "apps": [{"id": "win-spotify", "name": "Spotify"}], "kind": "windows"}
+-- AnyDesk.AnyDesk
+{"stage": "Downloading AnyDesk", "progress": 0.964}
+{"stage": "Downloading AnyDesk", "progress": 0.994}
+{"stage": "Opening AnyDesk", "progress": -1}
+{"done": true, "apps": [{"id": "win-anydesk", "name": "AnyDesk"}], "kind": "windows"}
+-- Valve.Steam
+{"stage": "Downloading Steam", "progress": 0.881}
+{"stage": "Downloading Steam", "progress": 0.991}
+{"stage": "Installing Steam", "progress": -1}
+{"done": true, "apps": [{"id": "win-steam", "name": "Steam"}], "kind": "windows"}
+-- Telegram.TelegramDesktop
+{"stage": "Downloading Telegram", "progress": 0.985}
+{"stage": "Downloading Telegram", "progress": 0.996}
+{"stage": "Installing Telegram", "progress": -1}
+{"done": true, "apps": [{"id": "win-telegram", "name": "Telegram"}], "kind": "windows"}
+Exec=/usr/lib/orion/orion-windows "/home/t/rest/.local/share/orion/windows/drive_c/Orion Apps/anydesk/AnyDesk.exe"
+win-anydesk at 20s: AnyDesk|
+win-anydesk at 40s: AnyDesk|
+win-anydesk at 60s: AnyDesk|
+      1 /home/t/rest/.local/share/orion/windows/drive_c/Orion Apps/anydesk/AnyDesk.exe
+      1 C:\Orion Apps\anydesk\AnyDesk.exe --local-control
+      1 C:\Orion Apps\anydesk\AnyDesk.exe --local-service
+      1 C:\windows\system32\explorer.exe /desktop
+      1 C:\windows\system32\lsass.exe
+      1 C:\windows\system32\plugplay.exe
+      1 C:\windows\system32\rpcss.exe
+      1 C:\windows\system32\services.exe
+      1 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+      2 C:\windows\system32\winedevice.exe
+      1 sh -c /usr/lib/orion/orion-windows "/home/t/rest/.local/share/orion/windows/drive_c/Orion Apps/anydesk/AnyDesk.exe"
+Exec=/usr/lib/orion/orion-windows "/home/t/rest/.local/share/orion/windows/dosdevices/c:/users/t/AppData/Roaming/Spotify/Spotify.exe"
+win-spotify at 20s: Spotify|
+win-spotify at 40s: Spotify|
+win-spotify at 60s: Spotify|
+      1 C:\users\t\AppData\Roaming\Spotify\Spotify.exe --disable-gpu
+      1 C:\users\t\AppData\Roaming\Spotify\Spotify.exe --type=crashpad-handler /prefetch:4 --max-uploads=5 --max-db-size=20 --max-db-age=5 --monitor-self-annotation=ptype=crashpad-handler --database=C:\users\
+      1 C:\users\t\AppData\Roaming\Spotify\Spotify.exe --type=gpu-process --gpu-recent-crash-count=0 --no-pre-read-main-dll --start-stack-profiler --user-data-dir=C:\users\t\AppData\Local\Spotify --log-severi
+      1 C:\users\t\AppData\Roaming\Spotify\Spotify.exe --type=renderer --no-pre-read-main-dll --user-data-dir=C:\users\t\AppData\Local\Spotify --log-severity=disable --user-agent-product=Chrome/158.0.8127.108
+      1 C:\users\t\AppData\Roaming\Spotify\Spotify.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-pre-read-main-dll --start-stack-profiler --u
+      1 C:\users\t\AppData\Roaming\Spotify\Spotify.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --no-pre-read-main-dll --user-data-dir=C:\user
+      1 C:\windows\system32\explorer.exe /desktop
+      1 C:\windows\system32\lsass.exe
+      1 C:\windows\system32\plugplay.exe
+      1 C:\windows\system32\rpcss.exe
+      1 C:\windows\system32\services.exe
+      1 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+Exec=/usr/lib/orion/orion-windows "/home/t/rest/.local/share/orion/windows/dosdevices/c:/Program Files (x86)/Steam/Steam.exe"
+win-steam at 20s: Steam|
+win-steam at 40s: Steam|
+win-steam at 60s: Steam|
+      1 C:\Program Files (x86)\Steam\Steam.exe -cef-disable-gpu
+      1 C:\windows\system32\explorer.exe /desktop
+      1 C:\windows\system32\plugplay.exe
+      1 C:\windows\system32\rpcss.exe
+      1 C:\windows\system32\services.exe
+      1 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+      2 C:\windows\system32\winedevice.exe
+Exec=/usr/lib/orion/orion-windows "/home/t/rest/.local/share/orion/windows/dosdevices/c:/users/t/AppData/Roaming/Telegram Desktop/Telegram.exe"
+win-telegram at 20s: Telegram|
+win-telegram at 40s: Telegram|
+win-telegram at 60s: Telegram|
+      1 C:\users\t\AppData\Roaming\Telegram Desktop\Telegram.exe
+      1 C:\windows\system32\explorer.exe /desktop
+      1 C:\windows\system32\lsass.exe
+      1 C:\windows\system32\plugplay.exe
+      1 C:\windows\system32\rpcss.exe
+      1 C:\windows\system32\services.exe
+      1 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+      2 C:\windows\system32\winedevice.exe
+      1 sh -c /usr/lib/orion/orion-windows "/home/t/rest/.local/share/orion/windows/dosdevices/c:/users/t/AppData/Roaming/Telegram Desktop/Telegram.exe"
+      1 start.exe /exec
