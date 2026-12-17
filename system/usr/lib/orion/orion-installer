@@ -297,9 +297,16 @@ def squirrel(path, info):
                 # Discord completes its setup the first time it opens, so its installer has to run as it does on Windows: it ends by opening the app.
                 with open(DATA / "orion/windows-install.log", "wb") as log:
                     maker = subprocess.Popen([WINE, "wine", str(path), *([] if finishes else ["--silent"])], env=env_windows(path), cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+                    # It ends with a tray clean-up that only Windows can do, and would then announce a failure over a working app.
+                    # So once the part that installs is at work, the wrapper that only waits to say so is closed.
+                    begun = time.time() - 2; newer = lambda *files: any(f.exists() and f.stat().st_mtime >= begun for f in files); closed = 0
                     for _ in range(240):
-                        if maker.poll() is not None or finishes and (root / "installer.db").exists(): break
                         time.sleep(1)
+                        if not finishes or not closed and maker.poll() is not None:
+                            if maker.poll() is not None: break
+                        elif not closed and newer(root / "SquirrelSetup.log", local_appdata() / "SquirrelTemp/SquirrelSetup.log"):
+                            closed = time.time(); subprocess.run([WINE, "wine", "taskkill", "/f", "/im", path.name], env=env_windows(), stdin=subprocess.DEVNULL, stdout=log, stderr=log); maker.kill()
+                        elif closed and (newer(root / "installer.db") or time.time() - closed > 120): break
                     else: maker.kill()
                 if any(dest.glob("*.exe")) and (root / "Update.exe").exists():
                     exe = main_exe(dest, ident, title, info["name"]); start = root / exe.name
