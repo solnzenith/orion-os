@@ -9,6 +9,8 @@
 #include <linux/input-event-codes.h>
 #include <pango/pangocairo.h>
 #include <wayfire/core.hpp>
+#include <wayfire/debug.hpp>
+#include <unistd.h>
 #include <wayfire/matcher.hpp>
 #include <wayfire/nonstd/wlroots-full.hpp>
 #include <wayfire/opengl.hpp>
@@ -532,6 +534,7 @@ class orion_decorator_t : public wf::custom_data_t
                 const auto old = margins(state);
                 was = now;
                 without = 0;
+                if (!state.tiled_edges && now.top && !known().count(view->get_app_id())) edge[1] = now;   // it will look the same when maximised
                 known()[view->get_app_id()] = edge;
                 next.margins = margins(next);
                 if (!state.tiled_edges) next.geometry = wf::expand_geometry_by_margins(wf::shrink_geometry_by_margins(next.geometry, old), next.margins);
@@ -642,6 +645,11 @@ class orion_deco_t : public wf::plugin_interface_t
         {
             auto top = std::dynamic_pointer_cast<wf::toplevel_t>(obj);
             if (!top) continue;
+            if (access("/run/orion-deco-log", F_OK) == 0)   // TRIAL
+            {
+                auto& n = top->pending(); auto& c = top->current();
+                LOGI("orion-tx tiled ", c.tiled_edges, "->", n.tiled_edges, " fs ", n.fullscreen, " geo ", c.geometry, "->", n.geometry, " margins ", n.margins.left, ",", n.margins.top, ",", n.margins.bottom);
+            }
             if (auto d = top->get_data<orion_decorator_t>()) { top->pending().margins = d->margins(top->pending()); continue; }
             if (top->current().mapped || !top->pending().mapped) continue;
             auto view = wf::find_view_for_toplevel(top);

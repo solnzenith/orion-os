@@ -218,28 +218,27 @@ def looks():
 
 def edges():
     """Opens the apps that draw their own title bar again and again, and follows their windows from second to second."""
-    v = boot("edges"); time.sleep(8); tree = (pathlib.Path(__file__).parent / "xtree.py").read_text()
-    v.sh("cat >/tmp/xtree.py <<'EOF'\n" + tree + "\nEOF\nsystemctl restart earlyoom"); check("earlyoom", v.sh("systemctl is-active earlyoom && tr '\\0' ' ' </proc/$(pgrep -x earlyoom)/cmdline"))
+    v = boot("edges"); time.sleep(8)
+    for f in ("xtree", "xgrab"): v.sh(f"cat >/tmp/{f}.py <<'EOF'\n" + (pathlib.Path(__file__).parent / f"{f}.py").read_text() + "\nEOF\ntouch /run/orion-deco-log")
     check("windows support set up", v.user("/usr/lib/orion/orion-installer setup windows", 400))
     look = r"""python3 /tmp/xtree.py | grep ^shown; /usr/lib/orion/orion-ipc state | grep -o '"windows":[^]]*'"""
-    for ident, slug, wait, times in (("Telegram.TelegramDesktop", "win-telegram", 14, 2), ("Google.Chrome", "win-google-chrome", 20, 1), ("Anthropic.Claude", "win-claude", 40, 1), ("Discord.Discord", "win-discord", 60, 5)):
-        check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -1", 600))
-        for i in range(times):
-            n = f"{slug[4:]}{i + 1}"; v.user(f"setsid gtk-launch $(basename $(ls .local/share/applications/{slug}*.desktop | head -1) .desktop) >/dev/null 2>&1 &"); t = time.time(); last = ""
-            while time.time() - t < wait:
-                now = v.user(look)[1].strip()
-                if now != last: last = now; log(f"  {n} after {time.time() - t:.0f}s"); [log("    " + l[:200]) for l in now.splitlines()]
-                time.sleep(1)
-            v.shot(n)
-            if slug == "win-discord":   # as on the very first start, when it hands over to the browser
-                if i == 0: check("its own log", v.user("cd .local/share/orion/windows/drive_c/users/*/AppData/Roaming/discord/ && ls logs; tail -40 logs/* | cut -c1-230"), 60)
-                v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox; rm -rf .local/share/orion/windows/drive_c/users/*/AppData/Roaming/discord"); time.sleep(4); continue
-            for label in ("big", "again", "big2", "again2"):
-                v.keys("meta_l", "shift", "m"); t = time.time()
-                for at in (0.5, 3): time.sleep(max(0, t + at - time.time())); v.shot(f"{n}-{label}-{at}")
-                log(f"  {n} {label}: " + v.user(look)[1].strip().replace("\n", " ; ")[:300])
-            v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox"); time.sleep(4)
-    check("window log", v.user("grep -iE 'error|EE |critical' $XDG_RUNTIME_DIR/wayfire.log | tail -20; true"), 20); v.stop()
+    def grab(n, who):
+        c, t = v.user(f"rm -f /tmp/g.png; python3 /tmp/xgrab.py {who} /tmp/g.png && base64 -w0 /tmp/g.png", 40); last = t.strip().splitlines()[-1:] or [""]
+        try: v.n += 1; (out / f"{v.name}-{v.n:02d}-{n}-DRAWN.png").write_bytes(base64.b64decode(last[0], validate=True))
+        except Exception as e: log("    no grab", t[-200:], e)
+    for ident, slug, wait, extra in (("Google.Chrome", "win-google-chrome", 22, ""), ("", "win-google-chrome", 20, "--in-process-gpu"), ("Anthropic.Claude", "win-claude", 40, ""), ("", "win-claude", 30, "--in-process-gpu"), ("Telegram.TelegramDesktop", "win-telegram", 14, "")):
+        if ident: check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -1", 600))
+        n = slug[4:] + ("-inproc" if extra else ""); who = {"win-google-chrome": "chrome", "win-claude": "claude", "win-telegram": "telegram"}[slug]
+        c, t = v.user(f"f=$(ls .local/share/applications/{slug}*.desktop | head -1); e=$(sed -n 's/^Exec=//p' $f | head -1 | sed 's/ %[a-zA-Z]//g'); echo \"$e\"; eval \"setsid $e {extra} >/dev/null 2>&1 &\""); log(f"  {n}: {t.strip()[:200]}"); time.sleep(wait); v.shot(n)
+        check("memory", v.sh("free -m | sed -n 2p; pgrep -u orion -c 'Cr|chrome|claude'"))
+        for label in ("big", "again", "big2", "again2"):
+            v.sh(f"echo == {n} {label} >>/run/user/1000/wayfire.log"); v.keys("meta_l", "shift", "m"); t = time.time()
+            for at in (0.5, 3): time.sleep(max(0, t + at - time.time())); v.shot(f"{n}-{label}-{at}")
+            if label in ("big", "again"): grab(f"{n}-{label}", who)
+            log(f"  {n} {label}: " + v.user(look)[1].strip().replace("\n", " ; ")[:300])
+            if label == "again": v.move(700, 300); v.move(720, 320); time.sleep(1); v.shot(f"{n}-{label}-moved")
+        v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox"); time.sleep(4)
+    check("window log", v.sh("grep -E 'orion-tx|^==' /run/user/1000/wayfire.log | cut -c1-240 | tail -150"), 150); v.stop()
 
 def android():
     v = boot("android")
