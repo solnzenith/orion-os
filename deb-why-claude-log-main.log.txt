@@ -1,0 +1,181 @@
+2026-12-17 13:42:02 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:42:02 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:42:02 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:42:02 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:42:02 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:42:03 [info] [page-popups] guard on
+2026-12-17 13:42:03 [info] [folder-upload] guard on
+2026-12-17 13:42:03 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:42:03 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:42:03 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:42:03 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:42:03 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:42:03 [info] Config file written
+2026-12-17 13:42:03 [info] [cowork] one-time prune of never-served "/"/home grant entries: 0 removed
+2026-12-17 13:42:03 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:42:03 [info] [bootPreconnect] proxy for https://claude.ai resolved in 450 ms (direct)
+2026-12-17 13:42:03 [info] [EventLogging] Flushing is on: not a CI run
+2026-12-17 13:42:03 [info] [hybrid] boot: no hold { reason: 'no session' }
+2026-12-17 13:42:03 [info] [startup-sign-in] state: {
+  sign_in_cookie_present: false,
+  jar_read_ms: 61,
+  signed_in_at_last_exit: null,
+  first_party_pick: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  safe_storage_key_wait: 'none',
+  safe_storage_key_wait_ms: 0,
+  safe_storage_key_error: null,
+  previous_quit_clean: null,
+  update_relaunch_marker: 'none'
+}
+2026-12-17 13:42:03 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:42:44 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:42:44 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:42:44 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:42:44 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:42:44 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:42:45 [info] [page-popups] guard on
+2026-12-17 13:42:45 [info] [folder-upload] guard on
+2026-12-17 13:42:45 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:42:45 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:42:45 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:42:45 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:42:45 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:42:45 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:42:45 [info] [bootPreconnect] proxy for https://claude.ai resolved in 326 ms (direct)
+2026-12-17 13:42:45 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:43:26 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:43:26 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:43:26 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:43:26 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:43:26 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:43:27 [info] [page-popups] guard on
+2026-12-17 13:43:27 [info] [folder-upload] guard on
+2026-12-17 13:43:27 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:43:27 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:43:27 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:43:27 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:43:27 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:43:27 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:43:27 [info] [bootPreconnect] proxy for https://claude.ai resolved in 289 ms (direct)
+2026-12-17 13:43:27 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:44:08 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:44:08 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:44:08 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:44:08 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:44:08 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:44:09 [info] [page-popups] guard on
+2026-12-17 13:44:09 [info] [folder-upload] guard on
+2026-12-17 13:44:09 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:44:09 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:44:09 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:44:09 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:44:09 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:44:09 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:44:09 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:44:09 [info] [bootPreconnect] proxy for https://claude.ai resolved in 367 ms (direct)
+2026-12-17 13:44:50 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:44:50 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:44:50 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:44:50 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:44:51 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:44:51 [info] [page-popups] guard on
+2026-12-17 13:44:51 [info] [folder-upload] guard on
+2026-12-17 13:44:51 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:44:51 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:44:51 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:44:51 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:44:51 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:44:51 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:44:51 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:45:32 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:45:32 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:45:33 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:45:33 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:45:33 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:45:33 [info] [page-popups] guard on
+2026-12-17 13:45:33 [info] [folder-upload] guard on
+2026-12-17 13:45:33 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:45:33 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:45:33 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:45:33 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:45:33 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:45:33 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:45:33 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:46:15 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:46:15 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:46:15 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:46:15 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:46:15 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:46:15 [info] [page-popups] guard on
+2026-12-17 13:46:15 [info] [folder-upload] guard on
+2026-12-17 13:46:15 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:46:15 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:46:15 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:46:15 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:46:15 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:46:15 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:46:16 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:46:58 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:46:58 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:46:58 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:46:58 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:46:58 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:46:58 [info] [page-popups] guard on
+2026-12-17 13:46:58 [info] [folder-upload] guard on
+2026-12-17 13:46:58 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:46:58 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:46:58 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:46:58 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:46:58 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:46:58 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:46:58 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms

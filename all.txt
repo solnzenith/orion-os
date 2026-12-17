@@ -1,0 +1,86 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-10.0 (Debian 10.0~repack-6)
+996 fonts-wine:all
+742841 libwine:amd64
+623166 libwine:i386
+134 wine:all
+804 wine32:i386
+739 wine64:amd64
+################ deb-why-claude
+== why-claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 15s
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+/home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe
+== plain: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== trace: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+1257:00e4:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146CE2A42
+1264:00e4:trace:seh:call_vectored_handlers calling handler at 00000001477E0540 code=80000003 flags=0
+1266:00e4:trace:seh:call_vectored_handlers calling handler at 00000001417268D0 code=80000003 flags=0
+1554
+== ingpu: --no-sandbox --in-process-gpu
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== soft: --no-sandbox --use-gl=angle --use-angle=swiftshader
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== gl: --no-sandbox --use-gl=angle --use-angle=gl
+   alive: 1 windows: 
+   alive: 1 windows: 
+   alive: 1 windows: 
+== nodcomp: --no-sandbox --disable-direct-composition --disable-gpu-compositing
+   alive: 1 windows: 
+   alive: 1 windows: 
+   alive: 1 windows: 
+== win11: --no-sandbox
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== win81: --no-sandbox
+   alive: 1 windows: 
+   alive: 1 windows: 
+   alive: 1 windows: 
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/main.log
+2026-12-17 13:46:15 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:46:15 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:46:15 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:46:15 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:46:16 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:46:58 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:46:58 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:46:58 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:46:58 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:46:58 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:46:58 [info] [page-popups] guard on
+2026-12-17 13:46:58 [info] [folder-upload] guard on
+2026-12-17 13:46:58 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:46:58 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:46:58 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:46:58 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:46:58 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:46:58 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:46:58 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/ssh.log
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/mcp.log

@@ -1,0 +1,1554 @@
+0024:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\wineboot.exe" image L"C:\\windows\\system32\\wineboot.exe" cmdline L"\"C:\\windows\\system32\\wineboot.exe\" --init" parent (nil) machine 0
+0024:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\wineboot.exe" pid 0028 tid 002c handles 0x14/0x18
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wineboot.exe" at 0000000140000000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ws2_32.dll" at 00006FFFFE950000: builtin
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+002c:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+002c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+002c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE324480 18)
+002c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+002c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE3244B0 18)
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2fef28,0x00000008,(nil))
+002c:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\winemenubuilder.exe -a -r"
+002c:trace:process:find_exe_file looking for L"C:\\windows\\system32\\winemenubuilder.exe" in L"C:\\windows\\system32;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+002c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\winemenubuilder.exe" image L"C:\\windows\\system32\\winemenubuilder.exe" cmdline L"C:\\windows\\system32\\winemenubuilder.exe -a -r" parent (nil) machine 0
+002c:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
+002c:trace:process:CreateProcessInternalW app L"C:\\windows\\system32\\services.exe" cmdline (null)
+002c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\services.exe" image L"C:\\windows\\system32\\services.exe" cmdline L"\"C:\\windows\\system32\\services.exe\"" parent (nil) machine 0
+002c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\services.exe" pid 0038 tid 003c handles 0x3c/0x40
+002c:trace:process:CreateProcessInternalW started process pid 0038 tid 003c
+003c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\services.exe" at 0000000140000000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\setupapi.dll" at 00006FFFFE470000: builtin
+003c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\userenv.dll" at 00006FFFFE430000: builtin
+003c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+003c:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+003c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE326180 18)
+003c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE3261B0 18)
+003c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\mountmgr.sys" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\mountmgr.sys" 00007FFFFE32C120 41)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\winedevice.exe" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\winedevice.exe" 00007FFFFE32D600 35)
+003c:trace:process:GetEnvironmentVariableW (L"SystemRoot" 00007FFFFE2EF320 32767)
+003c:trace:process:GetEnvironmentVariableW (L"SystemDrive" 00007FFFFE2EF320 32767)
+003c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2eef88,0x00000008,(nil))
+003c:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8A2190 257)
+003c:trace:process:GetEnvironmentVariableW (L"WINEBOOTSTRAPMODE" 00007FFFFE2FF410 16)
+003c:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\winedevice.exe"
+003c:trace:process:find_exe_file looking for L"C:\\windows\\system32\\winedevice.exe" in L"C:\\windows\\system32;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\winedevice.exe" image L"C:\\windows\\system32\\winedevice.exe" cmdline L"C:\\windows\\system32\\winedevice.exe" parent (nil) machine 0
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\winedevice.exe" pid 0044 tid 0048 handles 0xe8/0xec
+003c:trace:process:CreateProcessInternalW started process pid 0044 tid 0048
+0048:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winedevice.exe" at 0000000140000000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ntoskrnl.exe" at 00006FFFFE2E0000: builtin
+0048:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+0048:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+0048:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0048:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE325910 18)
+0048:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0048:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE325940 18)
+0048:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+0048:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+0058:trace:process:NtQueryInformationProcess (0x48,0x00000000,0x7ffffe32b818,0x00000030,(nil))
+0058:trace:process:NtQueryInformationProcess (0x48,0x0000001a,0x7ffffeeff6b8,0x00000008,(nil))
+0054:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\mountmgr.sys" 0000000000000000 0)
+0054:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\mountmgr.sys" 00007FFFFE32C7F0 41)
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\mountmgr.sys" at 00006FFFFE270000: builtin
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\setupapi.dll" at 00006FFFFE470000: builtin
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\plugplay.exe" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\plugplay.exe" 00007FFFFE32D600 33)
+003c:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\plugplay.exe"
+003c:trace:process:find_exe_file looking for L"C:\\windows\\system32\\plugplay.exe" in L"C:\\windows\\system32;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\plugplay.exe" image L"C:\\windows\\system32\\plugplay.exe" cmdline L"C:\\windows\\system32\\plugplay.exe" parent (nil) machine 0
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\plugplay.exe" pid 0068 tid 006c handles 0x104/0x108
+003c:trace:process:CreateProcessInternalW started process pid 0068 tid 006c
+006c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\plugplay.exe" at 0000000140000000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+006c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+006c:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+006c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+006c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE3240F0 18)
+006c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+006c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE324120 18)
+006c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+006c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\svchost.exe -k LocalServiceNetworkRestricted" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\svchost.exe -k LocalServiceNetworkRestricted" 00007FFFFE8EBB30 65)
+003c:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\svchost.exe -k LocalServiceNetworkRestricted"
+003c:trace:process:find_exe_file looking for L"C:\\windows\\system32\\svchost.exe" in L"C:\\windows\\system32;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\svchost.exe" image L"C:\\windows\\system32\\svchost.exe" cmdline L"C:\\windows\\system32\\svchost.exe -k LocalServiceNetworkRestricted" parent (nil) machine 0
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\svchost.exe" pid 0080 tid 0084 handles 0x120/0x124
+003c:trace:process:CreateProcessInternalW started process pid 0080 tid 0084
+0084:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\svchost.exe" at 0000000140000000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0084:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+0084:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+0084:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0084:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE3256B0 18)
+0084:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0084:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE3256E0 18)
+0084:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+0084:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\wevtsvc.dll" 0000000000000000 0)
+0084:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\wevtsvc.dll" 00007FFFFE3295D0 32)
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wevtsvc.dll" at 00006FFFFD830000: builtin
+0084:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\nsiproxy.sys" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\nsiproxy.sys" 00007FFFFE32C120 41)
+0054:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\nsiproxy.sys" 0000000000000000 0)
+0054:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\nsiproxy.sys" 00007FFFFE32C910 41)
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\nsiproxy.sys" at 00006FFFFD7F0000: builtin
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\ndis.sys" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\ndis.sys" 00007FFFFE32C120 37)
+0054:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\ndis.sys" 0000000000000000 0)
+0054:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\ndis.sys" 00007FFFFE32C9D0 37)
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dnsapi.dll" at 00006FFFFD690000: builtin
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\nsi.dll" at 00006FFFFD650000: builtin
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ws2_32.dll" at 00006FFFFE950000: builtin
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\iphlpapi.dll" at 00006FFFFD6F0000: builtin
+0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\ndis.sys" at 00006FFFFD7B0000: builtin
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebus.sys" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebus.sys" 00007FFFFE32C120 40)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\winedevice.exe" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\winedevice.exe" 00007FFFFE32D740 35)
+003c:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\winedevice.exe"
+003c:trace:process:find_exe_file looking for L"C:\\windows\\system32\\winedevice.exe" in L"C:\\windows\\system32;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\winedevice.exe" image L"C:\\windows\\system32\\winedevice.exe" cmdline L"C:\\windows\\system32\\winedevice.exe" parent (nil) machine 0
+003c:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\winedevice.exe" pid 009c tid 00a0 handles 0x140/0x144
+003c:trace:process:CreateProcessInternalW started process pid 009c tid 00a0
+00a0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winedevice.exe" at 0000000140000000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ntoskrnl.exe" at 00006FFFFE2E0000: builtin
+00a0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+00a0:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+00a0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+00a0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE325910 18)
+00a0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+00a0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE325940 18)
+00a0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+00a0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+00ac:trace:process:NtQueryInformationProcess (0x40,0x00000000,0x7ffffe32f128,0x00000030,(nil))
+00ac:trace:process:NtQueryInformationProcess (0x40,0x0000001a,0x7ffffeeff6b8,0x00000008,(nil))
+00a8:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebus.sys" 0000000000000000 0)
+00a8:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebus.sys" 00007FFFFE32C750 40)
+00a8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\hidparse.sys" at 00006FFFFD5A0000: builtin
+00a8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\winebus.sys" at 00006FFFFD5F0000: builtin
+00a8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\setupapi.dll" at 00006FFFFE470000: builtin
+00b0:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winehid.sys" 0000000000000000 0)
+00b0:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winehid.sys" 00007FFFFF201250 40)
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\hidclass.sys" at 00006FFFFD510000: builtin
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\winehid.sys" at 00006FFFFD570000: builtin
+00b0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\wineusb.sys" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\wineusb.sys" 00007FFFFE32C120 40)
+00a8:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\wineusb.sys" 0000000000000000 0)
+00a8:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\wineusb.sys" 00007FFFFE32C990 40)
+00a8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\wineusb.sys" at 00006FFFFD4D0000: builtin
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebth.sys" 0000000000000000 0)
+003c:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebth.sys" 00007FFFFE32C120 40)
+00a8:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebth.sys" 0000000000000000 0)
+00a8:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\drivers\\winebth.sys" 00007FFFFE32CA50 40)
+00a8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\winebth.sys" at 00006FFFFD480000: builtin
+00a8:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFC500000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFC570000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shell32.dll" at 00006FFFFC6A0000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+002c:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE2FE000 260)
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe9cc,0x00000004,(nil))
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe9cc,0x00000004,(nil))
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFBF40000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFBED0000: builtin
+002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFC100000: builtin
+002c:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE2FE7D0 260)
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe9cc,0x00000004,(nil))
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe9cc,0x00000004,(nil))
+002c:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE2FF6F0 260)
+002c:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE2FE000 260)
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe9cc,0x00000004,(nil))
+002c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe9cc,0x00000004,(nil))
+0024:trace:process:NtQueryInformationProcess (0xffffffff,0x00000025,0x63fcac,0x00000030,(nil))
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\start.exe" at 00400000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\kernelbase.dll" at 7B600000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\kernel32.dll" at 7BB70000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\msvcrt.dll" at 7A550000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\ucrtbase.dll" at 7A180000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\sechost.dll" at 7A4D0000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\advapi32.dll" at 7A830000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\zlib1.dll" at 799F0000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\win32u.dll" at 799A0000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\user32.dll" at 79A30000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\gdi32.dll" at 79F20000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\shcore.dll" at 79840000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\shlwapi.dll" at 798A0000: builtin
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\shell32.dll" at 7A930000: builtin
+0024:trace:process:NtQueryInformationProcess (0xffffffff,0x0000001a,0x63fa78,0x00000004,(nil))
+0024:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 0063F80C 85)
+0024:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00000000 0)
+0024:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00352928 18)
+0024:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00000000 0)
+0024:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00352928 18)
+0024:trace:process:set_entry_point setting FT_Thunk at 7BBB665C to 00000000
+0024:trace:loaddll:build_module Loaded L"C:\\windows\\syswow64\\imm32.dll" at 797C0000: builtin
+0024:trace:process:NtQueryInformationProcess (0xffffffff,0x00000007,0x63fc80,0x00000004,(nil))
+0024:trace:process:GetEnvironmentVariableW (L"PATHEXT" 0063BE3C 8192)
+0024:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" "
+0024:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" image L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" " parent (nil) machine 0
+0024:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" pid 00e0 tid 00e4 handles 0x60/0x64
+0024:trace:process:CreateProcessInternalW started process pid 00e0 tid 00e4
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+00e4:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" at 0000000140000000: native
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+00e4:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+00e4:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE92AEB0 18)
+00e4:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+00e4:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE92AEE0 18)
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 00005168000D0000 32767)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+00e4:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+00e4:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+00e4:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\explorer.exe" image L"C:\\windows\\system32\\explorer.exe" cmdline L"\"C:\\windows\\system32\\explorer.exe\" /desktop" parent (nil) machine 0
+00e4:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\explorer.exe" pid 00e8 tid 00ec handles 0x9c/0xa0
+00ec:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\explorer.exe" at 0000000140000000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+00ec:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+00ec:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+00ec:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+00ec:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE3260B0 18)
+00ec:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+00ec:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE3260E0 18)
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+00ec:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shell32.dll" at 00006FFFFB5B0000: builtin
+00ec:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE2FDE40 260)
+00ec:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe80c,0x00000004,(nil))
+00ec:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe80c,0x00000004,(nil))
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\oleaut32.dll" at 00006FFFFAE90000: builtin
+00ec:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\actxprxy.dll" at 00006FFFFB220000: builtin
+00ec:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+00ec:trace:seh:dispatch_exception code=6ba (RPC_S_SERVER_UNAVAILABLE) flags=0 addr=00006FFFFF3FCF77
+00ec:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ffffe2fd690 rbp=0000000000000000 eflags=00000206
+00ec:trace:seh:dispatch_exception rax=00007ffffe2fd6b0 rbx=00007ffffe2fe530 rcx=00007ffffe2fd6b0 rdx=0000000000000000
+00ec:trace:seh:dispatch_exception rsi=0000000000000064 rdi=00007ffffeadac30  r8=0000000000000000  r9=0000000000000000
+00ec:trace:seh:dispatch_exception r10=00007ffffeadad70 r11=000000000000d529 r12=00007ffffe2fd838 r13=0000000000000005
+00ec:trace:seh:dispatch_exception r14=0000000000000000 r15=00007ffffe2fd840 mxcsr=00001fa0
+00ec:trace:seh:call_seh_handlers calling TEB handler 00006FFFFE6C6620 (rec=00007FFFFE2FD6B0 frame=00007FFFFE2FD8C0 context=00007FFFFE2FD1B0 dispatch=00007FFFFE2FCA90) sp=7ffffe2fe240
+00ec:trace:seh:call_seh_handlers TEB handler at 00006FFFFE6C6620 returned 1
+00ec:trace:seh:call_seh_handlers calling TEB handler 00006FFFFCC348F0 (rec=00007FFFFE2FD6B0 frame=00007FFFFE2FEDB0 context=00007FFFFE2FD1B0 dispatch=00007FFFFE2FCA90) sp=7ffffe2fef00
+00ec:trace:seh:RtlUnwindEx code=6ba flags=2 end_frame=00007FFFFE2FEDB0 target_ip=00006FFFFCC23DEA
+00ec:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ffffe2fbda0 rbp=00007ffffe2fc460 eflags=00000206
+00ec:trace:seh:RtlUnwindEx rax=000000007ffc0000 rbx=00007ffffe2fd6b0 rcx=00007ffffe2fc460 rdx=00006ffffcc23dea
+00ec:trace:seh:RtlUnwindEx rsi=00007ffffe2fc460 rdi=00007ffffe2fedb0  r8=00007ffffe2fd6b0  r9=00006ffffcc44710
+00ec:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ffffe2fbf00 r13=000000007ffc0000
+00ec:trace:seh:RtlUnwindEx r14=00007ffffe2fd8c0 r15=00007ffffe2fedb0 mxcsr=00001fa0
+00ec:trace:seh:RtlUnwindEx calling TEB handler 00006FFFFE6C6620 (rec=00007FFFFE2FD6B0, frame=00007FFFFE2FD8C0 context=00007FFFFE2FC460, dispatch=00007FFFFE2FBE10)
+00ec:trace:seh:RtlUnwindEx handler at 00006FFFFE6C6620 returned 1
+00ec:trace:seh:RtlRestoreContext returning to 00006FFFFCC23DEA stack 00007FFFFE2FED60
+0050:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rpcss.exe" 0000000000000000 0)
+0050:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rpcss.exe" 00007FFFFE8FB5B0 30)
+0050:trace:process:CreateProcessInternalW app (null) cmdline L"C:\\windows\\system32\\rpcss.exe"
+0050:trace:process:find_exe_file looking for L"C:\\windows\\system32\\rpcss.exe" in L"C:\\windows\\system32;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+0050:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\rpcss.exe" image L"C:\\windows\\system32\\rpcss.exe" cmdline L"C:\\windows\\system32\\rpcss.exe" parent (nil) machine 0
+0050:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\rpcss.exe" pid 0100 tid 0104 handles 0x16c/0x170
+0050:trace:process:CreateProcessInternalW started process pid 0100 tid 0104
+0104:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcss.exe" at 0000000140000000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0104:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+0104:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+0104:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+0104:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0104:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE3258F0 18)
+0104:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0104:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE325920 18)
+0104:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+00e4:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+00e4:fixme:uxtheme:SetPreferredAppMode 1: stub
+00e4:trace:seh:RtlCaptureStackBackTrace (0, 250, 0000516800168008, 0000000000000000)
+00e4:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 00005168000D0000 32767)
+00e4:fixme:winstation:GetUserObjectSecurity (0000000000000004 00007FFFFE8FF830 0000000000000000 len=0 00007FFFFE8FF7BC),stub!
+00e4:fixme:winstation:GetUserObjectSecurity (0000000000000004 00007FFFFE8FF830 00007FFFFEEC2D30 len=40 00007FFFFE8FF7BC),stub!
+00e4:fixme:winstation:GetUserObjectSecurity (0000000000000014 00007FFFFE8FF7D0 0000000000000000 len=0 00007FFFFE8FF75C),stub!
+00e4:fixme:winstation:GetUserObjectSecurity (0000000000000014 00007FFFFE8FF7D0 00007FFFFEEC2D30 len=40 00007FFFFE8FF75C),stub!
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 00005168000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 00005168000D0000 32767)
+00e4:fixme:nls:RtlGetThreadPreferredUILanguages 00000038, 00007FFFFE8FF864, 0000000000000000 00007FFFFE8FF860
+00e4:fixme:nls:get_dummy_preferred_ui_language (0x38 0x409 00007FFFFE8FF864 0000000000000000 00007FFFFE8FF860) returning a dummy value (current locale)
+00e4:fixme:nls:RtlGetThreadPreferredUILanguages 00000038, 00007FFFFE8FF864, 00007FFFFE8FF842 00007FFFFE8FF860
+00e4:fixme:nls:get_dummy_preferred_ui_language (0x38 0x409 00007FFFFE8FF864 00007FFFFE8FF842 00007FFFFE8FF860) returning a dummy value (current locale)
+00e4:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00005168001200D8, 16) stub
+0134:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0138:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+013c:fixme:thread:NtSetInformationThread info class 24 not supported yet
+013c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:fixme:win:RegisterSuspendResumeNotification 0000000000010056, 0: stub.
+00e4:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8ff5c0,0x00000060,(nil))
+0144:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\OLEAUT32.dll" at 00006FFFFAE90000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+00e4:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+014c:fixme:kernelbase:AppPolicyGetThreadInitializationType FFFFFFFFFFFFFFFA, 00007F9A397FFF50
+00e4:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000000014E62160D, 8) stub
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_EXTRA_CA_CERTS" 0000516C003C0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"node_extra_ca_certs" 0000516C003C0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_OPTIONS" 0000516C003C0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"node_options" 0000516C003C0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG_NATIVE" 00007FFFFE8FEA00 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_PENDING_DEPRECATION" 00007FFFFE8FE720 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_PRESERVE_SYMLINKS" 00007FFFFE8FE720 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_PRESERVE_SYMLINKS_MAIN" 00007FFFFE8FE720 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_USE_ENV_PROXY" 00007FFFFE8FE720 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_USE_SYSTEM_CA" 00007FFFFE8FE720 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_REDIRECT_WARNINGS" 00007FFFFE8FE720 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_REPL_EXTERNAL_MODULE" 00007FFFFE8FE860 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_ICU_DATA" 00007FFFFE8FE860 512)
+00e4:trace:process:GetEnvironmentVariableW (L"TZ" 00007FFFFE8FE860 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_EXTRA_CA_CERTS" 00007FFFFE8FEA60 512)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff1dc,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff1dc,0x00000004,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG_NATIVE" 00007FFFFE8FE540 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_V8_COVERAGE" 00007FFFFE8FE5A0 512)
+00e4:fixme:ver:GetPackageFamilyName (FFFFFFFFFFFFFFFF 00007FFFFE8FF27C 00007FFFFE8FF280): stub
+00e4:fixme:shcore:SetCurrentProcessExplicitAppUserModelID L"com.squirrel.AnthropicClaude.claude": stub
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_COMPILE_CACHE" 00007FFFFE8FEA10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_NO_WARNINGS" 00007FFFFE8FD620 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_V8_COVERAGE" 00007FFFFE8FD630 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG" 00007FFFFE8FD630 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_CHANNEL_FD" 00007FFFFE8FD620 512)
+00e4:trace:process:GetEnvironmentVariableW (L"FORCE_COLOR" 00007FFFFE8FBBF0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_NO_ASAR" 00007FFFFE8FCBB0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_LOG_ASAR_READS" 00007FFFFE8FCAB0 512)
+0058:trace:process:NtQueryInformationProcess (0x6c,0x00000000,0x7ffffe32f038,0x00000030,(nil))
+0058:trace:process:NtQueryInformationProcess (0x6c,0x0000001a,0x7ffffeeff658,0x00000008,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"WATCH_REPORT_DEPENDENCIES" 00007FFFFE8FD5B0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_V8_COVERAGE" 00007FFFFE8FD2C0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_GENERATE_COMPILE_CACHE" 00007FFFFE8FD340 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_GENERATE_COMPILE_CACHE" 00007FFFFE8FD340 512)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8fcdc0,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fcd90,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000002,0x7ffffe8fce30,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000000,0x7ffffe8fcf10,0x00000030,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_HARNESS_RESIZE" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_HARNESS_RESIZE" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8FB700 260)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc0cc,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc0cc,0x00000004,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CDP_AUTH" 00007FFFFE8FBD00 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBD00 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBD10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBD10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBD10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBD90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBD90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBD90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"READABLE_STREAM" 00007FFFFE8FBB60 512)
+00e4:trace:process:GetEnvironmentVariableW (L"DESKTOP_LOG_LEVEL" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_ENABLE_LOGGING" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"DEBUG" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"SystemRoot" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FC980 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FC980 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:SetEnvironmentVariableW (L"NoDefaultCurrentDirectoryInExePath" L"1")
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CDP_AUTH" 00007FFFFE8FBEA0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBEA0 512)
+00e4:fixme:combase:RoGetActivationFactory (L"Windows.Media.ClosedCaptioning.ClosedCaptionProperties", {9de26870-37de-4197-8845-9a48dc5ac317}, 000000014E8DD1E0): semi-stub
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\windows.media.dll" at 00006FFFFAE50000: builtin
+00e4:fixme:media:factory_QueryInterface {9de26870-37de-4197-8845-9a48dc5ac317} not implemented, returning E_NOINTERFACE.
+00e4:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\windows.media.dll" : builtin
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_E2E_PKCE_LOG" 00007FFFFE8FBF20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CDP_AUTH" 00007FFFFE8FBE00 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBE00 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBF20 512)
+00e4:trace:process:SetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" (null))
+00e4:trace:process:SetEnvironmentVariableW (L"SSLKEYLOGFILE" (null))
+00e4:trace:process:SetEnvironmentVariableW (L"sslkeylogfile" (null))
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_GENERATE_COMPILE_CACHE" 00007FFFFE8FC040 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_AI_URL" 00007FFFFE8FBF90 512)
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dwmapi.dll" at 00006FFFFA0F0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wevtapi.dll" at 00006FFFFA0C0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\propsys.dll" at 00006FFFFA020000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wtsapi32.dll" at 00006FFFF9FD0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wintrust.dll" at 00006FFFF9EF0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dnsapi.dll" at 00006FFFFD690000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\nsi.dll" at 00006FFFFD650000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\iphlpapi.dll" at 00006FFFFD6F0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mpr.dll" at 00006FFFF9E70000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ncrypt.dll" at 00006FFFF9E30000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\userenv.dll" at 00006FFFFE430000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\resources\\app.asar.unpacked\\node_modules\\@ant\\claude-native\\claude-native-binding.node" at 00006FFFFA130000: native
+00e4:trace:process:GetEnvironmentVariableW (L"TOKIO_WORKER_THREADS" 00007FFFFE8FA660 512)
+00e4:trace:process:GetEnvironmentVariableW (L"RUST_MIN_STACK" 00007FFFFE8FA1C0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"APPDATA" 00007FFFFE8FBE20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"APPDATA" 00007FFFFE8FBE20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBE10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBE10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBE10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FB940 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB940 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB940 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FB9F0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB9F0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB9F0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBEB0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBEB0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBEB0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBF90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8FB6E0 260)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc0ac,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc0ac,0x00000004,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"UV_THREADPOOL_SIZE" 00007FFFFE8FBEF0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"UV_THREADPOOL_SIZE" 00007FFFFE8FBEB0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FBC80 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CI" 00007FFFFE8FBF40 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_SERVER_URL" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"chrome_crashpad_server_url" 0000516C00D0C000 32767)
+00e4:trace:process:InitializeProcThreadAttributeList (0000000000000000 1 0 00007FFFFE8FB930)
+00e4:trace:process:InitializeProcThreadAttributeList (0000516C00F77E40 1 0 00007FFFFE8FB930)
+00e4:trace:process:UpdateProcThreadAttribute (0000516C00F77E40 0 00020002 0000516C00E455B0 56 0000000000000000 0000000000000000)
+00e4:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe --type=crashpad-handler --user-data-dir=C:\\users\\t\\AppData\\Roaming\\Claude /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\\users\\t\\AppData\\Roaming\\Claude\\Crashpad "...
+00e4:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 7.
+00e4:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" image L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe --type=crashpad-handler --user-data-dir=C:\\users\\t\\AppData\\Roaming\\Claude /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\\users\\t\\AppData\\Roaming\\Claude\\Crashpad "... parent (nil) machine 0
+00e4:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" pid 0188 tid 018c handles 0x298/0x29c
+00e4:trace:process:CreateProcessInternalW started process pid 0188 tid 018c
+018c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+018c:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" at 0000000140000000: native
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+018c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+018c:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+018c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+018c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE92A850 18)
+018c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+018c:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE92A880 18)
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+018c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+018c:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 00003728000D0000 32767)
+018c:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 00003728000D0000 32767)
+018c:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 00003728000D0000 32767)
+018c:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 00003728000D0000 32767)
+018c:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+018c:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+018c:trace:process:NtQueryInformationProcess (0x84,0x00000000,0x7ffffe8ffc90,0x00000030,(nil))
+018c:trace:process:NtQueryInformationProcess (0x84,0x00000004,0x7ffffe8ffcc0,0x00000020,(nil))
+018c:fixme:process:SetProcessShutdownParameters (00000100, 00000001): partial stub.
+0198:fixme:file:NtLockFile I/O completion on lock not implemented yet
+0058:trace:process:NtQueryInformationProcess (0x6c,0x00000000,0x7fffff20d7e8,0x00000030,(nil))
+0058:trace:process:NtQueryInformationProcess (0x6c,0x0000001a,0x7ffffeeff658,0x00000008,(nil))
+0194:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+0198:warn:seh:dispatch_exception "[1217/134244.727:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\Claude\\Crashpad\\attachments\\4bad5b36-c08a-4754-92c6-58d9b5048dfe: File not found. (0x2)\n"
+0198:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0198:trace:seh:dispatch_exception  info[0]=00000000000000DC
+0198:trace:seh:dispatch_exception  info[1]=00003728001801C0
+0198:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007efe4677f110 rbp=000000000000225c eflags=00000202
+0198:trace:seh:dispatch_exception rax=00007efe4677f158 rbx=000000007ff90000 rcx=00007efe4677f130 rdx=0000000000000000
+0198:trace:seh:dispatch_exception rsi=000000000000745c rdi=0000000000005c5c  r8=00003728001801c0  r9=00007efe4677f218
+0198:trace:seh:dispatch_exception r10=000000007ff93008 r11=00000000000000da r12=000000000000725c r13=0000000000000009
+0198:trace:seh:dispatch_exception r14=00007efe4677f4f1 r15=0000000000000085 mxcsr=00001f80
+0198:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007EFE4677F130 frame=00007EFE4677F350 context=00007EFE4677EC30 dispatch=00007EFE4677E510) sp=7efe4677f4c0
+0198:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007EFE4677F350 target_ip=00006FFFFFA542BA
+0198:trace:seh:RtlUnwindEx  info[0]=00000000000000dc
+0198:trace:seh:RtlUnwindEx  info[1]=00003728001801c0
+0198:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007efe4677d820 rbp=00007efe4677dee0 eflags=00000202
+0198:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007efe4677f130 rcx=00007efe4677dee0 rdx=00006fffffa542ba
+0198:trace:seh:RtlUnwindEx rsi=00007efe4677dee0 rdi=00007efe4677f350  r8=00007efe4677f130  r9=00006fffffa6c440
+0198:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007efe4677d980 r13=000000007ff90000
+0198:trace:seh:RtlUnwindEx r14=00007efe4677f350 r15=00007efe4677f350 mxcsr=00001f80
+0198:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007EFE4677F1E0
+00e4:trace:process:SetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" L"\\\\.\\pipe\\crashpad_224_DBILKMJXOYURPMQB")
+00e4:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude_wer.dll", 000000014E7E5F80) stub
+00e4:fixme:file:NtLockFile I/O completion on lock not implemented yet
+0194:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_TRACES_SAMPLER" 00007FFFFE8FBBE0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_ATTRIBUTE_COUNT_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_ATTRIBUTE_COUNT_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_LINK_COUNT_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_EVENT_COUNT_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_ATTRIBUTE_PER_EVENT_COUNT_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_ATTRIBUTE_PER_LINK_COUNT_LIMIT" 00007FFFFE8FBC20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_ATTRIBUTE_COUNT_LIMIT" 00007FFFFE8FBC10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_ATTRIBUTE_COUNT_LIMIT" 00007FFFFE8FB960 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT" 00007FFFFE8FB960 512)
+00e4:trace:process:GetEnvironmentVariableW (L"OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT" 00007FFFFE8FBC10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000000,0x7ffffe8f1170,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000000,0x7ffffe8f1170,0x00000030,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_HARNESS_RESIZE" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_HARNESS_RESIZE" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"FORCE_COLOR" 00007FFFFE8F0370 512)
+00e4:trace:process:GetEnvironmentVariableW (L"READABLE_STREAM" 00007FFFFE8F01A0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"DESKTOP_LOG_LEVEL" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_ENABLE_LOGGING" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"DEBUG" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"GRACEFUL_FS_PLATFORM" 00007FFFFE8F0220 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG" 00007FFFFE8F0310 512)
+00e4:trace:process:GetEnvironmentVariableW (L"TEST_GRACEFUL_FS_GLOBAL_PATCH" 00007FFFFE8F0310 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0BD0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"TEMP" 00007FFFFE8F0180 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG" 00007FFFFE8EFFF0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0FC0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"APPDATA" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"XDG_STATE_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"XDG_CACHE_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"XDG_DATA_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"XDG_CONFIG_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"GIT_CONFIG_GLOBAL" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"GIT_CONFIG_SYSTEM" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"GNUPGHOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_CONF_DIR" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_CONFIG_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_STATE_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_DATA_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_CACHE_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLOUDSDK_CONFIG" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"PIXI_HOME" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"PIXI_CACHE_DIR" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"RATTLER_CACHE_DIR" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"DIRENV_CONFIG" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"DIRENV_BASH" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIXPKGS_CONFIG" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_PATH" 00007FFFFE8F0570 512)
+00e4:trace:process:GetEnvironmentVariableW (L"NIX_USER_CONF_FILES" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"XDG_CONFIG_DIRS" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"SystemRoot" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ProgramData" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"SystemRoot" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0FC0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0FC0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"COWORK_VM_DEBUG" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_UPDATER_TOKEN" 00007FFFFE8F04E0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_UPDATER_TOKEN" 00007FFFFE8F04E0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"TEMP" 00007FFFFE8F0560 512)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8f1470,0x00000020,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CDP_AUTH" 00007FFFFE8F04E0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8F04E0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CUSTOM3P_REFRESH_FLOOR_MS" 00007FFFFE8F05D0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0FC0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0FC0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8F0FC0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8EFF20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8EFF20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8EFF20 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8EFFD0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8EFFD0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8EFFD0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8f1370,0x00000020,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8F0920 260)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8f0b1c,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8f0b1c,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8fe200,0x00000020,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FCD90 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_LOG_FILE" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_log_file" 0000516C00D0C000 32767)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8fefd0,0x00000020,(nil))
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\winsxs\\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef\\COMCTL32.dll" at 00006FFFF9840000: builtin
+00e4:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 0000000000000000 0)
+00e4:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 00007F9A398962C0 31)
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rsaenh.dll" at 00006FFFF9760000: builtin
+00e4:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\rsaenh.dll" : builtin
+00e4:fixme:winsock:WSALookupServiceBeginW (00007FFFFE8FF2A0 0xff0 00007FFFFE8FF318) Stub!
+[224:1217/134244.896:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+01b0:fixme:thread:NtSetInformationThread info class 24 not supported yet
+01b0:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msctf.dll" at 00006FFFF9700000: builtin
+00e4:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+00e4:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+00e4:fixme:combase:RoActivateInstance (00007FFFFEECB080, 00007FFFFE8FEBF8): semi-stub
+00e4:fixme:combase:RoGetActivationFactory (L"Windows.UI.ViewManagement.UISettings", {00000035-0000-0000-c000-000000000046}, 00007FFFFE8FEA68): semi-stub
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\windows.ui.dll" at 00006FFFF9690000: builtin
+00e4:fixme:ui:uisettings2_add_TextScaleFactorChanged iface 00007F9A39898498, handler 0000516C020C4E10, cookie 000000014E93E918 stub!
+00e4:fixme:ui:uisettings2_get_TextScaleFactor iface 00007F9A39898498, value 00007FFFFE8FEC30 stub!
+00e4:fixme:win:GetPointerDevices (00007FFFFE8FECA4 0000000000000000): partial stub
+00e4:fixme:win:GetPointerDevices (00007FFFFE8FECA4 0000000000000000): partial stub
+00e4:fixme:system:NtUserDisplayConfigGetDeviceInfo Unimplemented packet type 11.
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fe3bc,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fe3bc,0x00000004,(nil))
+01b4:fixme:wtsapi:WTSRegisterSessionNotification Stub 000000000001005E 0x00000000
+01bc:trace:seh:EnumProcessModulesEx (FFFFFFFFFFFFFFFF, 0000516C00259580, 1024, 00007F997A32ED3C, 0)
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mmdevapi.dll" at 00006FFFF9570000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winepulse.drv" at 00006FFFF9540000: builtin
+01bc:fixme:winstation:GetUserObjectSecurity (0000000000000014 00007F997A32EF70 0000000000000000 len=0 00007F997A32EEFC),stub!
+01bc:fixme:winstation:GetUserObjectSecurity (0000000000000014 00007F997A32EF70 00007F9A39958600 len=40 00007F997A32EEFC),stub!
+01bc:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+00e4:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\winepulse.drv" : builtin
+01bc:fixme:thread:SetThreadInformation Unsupported class 2.
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winealsa.drv" at 00006FFFF9530000: builtin
+01bc:fixme:ntdll:NtFilterToken flags 0x1 unsupported
+01bc:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+01bc:fixme:advapi:SetEntriesInAclW unhandled access mode 4
+01bc:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+01bc:fixme:advapi:SetEntriesInAclW unhandled access mode 4
+01bc:fixme:sync:NtSetInformationJobObject stub: 0x418 4 0x7f997a32eedc 4
+01bc:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 5, 000000014E94C9C8, 16): stub
+01bc:trace:process:InitializeProcThreadAttributeList (0000000000000000 4 0 00007F997A32EF88)
+01bc:trace:process:InitializeProcThreadAttributeList (0000516C020E3600 4 0 00007F997A32EF88)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3600 0 0002001a 0000516C001428E8 4 0000000000000000 0000000000000000)
+01bc:fixme:process:validate_proc_thread_attribute Unhandled attribute 26
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3600 0 0002000e 0000516C001428EC 4 0000000000000000 0000000000000000)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3600 0 00020002 0000516C020C8800 24 0000000000000000 0000000000000000)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3600 0 0002000d 0000516C00E7AAB0 8 0000000000000000 0000000000000000)
+0130:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" --type=gpu-process --gpu-recent-crash-count=0 --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\Claude\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAA"...
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+0130:fixme:process:CreateProcessInternalW Unsupported attribute 0x2000e.
+0130:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 3.
+0130:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_JOB_LIST handle count 1.
+0130:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" image L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" --type=gpu-process --gpu-recent-crash-count=0 --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\Claude\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAA"... parent (nil) machine 0
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8FDDF0 260)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fe7bc,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fe7bc,0x00000004,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FC550 512)
+00e4:trace:process:GetEnvironmentVariableW (L"SSLKEYLOGFILE" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"sslkeylogfile" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FDC20 512)
+01bc:trace:process:InitializeProcThreadAttributeList (0000000000000000 1 0 00007F997A32ED68)
+01bc:trace:process:InitializeProcThreadAttributeList (0000516C020D3480 1 0 00007F997A32ED68)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020D3480 0 00020002 0000516C020E4F40 24 0000000000000000 0000000000000000)
+0140:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\jsproxy.dll" at 00006FFFF9360000: builtin
+0140:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINHTTP.dll" at 00006FFFF93D0000: builtin
+01bc:trace:process:CreateProcessInternalW app (null) cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\Claude\" --standard-schemes=cowork-artifact,cowork-file,cl"...
+01bc:trace:process:find_exe_file looking for L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" in L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+00e4:trace:process:GetEnvironmentVariableW (L"NODE_EXTRA_CA_CERTS" 00007FFFFE8FCF30 512)
+01bc:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 3.
+01bc:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" image L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\Claude\" --standard-schemes=cowork-artifact,cowork-file,cl"... parent (nil) machine 0
+01c4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007F997930E0F0 260)
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007F997930E140 260)
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eb0c,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eb0c,0x00000004,(nil))
+0204:err:ole:com_get_class_object class {7ab36653-1796-484b-bdfa-e74f1db7c1dc} not registered
+01c4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007F997930E0D0 260)
+00e4:fixme:shcore:GetCurrentProcessExplicitAppUserModelID 00007FFFFE8FD570: stub
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_PROFILE_INIT_SCRIPTS" 0000516C003A0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_profile_init_scripts" 0000516C003A0000 32767)
+0204:err:ole:create_server class {7ab36653-1796-484b-bdfa-e74f1db7c1dc} not registered
+0204:err:ole:com_get_class_object no class object {7ab36653-1796-484b-bdfa-e74f1db7c1dc} could be created for context 0x5
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930ea9c,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930ea9c,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007F997930E0F0 260)
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007F997930E0F0 260)
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01c4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7f997930eabc,0x00000004,(nil))
+01f4:fixme:file:ReplaceFileW Ignoring flags 2
+00e4:trace:process:NtQueryInformationProcess (0x584,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0x59c,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0x59c,0x0000003c,0x7f9a399eb790,0x00010040,0x7ffffe8fd9b4)
+00e4:fixme:process:NtQueryInformationProcess (0x59c,info_class=60,0x7f9a399eb790,0x00010040,0x7ffffe8fd9b4) Unknown information class
+00e4:trace:process:NtQueryInformationProcess (0x598,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0x5a0,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000002b,0x7ffffe8fce10,0x00000216,0x7ffffe8fce04)
+0130:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" pid 01d8 tid 01dc handles 0x424/0x428
+0130:trace:process:CreateProcessInternalW started process pid 01d8 tid 01dc
+01b4:fixme:wtsapi:WTSRegisterSessionNotification Stub 000000000001005E 0x00000000
+00e4:trace:process:GetEnvironmentVariableW (L"CI" 00007FFFFE8FCEF0 512)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8fde40,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fde10,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000002,0x7ffffe8fdeb0,0x00000030,(nil))
+0210:fixme:combase:RoGetActivationFactory (L"Windows.Networking.Connectivity.NetworkInformation", {5074f851-950d-4165-9c15-365619481eea}, 00007F99602AF8F0): semi-stub
+0210:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\windows.networking.connectivity.dll" at 00006FFFF9310000: builtin
+0210:fixme:connectivity:network_information_statics_add_NetworkStatusChanged iface 00006FFFF9314058, handler 00007F9A3983B7A0, cookie 00007F99602AF900 stub!
+0210:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\netprofm.dll" at 00006FFFF92B0000: builtin
+0214:trace:process:GetEnvironmentVariableW (L"SystemRoot" 00007F9951B8F970 32767)
+0214:trace:process:GetEnvironmentVariableW (L"SystemDrive" 00007F9951B8F970 32767)
+0210:fixme:netprofm:list_manager_GetConnectivity 00007F9A399FB030, 00007F99602AF81C
+0210:fixme:netprofm:list_manager_GetConnectivity 00007F9A399FB030, 00007F99602AF95C
+0210:fixme:connectivity:connection_profile_GetConnectionCost iface 00007F9A3983B8F0, value 00007F99602AFA70 stub!
+0214:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7f9951b8f5d8,0x00000008,(nil))
+0214:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFEFC2320 257)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_EXTRA_HEADERS_TOKEN" 00007FFFFE8FCF30 512)
+(node:224) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 __growthbook_network_fetch__ listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `claude --trace-warnings ...` to show where the warning was created)
+01b0:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0218:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0218:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C003A0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C003A0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"PATH" 00007FFFFE8FC0E0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FC0B0 512)
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DXCore.dll" at 00006FFFF9280000: builtin
+01b0:fixme:netprofm:connection_point_Advise 00007F9A39A09F58, 0000516C020C5200, 0000516C020C5218 - semi-stub
+01b0:fixme:netprofm:cost_manager_GetCost 00007F9A39A09EE8, 00007F9988F5F654, 0000000000000000
+01b0:fixme:thread:NtSetInformationThread info class 24 not supported yet
+00e4:fixme:dxcore:DXCoreCreateAdapterFactory riid {78ee5945-c36e-4b13-a669-005dd11c0f06}, ppv 00007FFFFE8FBCC8 stub!
+01b0:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\DXCore.dll" : builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\opengl32.dll" at 0000000079190000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wined3d.dll" at 00006FFFF79F0000: builtin
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dxgi.dll" at 00006FFFF9130000: builtin
+00e4:trace:process:SetEnvironmentVariableW (L"VKD3D_DEBUG" L"fixme")
+00e4:trace:process:SetEnvironmentVariableW (L"VKD3D_SHADER_DEBUG" L"fixme")
+01bc:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" pid 01ec tid 01f0 handles 0x47c/0x480
+01bc:trace:process:CreateProcessInternalW started process pid 01ec tid 01f0
+01f0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+01f0:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" at 0000000140000000: native
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+01bc:trace:seh:EnumProcessModulesEx (FFFFFFFFFFFFFFFF, 0000516C0025CB80, 1024, 00007F997A32ED3C, 0)
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+01bc:fixme:ntdll:NtFilterToken flags 0x1 unsupported
+01bc:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+01bc:fixme:advapi:SetEntriesInAclW unhandled access mode 4
+01bc:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+01bc:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+01bc:fixme:advapi:SetEntriesInAclW unhandled access mode 4
+01bc:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+01bc:fixme:advapi:SetSecurityInfo unimplemented type 7, returning success
+01bc:fixme:sync:NtSetInformationJobObject stub: 0x620 4 0x7f997a32eedc 4
+01bc:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 5, 000000014E94C9C8, 16): stub
+01bc:trace:process:InitializeProcThreadAttributeList (0000000000000000 4 0 00007F997A32EF88)
+01bc:trace:process:InitializeProcThreadAttributeList (0000516C020E3180 4 0 00007F997A32EF88)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3180 0 0002001a 0000516C00142528 4 0000000000000000 0000000000000000)
+01bc:fixme:process:validate_proc_thread_attribute Unhandled attribute 26
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3180 0 0002000e 0000516C0014252C 4 0000000000000000 0000000000000000)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3180 0 00020002 0000516C026BC4F0 24 0000000000000000 0000000000000000)
+01bc:trace:process:UpdateProcThreadAttribute (0000516C020E3180 0 0002000d 0000516C00E7AA60 8 0000000000000000 0000000000000000)
+0130:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" --type=renderer --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\Claude\" --standard-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator,app,claude-ui,claude-ui-generated,claude-mcp-app,cowork-arti"...
+01bc:trace:process:NtQueryInformationProcess (0x634,0x00000000,0x7f997a32f2a0,0x00000030,(nil))
+0130:fixme:process:CreateProcessInternalW Unsupported attribute 0x2000e.
+0130:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 3.
+0130:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_JOB_LIST handle count 1.
+0130:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" image L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe\" --type=renderer --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\Claude\" --standard-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator,app,claude-ui,claude-ui-generated,claude-mcp-app,cowork-arti"... parent (nil) machine 0
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+01f0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+01f0:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+01f0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+01f0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE92B180 18)
+01f0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+01f0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE92B1B0 18)
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+01dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" at 0000000140000000: native
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+01dc:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+01dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+01dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE94AE10 18)
+01dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+01dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE94AE40 18)
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+01f0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+00e4:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+01f0:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 000026A8000C8000 32767)
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+01f0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+01f0:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+01f0:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+01f0:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+01f0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+01dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 000052B8000D0000 32767)
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+01f0:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fb550,0x00000060,(nil))
+01dc:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+01dc:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+01dc:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+01dc:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+01f0:fixme:uxtheme:SetPreferredAppMode 1: stub
+01f0:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+01f0:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 000026A8000C8000 32767)
+01f0:trace:seh:RtlCaptureStackBackTrace (0, 250, 000026A800174008, 0000000000000000)
+01f0:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 000026A8000C8000 32767)
+01f0:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude_wer.dll", 000000014E7E5F80) stub
+01f0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff99c,0x00000004,(nil))
+01f0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff99c,0x00000004,(nil))
+01f0:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 000026A8000C8000 32767)
+01f0:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 000026A8000C8000 32767)
+01f0:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+01dc:fixme:uxtheme:SetPreferredAppMode 1: stub
+01dc:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+01dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 000052B8000D0000 32767)
+01dc:trace:seh:RtlCaptureStackBackTrace (0, 250, 000052B80002CA08, 0000000000000000)
+01dc:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 000052B8000D0000 32767)
+01f0:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000026A800118398, 16) stub
+01dc:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude_wer.dll", 000000014E7E5F80) stub
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff99c,0x00000004,(nil))
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff99c,0x00000004,(nil))
+01dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 000052B8000D0000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 000052B8000D0000 32767)
+01dc:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+01dc:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000052B8001200D8, 16) stub
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff31c,0x00000004,(nil))
+01dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEFAULT_ERROR_MODE" 000052BC000B4000 32767)
+01dc:trace:process:GetEnvironmentVariableW (L"electron_default_error_mode" 000052BC000B4000 32767)
+01dc:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0234:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DXCore.dll" at 00006FFFF79C0000: builtin
+01dc:fixme:dxcore:DXCoreCreateAdapterFactory riid {78ee5945-c36e-4b13-a669-005dd11c0f06}, ppv 00007FFFFE8FE6C8 stub!
+01dc:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\DXCore.dll" : builtin
+023c:fixme:thread:NtSetInformationThread info class 24 not supported yet
+023c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\opengl32.dll" at 0000000079190000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wined3d.dll" at 00006FFFF79F0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dxgi.dll" at 00006FFFF9130000: builtin
+01dc:trace:process:SetEnvironmentVariableW (L"VKD3D_DEBUG" L"fixme")
+01dc:trace:process:SetEnvironmentVariableW (L"VKD3D_SHADER_DEBUG" L"fixme")
+0240:fixme:winsock:WSALookupServiceBeginW (00007F8A6D78DF50 0xff0 00007F8A6D78DFC8) Stub!
+[492:1217/134245.304:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dnsapi.dll" at 00006FFFFD690000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\nsi.dll" at 00006FFFFD650000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\IPHLPAPI.DLL" at 00006FFFFD6F0000: builtin
+0248:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0248:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0248:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0058:trace:process:NtQueryInformationProcess (0x70,0x00000000,0x7fffff200208,0x00000030,(nil))
+0058:trace:process:NtQueryInformationProcess (0x70,0x0000001a,0x7ffffeeff658,0x00000008,(nil))
+0248:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\netprofm.dll" at 00006FFFF92B0000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_USER_DATA_DIR" 00007FFFFE8FB590 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB590 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB590 512)
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FAEA0 512)
+0248:fixme:netprofm:connection_point_Advise 00007FFFFEF204F8, 000026AC00007060, 000026AC00007078 - semi-stub
+0248:fixme:netprofm:cost_manager_GetCost 00007FFFFEF20488, 00007F8A5FFEF654, 0000000000000000
+0248:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0248:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000015,0x7ffffe8fc8c0,0x00000008,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CODE_SUBPROCESS_ENV_SCRUB" 00007FFFFE8FB7A0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+0130:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" pid 021c tid 0220 handles 0x640/0x638
+0130:trace:process:CreateProcessInternalW started process pid 021c tid 0220
+01bc:trace:process:NtQueryInformationProcess (0x61c,0x00000000,0x7f997a32f2a0,0x00000030,(nil))
+01bc:trace:process:NtQueryInformationProcess (0x61c,0x00000000,0x7f997a32f3e0,0x00000030,0x7f997a32f3dc)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+01bc:trace:process:NtQueryInformationProcess (0x640,0x00000004,0x7f997a32f250,0x00000020,(nil))
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+0220:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude.exe" at 0000000140000000: native
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB9C0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB780 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB780 512)
+00e4:trace:process:GetEnvironmentVariableW (L"LOCALAPPDATA" 00007FFFFE8FB780 512)
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+0220:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+0220:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0220:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE94A990 18)
+0220:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0220:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE94A9C0 18)
+(node:224) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 coworkHipaaRestricted listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7ffffe8fcd20,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fccf0,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000002,0x7ffffe8fcd90,0x00000030,(nil))
+0240:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7f8a6d78d1c0,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x47c,0x00000000,0x7ffffe8fe850,0x00000030,(nil))
+0244:fixme:file:NtLockFile I/O completion on lock not implemented yet
+00e4:trace:process:NtQueryInformationProcess (0x424,0x00000000,0x7ffffe8fe7c0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x424,0x00000000,0x7ffffe8fe850,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7ffffe8fe7e0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7ffffe8fe7e0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7ffffe8fe7e0,0x00000030,(nil))
+00e4:fixme:process:GetProcessInformation Unsupported information class 4.
+00e4:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7ffffe8fe7e0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7ffffe8fe7e0,0x00000030,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FB6B0 512)
+025c:fixme:thread:NtSetInformationThread info class 24 not supported yet
+025c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FBC10 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FC5E0 512)
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+00e4:fixme:combase:RoGetActivationFactory (L"Windows.System.UserProfile.GlobalizationPreferences", {01bf4326-ed37-4e96-b0e9-c1340d1ea158}, 00007FFFFE8FC3C8): semi-stub
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\windows.globalization.dll" at 00006FFFF7990000: builtin
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CODE_ATTRIBUTION_PROJECT" 00007FFFFE8FB800 512)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"ELECTRON_FORCE_IS_PACKAGED" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"electron_force_is_packaged" 0000516C00D0C000 32767)
+00e4:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 0000000000000000 0)
+00e4:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 00007F9A39896920 31)
+00e4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rsaenh.dll" at 00006FFFF78B0000: builtin
+00e4:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\rsaenh.dll" : builtin
+00e4:fixme:crypt:CryptProtectMemory (0000516C0266B9D0 32 00000000): stub
+00e4:fixme:crypt:CryptUnprotectMemory (00007F9950980000 32 00000000): stub
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+00e4:trace:process:GetEnvironmentVariableW (L"CLAUDE_CONFIG_DIR" 00007FFFFE8FBC80 512)
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FC580 512)
+0240:fixme:crypt:CryptProtectMemory (000026AC0000E560 32 00000000): stub
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+00e4:trace:process:NtQueryInformationProcess (0x47c,0x00000000,0x7ffffe8fdf00,0x00000030,(nil))
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+00e4:trace:process:GetEnvironmentVariableW (L"GOOGLE_API_KEY" 0000516C00D0C000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"google_api_key" 0000516C00D0C000 32767)
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0264:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0264:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0240:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FC580 512)
+01dc:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+00e4:trace:process:GetEnvironmentVariableW (L"CI" 00007FFFFE8FB6D0 512)
+00e4:fixme:combase:RoGetActivationFactory (L"Windows.System.UserProfile.GlobalizationPreferences", {01bf4326-ed37-4e96-b0e9-c1340d1ea158}, 00007FFFFE8FC5F8): semi-stub
+01dc:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+01dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fdf50,0x00000060,(nil))
+01b8:fixme:combase:RoGetActivationFactory (L"Windows.Devices.Input.PenDevice", {9dfbbe01-0966-5180-bcb4-b85060e39479}, 000000014E9B2C10): semi-stub
+01b8:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Devices.Input.PenDevice"
+00e4:fixme:dwmapi:DwmSetWindowAttribute (00000000000100A4, 14, 00007FFFFE8FAF84, 4) stub
+00e4:fixme:uxtheme:AllowDarkModeForWindow 00000000000100A4 1: stub
+00e4:fixme:dwmapi:DwmExtendFrameIntoClientArea (00000000000100A4, 00007FFFFE8FB1C0) stub
+0130:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 0000000000000000 0)
+0130:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 00007FFFFEEF7DB0 31)
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+0130:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rsaenh.dll" at 00006FFFF78B0000: builtin
+0130:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 0000000000000000 0)
+0130:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 00007FFFFEEF7DB0 31)
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+00e4:fixme:win:RegisterPointerDeviceNotifications (000000000001005E 0): stub
+00e4:fixme:combase:RoGetActivationFactory (L"Windows.UI.ViewManagement.UIViewSettings", {3694dbf9-8f68-44be-8ff5-195c98ede8a6}, 00007FFFFE8FB8F8): semi-stub
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+00e4:fixme:ui:uiviewsettings_get_UserInteractionMode iface 00007F9A3989AF90, value 00007FFFFE8FB8EC stub!
+0220:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 00005518000AC000 32767)
+00e4:trace:process:NtQueryInformationProcess (0x710,0x00000004,0x7ffffe8fa570,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7ffffe8fa5e0,0x00000030,(nil))
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+00e4:fixme:combase:RoGetActivationFactory (L"Windows.System.UserProfile.GlobalizationPreferences", {01bf4326-ed37-4e96-b0e9-c1340d1ea158}, 00007FFFFE8FB378): semi-stub
+0220:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+00e4:fixme:ui:uisettings2_get_TextScaleFactor iface 00007F9A39898498, value 00007FFFFE8FAA20 stub!
+00e4:fixme:dwrite:dwritefontface5_HasVariations 00007F9951C22080: stub
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+0220:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+0220:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+0220:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\oleaut32.dll" at 00006FFFFAE90000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\propsys.dll" at 00006FFFFA020000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rtworkq.dll" at 00006FFFF7360000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mfplat.dll" at 00006FFFF73B0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mf.dll" at 00006FFFF7600000: builtin
+01dc:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+01dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\D3DCompiler_47.dll" at 00006FFFF6EC0000: native
+0220:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\explorer.exe" image L"C:\\windows\\system32\\explorer.exe" cmdline L"\"C:\\windows\\system32\\explorer.exe\" /desktop" parent (nil) machine 0
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dwmapi.dll" at 00006FFFFA0F0000: builtin
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_DEFAULT_PLATFORM" 0000000000000000 0)
+00e4:fixme:win:RegisterPowerSettingNotification (000000000001005E,{2b84c20e-ad23-4ddf-93db-05ffbd7efca5},0): stub
+00e4:fixme:win:GetWindowDisplayAffinity (00000000000100A4, 00007FFFFE8FC00C): stub
+00e4:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146CE2A42
+00e4:trace:seh:dispatch_exception  info[0]=0000000000000000
+00e4:trace:seh:dispatch_exception rip=0000000146ce2a42 rsp=00007ffffe8fbd30 rbp=00007ffffe8fbf48 eflags=00000246
+00e4:trace:seh:dispatch_exception rax=00007ffffe8fbd78 rbx=00007ffffe8fbd68 rcx=00007ffffe8fbd50 rdx=0000516c00147f90
+00e4:trace:seh:dispatch_exception rsi=00007ffffe8fbd50 rdi=00007ffffe8fbd78  r8=0000000000000037  r9=000000014324054f
+00e4:trace:seh:dispatch_exception r10=0000000140000000 r11=0000000143240cf7 r12=0000000140000000 r13=00000000000003d8
+00e4:trace:seh:dispatch_exception r14=00007ffffe8fbd80 r15=0000000000000000 mxcsr=00001fa5
+00e4:trace:seh:call_vectored_handlers calling handler at 00000001477E0540 code=80000003 flags=0
+00e4:trace:seh:call_vectored_handlers handler at 00000001477E0540 returned 0
+00e4:trace:seh:call_vectored_handlers calling handler at 00000001417268D0 code=80000003 flags=0
+00e4:trace:seh:call_vectored_handlers handler at 00000001417268D0 returned 0
+00e4:trace:seh:call_seh_handlers calling handler 00000001459E8850 (rec=00007FFFFE8FB4B0, frame=7ffffe8fc828 context=00007FFFFE8FAFC0, dispatch=00007FFFFE8FA8C0)
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x0000001a,0x7efe4575f418,0x00000008,(nil))
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x00000000,0x7efe4575f3c0,0x00000030,0x7efe4575f3f4)
+0220:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\explorer.exe" pid 0274 tid 0278 handles 0xdc/0xe0
+01dc:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+0278:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\explorer.exe" at 0000000140000000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+0278:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+0278:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+0270:fixme:thread:QueryThreadCycleTime (0000000000000130,00007F9AFEDBFD40): stub!
+0278:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0278:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE325630 18)
+0278:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0278:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE325660 18)
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\d3d11.dll" at 00006FFFF6B20000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dcomp.dll" at 00006FFFF6AF0000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+0278:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+01dc:trace:loaddll:build_module Loaded L"C:\\windows\\winsxs\\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef\\comctl32.dll" at 00006FFFF9840000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+01dc:fixme:d3d11:d3d11_device_CheckFeatureSupport Returning fake Options support data.
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 85, format_support 000052BC00176414 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 115, format_support 000052BC0017641C partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 86, format_support 000052BC00176424 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 88, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 88, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 91, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 91, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 24, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 93, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 93, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 93, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 93, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 11, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 65, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 24, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 11, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 24, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 11, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 55, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 45, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 45, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 61, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 56, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 49, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 35, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 54, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 41, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 34, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 16, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 64, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 62, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 59, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 57, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 43, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 42, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 52, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 50, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 38, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 36, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 18, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 17, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 2, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 2, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 2, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 2, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 2, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 10, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 10, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 10, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 10, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 10, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 45, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 26, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 29, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 29, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 40, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 20, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 45, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 3, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 3, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 12, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 12, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 30, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 30, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 4, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 4, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 14, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 14, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 32, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 32, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 63, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 51, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 31, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 31, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 58, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 37, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 13, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 13, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 25, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 56, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 58, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 35, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 37, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 29, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 29, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 28, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 29, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 87, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 88, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFE941C00, format 88, format_support 00007FFFFE8FE2B8 partial-stub!
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+01dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+01dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\vk_swiftshader.dll" at 00006FFFF6590000: native
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shell32.dll" at 00006FFFFB5B0000: builtin
+0278:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE2FDE40 260)
+0278:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe80c,0x00000004,(nil))
+0278:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe2fe80c,0x00000004,(nil))
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+01dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\dxcompiler.dll" at 00006FFFF4CD0000: native
+01dc:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+01dc:fixme:process:SetProcessMitigationPolicy (3, 00007FFFFE8FEBC0, 4): stub
+01dc:fixme:process:SetProcessMitigationPolicy (8, 00007FFFFE8FEBC0, 4): stub
+01dc:fixme:dcomp:DCompositionCreateDevice3 00007FFFFE941BB0, {5f4633fe-1e08-4cb8-8c75-ce24333f5602}, 00007FFFFE8FEBE8.
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\oleaut32.dll" at 00006FFFFAE90000: builtin
+0278:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\actxprxy.dll" at 00006FFFFB220000: builtin
+0278:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+0294:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0298:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+029c:fixme:thread:NtSetInformationThread info class 24 not supported yet
+029c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02a4:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02a8:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0220:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+0220:fixme:uxtheme:SetPreferredAppMode 1: stub
+0220:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0220:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 00005518000AC000 32767)
+0220:trace:seh:RtlCaptureStackBackTrace (0, 250, 0000551800174008, 0000000000000000)
+0220:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 00005518000AC000 32767)
+0220:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\claude_wer.dll", 000000014E7E5F80) stub
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff99c,0x00000004,(nil))
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff99c,0x00000004,(nil))
+0220:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 00005518000AC000 32767)
+0220:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 00005518000AC000 32767)
+0220:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+0220:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 0000551800110398, 16) stub
+0220:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02b8:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0220:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8ff070,0x00000060,(nil))
+02bc:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02c0:fixme:thread:NtSetInformationThread info class 24 not supported yet
+02c4:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02c0:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0220:fixme:combase:RoGetActivationFactory (L"Windows.Media.ClosedCaptioning.ClosedCaptionProperties", {9de26870-37de-4197-8845-9a48dc5ac317}, 000000014E8DD1E0): semi-stub
+0220:err:ole:ensure_mta Failed, hr 0x800401f0.
+0220:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000000014E62160D, 8) stub
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x0000001a,0x7efe4575f2e8,0x00000008,(nil))
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x00000000,0x7efe4575f290,0x00000030,0x7efe4575f2c4)
+02d0:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0220:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\AnthropicClaude\\app-19.9903.1\\ffmpeg.dll" at 00006FFFF4840000: native
+0220:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000014,0x7ffffe8ff1cc,0x00000004,(nil))
+0220:fixme:process:NtQueryInformationProcess ProcessHandleCount (0xffffffffffffffff,0x7ffffe8ff1cc,0x00000004,(nil)) stub
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000003a,0x551c00668000,0x00000fa0,0x7ffffe8ff1c8)
+0220:fixme:process:NtQueryInformationProcess ProcessHandleTable (0xffffffffffffffff,0x551c00668000,0x00000fa0,0x7ffffe8ff1c8) stub
+0220:fixme:process:SetProcessMitigationPolicy (3, 00007FFFFE8FF230, 4): stub
+0220:fixme:process:SetProcessMitigationPolicy (8, 00007FFFFE8FF230, 4): stub
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x00000000,0x7efe4575f110,0x00000030,(nil))
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x00000004,0x7efe4575f120,0x00000020,(nil))
+01a0:trace:process:NtQueryInformationProcess (0x28c,0x00000004,0x7efe4575f110,0x00000020,(nil))
+01a0:trace:seh:GetPerformanceInfo (00007EFE4575F520, 104)
+01a0:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+01a0:trace:process:NtQueryInformationProcess (0x138,0x00000003,0x7efe4575f490,0x00000058,(nil))
+01a0:trace:process:NtQueryInformationProcess (0x138,0x00000014,0x7efe4575f58c,0x00000004,(nil))
+01a0:fixme:process:NtQueryInformationProcess ProcessHandleCount (0x138,0x7efe4575f58c,0x00000004,(nil)) stub
+01a0:trace:seh:RtlCaptureStackBackTrace (0, 250, 00003728004B8008, 0000000000000000)
+0024:trace:process:NtQueryInformationProcess (0x60,0x00000000,0x63fe2c,0x00000018,(nil))
+0190:trace:process:NtQueryInformationProcess (0x84,0x00000000,0x7fffffaaf1b0,0x00000030,(nil))
+0198:warn:seh:dispatch_exception "[1217/134247.426:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\Claude\\Crashpad\\attachments\\934a3dcd-6401-4da1-8474-79a1b306f97b: File not found. (0x2)\n"
+0198:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0198:trace:seh:dispatch_exception  info[0]=00000000000000DC
+0198:trace:seh:dispatch_exception  info[1]=00003728001801C0
+0198:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007efe4677f100 rbp=0000000000000056 eflags=00000206
+0198:trace:seh:dispatch_exception rax=00007efe4677f148 rbx=000000007ff90000 rcx=00007efe4677f120 rdx=0000000000000000
+0198:trace:seh:dispatch_exception rsi=0000000000000000 rdi=00007efe4677f610  r8=00003728001801c0  r9=00007efe4677f208
+0198:trace:seh:dispatch_exception r10=0000000000000009 r11=0000000143240771 r12=0000372800180216 r13=0000372800090f30
+0198:trace:seh:dispatch_exception r14=00007efe4677f4e1 r15=0000000000000085 mxcsr=00001f80
+0198:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007EFE4677F120 frame=00007EFE4677F340 context=00007EFE4677EC20 dispatch=00007EFE4677E500) sp=7efe4677f4b0
+0198:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007EFE4677F340 target_ip=00006FFFFFA542BA
+0198:trace:seh:RtlUnwindEx  info[0]=00000000000000dc
+0198:trace:seh:RtlUnwindEx  info[1]=00003728001801c0
+0198:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007efe4677d810 rbp=00007efe4677ded0 eflags=00000202
+0198:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007efe4677f120 rcx=00007efe4677ded0 rdx=00006fffffa542ba
+0198:trace:seh:RtlUnwindEx rsi=00007efe4677ded0 rdi=00007efe4677f340  r8=00007efe4677f120  r9=00006fffffa6c440
+0198:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007efe4677d970 r13=000000007ff90000
+0198:trace:seh:RtlUnwindEx r14=00007efe4677f340 r15=00007efe4677f340 mxcsr=00001f80
+0198:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007EFE4677F1D0
+0220:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fe6c0,0x00000058,(nil))
+0198:warn:seh:dispatch_exception "[1217/134247.428:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\Claude\\Crashpad\\attachments\\934a3dcd-6401-4da1-8474-79a1b306f97b: File not found. (0x2)\n"
+0198:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0198:trace:seh:dispatch_exception  info[0]=00000000000000DC
+0198:trace:seh:dispatch_exception  info[1]=00003728001801C0
+0198:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007efe4677f080 rbp=0000000000000056 eflags=00000202
+0198:trace:seh:dispatch_exception rax=00007efe4677f0c8 rbx=000000007ff90000 rcx=00007efe4677f0a0 rdx=0000000000000000
+0198:trace:seh:dispatch_exception rsi=0000000000000000 rdi=00007efe4677f590  r8=00003728001801c0  r9=00007efe4677f188
+0198:trace:seh:dispatch_exception r10=0000000000000009 r11=0000000143240771 r12=0000372800180216 r13=0000372800090f30
+0198:trace:seh:dispatch_exception r14=00007efe4677f461 r15=0000000000000085 mxcsr=00001fa0
+0198:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007EFE4677F0A0 frame=00007EFE4677F2C0 context=00007EFE4677EBA0 dispatch=00007EFE4677E480) sp=7efe4677f430
+0198:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007EFE4677F2C0 target_ip=00006FFFFFA542BA
+0198:trace:seh:RtlUnwindEx  info[0]=00000000000000dc
+0198:trace:seh:RtlUnwindEx  info[1]=00003728001801c0
+0198:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007efe4677d790 rbp=00007efe4677de50 eflags=00000206
+0198:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007efe4677f0a0 rcx=00007efe4677de50 rdx=00006fffffa542ba
+0198:trace:seh:RtlUnwindEx rsi=00007efe4677de50 rdi=00007efe4677f2c0  r8=00007efe4677f0a0  r9=00006fffffa6c440
+0198:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007efe4677d8f0 r13=000000007ff90000
+0198:trace:seh:RtlUnwindEx r14=00007efe4677f2c0 r15=00007efe4677f2c0 mxcsr=00001fa0
+0198:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007EFE4677F150
+0198:warn:seh:dispatch_exception "[1217/134247.454:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\Claude\\Crashpad\\attachments\\934a3dcd-6401-4da1-8474-79a1b306f97b: File not found. (0x2)\n"
+0198:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0198:trace:seh:dispatch_exception  info[0]=00000000000000DC
+0198:trace:seh:dispatch_exception  info[1]=00003728001801C0
+0198:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007efe4677f110 rbp=0000000000000056 eflags=00000202
+0198:trace:seh:dispatch_exception rax=00007efe4677f158 rbx=000000007ff90000 rcx=00007efe4677f130 rdx=0000000000000000
+0198:trace:seh:dispatch_exception rsi=0000000000000000 rdi=00007efe4677f620  r8=00003728001801c0  r9=00007efe4677f218
+0198:trace:seh:dispatch_exception r10=0000000000000009 r11=0000000143240771 r12=0000372800180216 r13=0000372800090f30
+0198:trace:seh:dispatch_exception r14=00007efe4677f4f1 r15=0000000000000085 mxcsr=00001fa0
+0198:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007EFE4677F130 frame=00007EFE4677F350 context=00007EFE4677EC30 dispatch=00007EFE4677E510) sp=7efe4677f4c0
+0198:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007EFE4677F350 target_ip=00006FFFFFA542BA
+0198:trace:seh:RtlUnwindEx  info[0]=00000000000000dc
+0198:trace:seh:RtlUnwindEx  info[1]=00003728001801c0
+0198:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007efe4677d820 rbp=00007efe4677dee0 eflags=00000202
+0198:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007efe4677f130 rcx=00007efe4677dee0 rdx=00006fffffa542ba
+0198:trace:seh:RtlUnwindEx rsi=00007efe4677dee0 rdi=00007efe4677f350  r8=00007efe4677f130  r9=00006fffffa6c440
+0198:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007efe4677d980 r13=000000007ff90000
+0198:trace:seh:RtlUnwindEx r14=00007efe4677f350 r15=00007efe4677f350 mxcsr=00001fa0
+0198:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007EFE4677F1E0
+018c:fixme:kernelbase:AppPolicyGetProcessTerminationMethod FFFFFFFFFFFFFFFA, 00007FFFFE8FFEE0
