@@ -192,6 +192,7 @@ def busy(v, label):
 def looks():
     """How Windows apps look on the desktop, what is running when nothing is, and whether closed apps really leave."""
     v = boot("looks"); time.sleep(10)
+    check("earlyoom runs with our settings", v.sh("systemctl restart earlyoom; sleep 1; tr '\\0' ' ' </proc/$(pidof earlyoom)/cmdline | tee /tmp/eo; grep -q -- '-m 5' /tmp/eo"))
     check("idle, by program", v.sh(PSS % 22), 30)
     for label, env in (("as shipped", ""),):
         v.user("pkill -f '[o]rion/orion-shell'; pkill -x quickshell; sleep 1; %s setsid /usr/lib/orion/orion-shell >/dev/null 2>&1 &" % env); time.sleep(14)
@@ -226,7 +227,7 @@ def edges():
         c, t = v.user(f"rm -f /tmp/g.png; python3 /tmp/xgrab.py {who} /tmp/g.png && base64 -w0 /tmp/g.png", 40); last = t.strip().splitlines()[-1:] or [""]
         try: v.n += 1; (out / f"{v.name}-{v.n:02d}-{n}-DRAWN.png").write_bytes(base64.b64decode(last[0], validate=True))
         except Exception as e: log("    no grab", t[-200:], e)
-    for ident, slug, wait, extra in (("Spotify.Spotify", "win-spotify", 45, ""), ("7zip.7zip", "win-7-zip", 8, ""), ("Anthropic.Claude", "win-claude", 40, ""), ("Discord.Discord", "win-discord", 60, ""), ("Telegram.TelegramDesktop", "win-telegram", 14, "")):
+    for ident, slug, wait, extra in (("Telegram.TelegramDesktop", "win-telegram", 14, ""), ("Spotify.Spotify", "win-spotify", 45, ""), ("Discord.Discord", "win-discord", 60, ""), ("Microsoft.VisualStudioCode", "win-visual-studio-code", 40, ""), ("Google.Chrome", "win-google-chrome", 22, "")):
         if ident: check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -1", 600))
         n = slug[4:].strip("*") + ("-inproc" if extra else ""); who = {"win-google-chrome": "chrome", "win-claude": "claude", "win-telegram": "telegram"}.get(slug, "")
         c, t = v.user(f"f=$(ls .local/share/applications/{slug}*.desktop | head -1); e=$(sed -n 's/^Exec=//p' $f | head -1 | sed 's/ %[a-zA-Z]//g'); echo \"$e\"; eval \"setsid $e {extra} >/dev/null 2>&1 &\""); log(f"  {n}: {t.strip()[:200]}"); time.sleep(wait); v.shot(n)
@@ -261,7 +262,14 @@ def android():
         v.keys("alt", "f4"); time.sleep(3); v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/dev/null 2>&1 &"); t = time.time()
         while time.time() - t < 40 and v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")[0]: time.sleep(0.2)
         log(f"    opened again in {time.time() - t:.1f}s")
-    v.shot("again"); time.sleep(3); v.shot("again-settled"); check("android log", v.sh("waydroid logcat -d 2>/dev/null | grep -iE 'fatal|crash' | tail -8; true")); check("memory with Android open", v.sh("free -m")); v.stop()
+    v.shot("again"); time.sleep(3); v.shot("again-settled"); check("android log", v.sh("waydroid logcat -d 2>/dev/null | grep -iE 'fatal|crash' | tail -8; true")); check("memory with Android open", v.sh("free -m"))
+    for _ in range(3): v.keys("alt", "f4"); time.sleep(1.5)   # nothing of Android is open now, so it should leave by itself
+    t = time.time()
+    while time.time() - t < 200 and v.user("waydroid status | grep -q 'Session:.*RUNNING'")[0] == 0: time.sleep(5)
+    log(f"    Android left after {time.time() - t:.0f}s"); check("Android stops when no app of it is open", v.user("waydroid status; ! waydroid status | grep -q 'Session:.*RUNNING'")); time.sleep(5); check("memory after that", v.sh("free -m")); v.shot("rested")
+    v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/tmp/al.log 2>&1 &"); t = time.time()
+    while time.time() - t < 120 and v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")[0]: time.sleep(0.5)
+    log(f"    opened from nothing in {time.time() - t:.0f}s"); check("an app starts Android again", v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")); time.sleep(3); v.shot("from-rest"); v.stop()
 
 def linux():
     v = boot("linux")

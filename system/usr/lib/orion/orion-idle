@@ -28,6 +28,6 @@ if not s.get("keepWindows"):
             try: os.kill(pid, signal.SIGTERM)
             except OSError: pass
         print("ended", tag.decode(errors="replace")[10:], len(own))
-if not any(a.startswith("waydroid.") for a in still) and subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", "orion-installer"], stdout=subprocess.DEVNULL).returncode:
+if not any(a.startswith("waydroid") for a in still) and subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", "orion-installer"], stdout=subprocess.DEVNULL).returncode:
     subprocess.run(["/usr/lib/orion/orion-android", "rest"])
 sys.exit(3 if young else 0)

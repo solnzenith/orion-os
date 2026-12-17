@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     if: contains(github.event.head_commit.message, '[desktop]')
-    strategy: { fail-fast: false, matrix: { step: [ edges ] } }
+    strategy: { fail-fast: false, matrix: { step: [ edges, android, looks ] } }
     steps:
       - uses: actions/checkout@v4
       - name: Overlay and the last ISO

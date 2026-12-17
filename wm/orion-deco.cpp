@@ -668,7 +668,12 @@ class orion_deco_t : public wf::plugin_interface_t
         std::ofstream out(std::string(dir) + "/orion-workarea");
         for (auto o : wf::get_core().output_layout->get_outputs())
         {
-            const auto a = o->workarea->get_workarea() + wf::origin(o->get_layout_geometry());
+            auto a = o->workarea->get_workarea();
+            // One pixel more than there is. When a maximised window matches the free area exactly, Telegram forgets to count
+            // its own border and comes out 8 pixels too small. It goes below, or above if nothing is reserved below.
+            if (a.y + a.height < o->get_relative_geometry().height) a.height++;
+            else if (a.y > 0) { a.y--; a.height++; }
+            a = a + wf::origin(o->get_layout_geometry());
             out << a.x << " " << a.y << " " << a.width << " " << a.height << "\n";
         }
     }

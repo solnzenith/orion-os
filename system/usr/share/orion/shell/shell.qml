@@ -91,7 +91,7 @@ ShellRoot {
     // Windows and Android stop by themselves a little after their last window closes.
     property var foreign: []
     function watchForeign() {
-        const now = [...new Set(ToplevelManager.toplevels.values.map(t => (t.appId || "").toLowerCase()).filter(i => i.endsWith(".exe") || i.startsWith("waydroid.")))]
+        const now = [...new Set(ToplevelManager.toplevels.values.map(t => (t.appId || "").toLowerCase()).filter(i => i.endsWith(".exe") || i.startsWith("waydroid")))]
         if (foreign.some(i => !now.includes(i))) idle.restart()
         foreign = now
     }
