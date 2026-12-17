@@ -1,0 +1,75 @@
+[   0.0] ===== edges
+[  11.5] serial shell: True
+[  14.0] PASS overlay applied
+[  48.9] PASS windows support set up
+[  48.9]     {"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+[  48.9]     {"done": true}
+[  60.2] PASS Telegram.TelegramDesktop installs
+[  60.2]     {"done": true, "apps": [{"id": "win-telegram", "name": "Telegram"}], "kind": "windows"}
+[  60.3]   telegram: /usr/lib/orion/orion-windows "/home/orion/.local/share/orion/windows/dosdevices/c:/users/orion/AppData/Roaming/Telegram Desktop/Telegram.exe"
+[  74.4] PASS free part of the screen
+[  74.4]     0 30 1366 661
+[  74.4]     -rwxr-xr-x 1 root root 16560 Dec 17 19:45 /usr/lib/orion/orion-xarea
+[  74.4] PASS memory
+[  74.4]     Mem:            3921        1096         209          43        2905        2825
+[  74.4]     10
+[  77.8]   telegram big: shown  1366x660+0+30 telegram.exe | Telegram ; "windows":["win-telegram"
+[  81.5]   telegram again: shown  800x624+283+36 telegram.exe | Telegram ; shown  popup 800x10+283+660 telegram.exe |  ; shown  popup 800x10+283+26 telegram.exe |  ; "windows":["win-telegram"
+[  86.2]   telegram big2: shown  1366x660+0+30 telegram.exe | Telegram ; "windows":["win-telegram"
+[  89.5]   telegram again2: shown  1366x660+0+30 telegram.exe | Telegram ; "windows":["win-telegram"
+[ 111.0] PASS Spotify.Spotify installs
+[ 111.0]     {"done": true, "apps": [{"id": "win-spotify", "name": "Spotify"}], "kind": "windows"}
+[ 111.1]   spotify: /usr/lib/orion/orion-windows "/home/orion/.local/share/orion/windows/dosdevices/c:/users/orion/AppData/Roaming/Spotify/Spotify.exe"
+[ 156.2] PASS free part of the screen
+[ 156.2]     0 30 1366 661
+[ 156.2]     -rwxr-xr-x 1 root root 16560 Dec 17 19:45 /usr/lib/orion/orion-xarea
+[ 156.2] PASS memory
+[ 156.2]     Mem:            3921        1094         230          59        2908        2826
+[ 156.2]     15
+[ 159.6]   spotify big: shown  1366x660+0+30 spotify.exe | Spotify ; "windows":["win-spotify"
+[ 162.9]   spotify again: shown  1366x660+0+30 spotify.exe | Spotify ; "windows":["win-spotify"
+[ 167.5]   spotify big2: shown  1366x660+0+30 spotify.exe | Spotify ; "windows":["win-spotify"
+[ 170.8]   spotify again2: shown  1366x660+0+30 spotify.exe | Spotify ; "windows":["win-spotify"
+[ 190.9] PASS Discord.Discord installs
+[ 190.9]     {"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+[ 191.0]   discord: /usr/lib/orion/orion-windows "/home/orion/.local/share/orion/windows/drive_c/users/orion/AppData/Local/Discord/Discord.exe"
+[ 253.3] PASS free part of the screen
+[ 253.3]     0 30 1366 661
+[ 253.3]     -rwxr-xr-x 1 root root 16560 Dec 17 19:45 /usr/lib/orion/orion-xarea
+[ 253.3] PASS memory
+[ 253.3]     Mem:            3921        1536        1164          60        1533        2385
+[ 253.3]     17
+[ 256.8]   discord big: shown  1366x660+0+30 discord.exe |  - Discord ; shown  popup 138x25+729+334 discord.exe |  ; "windows":["win-discord"
+[ 260.2]   discord again: shown  1288x660+39+30 discord.exe |  - Discord ; "windows":["win-discord"
+[ 265.0]   discord big2: shown  1366x660+0+30 discord.exe |  - Discord ; "windows":["win-discord"
+[ 268.5]   discord again2: shown  1288x660+39+30 discord.exe |  - Discord ; "windows":["win-discord"
+[ 305.9] PASS Microsoft.VisualStudioCode installs
+[ 305.9]     {"done": true, "apps": [{"id": "win-visual-studio-code", "name": "Visual Studio Code"}], "kind": "windows"}
+[ 306.0]   visual-studio-code: /usr/lib/orion/orion-windows "/home/orion/.local/share/orion/windows/dosdevices/c:/users/orion/AppData/Local/Programs/Microsoft VS Code/Code.exe"
+[ 346.1] PASS free part of the screen
+[ 346.1]     0 30 1366 661
+[ 346.1]     -rwxr-xr-x 1 root root 16560 Dec 17 19:45 /usr/lib/orion/orion-xarea
+[ 346.1] PASS memory
+[ 346.1]     Mem:            3921        1569         558          53        2117        2352
+[ 346.1]     19
+[ 349.5]   visual-studio-code big: shown  1366x660+0+30 code.exe | Welcome - Visual Studio Code [Administrator] ; "windows":["win-visual-studio-code"
+[ 352.8]   visual-studio-code again: shown  1208x660+79+30 code.exe | Welcome - Visual Studio Code [Administrator] ; "windows":["win-visual-studio-code"
+[ 357.4]   visual-studio-code big2: shown  1366x660+0+30 code.exe | Welcome - Visual Studio Code [Administrator] ; "windows":["win-visual-studio-code"
+[ 360.8]   visual-studio-code again2: shown  1208x660+79+30 code.exe | Welcome - Visual Studio Code [Administrator] ; "windows":["win-visual-studio-code"
+[ 366.8] PASS Google.Chrome installs
+[ 366.8]     {"error": "The download doesn't match what the maker published, so Orion didn't install it. Try again later."}
+[ 428.8]   google-chrome: ls: cannot access '.local/share/applications/win-google-chrome*.desktop': No such file or directory
+
+Session terminated, killing shell... ...killed.
+[ 451.1] PASS free part of the screen
+[ 451.1]     0 30 1366 661
+[ 451.1]     -rwxr-xr-x 1 root root 16560 Dec 17 19:45 /usr/lib/orion/orion-xarea
+[ 451.1] FAIL memory
+[ 451.1]     Mem:            3921         753        1367          31        2102        3168
+[ 451.1]     0
+[ 454.6]   google-chrome big: "windows":[
+[ 458.0]     no grab base64: /tmp/g.png: No such file or directory
+ Only base64 data is allowed
+[ 458.1]   google-chrome again: "windows":[
+[ 463.0]   google-chrome big2: "windows":[
+[ 466.4]   google-chrome again2: "windows":[
