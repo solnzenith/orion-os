@@ -1,0 +1,198 @@
+[   0.0] ===== live
+[  11.0] serial shell: True
+[  16.4] PASS overlay applied
+[  16.4]     Created symlink '/etc/systemd/user/sockets.target.wants/orion-link.socket' → '/usr/lib/systemd/user/orion-link.socket'.
+[  17.4] desktop process up 17s after power on
+[  23.7] PASS sign-in service log
+[  23.7]     add 'orion' to shadow group 'sudo'
+[  23.7]         root : PWD=/ ; USER=orion ; COMMAND=/usr/bin/sh -c 'echo \'SU_TO_ROOT_SU=sudo\' >> /home/orion/.su-to-rootrc'
+[  23.7]     pam_unix(sudo:session): session opened for user orion(uid=1000) by (uid=0)
+[  23.7]     pam_unix(sudo:session): session closed for user orion
+[  23.7]         root : PWD=/ ; USER=orion ; COMMAND=/usr/bin/sh -c 'umask 0077 && mkdir -p /home/orion/.kde/share/config && cat > /home/orion/.kde/share/config/kdesurc'
+[  23.7]     pam_unix(sudo:session): session opened for user orion(uid=1000) by (uid=0)
+[  23.7]     pam_unix(sudo:session): session closed for user orion
+[  23.7]      user-setup sudo locales tzdata
+[  23.7]     Current default time zone: 'Etc/UTC'
+[  23.7]     Local time is now:      Thu Dec 17 14:11:07 UTC 2026.
+[  23.7]     Universal Time is now:  Thu Dec 17 14:11:07 UTC 2026.
+[  23.7]      keyboard-configuration policykit util-linux login.
+[  23.7]     Finished live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)..
+[  23.7]     Starting orion-live.service - Sign in to the trial session automatically...
+[  23.7]     orion-live.service: Deactivated successfully.
+[  23.7]     Finished orion-live.service - Sign in to the trial session automatically.
+[  23.7]     Starting greetd.service - Greeter daemon...
+[  23.7]     Started greetd.service - Greeter daemon.
+[  23.7]     pam_unix(greetd:session): session opened for user orion(uid=1000) by orion(uid=0)
+[  23.7]     Stopping greetd.service - Greeter daemon...
+[  23.7]     greetd.service: Deactivated successfully.
+[  23.7]     Stopped greetd.service - Greeter daemon.
+[  23.7]     Starting greetd.service - Greeter daemon...
+[  23.7]     Started greetd.service - Greeter daemon.
+[  23.7]     pam_unix(greetd:session): session opened for user orion(uid=1000) by orion(uid=0)
+[  23.7]     active
+[  23.7] PASS system errors
+[  23.7]     [    6.109494] orion adduser[988]: The group `powerdev' does not exist.
+[  23.7]     [    6.154651] orion adduser[990]: The group `scanner' does not exist.
+[  23.7]     [    6.255840] orion adduser[999]: The group `debian-tor' does not exist.
+[  23.7]     [    9.475312] orion systemd[1221]: Failed to start xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+[  24.6] PASS boot time
+[  24.6]     Startup finished in 2.951s (kernel) + 4.532s (userspace) = 7.484s 
+[  24.6]     graphical.target reached after 4.531s in userspace.
+[  24.6]     2.018s live-config.service
+[  24.6]      856ms dev-sr0.device
+[  24.6]      616ms console-setup.service
+[  24.6]      490ms dev-loop0.device
+[  24.6]      334ms nftables.service
+[  24.6]      285ms udisks2.service
+[  24.6]      263ms systemd-udev-trigger.service
+[  24.6]      201ms user@1000.service
+[  24.6]      162ms systemd-journald.service
+[  24.6]      142ms plymouth-start.service
+[  24.6]      125ms systemd-logind.service
+[  24.6]      120ms systemd-modules-load.service
+[  24.8] PASS shell answers
+[  24.8]     {"panel":"","apps":20,"windows":["orion-welcome"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","orion-welcome"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[  24.9] PASS shell log
+[  24.9]     [32m  INFO[0m: Launching config: "/usr/share/orion/shell/shell.qml"
+[  24.9]     [32m  INFO[0m: Shell ID: "ed0ae15b9be06e487afe9f90f6606182" Path ID "ed0ae15b9be06e487afe9f90f6606182"
+[  24.9]     [32m  INFO[0m: Saving logs to "/run/user/1000/quickshell/by-id/101mq07qt/log.qslog"
+[  24.9]     libEGL warning: egl: failed to create dri2 screen
+[  24.9]     libEGL warning: egl: failed to create dri2 screen
+[  24.9]     [32m  INFO[0m: Configuration Loaded
+[  24.9]     [32m  INFO[0m: Launching config: "/usr/share/orion/shell/shell.qml"
+[  24.9]     [32m  INFO[0m: Shell ID: "ed0ae15b9be06e487afe9f90f6606182" Path ID "ed0ae15b9be06e487afe9f90f6606182"
+[  24.9]     [32m  INFO[0m: Saving logs to "/run/user/1000/quickshell/by-id/a81tq07qt/log.qslog"
+[  24.9]     libEGL warning: egl: failed to create dri2 screen
+[  24.9]     libEGL warning: egl: failed to create dri2 screen
+[  24.9]     [32m  INFO[0m: Configuration Loaded
+[  25.2] PASS wayfire log
+[  25.2]     II 17-12-26 14:11:16.870 - [libseat] [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+[  25.2]     II 17-12-26 14:11:16.870 - [libseat] [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+[  25.2]     libEGL warning: egl: failed to create dri2 screen
+[  25.2]     EE 17-12-26 14:11:16.899 - [EGL] command: eglInitialize, error: EGL_NOT_INITIALIZED (0x3001), message: "DRI2: failed to create screen"
+[  25.2]     libEGL warning: egl: failed to create dri2 screen
+[  25.2]     EE 17-12-26 14:11:16.902 - [EGL] command: eglInitialize, error: EGL_NOT_INITIALIZED (0x3001), message: "DRI2: failed to create screen"
+[  25.2]     II 17-12-26 14:11:16.906 - [render/egl.c:355] Supported EGL display extensions: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifie
+[  25.2]     II 17-12-26 14:11:16.919 - [render/gles2/renderer.c:542] Supported GLES2 extensions: GL_EXT_blend_minmax GL_EXT_multi_draw_arrays GL_EXT_texture_filter_anisotropic GL_EXT_texture_compression_s3tc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc 
+[  25.2]     WW 17-12-26 14:11:16.934 - [src/file.cpp:575] Failed to open XML directory /home/orion/.local/share//wayfire/metadata
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_bdn is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_bup is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_control is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_dn is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_files is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_lock is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_monitor is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_mute is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_next is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_play is neither specified nor has a default value
+[  25.2]     EE 17-12-26 14:11:16.939 - [src/compound-option.cpp:86] The option command/always_binding_power is neither specified nor has a default value
+[  37.3] PASS idle memory
+[  37.3]     total        used        free      shared  buff/cache   available
+[  37.3]     Mem:            1973         761         484         216        1092        1211
+[  37.3]     Swap:           1972           0        1972
+[  37.3]       RSS COMMAND
+[  37.3]     305224 quickshell
+[  37.3]     154216 wayfire
+[  37.3]     81496 Xwayland
+[  37.3]     19824 NetworkManager
+[  37.3]     18616 wireplumber
+[  37.3]     16636 xdg-desktop-por
+[  37.3]     14756 systemd
+[  37.3]     13968 udisksd
+[  37.3]     12824 systemd
+[  37.3]     12552 pipewire
+[  37.3]     11452 nmcli
+[  37.3]     10508 systemd-journal
+[  37.3]     10428 upowerd
+[  40.6] PASS what the shell's memory is
+[  40.6]     139960 
+[  40.6]     26253 /usr/lib/x86_64-linux-gnu/libLLVM.so.19.1
+[  40.6]     6796 /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.8.2
+[  40.6]     6584 /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.8.2
+[  40.6]     6240 /usr/lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+[  40.6]     6080 /memfd:mesa-shared
+[  40.6]     5380 /usr/lib/x86_64-linux-gnu/libQt6Qml.so.6.8.2
+[  40.6]     4892 /usr/bin/quickshell
+[  40.6]     4724 /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.8.2
+[  40.6]     3936 /memfd:JSGCHeap:QtQml
+[  40.6]     2784 /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.8.2
+[  40.6]     2128 /usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6.8.2
+[  40.6]     1656 /usr/lib/x86_64-linux-gnu/libicui18n.so.76.1
+[  40.6]     1512 /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.8.2
+[  40.6]     Pss:              243302 kB
+[  40.6]     Pss_Dirty:        163812 kB
+[  40.6]     Pss_Anon:         156244 kB
+[  40.6]     Pss_File:          79490 kB
+[  40.6]     Pss_Shmem:          7568 kB
+[  40.6]     Anonymous:        156244 kB
+[  40.6]     AnonHugePages:         0 kB
+[  40.6]     Swap:                  0 kB
+[  40.6]     SwapPss:               0 kB
+[  40.6]     0.21 0.06 0.02 1/195 1790
+[  40.6]        1575 orion     20   0  410408 154216  98016 S   0.0   7.6   0:01.50 wayfire
+[  40.6]     %Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+[  40.6]        1575 orion     20   0  410408 154216  98016 S   0.0   7.6   0:01.50 wayfire
+[  40.7] PASS nothing listens on the network
+[  40.7] PASS apparmor on
+[  40.7]     Y
+[  40.8] PASS firewall
+[  40.8]     active
+[  40.8]     HTTP/2 200
+[  41.3] PASS broadcom wl driver loads
+[  41.3]     filename:       /lib/modules/6.12.122+deb13-amd64/updates/dkms/wl.ko.xz
+[  41.3]     license:        MIXED/Proprietary
+[  41.3]     alias:          pci:v*d*sv*sd*bc02sc80i*
+[  41.3]     depends:        cfg80211
+[  41.3]     wl                   6459392  0
+[  41.4] PASS failed units
+[  48.6] PASS calculator opened
+[  62.5] PASS app files libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  66.9] PASS app settings libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  73.7] PASS app store libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  78.1] PASS app notes libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  82.5] PASS app monitor libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  86.8] PASS app photos libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  91.2] PASS app clock libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  95.5] PASS app paint libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[  96.2] PASS title bars load
+[  96.2]     II 17-12-26 14:11:16.938 - [src/file.cpp:529] Reading XML configuration options from file /usr/share/wayfire/metadata/orion-deco.xml
+[  96.3] PASS network shown
+[  96.3]     ethernet:connected:Wired connection 1
+[  96.3]     loopback:connected (externally):lo
+[  96.3]     {"panel":"","apps":20,"windows":[],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[  96.4] PASS network up
+[  96.4]     ethernet:connected
+[ 149.0] PASS lock screen log
+[ 149.0]     [  104.683450] orion runuser[2479]: pam_unix(runuser:session): session opened for user orion(uid=1000) by (uid=0)
+[ 149.0]     [  104.686622] orion runuser[2479]: pam_unix(runuser:session): session closed for user orion
+[ 149.0]     [  118.821702] orion runuser[2841]: pam_unix(runuser:session): session opened for user orion(uid=1000) by (uid=0)
+[ 149.0]     [  118.836789] orion runuser[2841]: pam_unix(runuser:session): session closed for user orion
+[ 149.0]     [  121.925679] orion runuser[2855]: pam_unix(runuser:session): session opened for user orion(uid=1000) by (uid=0)
+[ 149.0]     [  122.132432] orion runuser[2855]: pam_unix(runuser:session): session closed for user orion
+[ 149.0]     [  126.372436] orion unix_chkpwd[2869]: password check failed for user (orion)
+[ 149.0]     [  126.373036] orion quickshell[2867]: pam_unix(orion-lock:auth): authentication failure; logname=orion uid=1000 euid=1000 tty= ruser= rhost=  user=orion
+[ 149.0]     [32m  INFO[0m: Configuration Loaded
+[ 149.0]     [32m  INFO[0m: Launching config: "/usr/share/orion/shell/shell.qml"
+[ 149.0]     [32m  INFO[0m: Shell ID: "ed0ae15b9be06e487afe9f90f6606182" Path ID "ed0ae15b9be06e487afe9f90f6606182"
+[ 149.0]     [32m  INFO[0m: Saving logs to "/run/user/1000/quickshell/by-id/a81tq07qt/log.qslog"
+[ 149.0]     libEGL warning: egl: failed to create dri2 screen
+[ 149.0]     libEGL warning: egl: failed to create dri2 screen
+[ 149.0]     [32m  INFO[0m: Configuration Loaded
+[ 149.0]     quickshell.service.pam.subprocess: Waiting for parent confirmation...
+[ 149.0]     quickshell.service.pam.subprocess: Starting pam session for user "orion" with config "orion-lock" in dir "/etc/pam.d"
+[ 149.0]     quickshell.service.pam.subprocess: Relaying pam message: "Password: " echo: 0 error: 0 responseRequired: 1
+[ 149.0]     quickshell.service.pam.subprocess: Got response for request.quickshell.service.pam.subprocess: Failed to authenticate.
+[ 149.0]     quickshell.service.pam.subprocess: Waiting for parent confirmation...
+[ 149.0]     quickshell.service.pam.subprocess: Starting pam session for user "orion" with config "orion-lock" in dir "/etc/pam.d"
+[ 149.0]     quickshell.service.pam.subprocess: Relaying pam message: "Password: " echo: 0 error: 0 responseRequired: 1
+[ 149.0]     quickshell.service.pam.subprocess: Got response for request.quickshell.service.pam.subprocess: Authenticated successfully.
+[ 149.0]        1594     132 quickshell -p /usr/share/orion/shell/shell.qml
+[ 149.0]        2884       0 grep -iE chkpwd|quickshell
