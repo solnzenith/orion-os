@@ -519,7 +519,8 @@ class orion_decorator_t : public wf::custom_data_t
         if (!bar && calm && !state.fullscreen && is_windows_app(view->get_app_id()))
         {
             auto wines = [&] (int x, int y) { auto p = pixel(x, y); return (std::abs(p[0] - WINE_KEY[0]) < 3) && (std::abs(p[1] - WINE_KEY[1]) < 3) && (std::abs(p[2] - WINE_KEY[2]) < 3); };
-            const frame_t now{wines(2, h / 2) + wines(2, h / 3) + wines(w - 3, h / 2) + wines(w / 2, h - 3) >= 3 ? WINE_EDGE : 0, wines(w / 2, 2) && wines(w / 3, 2) ? WINE_EDGE : 0};
+            const int hits = wines(2, h / 2) + wines(2, h / 3) + wines(w - 3, h / 2) + wines(w / 2, h - 3);
+            const frame_t now{hits >= 3 || (hits && edge[state.tiled_edges ? 1 : 0].sides) ? WINE_EDGE : 0, wines(w / 2, 2) && wines(w / 3, 2) ? WINE_EDGE : 0};
             auto& was = edge[state.tiled_edges ? 1 : 0];
             const bool differs = (now.sides != was.sides) || (now.top != was.top), less = (now.sides < was.sides) || (now.top < was.top);
             without = less ? without + 1 : 0;

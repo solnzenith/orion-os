@@ -221,21 +221,23 @@ def edges():
     v = boot("edges"); time.sleep(8); tree = (pathlib.Path(__file__).parent / "xtree.py").read_text()
     v.sh("cat >/tmp/xtree.py <<'EOF'\n" + tree + "\nEOF\nsystemctl restart earlyoom"); check("earlyoom", v.sh("systemctl is-active earlyoom && tr '\\0' ' ' </proc/$(pgrep -x earlyoom)/cmdline"))
     check("windows support set up", v.user("/usr/lib/orion/orion-installer setup windows", 400))
-    for ident, slug, wait, times in (("Discord.Discord", "win-discord", 64, 3), ("Anthropic.Claude", "win-claude", 45, 1), ("Telegram.TelegramDesktop", "win-telegram", 14, 1), ("Google.Chrome", "win-google-chrome", 20, 1)):
+    look = r"""python3 /tmp/xtree.py | grep ^shown; /usr/lib/orion/orion-ipc state | grep -o '"windows":[^]]*'"""
+    for ident, slug, wait, times in (("Telegram.TelegramDesktop", "win-telegram", 14, 2), ("Google.Chrome", "win-google-chrome", 20, 1), ("Anthropic.Claude", "win-claude", 40, 1), ("Discord.Discord", "win-discord", 60, 5)):
         check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -1", 600))
         for i in range(times):
             n = f"{slug[4:]}{i + 1}"; v.user(f"setsid gtk-launch $(basename $(ls .local/share/applications/{slug}*.desktop | head -1) .desktop) >/dev/null 2>&1 &"); t = time.time(); last = ""
             while time.time() - t < wait:
-                now = v.user("python3 /tmp/xtree.py; /usr/lib/orion/orion-ipc state | grep -o '\"windows\":[^]]*'")[1].strip()
+                now = v.user(look)[1].strip()
                 if now != last: last = now; log(f"  {n} after {time.time() - t:.0f}s"); [log("    " + l[:200]) for l in now.splitlines()]
-                time.sleep(1.5)
-            if slug == "win-discord": check("its own log", v.user("cd .local/share/orion/windows/drive_c/users/*/AppData/Roaming/discord/ && ls; tail -25 logs/*main*.log 2>/dev/null | cut -c1-230"), 45 if i == 0 else 6)
-            if slug == "win-discord" and i: v.user("pkill firefox"); time.sleep(2)
+                time.sleep(1)
             v.shot(n)
-            for label in ("big", "again"):
+            if slug == "win-discord":   # as on the very first start, when it hands over to the browser
+                if i == 0: check("its own log", v.user("cd .local/share/orion/windows/drive_c/users/*/AppData/Roaming/discord/ && ls logs; tail -40 logs/* | cut -c1-230"), 60)
+                v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox; rm -rf .local/share/orion/windows/drive_c/users/*/AppData/Roaming/discord"); time.sleep(4); continue
+            for label in ("big", "again", "big2", "again2"):
                 v.keys("meta_l", "shift", "m"); t = time.time()
-                for at in (0.4, 1, 2, 4, 8):
-                    time.sleep(max(0, t + at - time.time())); v.shot(f"{n}-{label}-{at}")
+                for at in (0.5, 3): time.sleep(max(0, t + at - time.time())); v.shot(f"{n}-{label}-{at}")
+                log(f"  {n} {label}: " + v.user(look)[1].strip().replace("\n", " ; ")[:300])
             v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox"); time.sleep(4)
     check("window log", v.user("grep -iE 'error|EE |critical' $XDG_RUNTIME_DIR/wayfire.log | tail -20; true"), 20); v.stop()
 

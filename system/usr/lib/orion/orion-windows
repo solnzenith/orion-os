@@ -18,9 +18,10 @@ case "$1" in
     *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;;
     *)  d=$(dirname "$1"); cd "$d" || exit 1
         # Apps built on Chrome's engine crash or stay blank when they draw through the graphics driver under Wine. Drawing on the processor is right every time.
+        # They also stop drawing when they believe another window covers them, and under Wine they get that wrong after a resize.
         case "$1" in
             */[Ss]team.exe) set -- "$@" -cef-disable-gpu ;;
-            *) for f in "$d/chrome_proxy.exe" "$d/libcef.dll" "$d/chrome_100_percent.pak" "$d"/*/chrome_100_percent.pak; do [ -e "$f" ] && { set -- "$@" --disable-gpu; break; }; done ;;
+            *) for f in "$d/chrome_proxy.exe" "$d/libcef.dll" "$d/chrome_100_percent.pak" "$d"/*/chrome_100_percent.pak; do [ -e "$f" ] && { set -- "$@" --disable-gpu --disable-backgrounding-occluded-windows --disable-features=CalculateNativeWinOcclusion; break; }; done ;;
         esac
         exec $w wine "$@" ;;
 esac
