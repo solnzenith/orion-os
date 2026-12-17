@@ -1,0 +1,4 @@
+2026-12-17 13:57:08 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd
+2026-12-17 13:57:34 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd
+2026-12-17 13:58:02 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd
+2026-12-17 13:58:29 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd

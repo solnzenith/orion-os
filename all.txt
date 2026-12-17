@@ -1,0 +1,109 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2
+996 fonts-wine:all
+44334 wine-devel:amd64
+927339 wine-devel-amd64:amd64
+812033 wine-devel-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ devel-why-claude
+== why-claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 11s
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+/home/t/why-claude/.local/share/orion/windows/drive_c/users/Default/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe
+== plain: 
+   alive: 9 windows: Claude|
+   alive: 9 windows: Claude|
+== nosandbox: --no-sandbox
+   alive: 9 windows: Claude|
+   alive: 9 windows: Claude|
+== nodcomp: --no-sandbox --disable-direct-composition
+   alive: 9 windows: Claude|
+   alive: 9 windows: Claude|
+== nogpu: --no-sandbox --disable-gpu
+   alive: 9 windows: Claude|
+   alive: 9 windows: Claude|
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     11 children:
+     0x20000e "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+     0x200062 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x200063 (has no name): ()  1x1+0+0  +1+1
+     0x200060 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x200061 (has no name): ()  1x1+0+0  +1+1
+     0x20005d (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x20005e (has no name): ()  1x1+0+0  +1+1
+     0x200059 (has no name): ("OPENBOX_FOCUS_CYCLE_POPUP" "OPENBOX_FOCUS_CYCLE_POPUP")  1x1+0+0  +0+0
+        3 children:
+        0x20005c (has no name): ()  1x1+0+0  +1+1
+        0x20005b (has no name): ()  1x1+0+0  +1+1
+        0x20005a (has no name): ()  1x1+0+0  +1+1
+     0x200056 (has no name): ()  1x1+0+0  +0+0
+        2 children:
+        0x200058 (has no name): ()  1x1+0+0  +1+1
+        0x200057 (has no name): ()  1x1+0+0  +1+1
+     0x200055 (has no name): ()  1x1+0+0  +0+0
+     0x200054 (has no name): ()  1x1+0+0  +0+0
+     0x200053 (has no name): ()  1x1+0+0  +0+0
+     0x200052 (has no name): ()  1x1+0+0  +0+0
+     0x20005f (has no name): ()  1x1+0+0  +0+0
+
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/mcp.log
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/cowork_vm_node.log
+2026-12-17 13:57:07 [info] [cleanupVMBundleIfUnsupported] workspace VM not supported (status=unsupported), checking for stale bundle...
+2026-12-17 13:57:34 [info] [cleanupVMBundleIfUnsupported] workspace VM not supported (status=unsupported), checking for stale bundle...
+2026-12-17 13:58:01 [info] [cleanupVMBundleIfUnsupported] workspace VM not supported (status=unsupported), checking for stale bundle...
+2026-12-17 13:58:28 [info] [cleanupVMBundleIfUnsupported] workspace VM not supported (status=unsupported), checking for stale bundle...
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/main.log
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:32 [info] mainView backgroundThrottling restored (visible popouts: 0, cu lock: free, boot: done, display capture: off, stay hidden: false)
+2026-12-17 13:58:42 [info] [mapped-script-text] {
+  outcome: 'mapped',
+  waitMs: 0.012799999999970169,
+  served: 651,
+  copied: 0
+}
+2026-12-17 13:58:43 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 0, totalMs: 0 }
+2026-12-17 13:58:43 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:58:44 [info] [system-certificates] worker forked
+2026-12-17 13:58:44 [warn] [system-certificates-worker] [1140:1217/135844.413:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+2026-12-17 13:58:44 [info] System CA prewarm finished in 302ms
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/claude.ai-web.log
+2026-12-17 13:57:11 [warn] The language detection model was required but not available.
+2026-12-17 13:57:36 [warn] The language detection model was required but not available.
+2026-12-17 13:58:03 [warn] The language detection model was required but not available.
+2026-12-17 13:58:30 [warn] The language detection model was required but not available.
+---- /home/t/why-claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/Claude/logs/ssh.log
+2026-12-17 13:57:08 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd
+2026-12-17 13:57:34 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd
+2026-12-17 13:58:02 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd
+2026-12-17 13:58:29 [info] [ClaudeSSHManager] Initialized with version b64ef881a84fdc08c3d2de36e2d39269e388a0bd

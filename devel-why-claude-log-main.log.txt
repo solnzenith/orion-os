@@ -1,0 +1,2847 @@
+2026-12-17 13:57:06 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:57:06 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:57:06 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:57:06 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:57:06 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:57:06 [info] [page-popups] guard on
+2026-12-17 13:57:06 [info] [folder-upload] guard on
+2026-12-17 13:57:06 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:57:06 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:57:06 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:57:06 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:57:06 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] [cowork] one-time prune of never-served "/"/home grant entries: 0 removed
+2026-12-17 13:57:07 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:57:07 [info] [bootPreconnect] proxy for https://claude.ai resolved in 512 ms (direct)
+2026-12-17 13:57:07 [info] [EventLogging] Flushing is on: not a CI run
+2026-12-17 13:57:07 [info] [hybrid] boot: no hold { reason: 'no session' }
+2026-12-17 13:57:07 [info] [startup-sign-in] state: {
+  sign_in_cookie_present: false,
+  jar_read_ms: 67,
+  signed_in_at_last_exit: null,
+  first_party_pick: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  safe_storage_key_wait: 'none',
+  safe_storage_key_wait_ms: 0,
+  safe_storage_key_error: null,
+  previous_quit_clean: null,
+  update_relaunch_marker: 'none'
+}
+2026-12-17 13:57:07 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:57:07 [info] [startup-perf] main window created 1113 ms after launch, state { visible: true, minimized: false, maximized: false, focused: true } (times in these main window and shell page lines count from when Node started in the app's main process, not from the click that launched the app)
+2026-12-17 13:57:07 [info] [startup-perf] launch priority raise started
+2026-12-17 13:57:07 [info] [browser-live-preview] initialized (passive tap)
+2026-12-17 13:57:07 [info] [cu-live-preview] initialized
+2026-12-17 13:57:07 [info] [SessionMedia] claude-media:// protocol registered
+2026-12-17 13:57:07 [info] [Simulator] claude-simulator:// protocol registered
+2026-12-17 13:57:07 [info] [cu-side-panel] initialized
+2026-12-17 13:57:07 [info] [cu-esc] initialized
+2026-12-17 13:57:07 [info] [cu-app-indicator] initialized
+2026-12-17 13:57:07 [info] [cu-glow] initialized
+2026-12-17 13:57:07 [info] claude.ai account details provided
+2026-12-17 13:57:07 [info] [startup-perf] main window focused 1192 ms after launch
+2026-12-17 13:57:07 [info] [bootPreconnect] asset warm-up ok after 712 ms
+2026-12-17 13:57:07 [info] [Chrome Extension MCP] Native host sync complete
+2026-12-17 13:57:07 [info] [growthbook] loaded 970 features (970 changed)
+2026-12-17 13:57:07 [info] [runRecordsToIntakeLatched] latched ON
+2026-12-17 13:57:07 [info] [httpCacheZstdLatched] latched ON
+2026-12-17 13:57:07 [info] [errorReportsToIntakeLatched] latched ON
+2026-12-17 13:57:07 [info] [cameraProcessEndsLatched] latched ON
+2026-12-17 13:57:07 [info] [EventLogging] Flush interval now 300000ms
+2026-12-17 13:57:07 [info] [mappedScriptTextLatched] latched ON
+2026-12-17 13:57:07 [info] [EventLogging] Telemetry credential mode now bearer
+2026-12-17 13:57:07 [info] [uiSchemesLatched] latched ON
+2026-12-17 13:57:07 [info] [launchImageReadLatched] latched ON
+2026-12-17 13:57:07 [info] [gpuLaunchFailureRestartLatched] latched ON
+2026-12-17 13:57:07 [info] [chicago] GrowthBook chicago_config: raw=undefined → enabled=false allowedByDeviceManagement=true recordingAllowedByDeviceManagement=true subGates={"pixelValidation":false,"clipboardPasteMultiline":true,"mouseAnimation":true,"hideBeforeAction":true,"autoTargetDisplay":true,"clipboardGuard":true,"maskFailClosed":true,"adaptiveResolution":true,"heldButtonAllowlist":true,"menuBarNeedsFullTier":true,"menuBarTakesClicksOnly":true,"win32MenuNeedsFullTier":true,"consoleWindowGuard":true,"focusCheckedAtTheKey":true} coordMode=pixels dispatchTtlMs=1800000 appScoped=false
+2026-12-17 13:57:07 [info] [claude-in-chrome] registering once a signed-in account's flags land
+2026-12-17 13:57:07 [info] GPU process gone: {
+  type: 'GPU',
+  reason: 'crashed',
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:07 [info] Config file written
+2026-12-17 13:57:08 [info] Config file written
+2026-12-17 13:57:08 [info] Config file written
+2026-12-17 13:57:08 [info] Config file written
+2026-12-17 13:57:08 [info] mainView backgroundThrottling disabled (visible popouts: 0, cu lock: free, boot: in progress, display capture: off, stay hidden: false)
+2026-12-17 13:57:08 [info] [signin] window 1 at the login page (stepUp: no; reauth=1: no; from=logout: no)
+2026-12-17 13:57:08 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:57:08 [info] [startup-perf] {
+  born_hidden: false,
+  born_hidden_reason: null,
+  update_relaunch_marker: 'none',
+  mac_launcher: null,
+  process_start_epoch_ms: 1797515826213,
+  process_created_epoch_ms: 1797515825846,
+  process_created_to_node_start_ms: 367,
+  process_created_status: 'ok',
+  binary_loaded_to_node_start_ms: 326,
+  node_bootstrap_complete_ms: 15,
+  main_js_start_ms: 38,
+  main_js_start_user_cpu_ms: 80,
+  main_js_start_system_cpu_ms: 170,
+  main_js_start_page_fault_count: 0,
+  main_js_start_read_op_count: 0,
+  main_js_start_priority: 0,
+  window_shown_user_cpu_ms: 920,
+  window_shown_system_cpu_ms: 410,
+  window_shown_page_fault_count: 0,
+  window_shown_read_op_count: 0,
+  window_shown_priority: 0,
+  window_shown_free_memory_pct: 84,
+  main_pre_imports_loaded_ms: 71,
+  main_pre_native_addon_loaded_ms: 89,
+  native_addon_first_load: 'no_error',
+  native_addon_held_wait_ms: null,
+  native_addon_held_no_policy_key: false,
+  main_pre_managed_config_read_ms: 96,
+  main_pre_sentry_init_start_ms: 100,
+  crash_reporter_start_ms: 104,
+  crash_reporter_started_ms: 238,
+  main_bundle_start_ms: 243,
+  main_compile_cache: 'hit',
+  launch_chunk_cache_used: 89,
+  launch_chunk_cache_rejected: 0,
+  launch_chunk_read: null,
+  logical_processors: 4,
+  mapped_script_text: null,
+  mapped_script_text_wait_ms: null,
+  mapped_script_text_copied: null,
+  main_imports_loaded_ms: 368,
+  app_ready_ms: 459,
+  ready_first_awaits_done_ms: 553,
+  ready_services_started_ms: 556,
+  ready_internal_setup_done_ms: 559,
+  ready_listeners_attached_ms: 1018,
+  ready_internal_import_done_ms: 1052,
+  ready_shortcuts_registered_ms: 1061,
+  ready_background_launch_known_ms: 1061,
+  ready_window_library_imported_ms: 1078,
+  ready_cookie_read_done_ms: 1078,
+  create_window_start_ms: 1081,
+  browser_window_constructed_ms: 1113,
+  main_view_constructed_ms: 1119,
+  window_created_ms: 1124,
+  main_window_loads_issued_ms: 1170,
+  window_ready_to_show_ms: null,
+  window_did_finish_load_ms: 1749,
+  window_visible_ms: 1113,
+  http_cache_zstd_enabled: false,
+  block_focus_without_press_enabled: false,
+  camera_process_ends: false,
+  small_thread_cache: true,
+  sandbox_status_off_main: false,
+  page_argument_chars: 2264,
+  page_code_cache_off: false,
+  launch_image_read: null,
+  early_page_process: null,
+  early_page_wait_ms: null,
+  early_page_files_listed: null,
+  early_page_files_loaded: null,
+  early_page_files_from_network: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  app_jar_option: false,
+  larger_thread_pool: false,
+  larger_thread_pool_held_back: false,
+  launch_unthrottled: false,
+  http_cache_test: null,
+  http_cache_size_test: null,
+  windows_app_job: 'not_msix',
+  main_view_ready_to_show_ms: null,
+  main_view_dom_ready_ms: 2111,
+  main_view_app_started_ms: 2111,
+  window_on_screen_at_dom_ready: true,
+  window_state_at_dom_ready: 'focused',
+  main_view_request_seen_ms: 1205,
+  main_view_send_headers_seen_ms: 1245,
+  main_view_response_seen_ms: 1801,
+  proxy_answered_ms: 1049,
+  proxy_direct: true,
+  proxy_lookup_outcome: 'direct',
+  ready_handler_done_ms: 1178,
+  island_load_start_ms: null,
+  island_load_end_ms: null,
+  main_view_document_request_count: 1,
+  is_first_run: true,
+  config_was_reset: false,
+  updated_since_last_launch: false,
+  update_applied_since_last_person_launch: false,
+  hours_since_version_first_launch: 0,
+  last_good_load_age_bucket: 'none',
+  last_quit_age_bucket: 'none',
+  network_service_refusals: null,
+  network_service_refusal_code: null,
+  crash_reports_not_taken: null,
+  crash_reports_not_taken_status: null,
+  main_view_launch_url_kind: 'root',
+  kept_launch_from_disk: null,
+  kept_launch_by_copy_answer: null,
+  kept_launch_no_try: null,
+  kept_launch_switch: 'off',
+  app_origin_workers_cleared: true,
+  app_origin_workers_wait_ms: 0,
+  web_cache_clear: null,
+  web_cache_clear_ms: null,
+  user_data_redirect: null,
+  user_data_in_package: null,
+  last_start_stopped_windows: null,
+  direct_start_flag: null,
+  user_data_location: 'real_roaming',
+  user_data_move: null,
+  user_data_move_blocked_code: null,
+  user_data_move_failed_launches: null,
+  user_data_move_failed_why: null,
+  user_data_move_copy_door: null,
+  user_data_move_place: null,
+  user_data_move_helper_view: null,
+  user_data_move_launch_kind: null,
+  user_data_lost_booted_since: null,
+  user_data_lost_record_age: null,
+  user_data_lost_parent: null,
+  user_data_lost_twin: null,
+  user_data_lost_neighbours: null,
+  user_data_lost_last_log_age: null,
+  user_data_lost_last_well_age: null,
+  user_data_lost_starts_since: null,
+  user_data_lost_failed_launches: null,
+  user_data_recycled: null,
+  user_data_lost_where: null,
+  user_data_lost_parent_written_age: null,
+  user_data_both_ids: null,
+  user_data_pc_kind: 'not_read',
+  user_data_moved_age: null,
+  user_data_moved_launch_kind: null,
+  user_data_moved_steps: null,
+  user_data_moved_wait: null,
+  user_data_moved_began: null,
+  own_user_data_created_bucket: 'this_launch',
+  msix_container_created_bucket: null,
+  msix_localcache_created_bucket: null,
+  msix_deploy_store_remade: null,
+  system_uptime_bucket: 'under_10m',
+  user_data_after_reset: null,
+  launch_home_replaced: false,
+  launch_tmpdir_replaced: false,
+  spa_nav_start_ms: 1154,
+  spa_redirect_count: 1,
+  spa_fetch_start_ms: 162,
+  spa_dns_start_ms: 162,
+  spa_dns_ms: 0,
+  spa_connect_ms: 0,
+  spa_tls_ms: 0,
+  spa_request_start_ms: 577,
+  spa_conn_reused: true,
+  spa_protocol: 'h3',
+  spa_ttfb_ms: 586,
+  spa_dcl_ms: 956,
+  spa_preload_start_ms: 882,
+  spa_preload_end_ms: 905,
+  spa_nav_transfer_bytes: 91285,
+  spa_resource_count: 3,
+  spa_resource_network_count: 3,
+  spa_resource_cache_count: 0,
+  spa_resource_opaque_count: 0,
+  spa_transfer_bytes: 304100,
+  spa_encoded_bytes: 303200,
+  spa_script_count: null,
+  spa_script_first_fetch_ms: null,
+  spa_script_last_end_ms: null,
+  spa_script_network_count: null,
+  spa_script_last_from_cache: null,
+  spa_script_wait_p50_ms: null,
+  spa_script_wait_max_ms: null,
+  spa_script_queue_p50_ms: null,
+  spa_script_queue_max_ms: null,
+  spa_script_slow_wait_count: null,
+  spa_script_cache_read_max_ms: null,
+  spa_visibility_state: 'visible',
+  main_gc_minor_count: 7,
+  main_gc_major_count: 1,
+  main_gc_pause_ms: 32.9,
+  main_heap_allocated_bytes: 65021704,
+  main_gc_window_ms: 2071,
+  main_allocated_at_main_imports_loaded_bytes: 34532240,
+  main_allocated_at_app_ready_bytes: 36983316,
+  main_allocated_at_ready_handler_done_bytes: 48839128,
+  main_allocated_at_main_view_request_seen_bytes: 49541812,
+  main_allocated_at_island_load_start_bytes: null,
+  main_allocated_at_island_load_end_bytes: null,
+  main_cpu_in_page_load_ms: 220,
+  main_require_in_page_load_ms: 22,
+  main_task_top1_label: 'webrequest:before-send-headers',
+  main_task_top1_ms: 9,
+  main_settings_file_bytes: 169,
+  main_settings_writes_in_window: 2,
+  main_settings_parses_in_window: 128,
+  first_frame_hold: 'light',
+  first_frame_hold_shell_ms: null,
+  open_with_alias_look: null,
+  open_with_shared_alias_look: null,
+  proxy_setting: 'auto_detect'
+}
+2026-12-17 13:57:08 [info] [startup-perf] main window shown 2159 ms after launch
+2026-12-17 13:57:08 [info] Loaded https://claude.ai (web commit f91f2923675652f9b7a1cfdfac6f0871a432439a, desktop commit f254c3e77c997354f53c20415f7be138de1bcb8e)
+2026-12-17 13:57:08 [info] [buddy] starting bridge
+2026-12-17 13:57:08 [info] [wake-scheduler] registered claim id=scheduled-tasks
+2026-12-17 13:57:08 [info] NotificationService initialized with electron notifications
+2026-12-17 13:57:08 [info] [WarmLifecycle:cowork] Initialized (arm=always)
+2026-12-17 13:57:08 [info] [cu-notifications] listeners registered
+2026-12-17 13:57:09 [warn] [event-loop-stall] main process blocked for 529ms (task chunk:load=79ms, wait:off, total 1, cumulative 529ms, rss 590MB)
+2026-12-17 13:57:09 [info] [process-memory] trigger=stall tree_rss_sum=2408MB tree_footprint_sum=unavailable electron(4)=1332MB children(4)=1076MB top=[electron_main:216:553MB child:852:441MB child:860:280MB electron_renderer:736:268MB electron_renderer:744:260MB] top_fp=[electron_main:216:fp=?:rss=553MB child:852:fp=?:rss=441MB child:860:fp=?:rss=280MB electron_renderer:736:fp=?:rss=268MB electron_renderer:744:fp=?:rss=260MB] cpu_since_start=[electron_main:216:2s electron_utility:488:2s electron_renderer:736:2s electron_renderer:744:0s] subtrees(4)=[main_other:852:1proc:fp=?:rss=441MB main_other:860:1proc:fp=?:rss=280MB main_other:388:1proc:fp=?:rss=243MB main_other:224:1proc:fp=?:rss=113MB] kinds=[main_other(4):4procs:fp=?:rss=1076MB] rest(0procs)=[fp=0MB:rss=0MB] sys_free=12537MB/15702MB sys_free_raw=12537MB
+2026-12-17 13:57:09 [info] [WarmLifecycle:session] Initialized (arm=when-hidden)
+2026-12-17 13:57:09 [info] [WarmLifecycle:preview] Initialized (arm=when-hidden)
+2026-12-17 13:57:09 [info] [transcript-read] local-session reads run in the main process
+2026-12-17 13:57:09 [info] [buddy] bridge started
+2026-12-17 13:57:09 [info] [growthbook] refreshing for account change
+2026-12-17 13:57:09 [info] [account] User logged out during account ID wait, stopping early
+2026-12-17 13:57:09 [info] claude.ai account details provided
+2026-12-17 13:57:09 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:57:09 [warn] [LocalSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:57:09 [info] [outbound-ccr] skipping init: no active org/account
+2026-12-17 13:57:09 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:57:09 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:57:09 [info] GPU process gone: {
+  type: 'GPU',
+  reason: 'crashed',
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+2026-12-17 13:57:09 [info] [modern-installer] Not prepared: flag off, or the first run after an install
+2026-12-17 13:57:09 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:57:09 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:57:09 [info] Config file written
+2026-12-17 13:57:09 [info] Config file written
+2026-12-17 13:57:09 [info] [growthbook] loaded 970 features (0 changed)
+2026-12-17 13:57:09 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:57:10 [error] Sentry caught: {
+  eventId: '8747088960234e4a945a9d042bf97f22',
+  type: 'Unknown',
+  value: 'No message',
+  stack: undefined
+}
+2026-12-17 13:57:10 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 1, totalMs: 1 }
+2026-12-17 13:57:10 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:57:10 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:10 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'audio',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:57:10 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'video',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:57:11 [info] GPU process gone: {
+  type: 'GPU',
+  reason: 'crashed',
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+2026-12-17 13:57:11 [warn] [gpu-recovery] 3 GPU process deaths this session — disabling hardware acceleration
+2026-12-17 13:57:11 [info] Config file written
+2026-12-17 13:57:11 [info] [startup-perf] main window lost focus 5032 ms after launch
+2026-12-17 13:57:11 [error] Sentry caught: {
+  eventId: '1f0a60233a6c40459d6e93985cb164d3',
+  type: 'Unknown',
+  value: 'No message',
+  stack: undefined
+}
+2026-12-17 13:57:11 [info] mainView backgroundThrottling restored (visible popouts: 0, cu lock: free, boot: done, display capture: off, stay hidden: false)
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [info] Media permission probe {
+  result: 'granted',
+  via: 'permission_status',
+  captureKind: 'none',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:11 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:12 [error] Sentry caught: {
+  eventId: 'c96f726f24f24ef4a7c39ae4a998a235',
+  type: 'Unknown',
+  value: 'No message',
+  stack: undefined
+}
+2026-12-17 13:57:22 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 0, totalMs: 0 }
+2026-12-17 13:57:22 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:57:23 [info] [system-certificates] worker forked
+2026-12-17 13:57:23 [warn] [system-certificates-worker] [1300:1217/135723.833:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+2026-12-17 13:57:23 [info] System CA prewarm finished in 311ms
+2026-12-17 13:57:33 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:57:33 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:57:33 [info] Hardware acceleration disabled via C:\users\t\AppData\Roaming\Claude\claude_desktop_config.json
+2026-12-17 13:57:33 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:57:33 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:57:33 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:57:33 [info] [page-popups] guard on
+2026-12-17 13:57:33 [info] [folder-upload] guard on
+2026-12-17 13:57:33 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:57:33 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:57:33 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:57:33 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:57:33 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:57:33 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:57:33 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:57:34 [info] [startup-perf] main window created 654 ms after launch, state { visible: true, minimized: false, maximized: false, focused: true } (times in these main window and shell page lines count from when Node started in the app's main process, not from the click that launched the app)
+2026-12-17 13:57:34 [info] [startup-perf] launch priority raise started
+2026-12-17 13:57:34 [info] [browser-live-preview] initialized (passive tap)
+2026-12-17 13:57:34 [info] [cu-live-preview] initialized
+2026-12-17 13:57:34 [info] [SessionMedia] claude-media:// protocol registered
+2026-12-17 13:57:34 [info] [Simulator] claude-simulator:// protocol registered
+2026-12-17 13:57:34 [info] [cu-side-panel] initialized
+2026-12-17 13:57:34 [info] [cu-esc] initialized
+2026-12-17 13:57:34 [info] [cu-app-indicator] initialized
+2026-12-17 13:57:34 [info] [cu-glow] initialized
+2026-12-17 13:57:34 [info] claude.ai account details provided
+2026-12-17 13:57:34 [info] [startup-perf] main window focused 728 ms after launch
+2026-12-17 13:57:34 [info] [box] showing acceleration-off
+2026-12-17 13:57:34 [info] [Chrome Extension MCP] Native host sync complete
+2026-12-17 13:57:34 [info] [EventLogging] Flushing is on: not a CI run
+2026-12-17 13:57:34 [info] [hybrid] boot: no hold { reason: 'no session' }
+2026-12-17 13:57:34 [info] [startup-sign-in] state: {
+  sign_in_cookie_present: false,
+  jar_read_ms: 263,
+  signed_in_at_last_exit: false,
+  first_party_pick: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  safe_storage_key_wait: 'opened',
+  safe_storage_key_wait_ms: 2,
+  safe_storage_key_error: null,
+  previous_quit_clean: null,
+  update_relaunch_marker: 'none'
+}
+2026-12-17 13:57:34 [info] [bootPreconnect] proxy for https://claude.ai resolved in 300 ms (direct)
+2026-12-17 13:57:34 [info] [startup-perf] main window lost focus 841 ms after launch
+2026-12-17 13:57:34 [info] [growthbook] loaded 970 features from disk cache (age: 24260 ms)
+2026-12-17 13:57:34 [info] [bootPreconnect] asset warm-up ok after 397 ms
+2026-12-17 13:57:34 [info] [growthbook] loaded 970 features from disk cache (age: 24368 ms)
+2026-12-17 13:57:34 [info] [growthbook] loaded 970 features (970 changed)
+2026-12-17 13:57:34 [info] [EventLogging] Flush interval now 300000ms
+2026-12-17 13:57:34 [info] [EventLogging] Telemetry credential mode now bearer
+2026-12-17 13:57:34 [info] [chicago] GrowthBook chicago_config: raw=undefined → enabled=false allowedByDeviceManagement=true recordingAllowedByDeviceManagement=true subGates={"pixelValidation":false,"clipboardPasteMultiline":true,"mouseAnimation":true,"hideBeforeAction":true,"autoTargetDisplay":true,"clipboardGuard":true,"maskFailClosed":true,"adaptiveResolution":true,"heldButtonAllowlist":true,"menuBarNeedsFullTier":true,"menuBarTakesClicksOnly":true,"win32MenuNeedsFullTier":true,"consoleWindowGuard":true,"focusCheckedAtTheKey":true} coordMode=pixels dispatchTtlMs=1800000 appScoped=false
+2026-12-17 13:57:34 [info] [claude-in-chrome] registering once a signed-in account's flags land
+2026-12-17 13:57:34 [info] mainView backgroundThrottling disabled (visible popouts: 0, cu lock: free, boot: in progress, display capture: off, stay hidden: false)
+2026-12-17 13:57:34 [info] [signin] window 1 at the login page (stepUp: no; reauth=1: no; from=logout: no)
+2026-12-17 13:57:34 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:57:34 [info] [startup-perf] {
+  born_hidden: false,
+  born_hidden_reason: null,
+  update_relaunch_marker: 'none',
+  mac_launcher: null,
+  process_start_epoch_ms: 1797515853364,
+  process_created_epoch_ms: 1797515853094,
+  process_created_to_node_start_ms: 270,
+  process_created_status: 'ok',
+  binary_loaded_to_node_start_ms: 246,
+  node_bootstrap_complete_ms: 15,
+  main_js_start_ms: 38,
+  main_js_start_user_cpu_ms: 80,
+  main_js_start_system_cpu_ms: 130,
+  main_js_start_page_fault_count: 0,
+  main_js_start_read_op_count: 0,
+  main_js_start_priority: 0,
+  window_shown_user_cpu_ms: 570,
+  window_shown_system_cpu_ms: 260,
+  window_shown_page_fault_count: 0,
+  window_shown_read_op_count: 0,
+  window_shown_priority: 0,
+  window_shown_free_memory_pct: 90,
+  main_pre_imports_loaded_ms: 71,
+  main_pre_native_addon_loaded_ms: 88,
+  native_addon_first_load: 'no_error',
+  native_addon_held_wait_ms: null,
+  native_addon_held_no_policy_key: false,
+  main_pre_managed_config_read_ms: 96,
+  main_pre_sentry_init_start_ms: 103,
+  crash_reporter_start_ms: 110,
+  crash_reporter_started_ms: 258,
+  main_bundle_start_ms: 263,
+  main_compile_cache: 'hit',
+  launch_chunk_cache_used: 89,
+  launch_chunk_cache_rejected: 0,
+  launch_chunk_read: null,
+  logical_processors: 4,
+  mapped_script_text: 'mapped',
+  mapped_script_text_wait_ms: 0.013899999999978263,
+  mapped_script_text_copied: 0,
+  main_imports_loaded_ms: 386,
+  app_ready_ms: 469,
+  ready_first_awaits_done_ms: 523,
+  ready_services_started_ms: 525,
+  ready_internal_setup_done_ms: 528,
+  ready_listeners_attached_ms: 560,
+  ready_internal_import_done_ms: 602,
+  ready_shortcuts_registered_ms: 613,
+  ready_background_launch_known_ms: 614,
+  ready_window_library_imported_ms: 618,
+  ready_cookie_read_done_ms: 618,
+  create_window_start_ms: 620,
+  browser_window_constructed_ms: 653,
+  main_view_constructed_ms: 666,
+  window_created_ms: 678,
+  main_window_loads_issued_ms: 712,
+  window_ready_to_show_ms: 1189,
+  window_did_finish_load_ms: 1181,
+  window_visible_ms: 653,
+  http_cache_zstd_enabled: true,
+  block_focus_without_press_enabled: false,
+  camera_process_ends: true,
+  small_thread_cache: true,
+  sandbox_status_off_main: false,
+  page_argument_chars: 2264,
+  page_code_cache_off: false,
+  launch_image_read: 'no_list',
+  early_page_process: null,
+  early_page_wait_ms: null,
+  early_page_files_listed: null,
+  early_page_files_loaded: null,
+  early_page_files_from_network: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  app_jar_option: false,
+  larger_thread_pool: false,
+  larger_thread_pool_held_back: false,
+  launch_unthrottled: false,
+  http_cache_test: null,
+  http_cache_size_test: null,
+  windows_app_job: 'not_msix',
+  main_view_ready_to_show_ms: null,
+  main_view_dom_ready_ms: 1329,
+  main_view_app_started_ms: 1329,
+  window_on_screen_at_dom_ready: true,
+  window_state_at_dom_ready: 'unfocused',
+  main_view_request_seen_ms: 732,
+  main_view_send_headers_seen_ms: 776,
+  main_view_response_seen_ms: 945,
+  proxy_answered_ms: 814,
+  proxy_direct: true,
+  proxy_lookup_outcome: 'direct',
+  ready_handler_done_ms: 715,
+  island_load_start_ms: null,
+  island_load_end_ms: null,
+  main_view_document_request_count: 1,
+  is_first_run: false,
+  config_was_reset: false,
+  updated_since_last_launch: false,
+  update_applied_since_last_person_launch: false,
+  hours_since_version_first_launch: 0,
+  last_good_load_age_bucket: 'none',
+  last_quit_age_bucket: 'none',
+  network_service_refusals: null,
+  network_service_refusal_code: null,
+  crash_reports_not_taken: null,
+  crash_reports_not_taken_status: null,
+  main_view_launch_url_kind: 'root',
+  kept_launch_from_disk: null,
+  kept_launch_by_copy_answer: null,
+  kept_launch_no_try: null,
+  kept_launch_switch: 'off',
+  app_origin_workers_cleared: true,
+  app_origin_workers_wait_ms: 0,
+  web_cache_clear: null,
+  web_cache_clear_ms: null,
+  user_data_redirect: null,
+  user_data_in_package: null,
+  last_start_stopped_windows: null,
+  direct_start_flag: null,
+  user_data_location: 'real_roaming',
+  user_data_move: null,
+  user_data_move_blocked_code: null,
+  user_data_move_failed_launches: null,
+  user_data_move_failed_why: null,
+  user_data_move_copy_door: null,
+  user_data_move_place: null,
+  user_data_move_helper_view: null,
+  user_data_move_launch_kind: null,
+  user_data_lost_booted_since: null,
+  user_data_lost_record_age: null,
+  user_data_lost_parent: null,
+  user_data_lost_twin: null,
+  user_data_lost_neighbours: null,
+  user_data_lost_last_log_age: null,
+  user_data_lost_last_well_age: null,
+  user_data_lost_starts_since: null,
+  user_data_lost_failed_launches: null,
+  user_data_recycled: null,
+  user_data_lost_where: null,
+  user_data_lost_parent_written_age: null,
+  user_data_both_ids: null,
+  user_data_pc_kind: 'not_read',
+  user_data_moved_age: null,
+  user_data_moved_launch_kind: null,
+  user_data_moved_steps: null,
+  user_data_moved_wait: null,
+  user_data_moved_began: null,
+  own_user_data_created_bucket: null,
+  msix_container_created_bucket: null,
+  msix_localcache_created_bucket: null,
+  msix_deploy_store_remade: null,
+  system_uptime_bucket: 'under_10m',
+  user_data_after_reset: null,
+  launch_home_replaced: false,
+  launch_tmpdir_replaced: false,
+  spa_nav_start_ms: 707,
+  spa_redirect_count: 1,
+  spa_fetch_start_ms: 196,
+  spa_dns_start_ms: 203,
+  spa_dns_ms: 0,
+  spa_connect_ms: 0,
+  spa_tls_ms: 0,
+  spa_request_start_ms: 205,
+  spa_conn_reused: true,
+  spa_protocol: 'h3',
+  spa_ttfb_ms: 219,
+  spa_dcl_ms: 611,
+  spa_preload_start_ms: 557,
+  spa_preload_end_ms: 582,
+  spa_nav_transfer_bytes: 91044,
+  spa_resource_count: 3,
+  spa_resource_network_count: 0,
+  spa_resource_cache_count: 3,
+  spa_resource_opaque_count: 0,
+  spa_transfer_bytes: 0,
+  spa_encoded_bytes: 303200,
+  spa_script_count: null,
+  spa_script_first_fetch_ms: null,
+  spa_script_last_end_ms: null,
+  spa_script_network_count: null,
+  spa_script_last_from_cache: null,
+  spa_script_wait_p50_ms: null,
+  spa_script_wait_max_ms: null,
+  spa_script_queue_p50_ms: null,
+  spa_script_queue_max_ms: null,
+  spa_script_slow_wait_count: null,
+  spa_script_cache_read_max_ms: null,
+  spa_visibility_state: 'visible',
+  main_gc_minor_count: 7,
+  main_gc_major_count: 1,
+  main_gc_pause_ms: 33.2,
+  main_heap_allocated_bytes: 63543376,
+  main_gc_window_ms: 1288,
+  main_allocated_at_main_imports_loaded_bytes: 34892756,
+  main_allocated_at_app_ready_bytes: 37269728,
+  main_allocated_at_ready_handler_done_bytes: 47973688,
+  main_allocated_at_main_view_request_seen_bytes: 48646268,
+  main_allocated_at_island_load_start_bytes: null,
+  main_allocated_at_island_load_end_bytes: null,
+  main_cpu_in_page_load_ms: 230,
+  main_require_in_page_load_ms: 21,
+  main_task_top1_label: 'webrequest:headers-received',
+  main_task_top1_ms: 3,
+  main_settings_file_bytes: 405,
+  main_settings_writes_in_window: 0,
+  main_settings_parses_in_window: 1,
+  first_frame_hold: 'light',
+  first_frame_hold_shell_ms: null,
+  open_with_alias_look: null,
+  open_with_shared_alias_look: null,
+  proxy_setting: 'auto_detect'
+}
+2026-12-17 13:57:34 [info] [startup-perf] main window shown 1349 ms after launch
+2026-12-17 13:57:34 [info] Loaded https://claude.ai (web commit f91f2923675652f9b7a1cfdfac6f0871a432439a, desktop commit f254c3e77c997354f53c20415f7be138de1bcb8e)
+2026-12-17 13:57:34 [info] [startup-perf] main window focused 1352 ms after launch
+2026-12-17 13:57:34 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:57:34 [info] [buddy] starting bridge
+2026-12-17 13:57:34 [info] [wake-scheduler] registered claim id=scheduled-tasks
+2026-12-17 13:57:34 [info] NotificationService initialized with electron notifications
+2026-12-17 13:57:34 [info] [WarmLifecycle:cowork] Initialized (arm=always)
+2026-12-17 13:57:34 [info] [cu-notifications] listeners registered
+2026-12-17 13:57:34 [info] [WarmLifecycle:session] Initialized (arm=when-hidden)
+2026-12-17 13:57:34 [info] [WarmLifecycle:preview] Initialized (arm=when-hidden)
+2026-12-17 13:57:34 [info] [transcript-read] local-session reads run in the main process
+2026-12-17 13:57:34 [info] [buddy] bridge started
+2026-12-17 13:57:35 [info] [modern-installer] Not prepared: flag off, or the first run after an install
+2026-12-17 13:57:35 [info] [growthbook] refreshing for account change
+2026-12-17 13:57:35 [info] [account] User logged out during account ID wait, stopping early
+2026-12-17 13:57:35 [info] claude.ai account details provided
+2026-12-17 13:57:35 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:57:35 [warn] [LocalSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:57:35 [info] [outbound-ccr] skipping init: no active org/account
+2026-12-17 13:57:35 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:57:35 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:57:35 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:57:35 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:57:35 [info] [growthbook] loaded 970 features (0 changed)
+2026-12-17 13:57:35 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:57:35 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'audio',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:57:35 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'video',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:57:35 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 0, totalMs: 0 }
+2026-12-17 13:57:35 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:35 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [info] Media permission probe {
+  result: 'granted',
+  via: 'permission_status',
+  captureKind: 'none',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:36 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:57:37 [info] mainView backgroundThrottling restored (visible popouts: 0, cu lock: free, boot: done, display capture: off, stay hidden: false)
+2026-12-17 13:57:48 [info] [mapped-script-text] {
+  outcome: 'mapped',
+  waitMs: 0.013899999999978263,
+  served: 651,
+  copied: 0
+}
+2026-12-17 13:57:49 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 0, totalMs: 0 }
+2026-12-17 13:57:49 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:57:49 [info] [system-certificates] worker forked
+2026-12-17 13:57:49 [warn] [system-certificates-worker] [1140:1217/135749.922:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+2026-12-17 13:57:50 [info] System CA prewarm finished in 301ms
+2026-12-17 13:58:00 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:58:00 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:58:00 [info] Hardware acceleration disabled via C:\users\t\AppData\Roaming\Claude\claude_desktop_config.json
+2026-12-17 13:58:00 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:58:01 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:58:01 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:58:01 [info] [page-popups] guard on
+2026-12-17 13:58:01 [info] [folder-upload] guard on
+2026-12-17 13:58:01 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:58:01 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:58:01 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:58:01 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:58:01 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:58:01 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:58:01 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:58:01 [info] [startup-perf] main window created 633 ms after launch, state { visible: true, minimized: false, maximized: false, focused: true } (times in these main window and shell page lines count from when Node started in the app's main process, not from the click that launched the app)
+2026-12-17 13:58:01 [info] [startup-perf] launch priority raise started
+2026-12-17 13:58:01 [info] [browser-live-preview] initialized (passive tap)
+2026-12-17 13:58:01 [info] [cu-live-preview] initialized
+2026-12-17 13:58:01 [info] [SessionMedia] claude-media:// protocol registered
+2026-12-17 13:58:01 [info] [Simulator] claude-simulator:// protocol registered
+2026-12-17 13:58:01 [info] [cu-side-panel] initialized
+2026-12-17 13:58:01 [info] [cu-esc] initialized
+2026-12-17 13:58:01 [info] [cu-app-indicator] initialized
+2026-12-17 13:58:01 [info] [cu-glow] initialized
+2026-12-17 13:58:01 [info] claude.ai account details provided
+2026-12-17 13:58:01 [info] [startup-perf] main window focused 727 ms after launch
+2026-12-17 13:58:01 [info] [box] showing acceleration-off
+2026-12-17 13:58:01 [info] [Chrome Extension MCP] Native host sync complete
+2026-12-17 13:58:01 [info] [bootPreconnect] proxy for https://claude.ai resolved in 278 ms (direct)
+2026-12-17 13:58:01 [info] [startup-perf] main window lost focus 786 ms after launch
+2026-12-17 13:58:01 [info] [growthbook] loaded 970 features from disk cache (age: 26313 ms)
+2026-12-17 13:58:01 [info] [EventLogging] Flushing is on: not a CI run
+2026-12-17 13:58:01 [info] [hybrid] boot: no hold { reason: 'no session' }
+2026-12-17 13:58:01 [info] [startup-sign-in] state: {
+  sign_in_cookie_present: false,
+  jar_read_ms: 304,
+  signed_in_at_last_exit: false,
+  first_party_pick: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  safe_storage_key_wait: 'opened',
+  safe_storage_key_wait_ms: 2,
+  safe_storage_key_error: null,
+  previous_quit_clean: null,
+  update_relaunch_marker: 'none'
+}
+2026-12-17 13:58:01 [info] [bootPreconnect] asset warm-up ok after 419 ms
+2026-12-17 13:58:01 [info] [growthbook] loaded 970 features from disk cache (age: 26452 ms)
+2026-12-17 13:58:01 [info] [growthbook] loaded 970 features (970 changed)
+2026-12-17 13:58:01 [info] [EventLogging] Flush interval now 300000ms
+2026-12-17 13:58:01 [info] [EventLogging] Telemetry credential mode now bearer
+2026-12-17 13:58:01 [info] [chicago] GrowthBook chicago_config: raw=undefined → enabled=false allowedByDeviceManagement=true recordingAllowedByDeviceManagement=true subGates={"pixelValidation":false,"clipboardPasteMultiline":true,"mouseAnimation":true,"hideBeforeAction":true,"autoTargetDisplay":true,"clipboardGuard":true,"maskFailClosed":true,"adaptiveResolution":true,"heldButtonAllowlist":true,"menuBarNeedsFullTier":true,"menuBarTakesClicksOnly":true,"win32MenuNeedsFullTier":true,"consoleWindowGuard":true,"focusCheckedAtTheKey":true} coordMode=pixels dispatchTtlMs=1800000 appScoped=false
+2026-12-17 13:58:01 [info] [claude-in-chrome] registering once a signed-in account's flags land
+2026-12-17 13:58:01 [info] mainView backgroundThrottling disabled (visible popouts: 0, cu lock: free, boot: in progress, display capture: off, stay hidden: false)
+2026-12-17 13:58:01 [info] [signin] window 1 at the login page (stepUp: no; reauth=1: no; from=logout: no)
+2026-12-17 13:58:01 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:58:01 [info] [startup-perf] main window shown 1346 ms after launch
+2026-12-17 13:58:01 [info] Loaded https://claude.ai (web commit f91f2923675652f9b7a1cfdfac6f0871a432439a, desktop commit f254c3e77c997354f53c20415f7be138de1bcb8e)
+2026-12-17 13:58:02 [info] [startup-perf] main window focused 1350 ms after launch
+2026-12-17 13:58:02 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:58:02 [info] [startup-perf] {
+  born_hidden: false,
+  born_hidden_reason: null,
+  update_relaunch_marker: 'none',
+  mac_launcher: null,
+  process_start_epoch_ms: 1797515880652,
+  process_created_epoch_ms: 1797515880305,
+  process_created_to_node_start_ms: 347,
+  process_created_status: 'ok',
+  binary_loaded_to_node_start_ms: 323,
+  node_bootstrap_complete_ms: 15,
+  main_js_start_ms: 37,
+  main_js_start_user_cpu_ms: 70,
+  main_js_start_system_cpu_ms: 170,
+  main_js_start_page_fault_count: 0,
+  main_js_start_read_op_count: 0,
+  main_js_start_priority: 0,
+  window_shown_user_cpu_ms: 520,
+  window_shown_system_cpu_ms: 300,
+  window_shown_page_fault_count: 0,
+  window_shown_read_op_count: 0,
+  window_shown_priority: 0,
+  window_shown_free_memory_pct: 92,
+  main_pre_imports_loaded_ms: 71,
+  main_pre_native_addon_loaded_ms: 88,
+  native_addon_first_load: 'no_error',
+  native_addon_held_wait_ms: null,
+  native_addon_held_no_policy_key: false,
+  main_pre_managed_config_read_ms: 95,
+  main_pre_sentry_init_start_ms: 100,
+  crash_reporter_start_ms: 105,
+  crash_reporter_started_ms: 244,
+  main_bundle_start_ms: 249,
+  main_compile_cache: 'hit',
+  launch_chunk_cache_used: 89,
+  launch_chunk_cache_rejected: 0,
+  launch_chunk_read: null,
+  logical_processors: 4,
+  mapped_script_text: 'mapped',
+  mapped_script_text_wait_ms: 0.014499999999998181,
+  mapped_script_text_copied: 0,
+  main_imports_loaded_ms: 379,
+  app_ready_ms: 450,
+  ready_first_awaits_done_ms: 505,
+  ready_services_started_ms: 508,
+  ready_internal_setup_done_ms: 513,
+  ready_listeners_attached_ms: 531,
+  ready_internal_import_done_ms: 583,
+  ready_shortcuts_registered_ms: 592,
+  ready_background_launch_known_ms: 592,
+  ready_window_library_imported_ms: 596,
+  ready_cookie_read_done_ms: 596,
+  create_window_start_ms: 598,
+  browser_window_constructed_ms: 633,
+  main_view_constructed_ms: 647,
+  window_created_ms: 653,
+  main_window_loads_issued_ms: 704,
+  window_ready_to_show_ms: 1199,
+  window_did_finish_load_ms: 1128,
+  window_visible_ms: 633,
+  http_cache_zstd_enabled: true,
+  block_focus_without_press_enabled: false,
+  camera_process_ends: true,
+  small_thread_cache: true,
+  sandbox_status_off_main: false,
+  page_argument_chars: 2264,
+  page_code_cache_off: false,
+  launch_image_read: 'no_list',
+  early_page_process: null,
+  early_page_wait_ms: null,
+  early_page_files_listed: null,
+  early_page_files_loaded: null,
+  early_page_files_from_network: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  app_jar_option: false,
+  larger_thread_pool: false,
+  larger_thread_pool_held_back: false,
+  launch_unthrottled: false,
+  http_cache_test: null,
+  http_cache_size_test: null,
+  windows_app_job: 'not_msix',
+  main_view_ready_to_show_ms: 1360,
+  main_view_dom_ready_ms: 1327,
+  main_view_app_started_ms: 1327,
+  window_on_screen_at_dom_ready: true,
+  window_state_at_dom_ready: 'unfocused',
+  main_view_request_seen_ms: 733,
+  main_view_send_headers_seen_ms: 807,
+  main_view_response_seen_ms: 935,
+  proxy_answered_ms: 775,
+  proxy_direct: true,
+  proxy_lookup_outcome: 'direct',
+  ready_handler_done_ms: 707,
+  island_load_start_ms: null,
+  island_load_end_ms: null,
+  main_view_document_request_count: 1,
+  is_first_run: false,
+  config_was_reset: false,
+  updated_since_last_launch: false,
+  update_applied_since_last_person_launch: false,
+  hours_since_version_first_launch: 0,
+  last_good_load_age_bucket: 'none',
+  last_quit_age_bucket: 'none',
+  network_service_refusals: null,
+  network_service_refusal_code: null,
+  crash_reports_not_taken: null,
+  crash_reports_not_taken_status: null,
+  main_view_launch_url_kind: 'root',
+  kept_launch_from_disk: null,
+  kept_launch_by_copy_answer: null,
+  kept_launch_no_try: null,
+  kept_launch_switch: 'off',
+  app_origin_workers_cleared: true,
+  app_origin_workers_wait_ms: 0,
+  web_cache_clear: null,
+  web_cache_clear_ms: null,
+  user_data_redirect: null,
+  user_data_in_package: null,
+  last_start_stopped_windows: null,
+  direct_start_flag: null,
+  user_data_location: 'real_roaming',
+  user_data_move: null,
+  user_data_move_blocked_code: null,
+  user_data_move_failed_launches: null,
+  user_data_move_failed_why: null,
+  user_data_move_copy_door: null,
+  user_data_move_place: null,
+  user_data_move_helper_view: null,
+  user_data_move_launch_kind: null,
+  user_data_lost_booted_since: null,
+  user_data_lost_record_age: null,
+  user_data_lost_parent: null,
+  user_data_lost_twin: null,
+  user_data_lost_neighbours: null,
+  user_data_lost_last_log_age: null,
+  user_data_lost_last_well_age: null,
+  user_data_lost_starts_since: null,
+  user_data_lost_failed_launches: null,
+  user_data_recycled: null,
+  user_data_lost_where: null,
+  user_data_lost_parent_written_age: null,
+  user_data_both_ids: null,
+  user_data_pc_kind: 'not_read',
+  user_data_moved_age: null,
+  user_data_moved_launch_kind: null,
+  user_data_moved_steps: null,
+  user_data_moved_wait: null,
+  user_data_moved_began: null,
+  own_user_data_created_bucket: null,
+  msix_container_created_bucket: null,
+  msix_localcache_created_bucket: null,
+  msix_deploy_store_remade: null,
+  system_uptime_bucket: 'under_10m',
+  user_data_after_reset: null,
+  launch_home_replaced: false,
+  launch_tmpdir_replaced: false,
+  spa_nav_start_ms: 698,
+  spa_redirect_count: 1,
+  spa_fetch_start_ms: 204,
+  spa_dns_start_ms: 204,
+  spa_dns_ms: 0,
+  spa_connect_ms: 0,
+  spa_tls_ms: 0,
+  spa_request_start_ms: 207,
+  spa_conn_reused: true,
+  spa_protocol: 'h3',
+  spa_ttfb_ms: 215,
+  spa_dcl_ms: 615,
+  spa_preload_start_ms: 561,
+  spa_preload_end_ms: 586,
+  spa_nav_transfer_bytes: 90951,
+  spa_resource_count: 4,
+  spa_resource_network_count: 0,
+  spa_resource_cache_count: 4,
+  spa_resource_opaque_count: 0,
+  spa_transfer_bytes: 0,
+  spa_encoded_bytes: 415486,
+  spa_script_count: null,
+  spa_script_first_fetch_ms: null,
+  spa_script_last_end_ms: null,
+  spa_script_network_count: null,
+  spa_script_last_from_cache: null,
+  spa_script_wait_p50_ms: null,
+  spa_script_wait_max_ms: null,
+  spa_script_queue_p50_ms: null,
+  spa_script_queue_max_ms: null,
+  spa_script_slow_wait_count: null,
+  spa_script_cache_read_max_ms: null,
+  spa_visibility_state: 'visible',
+  main_gc_minor_count: 7,
+  main_gc_major_count: 1,
+  main_gc_pause_ms: 26.6,
+  main_heap_allocated_bytes: 64343992,
+  main_gc_window_ms: 1286,
+  main_allocated_at_main_imports_loaded_bytes: 35038552,
+  main_allocated_at_app_ready_bytes: 37387760,
+  main_allocated_at_ready_handler_done_bytes: 48789308,
+  main_allocated_at_main_view_request_seen_bytes: 49475220,
+  main_allocated_at_island_load_start_bytes: null,
+  main_allocated_at_island_load_end_bytes: null,
+  main_cpu_in_page_load_ms: 230,
+  main_require_in_page_load_ms: 15,
+  main_task_top1_label: 'webrequest:before-request',
+  main_task_top1_ms: 3,
+  main_settings_file_bytes: 405,
+  main_settings_writes_in_window: 0,
+  main_settings_parses_in_window: 1,
+  first_frame_hold: 'light',
+  first_frame_hold_shell_ms: null,
+  open_with_alias_look: null,
+  open_with_shared_alias_look: null,
+  proxy_setting: 'auto_detect'
+}
+2026-12-17 13:58:02 [info] [buddy] starting bridge
+2026-12-17 13:58:02 [info] [wake-scheduler] registered claim id=scheduled-tasks
+2026-12-17 13:58:02 [info] NotificationService initialized with electron notifications
+2026-12-17 13:58:02 [info] [WarmLifecycle:cowork] Initialized (arm=always)
+2026-12-17 13:58:02 [info] [cu-notifications] listeners registered
+2026-12-17 13:58:02 [info] [WarmLifecycle:session] Initialized (arm=when-hidden)
+2026-12-17 13:58:02 [info] [WarmLifecycle:preview] Initialized (arm=when-hidden)
+2026-12-17 13:58:02 [info] [transcript-read] local-session reads run in the main process
+2026-12-17 13:58:02 [info] [buddy] bridge started
+2026-12-17 13:58:02 [info] [modern-installer] Not prepared: flag off, or the first run after an install
+2026-12-17 13:58:02 [info] [growthbook] refreshing for account change
+2026-12-17 13:58:02 [info] [account] User logged out during account ID wait, stopping early
+2026-12-17 13:58:02 [info] claude.ai account details provided
+2026-12-17 13:58:02 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:58:02 [warn] [LocalSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:58:02 [info] [outbound-ccr] skipping init: no active org/account
+2026-12-17 13:58:02 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:58:02 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:58:02 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:58:02 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:58:02 [info] [growthbook] loaded 970 features (0 changed)
+2026-12-17 13:58:02 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:58:02 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'audio',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:58:02 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'video',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:58:02 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:02 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 3, totalMs: 3 }
+2026-12-17 13:58:02 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:58:02 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [info] Media permission probe {
+  result: 'granted',
+  via: 'permission_status',
+  captureKind: 'none',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:03 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:05 [info] mainView backgroundThrottling restored (visible popouts: 0, cu lock: free, boot: done, display capture: off, stay hidden: false)
+2026-12-17 13:58:15 [info] [mapped-script-text] {
+  outcome: 'mapped',
+  waitMs: 0.014499999999998181,
+  served: 651,
+  copied: 0
+}
+2026-12-17 13:58:16 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 0, totalMs: 0 }
+2026-12-17 13:58:16 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:58:17 [info] [system-certificates] worker forked
+2026-12-17 13:58:17 [warn] [system-certificates-worker] [1128:1217/135817.212:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+2026-12-17 13:58:17 [info] System CA prewarm finished in 330ms
+2026-12-17 13:58:27 [info] Starting app {
+  appVersion: '19.9903.1',
+  isPackaged: true,
+  platform: 'win32',
+  arch: 'x64',
+  nodeVersion: '24.23.0'
+}
+2026-12-17 13:58:27 [info] [windows-app-job] skipped: not an MSIX install
+2026-12-17 13:58:27 [info] Hardware acceleration disabled via C:\users\t\AppData\Roaming\Claude\claude_desktop_config.json
+2026-12-17 13:58:28 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:58:28 [info] [CCD] Initialized with version 2.1.345
+2026-12-17 13:58:28 [info] [managedConfig] configuration at launch { type: 'none', remote: false, managedKeys: [] }
+2026-12-17 13:58:28 [info] [page-popups] guard on
+2026-12-17 13:58:28 [info] [folder-upload] guard on
+2026-12-17 13:58:28 [info] [a11y] accessibility support disabled at startup features=none
+2026-12-17 13:58:28 [info] [CCD-autoupdate] Poll loop started (flag-gated)
+2026-12-17 13:58:28 [info] [account] Account details not yet available, waiting for IPC...
+2026-12-17 13:58:28 [info] [updater] App is installed, enabling initial check and auto-updates
+2026-12-17 13:58:28 [info] [updater] Update URL: https://api.anthropic.com
+2026-12-17 13:58:28 [info] [compliance] coworkHipaaRestricted at app-ready: unrestricted
+2026-12-17 13:58:28 [info] [appOriginWorkers] the clear ended in time: true, after a wait of 0 ms
+2026-12-17 13:58:28 [info] [startup-perf] main window created 604 ms after launch, state { visible: true, minimized: false, maximized: false, focused: true } (times in these main window and shell page lines count from when Node started in the app's main process, not from the click that launched the app)
+2026-12-17 13:58:28 [info] [startup-perf] launch priority raise started
+2026-12-17 13:58:28 [info] [browser-live-preview] initialized (passive tap)
+2026-12-17 13:58:28 [info] [cu-live-preview] initialized
+2026-12-17 13:58:28 [info] [SessionMedia] claude-media:// protocol registered
+2026-12-17 13:58:28 [info] [Simulator] claude-simulator:// protocol registered
+2026-12-17 13:58:28 [info] [cu-side-panel] initialized
+2026-12-17 13:58:28 [info] [cu-esc] initialized
+2026-12-17 13:58:28 [info] [cu-app-indicator] initialized
+2026-12-17 13:58:28 [info] [cu-glow] initialized
+2026-12-17 13:58:28 [info] claude.ai account details provided
+2026-12-17 13:58:28 [info] [startup-perf] main window focused 676 ms after launch
+2026-12-17 13:58:28 [info] [box] showing acceleration-off
+2026-12-17 13:58:28 [info] [Chrome Extension MCP] Native host sync complete
+2026-12-17 13:58:28 [info] [growthbook] loaded 970 features from disk cache (age: 26202 ms)
+2026-12-17 13:58:28 [info] [startup-perf] main window lost focus 765 ms after launch
+2026-12-17 13:58:28 [info] [bootPreconnect] proxy for https://claude.ai resolved in 329 ms (direct)
+2026-12-17 13:58:28 [info] [EventLogging] Flushing is on: not a CI run
+2026-12-17 13:58:28 [info] [hybrid] boot: no hold { reason: 'no session' }
+2026-12-17 13:58:28 [info] [startup-sign-in] state: {
+  sign_in_cookie_present: false,
+  jar_read_ms: 311,
+  signed_in_at_last_exit: false,
+  first_party_pick: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  safe_storage_key_wait: 'opened',
+  safe_storage_key_wait_ms: 1,
+  safe_storage_key_error: null,
+  previous_quit_clean: null,
+  update_relaunch_marker: 'none'
+}
+2026-12-17 13:58:28 [info] [bootPreconnect] asset warm-up ok after 418 ms
+2026-12-17 13:58:28 [info] [growthbook] loaded 970 features from disk cache (age: 26366 ms)
+2026-12-17 13:58:28 [info] [growthbook] loaded 970 features (970 changed)
+2026-12-17 13:58:28 [info] [EventLogging] Flush interval now 300000ms
+2026-12-17 13:58:28 [info] [EventLogging] Telemetry credential mode now bearer
+2026-12-17 13:58:28 [info] [chicago] GrowthBook chicago_config: raw=undefined → enabled=false allowedByDeviceManagement=true recordingAllowedByDeviceManagement=true subGates={"pixelValidation":false,"clipboardPasteMultiline":true,"mouseAnimation":true,"hideBeforeAction":true,"autoTargetDisplay":true,"clipboardGuard":true,"maskFailClosed":true,"adaptiveResolution":true,"heldButtonAllowlist":true,"menuBarNeedsFullTier":true,"menuBarTakesClicksOnly":true,"win32MenuNeedsFullTier":true,"consoleWindowGuard":true,"focusCheckedAtTheKey":true} coordMode=pixels dispatchTtlMs=1800000 appScoped=false
+2026-12-17 13:58:28 [info] [claude-in-chrome] registering once a signed-in account's flags land
+2026-12-17 13:58:29 [info] mainView backgroundThrottling disabled (visible popouts: 0, cu lock: free, boot: in progress, display capture: off, stay hidden: false)
+2026-12-17 13:58:29 [info] [signin] window 1 at the login page (stepUp: no; reauth=1: no; from=logout: no)
+2026-12-17 13:58:29 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:58:29 [info] [startup-perf] main window shown 1334 ms after launch
+2026-12-17 13:58:29 [info] Loaded https://claude.ai (web commit f91f2923675652f9b7a1cfdfac6f0871a432439a, desktop commit f254c3e77c997354f53c20415f7be138de1bcb8e)
+2026-12-17 13:58:29 [info] [startup-perf] main window focused 1336 ms after launch
+2026-12-17 13:58:29 [info] [main-view-floor] 1024 MiB, took=false
+2026-12-17 13:58:29 [info] [startup-perf] {
+  born_hidden: false,
+  born_hidden_reason: null,
+  update_relaunch_marker: 'none',
+  mac_launcher: null,
+  process_start_epoch_ms: 1797515907878,
+  process_created_epoch_ms: 1797515907514,
+  process_created_to_node_start_ms: 363,
+  process_created_status: 'ok',
+  binary_loaded_to_node_start_ms: 328,
+  node_bootstrap_complete_ms: 15,
+  main_js_start_ms: 38,
+  main_js_start_user_cpu_ms: 90,
+  main_js_start_system_cpu_ms: 170,
+  main_js_start_page_fault_count: 0,
+  main_js_start_read_op_count: 0,
+  main_js_start_priority: 0,
+  window_shown_user_cpu_ms: 550,
+  window_shown_system_cpu_ms: 300,
+  window_shown_page_fault_count: 0,
+  window_shown_read_op_count: 0,
+  window_shown_priority: 0,
+  window_shown_free_memory_pct: 91,
+  main_pre_imports_loaded_ms: 71,
+  main_pre_native_addon_loaded_ms: 85,
+  native_addon_first_load: 'no_error',
+  native_addon_held_wait_ms: null,
+  native_addon_held_no_policy_key: false,
+  main_pre_managed_config_read_ms: 94,
+  main_pre_sentry_init_start_ms: 99,
+  crash_reporter_start_ms: 103,
+  crash_reporter_started_ms: 234,
+  main_bundle_start_ms: 238,
+  main_compile_cache: 'hit',
+  launch_chunk_cache_used: 89,
+  launch_chunk_cache_rejected: 0,
+  launch_chunk_read: null,
+  logical_processors: 4,
+  mapped_script_text: 'mapped',
+  mapped_script_text_wait_ms: 0.012799999999970169,
+  mapped_script_text_copied: 0,
+  main_imports_loaded_ms: 359,
+  app_ready_ms: 426,
+  ready_first_awaits_done_ms: 488,
+  ready_services_started_ms: 491,
+  ready_internal_setup_done_ms: 494,
+  ready_listeners_attached_ms: 535,
+  ready_internal_import_done_ms: 569,
+  ready_shortcuts_registered_ms: 577,
+  ready_background_launch_known_ms: 577,
+  ready_window_library_imported_ms: 580,
+  ready_cookie_read_done_ms: 580,
+  create_window_start_ms: 582,
+  browser_window_constructed_ms: 603,
+  main_view_constructed_ms: 611,
+  window_created_ms: 615,
+  main_window_loads_issued_ms: 657,
+  window_ready_to_show_ms: 1174,
+  window_did_finish_load_ms: 1118,
+  window_visible_ms: 603,
+  http_cache_zstd_enabled: true,
+  block_focus_without_press_enabled: false,
+  camera_process_ends: true,
+  small_thread_cache: true,
+  sandbox_status_off_main: false,
+  page_argument_chars: 2264,
+  page_code_cache_off: false,
+  launch_image_read: 'no_list',
+  early_page_process: null,
+  early_page_wait_ms: null,
+  early_page_files_listed: null,
+  early_page_files_loaded: null,
+  early_page_files_from_network: null,
+  cookie_file_wait: 'free',
+  cookie_file_wait_ms: 0,
+  app_jar_option: false,
+  larger_thread_pool: false,
+  larger_thread_pool_held_back: false,
+  launch_unthrottled: false,
+  http_cache_test: null,
+  http_cache_size_test: null,
+  windows_app_job: 'not_msix',
+  main_view_ready_to_show_ms: 1326,
+  main_view_dom_ready_ms: 1310,
+  main_view_app_started_ms: 1310,
+  window_on_screen_at_dom_ready: true,
+  window_state_at_dom_ready: 'unfocused',
+  main_view_request_seen_ms: 681,
+  main_view_send_headers_seen_ms: 826,
+  main_view_response_seen_ms: 946,
+  proxy_answered_ms: 806,
+  proxy_direct: true,
+  proxy_lookup_outcome: 'direct',
+  ready_handler_done_ms: 661,
+  island_load_start_ms: null,
+  island_load_end_ms: null,
+  main_view_document_request_count: 1,
+  is_first_run: false,
+  config_was_reset: false,
+  updated_since_last_launch: false,
+  update_applied_since_last_person_launch: false,
+  hours_since_version_first_launch: 0,
+  last_good_load_age_bucket: 'none',
+  last_quit_age_bucket: 'none',
+  network_service_refusals: null,
+  network_service_refusal_code: null,
+  crash_reports_not_taken: null,
+  crash_reports_not_taken_status: null,
+  main_view_launch_url_kind: 'root',
+  kept_launch_from_disk: null,
+  kept_launch_by_copy_answer: null,
+  kept_launch_no_try: null,
+  kept_launch_switch: 'off',
+  app_origin_workers_cleared: true,
+  app_origin_workers_wait_ms: 0,
+  web_cache_clear: null,
+  web_cache_clear_ms: null,
+  user_data_redirect: null,
+  user_data_in_package: null,
+  last_start_stopped_windows: null,
+  direct_start_flag: null,
+  user_data_location: 'real_roaming',
+  user_data_move: null,
+  user_data_move_blocked_code: null,
+  user_data_move_failed_launches: null,
+  user_data_move_failed_why: null,
+  user_data_move_copy_door: null,
+  user_data_move_place: null,
+  user_data_move_helper_view: null,
+  user_data_move_launch_kind: null,
+  user_data_lost_booted_since: null,
+  user_data_lost_record_age: null,
+  user_data_lost_parent: null,
+  user_data_lost_twin: null,
+  user_data_lost_neighbours: null,
+  user_data_lost_last_log_age: null,
+  user_data_lost_last_well_age: null,
+  user_data_lost_starts_since: null,
+  user_data_lost_failed_launches: null,
+  user_data_recycled: null,
+  user_data_lost_where: null,
+  user_data_lost_parent_written_age: null,
+  user_data_both_ids: null,
+  user_data_pc_kind: 'not_read',
+  user_data_moved_age: null,
+  user_data_moved_launch_kind: null,
+  user_data_moved_steps: null,
+  user_data_moved_wait: null,
+  user_data_moved_began: null,
+  own_user_data_created_bucket: null,
+  msix_container_created_bucket: null,
+  msix_localcache_created_bucket: null,
+  msix_deploy_store_remade: null,
+  system_uptime_bucket: 'under_10m',
+  user_data_after_reset: null,
+  launch_home_replaced: false,
+  launch_tmpdir_replaced: false,
+  spa_nav_start_ms: 649,
+  spa_redirect_count: 1,
+  spa_fetch_start_ms: 241,
+  spa_dns_start_ms: 241,
+  spa_dns_ms: 0,
+  spa_connect_ms: 0,
+  spa_tls_ms: 0,
+  spa_request_start_ms: 243,
+  spa_conn_reused: true,
+  spa_protocol: 'h3',
+  spa_ttfb_ms: 251,
+  spa_dcl_ms: 652,
+  spa_preload_start_ms: 595,
+  spa_preload_end_ms: 622,
+  spa_nav_transfer_bytes: 91231,
+  spa_resource_count: 4,
+  spa_resource_network_count: 0,
+  spa_resource_cache_count: 4,
+  spa_resource_opaque_count: 0,
+  spa_transfer_bytes: 0,
+  spa_encoded_bytes: 415486,
+  spa_script_count: null,
+  spa_script_first_fetch_ms: null,
+  spa_script_last_end_ms: null,
+  spa_script_network_count: null,
+  spa_script_last_from_cache: null,
+  spa_script_wait_p50_ms: null,
+  spa_script_wait_max_ms: null,
+  spa_script_queue_p50_ms: null,
+  spa_script_queue_max_ms: null,
+  spa_script_slow_wait_count: null,
+  spa_script_cache_read_max_ms: null,
+  spa_visibility_state: 'visible',
+  main_gc_minor_count: 7,
+  main_gc_major_count: 1,
+  main_gc_pause_ms: 24.5,
+  main_heap_allocated_bytes: 63893788,
+  main_gc_window_ms: 1270,
+  main_allocated_at_main_imports_loaded_bytes: 35242532,
+  main_allocated_at_app_ready_bytes: 37586972,
+  main_allocated_at_ready_handler_done_bytes: 48313176,
+  main_allocated_at_main_view_request_seen_bytes: 48970568,
+  main_allocated_at_island_load_start_bytes: null,
+  main_allocated_at_island_load_end_bytes: null,
+  main_cpu_in_page_load_ms: 230,
+  main_require_in_page_load_ms: 19,
+  main_task_top1_label: 'webrequest:before-request',
+  main_task_top1_ms: 3,
+  main_settings_file_bytes: 405,
+  main_settings_writes_in_window: 0,
+  main_settings_parses_in_window: 1,
+  first_frame_hold: 'light',
+  first_frame_hold_shell_ms: null,
+  open_with_alias_look: null,
+  open_with_shared_alias_look: null,
+  proxy_setting: 'auto_detect'
+}
+2026-12-17 13:58:29 [info] [buddy] starting bridge
+2026-12-17 13:58:29 [info] [wake-scheduler] registered claim id=scheduled-tasks
+2026-12-17 13:58:29 [info] NotificationService initialized with electron notifications
+2026-12-17 13:58:29 [info] [WarmLifecycle:cowork] Initialized (arm=always)
+2026-12-17 13:58:29 [info] [cu-notifications] listeners registered
+2026-12-17 13:58:29 [info] [WarmLifecycle:session] Initialized (arm=when-hidden)
+2026-12-17 13:58:29 [info] [WarmLifecycle:preview] Initialized (arm=when-hidden)
+2026-12-17 13:58:29 [info] [transcript-read] local-session reads run in the main process
+2026-12-17 13:58:29 [info] [buddy] bridge started
+2026-12-17 13:58:29 [info] [modern-installer] Not prepared: flag off, or the first run after an install
+2026-12-17 13:58:29 [info] [growthbook] refreshing for account change
+2026-12-17 13:58:29 [info] [account] User logged out during account ID wait, stopping early
+2026-12-17 13:58:29 [info] claude.ai account details provided
+2026-12-17 13:58:29 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:58:29 [warn] [LocalSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:58:29 [info] [outbound-ccr] skipping init: no active org/account
+2026-12-17 13:58:29 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:58:29 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:58:29 [warn] [LocalAgentModeSessionManager] Cannot initialize sessions: accountId=null, orgId=null. Keeping existing sessions.
+2026-12-17 13:58:29 [info] [account] User is logged out, skipping account ID wait
+2026-12-17 13:58:29 [info] [growthbook] loaded 970 features (0 changed)
+2026-12-17 13:58:29 [info] [growthbook] next refresh due within 60 min
+2026-12-17 13:58:29 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'audio',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:58:29 [info] Media permission probe {
+  result: 'granted',
+  via: 'media_access_check',
+  captureKind: 'video',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:58:30 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 1, totalMs: 1 }
+2026-12-17 13:58:30 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [info] Media permission probe {
+  result: 'granted',
+  via: 'permission_status',
+  captureKind: 'none',
+  requestingSite: 'claude',
+  requestingOrigin: 'https://claude.ai',
+  topFrameUrl: 'https://claude.ai',
+  isMainFrame: true,
+  hasWebContents: true,
+  isMainView: true,
+  occurrence: 1
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:30 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'notifications',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'background-fetch',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:31 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-17 13:58:32 [info] mainView backgroundThrottling restored (visible popouts: 0, cu lock: free, boot: done, display capture: off, stay hidden: false)
+2026-12-17 13:58:42 [info] [mapped-script-text] {
+  outcome: 'mapped',
+  waitMs: 0.012799999999970169,
+  served: 651,
+  copied: 0
+}
+2026-12-17 13:58:43 [info] osEntryPoints: jump list write { path: 'electron', result: 'error', mainMs: 0, totalMs: 0 }
+2026-12-17 13:58:43 [warn] osEntryPoints: rebuild failed {
+  error: Error: clearJumpList: error
+      at zls (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5162446)
+      at async tds (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5170661)
+      at async ids (C:\users\Default\AppData\Local\AnthropicClaude\app-19.9903.1\resources\app.asar\.vite\build\index.chunk-CuEwp1H5.js:7:5171199)
+}
+2026-12-17 13:58:44 [info] [system-certificates] worker forked
+2026-12-17 13:58:44 [warn] [system-certificates-worker] [1140:1217/135844.413:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+2026-12-17 13:58:44 [info] System CA prewarm finished in 302ms
