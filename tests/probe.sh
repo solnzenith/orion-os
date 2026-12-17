@@ -50,7 +50,7 @@ l = importlib.machinery.SourceFileLoader("oi", "/usr/lib/orion/orion-installer")
 for k, p in m.links().items(): r = m.read_lnk(p); print("link", k, r, m.unix_path(r["target"]))
 PY
             d="$P/drive_c/users/t/AppData/Roaming/Spotify"; ls "$d" | tr '\n' ' '; file "$d/Spotify.exe"; cd "$d"; i=0
-            for v in "--disable-gpu" "--no-sandbox" "--disable-gpu --no-sandbox"; do i=$((i+1))
+            for v in "--disable-gpu" ""; do i=$((i+1))
                 (cd "$d"; ORION_SHARE="$d/Spotify.exe" WINEDEBUG=err+all,fixme+all,+process,+seh,+loaddll,+pid,+timestamp timeout 60 /usr/lib/orion/orion-wine wine "$d/Spotify.exe" $v >"$out/$n-v$i.log" 2>&1; echo "   ended with $?") & sleep 35
                 echo "v$i [$v]: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|') $(ps -eo args | grep -c '[S]potify.exe') processes"; shot "v$i"; /usr/lib/orion/orion-wine wineserver -k; sleep 3; tail -c 400000 "$out/$n-v$i.log" >"$out/x"; mv "$out/x" "$out/$n-v$i.log"
                 grep -iE 'code=|exception|NtTerminate|err:|CreateProcessInternal' "$out/$n-v$i.log" | cut -c1-230 | tail -14; done
