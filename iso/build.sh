@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds the Orion ISO. Run as root in a Debian 13 container with the repository at $PWD.
-set -euo pipefail
+set -Eeuo pipefail
+trap 'echo "build.sh stopped at line $LINENO: $BASH_COMMAND"' ERR
 repo=$PWD; work=/work; out=$repo/build; mkdir -p "$out" "$work"
 echo 'deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware' >/etc/apt/sources.list.d/all.list
 apt-get update -q
@@ -34,14 +35,13 @@ grep -v '^#' "$repo/iso/packages.list" | tr ' ' '\n' | sed '/^$/d' >config/packa
 mkdir -p config/hooks/normal config/includes.chroot config/bootloaders
 install -m755 "$repo"/iso/hooks/*.hook.chroot config/hooks/normal/
 rsync -a $overlay/ config/includes.chroot/
-# Boot menu: Orion's background and a short wait.
-for b in grub-pc grub-efi; do [ -d /usr/share/live/build/bootloaders/$b ] && cp -rL /usr/share/live/build/bootloaders/$b config/bootloaders/; done
-mkdir -p config/bootloaders/grub-pc; find config/bootloaders -name 'splash.*' -delete
+# Boot menu: Orion's own entries, colours and a short wait, laid over live-build's templates.
+mkdir -p config/bootloaders/grub-pc/live-theme
+cp "$repo"/iso/grub/*.cfg config/bootloaders/grub-pc/
+cp "$repo/iso/theme.txt" config/bootloaders/grub-pc/live-theme/theme.txt
 cp "$repo/system/boot-theme/background.png" config/bootloaders/grub-pc/splash.png
-if [ -d config/bootloaders/grub-pc/live-theme ]; then cp "$repo/iso/theme.txt" config/bootloaders/grub-pc/live-theme/theme.txt; fi
-grep -rl 'timeout' config/bootloaders 2>/dev/null | xargs -r sed -i 's/^\(\s*set timeout=\).*/\14/'
-for d in config/bootloaders/*; do echo "-- $d"; ls -R "$d"; done; cat config/bootloaders/grub-pc/*.cfg 2>/dev/null | head -80
-lb build 2>&1 | tee "$out/lb.log" | grep -E '^(==|E:|W: |P: Begin|-- )|Unable|rror' | head -400 || true
+lb build 2>&1 | tee "$out/lb.log" | grep -E '^(==|E:|W: |P: Begin|-- )|Unable|rror' || true
+ls orion*.iso >/dev/null 2>&1 || { tail -80 "$out/lb.log"; tail -60 "$out/lb.log" >"$out/lb-tail.txt"; echo 'live-build made no ISO'; exit 1; }
 iso=$(ls orion*.iso | head -1)
 cp "$iso" "$out/orion-os-1.0-amd64.iso"; cp chroot.packages.install "$out/packages.txt" 2>/dev/null || true
 cp -L binary/live/vmlinuz* "$out/vmlinuz"; cp -L binary/live/initrd* "$out/initrd"
