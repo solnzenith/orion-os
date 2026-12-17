@@ -98,7 +98,16 @@ ShellRoot {
     }
 
     // ── Network, Bluetooth, power, brightness ────────────────────────────────
-    function cells(line) { return line.split(/(?<!\\):/).map(s => s.replace(/\\:/g, ":")) }
+    // nmcli separates with ":" and writes a real ":" as "\:". Qt's engine has no look-behind, so this goes letter by letter.
+    function cells(line) {
+        const out = [""]
+        for (let i = 0; i < line.length; i++) {
+            if (line[i] === "\\" && i + 1 < line.length) out[out.length - 1] += line[++i]
+            else if (line[i] === ":") out.push("")
+            else out[out.length - 1] += line[i]
+        }
+        return out
+    }
     function readNet() {
         Sys.run(["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "device"], (c, out) => {
             let wired = false, ssid = ""

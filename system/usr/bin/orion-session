@@ -5,6 +5,7 @@ export XCURSOR_THEME=Adwaita XCURSOR_SIZE=24 PATH="$HOME/.local/bin:$PATH" LANG=
 export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
 # Virtual machines and very old GPUs fall back to software drawing.
 export WLR_RENDERER_ALLOW_SOFTWARE=1
+export LP_NUM_THREADS=0   # without a graphics chip: finish each frame before showing it, so no patches are left behind
 systemd-detect-virt -q && export WLR_NO_HARDWARE_CURSORS=1
 mkdir -p "$HOME/.local/share/applications" "$HOME/.local/bin"   # the shell watches this folder for new apps, so it must exist first
 /usr/lib/orion/orion-wm-config

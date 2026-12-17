@@ -170,7 +170,7 @@ AppWindow {
     property var saved: []
     function net() {
         Sys.run(["nmcli", "radio", "wifi"], (c, o) => wifiOn = o.trim() === "enabled")
-        Sys.run(["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "device"], (c, o) => { wired = /^ethernet:connected:/m.test(o); const m = /^wifi:connected:(.+)$/m.exec(o); ssid = m ? m[1].replace(/\\:/g, ":") : "" })
+        Sys.run(["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "device"], (c, o) => { wired = /^ethernet:connected/m.test(o); const m = /^wifi:connected:(.+)$/m.exec(o); ssid = m ? m[1].replace(/\\:/g, ":") : "" })
         Sys.run(["nmcli", "-t", "-f", "TYPE,NAME", "connection", "show"], (c, o) => saved = o.split("\n").filter(l => l.startsWith("802-11-wireless:")).map(l => l.slice(16).replace(/\\:/g, ":")))
         Sys.run(["hostname", "-I"], (c, o) => ip = o.trim().split(" ")[0] || "")
     }

@@ -14,7 +14,7 @@ WlSessionLock {
     signal failed(string text)
     property PamContext pam: PamContext {
         config: "orion-lock"
-        onResponseRequiredChanged: if (responseRequired) respond(root.pending)
+        onPamMessage: if (responseRequired) respond(root.pending)   // every question gets an answer, on every try
         onCompleted: r => {
             root.pending = ""
             if (r === PamResult.Success) root.locked = false

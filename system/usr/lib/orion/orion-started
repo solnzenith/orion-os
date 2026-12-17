@@ -1,5 +1,6 @@
 #!/bin/sh
 # Runs once the desktop is up. Everything else starts when something asks for it.
+unset LP_NUM_THREADS
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY 2>/dev/null
 systemctl --user reset-failed 2>/dev/null
 systemctl --user start --no-block orion-link.socket 2>/dev/null

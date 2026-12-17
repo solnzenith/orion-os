@@ -81,9 +81,10 @@ def overlay(v):
     srv = subprocess.Popen(["python3", "-m", "http.server", "8098", "-d", str(build)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     check("overlay applied", v.sh("until curl -fs http://10.0.2.2:8098/overlay.tar.gz -o /tmp/o.tgz; do sleep 1; done; systemctl stop greetd; tar -C / -xzf /tmp/o.tgz; chmod 755 /usr/lib/orion/* /usr/bin/orion-*; systemctl --global enable orion-link.socket; systemctl daemon-reload; systemd-tmpfiles --create orion.conf; systemctl restart NetworkManager; (apt-get update -q; apt-get install -yq python3-yaml) >/dev/null 2>&1; /usr/lib/orion/orion-live; rm -f /run/greetd.run; systemctl start greetd", 240)); srv.terminate()
 
-def boot(name, mem=4096, disk="26G", extra=()):
+def boot(name, mem=4096, disk="26G", extra=(), direct=True):
     """A PC running Orion from the ISO, with a disk to keep things on."""
     args = ["-kernel", str(build / "vmlinuz"), "-initrd", str(build / "initrd"), "-append", APPEND + (" persistence" if disk else ""), "-cdrom", str(next(build.glob("*.iso"))), *extra]
+    if not direct: args = args[6:]   # through the real boot menu
     if disk:
         img, conf = pathlib.Path(f"/tmp/{name}.img"), pathlib.Path(f"/tmp/{name}-conf"); conf.mkdir(exist_ok=True); (conf / "persistence.conf").write_text("/ union\n")
         subprocess.run(["truncate", "-s", disk, str(img)], check=True); subprocess.run(["mkfs.ext4", "-q", "-L", "persistence", "-d", str(conf), str(img)], check=True)
@@ -126,11 +127,15 @@ def live():
     for p in ("control", "calendar", "system", "power"): v.user(f"/usr/lib/orion/orion-ipc panel {p}"); time.sleep(1.2); v.shot(p); v.keys("esc"); time.sleep(0.5)
     for a in ("files", "settings", "store", "notes", "monitor", "photos", "clock", "paint"):
         v.user(f"setsid orion-app {a} >/tmp/app-{a}.log 2>&1 &"); time.sleep(6 if a == "store" else 3.5); v.shot("app-" + a); c, t = v.user(f"cat /tmp/app-{a}.log; pgrep -f 'orion-app {a}' >/dev/null"); log(("PASS " if c == 0 else "FAIL ") + "app " + a, t.strip()[-600:]); v.user(f"pkill -f 'orion-app {a}'"); time.sleep(0.5)
-    check("title bars load", v.user("grep -iE 'orion-deco|plugin' $XDG_RUNTIME_DIR/wayfire.log | tail -4; ! grep -iE 'orion-deco.*(fail|error|not)|(fail|error).*orion-deco' $XDG_RUNTIME_DIR/wayfire.log")); check("network shown", v.sh("nmcli -t -f TYPE,STATE device | grep '^ethernet:connected'"))
+    check("title bars load", v.user("grep -iE 'orion-deco|plugin' $XDG_RUNTIME_DIR/wayfire.log | tail -4; ! grep -iE 'orion-deco.*(fail|error|not)|(fail|error).*orion-deco' $XDG_RUNTIME_DIR/wayfire.log")); check("network shown", v.user("nmcli -t -f TYPE,STATE,CONNECTION device; /usr/lib/orion/orion-ipc state")); check("network up", v.sh("nmcli -t -f TYPE,STATE device | grep '^ethernet:connected'"))
     v.user("setsid orion-app files & setsid foot & sleep 4"); v.shot("two-windows"); v.keys("meta_l", "m"); time.sleep(0.15); v.shot("minimise-anim"); time.sleep(1); v.keys("meta_l", "tab"); time.sleep(1); v.shot("overview"); v.keys("esc"); v.user("pkill foot; pkill -f orion-app")
     v.user("notify-send -i orion-store 'Update finished' 'Everything is current.'"); time.sleep(1.2); v.shot("notification")
     v.user("setsid firefox-esr https://example.com >/dev/null 2>&1 &"); time.sleep(14); v.shot("firefox"); v.user("pkill firefox"); time.sleep(1)
-    v.user("/usr/lib/orion/orion-ipc lock"); time.sleep(2); v.keys("spc"); time.sleep(1); v.shot("lock"); v.keys("backspace"); v.type("live"); v.keys("ret"); time.sleep(3); v.shot("unlocked")
+    v.keys("alt", "f4"); v.keys("alt", "f4"); time.sleep(1.5); v.shot("alt-f4-empty")   # nothing open: nothing may close
+    v.user("/usr/lib/orion/orion-ipc lock"); time.sleep(2); v.keys("spc"); time.sleep(1); v.shot("lock"); v.keys("backspace"); v.type("nope"); v.keys("ret"); time.sleep(5); v.shot("wrong-password")
+    v.type("live"); v.keys("ret"); t = time.time()
+    for i in (1, 2, 4, 8): time.sleep(i); v.shot(f"unlock-{i}")
+    check("lock screen log", v.sh("journalctl -b --no-pager -o short-monotonic | grep -iE 'pam|orion-lock|unix_chkpwd' | tail -8; tail -15 /run/user/1000/orion-shell.log; ps -eo pid,etimes,args | grep -iE 'chkpwd|quickshell' | head"), 30)
     v.stop()
 
 def update():
@@ -164,7 +169,12 @@ def android():
     check("waydroid", v.sh("waydroid status; tail -25 /var/lib/waydroid/waydroid.log; systemctl is-active waydroid-container"), 40)
     v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/tmp/al.log 2>&1 &")
     for i, s in enumerate((4, 8, 15)): time.sleep(s); v.shot(f"app{i}")
-    check("android app has its own window", v.user("cat /tmp/al.log; /usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar"))
+    check("android app has its own window", v.user("cat /tmp/al.log; /usr/lib/orion/orion-ipc state; /usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar"))
+    why = "for p in persist.waydroid.multi_windows waydroid.active_apps ro.hardware.egl ro.hardware.gralloc sys.boot_completed sys.user.0.ce_available dev.bootcomplete waydroid.open_windows; do echo $p=$(waydroid prop get $p 2>&1 | tail -1); done"
+    check("android settings", v.user(why), 12)
+    look = "waydroid shell -- sh -c 'dumpsys activity activities | grep -E \"ResumedActivity|topResumed|Hist\" | head; dumpsys window displays | grep -E \"init=|mCurrentFocus|mFocusedApp\" | head -6'; waydroid shell -- logcat -d -t 1500 | grep -iE 'ActivityTaskManager|hwcomposer|swiftshader|gralloc|EGL|Displayed|ANR' | cut -c1-230 | tail -45"
+    check("what android shows", v.sh(look, 60), 60)
+    v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >>/tmp/al.log 2>&1 &"); time.sleep(8); v.shot("second"); check("after a second start", v.user("cat /tmp/al.log; /usr/lib/orion/orion-ipc state")); check("what android shows now", v.sh(look, 60), 60)
     v.user("/usr/lib/orion/orion-ipc start"); time.sleep(1.5); v.shot("start"); v.keys("esc"); v.user("/usr/lib/orion/orion-wine true")
     for i in range(2):   # closing and opening again is what people do all day
         v.keys("alt", "f4"); time.sleep(3); v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/dev/null 2>&1 &"); t = time.time()
@@ -181,8 +191,13 @@ OVMF = ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CO
 def install():
     """Installs Orion to an empty disk the way a person would, then starts the PC from that disk."""
     disk, nv = "/tmp/target.img", "/tmp/vars.fd"; subprocess.run(["truncate", "-s", "30G", disk], check=True); subprocess.run(["cp", "/usr/share/OVMF/OVMF_VARS_4M.fd", nv], check=True)
-    fw = [*OVMF, "-drive", f"if=pflash,format=raw,file={nv}"]; target = ["-drive", f"file={disk},format=raw,if=virtio,cache=unsafe"]
-    v = boot("install", 4096, None, [*fw, *target]); check("uefi", v.sh("test -d /sys/firmware/efi && lsblk"))
+    fw = [*OVMF, "-drive", f"if=pflash,format=raw,file={nv}"]
+    # A root shell on the serial port, handed in by the "firmware": the same disc and disk a person would use, nothing changed on them.
+    unit = "[Unit]\nDefaultDependencies=no\n[Service]\nEnvironment=TERM=dumb\nExecStart=/bin/bash\nRestart=always\nRestartSec=0\nStandardInput=tty\nTTYPath=/dev/ttyS0\nTTYReset=yes\nKillMode=process\nIgnoreSIGPIPE=no\nSendSIGHUP=yes\n"
+    for n, body in (("systemd.extra-unit.orion-test.service", unit), ("systemd.unit-dropin.sysinit.target", "[Unit]\nWants=orion-test.service\n")):
+        fw += ["-smbios", f"type=11,value=io.systemd.credential.binary:{n}={base64.b64encode(body.encode()).decode()}"]
+    target = ["-drive", f"file={disk},format=raw,if=virtio,cache=unsafe"]
+    v = boot("install", 4096, None, [*fw, *target], direct=False); check("uefi", v.sh("test -d /sys/firmware/efi && lsblk"))
     v.user("setsid orion-install-os >/tmp/cal.log 2>&1 &"); time.sleep(10); v.shot("welcome")
     for step in ("locale", "keyboard", "partition"): v.keys("alt", "n"); time.sleep(5); v.shot(step)
     v.keys("alt", "k"); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
@@ -196,7 +211,10 @@ def install():
     v.shot("finished"); check("installer log", v.sh("grep -iE 'error|fail|warn|Starting job' /root/.cache/calamares/session.log | tail -45; lsblk -f"), 60); v.stop()
     v = VM([*fw, *target], "installed", 4096)
     for i, s in enumerate((5, 5, 8, 12, 15)): time.sleep(s); v.shot(f"boot{i}")
-    v.type("orion123\n"); time.sleep(14); v.shot("desktop"); time.sleep(10); v.shot("later"); v.stop()
+    check("installed system", (0 if v.ready() else 1, "")); check("what is installed", v.sh("cat /etc/os-release | head -3; lsblk -f; df -h /; getent passwd 1000; cat /etc/hostname /etc/default/locale; systemctl is-active greetd; systemctl --failed --no-legend; systemd-analyze; dpkg-query -W orion-desktop; ls /boot/efi/EFI; swapon --show"), 45)
+    check("sign-in screen log", v.sh("cat /run/orion-greeter/log | tail -20; journalctl -b --no-pager -u greetd -o cat | tail -12"), 34)
+    v.keys("spc"); time.sleep(1); v.keys("backspace"); v.type("orion123\n"); time.sleep(14); v.shot("desktop"); time.sleep(10); v.shot("later")
+    check("signed in as the new person", v.sh("pgrep -u 1000 -x quickshell && ! ls -d /run/live 2>/dev/null; loginctl list-sessions --no-legend; journalctl -b -p 3 --no-pager -o cat | tail -15; free -m"), 26); v.stop()
 
 def updates(v):
     """Publish a newer Orion on this machine, update to it, then go back. Files in the home folder must survive."""

@@ -24,6 +24,7 @@ chmod 755 $overlay/usr/lib/orion/* $overlay/usr/bin/*
 install -d $overlay/usr/share/wine/mono $overlay/usr/share/wine/gecko
 curl -fsSL https://dl.winehq.org/wine/wine-mono/9.4.0/wine-mono-9.4.0-x86.msi -o $overlay/usr/share/wine/mono/wine-mono-9.4.0-x86.msi
 for a in x86 x86_64; do curl -fsSL https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-$a.msi -o $overlay/usr/share/wine/gecko/wine-gecko-2.47.4-$a.msi; done
+chown -R root:root $overlay
 tar -C $overlay --exclude=usr/share/wine -czf "$out/overlay.tar.gz" .
 bash iso/make_deb.sh $overlay "1.0.${ORION_BUILD:-0}" "$out" "${ORION_REPO_ID:-1500565477}"
 [ "${OVERLAY_ONLY:-}" = 1 ] && exit 0
