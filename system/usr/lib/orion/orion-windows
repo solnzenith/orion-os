@@ -16,5 +16,8 @@ esac
 export ORION_SHARE="$1"
 case "$1" in
     *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;;
-    *) cd "$(dirname "$1")" && exec $w wine "$@" ;;
+    *)  d=$(dirname "$1"); cd "$d" || exit 1
+        # Apps built on Chrome's engine draw straight through the graphics driver. Their usual way, Direct3D, crashes under Wine.
+        for f in "$d/resources/app.asar" "$d"/app-[0-9]*/resources/app.asar; do [ -e "$f" ] && { set -- "$@" --use-angle=gl --disable-features=SkiaGraphite; break; }; done
+        exec $w wine "$@" ;;
 esac

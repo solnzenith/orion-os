@@ -13,3 +13,4 @@ QProgressBar { background: #292d36; border: 0; border-radius: 4px; height: 8px; 
 QProgressBar::chunk { background: #ff8552; border-radius: 4px; }
 QScrollBar:vertical { background: transparent; width: 9px; } QScrollBar::handle:vertical { background: #4a505c; border-radius: 4px; }
 QToolTip { background: #292d36; color: #eceef2; border: 0; padding: 6px; }
+PartitionLabelsView { background: #c9ced9; border-radius: 6px; }

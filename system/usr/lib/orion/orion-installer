@@ -10,7 +10,7 @@
   orion-installer apps                    everything the user can remove
   orion-installer remove <desktop id>
 """
-import base64, configparser, hashlib, json, mmap, os, pathlib, re, shlex, shutil, struct, subprocess, sys, tarfile, tempfile, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
+import getpass, base64, configparser, hashlib, json, mmap, os, pathlib, re, shlex, shutil, struct, subprocess, sys, tarfile, tempfile, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
 
 HOME = pathlib.Path.home()
 DATA = HOME / ".local/share"
@@ -229,19 +229,20 @@ def entry(slug, name, command, icon, comment, wmclass=None, extra=()):
 
 def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "app"
 
-def add_windows_entry(name, path, extra=()):
+def add_windows_entry(name, path, extra=(), art=None):
     slug = "win-" + slugify(name); target, wm, icon = path, None, None
     if path.suffix.lower() == ".lnk":
         l = read_lnk(path); target = unix_path(l["target"])
         m = re.search(r'--processStart[ =]"?([^"\s]+)', l["args"]); wm = (m[1] if m else (l["target"] or "").split("\\")[-1]).lower() or None
         if l["icon"]: icon = extract_icon(unix_path(l["icon"]), slug)
     else: wm = path.name.lower()
-    icon = icon or extract_icon(target, slug) or "orion-windows"
+    icon = icon or extract_icon(art, slug) or extract_icon(target, slug) or "orion-windows"
     return entry(slug, name, f"/usr/lib/orion/orion-windows {q(path)}", icon, "Windows app", wm, ["X-Orion-Kind=windows", *extra])
 
 def local_appdata():
-    users = [u for u in (PREFIX / "drive_c/users").glob("*") if u.name.lower() != "public"]
-    return (users[0] if users else PREFIX / "drive_c/users" / HOME.name) / "AppData/Local"
+    home = PREFIX / "drive_c/users" / getpass.getuser()      # Wine names it after the account. "Default" and "Public" are nobody's.
+    if not home.is_dir(): home = next((u for u in home.parent.glob("*") if u.name.lower() not in ("public", "default", "all users")), home)
+    return home / "AppData/Local"
 
 def unpack(z, names, root, strip, label):
     """Extract names into root. Package paths are percent-encoded; nothing may land outside root."""
@@ -304,7 +305,9 @@ def squirrel(path, info):
     p = subprocess.Popen([WINE, "wine", str(exe), "--squirrel-install", version], env=env_windows(exe), cwd=str(exe.parent), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try: p.wait(30)
     except subprocess.TimeoutExpired: p.kill()
-    return title, exe, root
+    # Where the app brings a launcher of its own, as Discord does, that is the one Windows starts.
+    start = root / exe.name
+    return title, start if start.exists() else exe, root, exe
 
 def msix(path, info):
     """Microsoft's newer packages are zip files with a manifest. Works for ordinary desktop programs, not for Store-only ones."""
@@ -380,8 +383,8 @@ def install_windows(path, info, quiet=(), extra=()):
     setup_windows(); known = reg_apps()
     direct = msix(path, info) if re.search(r"\.(msix|appx)(bundle)?$", path.name, re.I) else squirrel(path, info)
     if direct:
-        name, exe, root = direct; add_links([slugify(name).split("-")[0]])
-        return [(add_windows_entry(name, exe, [f"X-Orion-Folder={root}", *extra]), name)]
+        name, exe, root, *art = direct; add_links([slugify(name).split("-")[0]])
+        return [(add_windows_entry(name, exe, [f"X-Orion-Folder={root}", *extra], *art), name)]
     if info.get("portable"):
         say(stage=f"Opening {info['name']}", progress=-1)
         keep = PREFIX / "drive_c/Orion Apps" / slugify(path.stem); keep.mkdir(parents=True, exist_ok=True)

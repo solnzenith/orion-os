@@ -212,12 +212,13 @@ def install():
     v = boot("install", 4096, None, [*fw, *target], direct=False); check("uefi", v.sh("test -d /sys/firmware/efi && lsblk"))
     v.user("setsid orion-install-os >/tmp/cal.log 2>&1 &"); time.sleep(10); v.shot("welcome")
     for step in ("locale", "keyboard", "partition"): v.keys("alt", "n"); time.sleep(5); v.shot(step)
-    v.keys("alt", "k"); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
+    v.click(418, 195); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
     v.type("Sam\t"); time.sleep(0.5); v.type("\t\torion123\torion123"); time.sleep(1.5); v.shot("users-filled")
     v.keys("alt", "n"); time.sleep(4); v.shot("summary"); v.keys("alt", "i"); time.sleep(3); v.shot("confirm"); v.keys("alt", "i"); t = time.time()
     for i in range(60):
         time.sleep(10)
         if i % 6 == 2: v.shot(f"installing{i}")
+        if i == 3 and v.sh("grep -q 'Starting job' /root/.cache/calamares/session.log")[0]: log("FAIL the installation never began"); check("installer log", v.sh("tail -25 /root/.cache/calamares/session.log"), 25); v.stop(); return
         if v.sh("grep -q 'ViewManager::onInstallationFailed\\|Installation failed\\|Setup failed' /root/.cache/calamares/session.log")[0] == 0: log("FAIL the installer reported an error"); break
         if v.sh("tail -3 /root/.cache/calamares/session.log | grep -qiE 'all jobs done|finished'; a=$?; mount | grep -q /tmp/calamares; b=$?; test $a = 0 -a $b = 1")[0] == 0: log(f"    installed in {time.time() - t:.0f}s"); break
     v.shot("finished"); check("installer log", v.sh("grep -iE 'error|fail|warn|Starting job' /root/.cache/calamares/session.log | tail -45; lsblk -f"), 60); v.stop()
