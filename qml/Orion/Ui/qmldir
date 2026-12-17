@@ -1,0 +1,22 @@
+module Orion.Ui
+singleton Theme 1.0 Theme.qml
+Icon 1.0 Icon.qml
+Label 1.0 Label.qml
+Btn 1.0 Btn.qml
+IconBtn 1.0 IconBtn.qml
+Field 1.0 Field.qml
+Toggle 1.0 Toggle.qml
+Slide 1.0 Slide.qml
+Meter 1.0 Meter.qml
+Spinner 1.0 Spinner.qml
+Panel 1.0 Panel.qml
+Card 1.0 Card.qml
+SettingRow 1.0 SettingRow.qml
+NavItem 1.0 NavItem.qml
+Segments 1.0 Segments.qml
+Scroll 1.0 Scroll.qml
+PopMenu 1.0 PopMenu.qml
+Sheet 1.0 Sheet.qml
+AppWindow 1.0 AppWindow.qml
+AppIcon 1.0 AppIcon.qml
+Shadow 1.0 Shadow.qml

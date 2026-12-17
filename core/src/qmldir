@@ -1,0 +1,3 @@
+module Orion.Core
+plugin orioncoreplugin
+classname OrionCorePlugin

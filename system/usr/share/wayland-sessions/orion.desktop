@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Orion
+Comment=The Orion desktop
+Exec=/usr/bin/orion-session
+Type=Application

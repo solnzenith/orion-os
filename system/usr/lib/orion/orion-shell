@@ -1,0 +1,8 @@
+#!/bin/sh
+# Keeps the desktop alive: restart it if it ever crashes, but not in a tight loop.
+log="${XDG_RUNTIME_DIR:-/tmp}/orion-shell.log"
+n=0
+while [ "$n" -lt 8 ]; do
+    quickshell -p /usr/share/orion/shell/shell.qml >>"$log" 2>&1 && exit 0
+    n=$((n + 1)); sleep 1
+done

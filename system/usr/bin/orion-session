@@ -1,0 +1,11 @@
+#!/bin/sh
+export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=Orion XDG_SESSION_DESKTOP=orion
+export QT_QPA_PLATFORM="wayland;xcb" MOZ_ENABLE_WAYLAND=1 ELECTRON_OZONE_PLATFORM_HINT=auto _JAVA_AWT_WM_NONREPARENTING=1
+export XCURSOR_THEME=Adwaita XCURSOR_SIZE=24
+export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
+# Virtual machines and very old GPUs fall back to software drawing.
+export WLR_RENDERER_ALLOW_SOFTWARE=1
+systemd-detect-virt -q && export WLR_NO_HARDWARE_CURSORS=1
+/usr/lib/orion/orion-wm-config
+dbus-update-activation-environment --systemd XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_DATA_DIRS QT_QPA_PLATFORM MOZ_ENABLE_WAYLAND 2>/dev/null
+exec wayfire -c "$HOME/.config/orion/wayfire.ini" >"${XDG_RUNTIME_DIR:-/tmp}/wayfire.log" 2>&1

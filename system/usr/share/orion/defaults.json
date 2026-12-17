@@ -1,0 +1,11 @@
+{
+  "dark": true,
+  "accent": "betelgeuse",
+  "animations": true,
+  "wallpaper": "/usr/share/orion/wallpapers/belt.jpg",
+  "dockSize": 44,
+  "dockMagnify": true,
+  "dockAutohide": false,
+  "clock24": false,
+  "dnd": false
+}

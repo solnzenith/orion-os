@@ -1,0 +1,30 @@
+#!/usr/bin/python3 -I
+"""Writes the window manager config from the template and the user's settings. Wayfire reloads it live."""
+import json, os, pathlib
+home = pathlib.Path.home()
+s = {}
+for p in (pathlib.Path("/usr/share/orion/defaults.json"), home / ".config/orion/settings.json"):
+    try: s.update(json.loads(p.read_text()))
+    except (OSError, ValueError): pass
+
+def system_layout():
+    try:
+        kv = dict(l.strip().split("=", 1) for l in open("/etc/default/keyboard") if "=" in l and not l.startswith("#"))
+        return kv.get("XKBLAYOUT", "us").strip('"') or "us", kv.get("XKBVARIANT", "").strip('"')
+    except OSError: return "us", ""
+layout, variant = system_layout()
+if s.get("kbLayout"): layout, variant = s["kbLayout"], s.get("kbVariant", "")
+motion, dark = s.get("animations", True), s.get("dark", True)
+lock = int(s.get("lockMinutes", 10))
+vals = {
+    "LAYOUT": layout, "VARIANT": variant, "SCALE": s.get("scale", 1.0), "SPEED": s.get("pointerSpeed", 0.0),
+    "NATURAL": str(s.get("naturalScroll", True)).lower(), "TAP": str(s.get("tapToClick", True)).lower(),
+    "LOCK": lock * 60 if lock else 10 ** 7, "DPMS": lock * 60 + 60 if lock else -1,
+    "OPEN": "zoom" if motion else "none", "MINIMIZE": "squeezimize" if motion else "none", "DURATION": 210 if motion else 1,
+    "DECO": r"\#1B1E24FF" if dark else r"\#E8EAEDFF", "DECOI": r"\#15171CFF" if dark else r"\#F3F4F6FF",
+}
+text = pathlib.Path("/usr/share/orion/wayfire.ini").read_text()
+for k, v in vals.items(): text = text.replace(f"@{k}@", str(v))
+out = home / ".config/orion/wayfire.ini"
+out.parent.mkdir(parents=True, exist_ok=True)
+if not out.exists() or out.read_text() != text: out.write_text(text)   # in place, so the file watch survives

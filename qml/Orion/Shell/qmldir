@@ -1,0 +1,14 @@
+module Orion.Shell
+ShellState 1.0 ShellState.qml
+Logo 1.0 Logo.qml
+Wallpaper 1.0 Wallpaper.qml
+TopBar 1.0 TopBar.qml
+Dock 1.0 Dock.qml
+StartMenu 1.0 StartMenu.qml
+ControlCenter 1.0 ControlCenter.qml
+CalendarPanel 1.0 CalendarPanel.qml
+SystemMenu 1.0 SystemMenu.qml
+Toast 1.0 Toast.qml
+Osd 1.0 Osd.qml
+PowerView 1.0 PowerView.qml
+LockView 1.0 LockView.qml

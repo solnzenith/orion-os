@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs once the desktop is up.
+systemctl --user start --no-block xdg-desktop-portal.service 2>/dev/null
+if [ -d /run/live/medium ]; then sleep 1; exec orion-app welcome; fi

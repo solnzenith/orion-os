@@ -1,0 +1,3 @@
+#!/bin/sh
+# Talks to the running shell: orion-ipc start | lock | panel <name> | volume <step>
+exec quickshell -p /usr/share/orion/shell/shell.qml ipc call orion "$@"
