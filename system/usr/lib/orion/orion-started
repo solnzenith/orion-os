@@ -4,8 +4,8 @@ unset LP_NUM_THREADS
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY 2>/dev/null
 systemctl --user reset-failed 2>/dev/null
 systemctl --user start --no-block orion-link.socket 2>/dev/null
-# However busy apps get, a tenth of the processor stays free for the desktop. Short turns, so nobody notices the limit.
-systemctl --user set-property --runtime app.slice CPUQuotaPeriodSec=20ms "CPUQuota=$(($(nproc) * 90))%" 2>/dev/null
+# However busy apps get, a seventh of the processor stays free for the desktop. Short turns, so nobody notices the limit.
+systemctl --user set-property --runtime app.slice CPUQuotaPeriodSec=20ms "CPUQuota=$(($(nproc) * 86))%" 2>/dev/null
 if [ -d /run/live/medium ] || [ ! -e "$HOME/.config/orion/welcomed" ]; then (sleep 1; exec orion-app welcome) & fi
 [ -d /run/live/medium ] && exit 0
 (sleep 20; exec /usr/lib/orion/orion-android warm) &

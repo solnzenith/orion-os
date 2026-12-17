@@ -173,7 +173,7 @@ def dress():
         except (OSError, ValueError): pass
     light, accent = int(not s.get("dark", True)), ACCENTS.get(s.get("accent"), ACCENTS["betelgeuse"])
     inf = next(iter(sorted(pathlib.Path("/opt").glob("wine-*/share/wine/wine.inf"))), None)     # a newer Wine puts its own settings back
-    mark, want = PREFIX / "orion-look", f"1 {light} {accent} {int(inf.stat().st_mtime) if inf else 0}"
+    mark, want = PREFIX / "orion-look", f"2 {light} {accent} {int(inf.stat().st_mtime) if inf else 0}"
     if mark.exists() and mark.read_text() == want: return
     font = lambda weight: "hex:" + struct.pack("<5i8B64s", -12, 0, 0, 0, weight, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI".encode("utf-16-le")).hex(",")
     abgr = "ff" + accent[4:6] + accent[2:4] + accent[0:2]
@@ -186,9 +186,9 @@ def dress():
         r"HKEY_CURRENT_USER\Software\Wine\WineBrowser": {"Browsers": "/usr/lib/orion/orion-link"},
         r"HKEY_CURRENT_USER\Software\Wine\Explorer": {"ShowSystray": 0},
         r"HKEY_CURRENT_USER\Software\Wine\WineDbg": {"ShowCrashDialog": 0},
-        # Selawik is Microsoft's own free stand-in for Segoe UI: letters of the same widths, so nothing gets cut off.
-        r"HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements": {n: "Selawik" + w for n, w in (("Segoe UI", ""), ("Segoe UI Variable", ""), ("Segoe UI Variable Text", ""), ("Segoe UI Variable Display", ""), ("Segoe UI Variable Small", ""), ("Segoe UI Light", " Light"), ("Segoe UI Semilight", " Semilight"), ("Segoe UI Semibold", " Semibold"))},
-        r"HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes": {n: "Selawik" for n in ("MS Shell Dlg", "MS Shell Dlg 2", "Segoe UI", "MS Sans Serif", "Microsoft Sans Serif", "Tahoma")},
+        # "Orion UI" has the letter widths of Segoe UI, "Orion UI Dialog" the line height of Tahoma, so nothing gets cut off. See tools/ui_font.py.
+        r"HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements": {n: "Orion UI" + w for n, w in (("Segoe UI", ""), ("Segoe UI Variable", ""), ("Segoe UI Variable Text", ""), ("Segoe UI Variable Display", ""), ("Segoe UI Variable Small", ""), ("Segoe UI Light", " Light"), ("Segoe UI Semilight", " Semilight"), ("Segoe UI Semibold", " Semibold"))},
+        r"HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes": {**{n: "Orion UI Dialog" for n in ("MS Shell Dlg", "MS Shell Dlg 2", "MS Sans Serif", "Microsoft Sans Serif", "Tahoma")}, "Segoe UI": "Orion UI"},
     }
     text = "Windows Registry Editor Version 5.00\n"
     for key, values in keys.items():
