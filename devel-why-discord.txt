@@ -1,0 +1,84 @@
+== why-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 15s
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+/home/t/why-discord/.local/share/orion/windows/drive_c/users/Default/AppData/Local/Discord/app-1.0.9274/Discord.exe
+== plain: 
+   alive: 5 windows: discord|
+   alive: 5 windows: discord|
+== nosandbox: --no-sandbox
+   alive: 6 windows: discord|
+   alive: 6 windows: discord|
+== nodcomp: --no-sandbox --disable-direct-composition
+   alive: 6 windows: discord|
+   alive: 6 windows: discord|
+== nogpu: --no-sandbox --disable-gpu
+   alive: 6 windows: discord|
+   alive: 6 windows: discord|
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     11 children:
+     0x20000e "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+     0x200062 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x200063 (has no name): ()  1x1+0+0  +1+1
+     0x200060 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x200061 (has no name): ()  1x1+0+0  +1+1
+     0x20005d (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x20005e (has no name): ()  1x1+0+0  +1+1
+     0x200059 (has no name): ("OPENBOX_FOCUS_CYCLE_POPUP" "OPENBOX_FOCUS_CYCLE_POPUP")  1x1+0+0  +0+0
+        3 children:
+        0x20005c (has no name): ()  1x1+0+0  +1+1
+        0x20005b (has no name): ()  1x1+0+0  +1+1
+        0x20005a (has no name): ()  1x1+0+0  +1+1
+     0x200056 (has no name): ()  1x1+0+0  +0+0
+        2 children:
+        0x200058 (has no name): ()  1x1+0+0  +1+1
+        0x200057 (has no name): ()  1x1+0+0  +1+1
+     0x200055 (has no name): ()  1x1+0+0  +0+0
+     0x200054 (has no name): ()  1x1+0+0  +0+0
+     0x200053 (has no name): ()  1x1+0+0  +0+0
+     0x200052 (has no name): ()  1x1+0+0  +0+0
+     0x20005f (has no name): ()  1x1+0+0  +0+0
+
+---- /home/t/why-discord/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/discord/logs/Discord_updater_rCURRENT.log
+[2026-12-17 13:56:18.640846 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port:
+[2026-12-17 13:56:18.859408 +00:00] INFO [updater_client::install]: hosts_req_modules_installed: false
+[2026-12-17 13:56:18.859480 +00:00] INFO [updater_client::install]: update_optional: false
+[2026-12-17 13:56:18.859497 +00:00] INFO [updater_client::install]: allow_optional_updates: true, manifest required_update state: Some(true)
+[2026-12-17 13:56:18.859515 +00:00] INFO [updater_client::install]: needs_host, None manifest HostUpdatePackage { host_version: HostVersionTriple(1, 0, 9274), package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.d
+[2026-12-17 13:56:18.859560 +00:00] ERROR [updater_client::install]: Failed to validate install plan at HostTaskIdentifier { version: HostVersionIdentifier { host: HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, version: HostVersionTriple(1, 0, 9274) }, from_version:
+[2026-12-17 13:56:18.859609 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:56:18.859629 +00:00] ERROR [updater_client]: Failed 0: InconsistentInstallerState(Attempt to install host that is currently running. current_exe_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" host_install_path: "\\\\?\\C:\\users\\Default\\AppData
+[2026-12-17 13:56:45.722795 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:56:45.798359 +00:00] INFO [updater]: Determined platform version: "10.0.19045"
+[2026-12-17 13:56:45.801588 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\Default\\AppData\\Local\\Discord"
+[2026-12-17 13:56:45.811742 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:56:45.811786 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progre
+[2026-12-17 13:56:45.811832 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:56:45.811858 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:56:45.813469 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:56:45.813770 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:56:45.814232 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port:
+[2026-12-17 13:56:46.088054 +00:00] INFO [updater_client::install]: hosts_req_modules_installed: false
+[2026-12-17 13:56:46.088114 +00:00] INFO [updater_client::install]: update_optional: false
+[2026-12-17 13:56:46.088143 +00:00] INFO [updater_client::install]: allow_optional_updates: true, manifest required_update state: Some(true)
+[2026-12-17 13:56:46.088161 +00:00] INFO [updater_client::install]: needs_host, None manifest HostUpdatePackage { host_version: HostVersionTriple(1, 0, 9274), package_sha256: "be22ff36e3c4da3c4b281442de9ef4dc0e39091e19b54d871127faf7da90eaa0", package_size: Some(121559032), url: "https://stable.dl2.d
+[2026-12-17 13:56:46.088208 +00:00] ERROR [updater_client::install]: Failed to validate install plan at HostTaskIdentifier { version: HostVersionIdentifier { host: HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, version: HostVersionTriple(1, 0, 9274) }, from_version:
+[2026-12-17 13:56:46.088249 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:56:46.088268 +00:00] ERROR [updater_client]: Failed 0: InconsistentInstallerState(Attempt to install host that is currently running. current_exe_path: "\\\\?\\C:\\users\\Default\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" host_install_path: "\\\\?\\C:\\users\\Default\\AppData
+---- /home/t/why-discord/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/discord/logs/renderer_js.log
+[2026-12-17 13:55:24.984] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:55:25.017] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[2026-12-17 13:55:52.459] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:55:52.476] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[2026-12-17 13:56:19.593] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:56:19.611] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[2026-12-17 13:56:46.210] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:56:46.233] [info]  splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
