@@ -1,0 +1,10 @@
+== real-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 14s
+20: DiscordSetup.exe|
+30: DiscordSetup.exe|
+40: DiscordSetup.exe|
+60: DiscordSetup.exe|
+Start up installer: 
+Want standard install

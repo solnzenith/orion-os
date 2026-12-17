@@ -1,0 +1,28 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2 (Staging)
+996 fonts-wine:all
+49150 wine-staging:amd64
+930930 wine-staging-amd64:amd64
+815040 wine-staging-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ staging-real-discord
+== real-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 14s
+20: DiscordSetup.exe|
+30: DiscordSetup.exe|
+40: DiscordSetup.exe|
+60: DiscordSetup.exe|
+Start up installer: 
+Want standard install
