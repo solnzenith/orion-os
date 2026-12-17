@@ -152,6 +152,7 @@ def windows():
     for i in range(3): time.sleep(25); v.shot(f"discord{i}")
     check("discord running", v.user("ps -eo rss,args | grep -i '[d]iscord.exe' | cut -c1-120; /usr/lib/orion/orion-ipc state | grep win-discord")); check("memory with Discord open", v.sh("free -m"))
     check("windows sandbox hides home", v.user("echo secret > ~/private.txt; /usr/lib/orion/orion-wine sh -c 'ls -A ~; ! test -e ~/private.txt && ! test -e $XDG_RUNTIME_DIR/bus && ! umount ~ 2>/dev/null && echo x > ~/Downloads/w.txt' && cat ~/Downloads/w.txt"))
+    check("no way round the sandbox through other programs", v.user("/usr/lib/orion/orion-wine sh -c 'for p in /proc/[0-9]*; do test -e $p/root$HOME/private.txt && echo found $p; done; true' | tee /tmp/leak; ! grep -q found /tmp/leak"))
     check("links from Windows open the browser", v.user("/usr/lib/orion/orion-wine wine winebrowser https://example.com; sleep 8; pgrep -f firefox | head -1")); v.shot("link"); v.stop()
 
 def android():
