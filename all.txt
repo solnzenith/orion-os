@@ -1,0 +1,78 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-11.0
+996 fonts-wine:all
+13820 wine-stable:amd64
+822844 wine-stable-amd64:amd64
+690615 wine-stable-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ stable-fresh-claude
+== fresh-claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 18s
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+total 1884
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 .
+drwxr-xr-x 6 t t    4096 Dec 17 14:01 ..
+-rw-r--r-- 1 t t 1909920 Dec 17 14:01 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 app-19.9903.1
+drwxr-xr-x 2 t t    4096 Dec 17 14:01 packages
+== plain: 
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 3 processes: 9 memory: 4537 MB
+[692:1217/140157.007:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:01:57.009] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[692:1217/140157.009:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:01:57.010] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[692:1217/140157.024:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:01:57.025] Bluetooth: bluetooth_adapter_winrt.cc:718 GetRadioStaticsActivationFactory failed: Error (0x13D) whi
+[692:1217/140205.424:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nogpu: --disable-gpu
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 4536 MB
+[220:1217/140222.759:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:02:22.760] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140222.760:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:02:22.761] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140222.765:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:02:22.766] Bluetooth: bluetooth_adapter_winrt.cc:718 GetRadioStaticsActivationFactory failed: Error (0x13D) whi
+[220:1217/140235.536:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nographite: --disable-features=SkiaGraphite
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 3 processes: 10 memory: 4523 MB
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[216:1217/140306.423:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nodcomp: --disable-direct-composition --disable-features=SkiaGraphite
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 3 processes: 10 memory: 4518 MB
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[220:1217/140336.842:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== gl: --use-angle=gl --disable-features=SkiaGraphite
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 4675 MB
+[220:1217/140355.547:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:03:55.548] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140355.548:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:03:55.549] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140355.553:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:03:55.554] Bluetooth: bluetooth_adapter_winrt.cc:718 GetRadioStaticsActivationFactory failed: Error (0x13D) whi
+[220:1217/140407.168:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== d3d9: --use-angle=d3d9 --disable-features=SkiaGraphite
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 4671 MB
+[220:1217/140425.487:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:04:25.489] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140425.489:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:04:25.491] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140425.493:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:04:25.494] Bluetooth: bluetooth_adapter_winrt.cc:718 GetRadioStaticsActivationFactory failed: Error (0x13D) whi
+[220:1217/140437.567:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== comp: --disable-gpu-compositing
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 4674 MB
+[220:1217/140455.354:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:04:55.355] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140455.355:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:04:55.355] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/140455.360:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:04:55.361] Bluetooth: bluetooth_adapter_winrt.cc:718 GetRadioStaticsActivationFactory failed: Error (0x13D) whi
+[220:1217/140507.677:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
