@@ -32,8 +32,11 @@ jobs:
         run: |
           cd build; iso=orion-os-1.0-amd64.iso
           if [ "$(stat -c%s $iso)" -ge 2147483648 ]; then split -b 1900M $iso $iso.part; files="$iso.part*"; else files=$iso; fi
-          gh release view nightly >/dev/null 2>&1 && gh release delete nightly --yes --cleanup-tag || true
-          gh release create nightly --prerelease --title "Orion OS 1.0 test build ${{ github.run_number }}" --notes "Automatic build. Write it to a USB drive with Rufus or balenaEtcher, then boot from it." $files vmlinuz initrd SHA256SUMS orion-desktop_*.deb update.json
+          for try in 1 2 3 4; do   # GitHub's release service sometimes answers with an error for a moment
+          gh release view nightly >/dev/null 2>&1 && gh release delete nightly --yes --cleanup-tag 2>&1 | tee -a ../results/publish.txt
+          gh release create nightly --prerelease --title "Orion OS 1.0 test build ${{ github.run_number }}" --notes "Automatic build. Write it to a USB drive with Rufus or balenaEtcher, then boot from it." $files vmlinuz initrd SHA256SUMS orion-desktop_*.deb update.json 2>&1 | tee -a ../results/publish.txt; sleep 5
+          gh release view nightly --json name,assets -q '.name + " " + (.assets | length | tostring)' | tee -a ../results/publish.txt | grep -q "build ${{ github.run_number }} [6-9]" && exit 0
+          sleep $((try * 15)); done; exit 1
       - if: always()
         run: bash tests/save.sh ci-results "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
   test:
