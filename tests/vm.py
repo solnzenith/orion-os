@@ -177,6 +177,43 @@ def windows():
     check("no way round the sandbox through other programs", v.user("/usr/lib/orion/orion-wine sh -c 'for p in /proc/[0-9]*; do test -e $p/root$HOME/private.txt && echo found $p; done; true' | tee /tmp/leak; ! grep -q found /tmp/leak"))
     check("links from Windows open the browser", v.user("/usr/lib/orion/orion-wine wine winebrowser https://example.com; sleep 8; pgrep -f firefox | head -1")); v.shot("link"); v.stop()
 
+PSS = "for p in /proc/[0-9]*; do k=$(awk '/^Pss:/{print $2}' $p/smaps_rollup 2>/dev/null); [ -n \"$k\" ] && echo \"$k $(cat $p/comm)\"; done | sort -rn | head -%d; free -m"
+BUSY = """nohup python3 -c '
+import time
+def r(): f = [int(x) for x in open("/proc/stat").readline().split()[1:9]]; return sum(f), f[3] + f[4]
+a = r()
+while True:
+    time.sleep(1); b = r(); open("/tmp/busy", "a").write("%d\\n" % (100 - 100 * (b[1] - a[1]) / max(1, b[0] - a[0]))); a = b
+' >/dev/null 2>&1 &"""
+def busy(v, label):
+    _, t = v.sh("cat /tmp/busy; : > /tmp/busy"); n = [int(x) for x in t.split() if x.isdigit()]
+    if n: log(f"    processor while {label}: most {max(n)}%, average {sum(n) // len(n)}%, {sum(x >= 98 for x in n)} of {len(n)} seconds full")
+
+def looks():
+    """How Windows apps look on the desktop, what is running when nothing is, and whether closed apps really leave."""
+    v = boot("looks"); time.sleep(10)
+    check("idle, by program", v.sh(PSS % 22), 30)
+    for label, env in (("as shipped", ""), ("one drawing thread", "QSG_RENDER_LOOP=basic"), ("no compiled code", "QV4_FORCE_INTERPRETER=1")):
+        v.user("pkill -x quickshell; pkill -f orion-shell; sleep 1; %s setsid /usr/lib/orion/orion-shell >/dev/null 2>&1 &" % env); time.sleep(14)
+        check("shell " + label, v.sh("p=$(pgrep -u orion -x quickshell | head -1); grep -E '^(Pss|Pss_Anon)' /proc/$p/smaps_rollup; ls /proc/$p/task | wc -l; free -m | sed -n 2p"), 5)
+    check("shares", v.sh("cat /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cgroup.controllers; cat /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max /sys/fs/cgroup/user.slice/user-1000.slice/session-*.scope/cpu.weight /sys/fs/cgroup/user.slice/cpu.weight"))
+    v.sh(BUSY); t = time.time(); check("windows support set up", v.user("/usr/lib/orion/orion-installer setup windows", 400)); busy(v, "setting up Windows apps")
+    check("look is set", v.user("cat .local/share/orion/windows/orion-look; echo; fc-list | grep -i selawik; grep -iE 'ActiveBorder|MS Shell' .local/share/orion/windows/*.reg"))
+    for ident, slug, wait in (("7zip.7zip", "win-7-zip", 8), ("Notepad++.Notepad++", "win-notepad", 10), ("Discord.Discord", "win-discord", 60), ("Anthropic.Claude", "win-claude", 45), ("Telegram.TelegramDesktop", "win-telegram", 14), ("Google.Chrome", "win-google-chrome", 20)):
+        check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -2; ls .local/share/applications | grep win- | tr '\n' ' '", 600)); busy(v, "installing it")
+        v.user(f"setsid gtk-launch $(basename $(ls .local/share/applications/{slug}*.desktop | head -1) .desktop) >/dev/null 2>&1 &"); time.sleep(3); v.shot(slug + "-starting"); time.sleep(wait); v.shot(slug); busy(v, "starting it")
+        check("its window", v.user("/usr/lib/orion/orion-ipc state")); check("where it runs", v.sh("for p in $(pgrep -u orion -f '[.]exe' | head -3); do cat /proc/$p/comm /proc/$p/cgroup; done; free -m | sed -n 2p"), 8)
+        time.sleep(15); busy(v, "it is open")
+        if slug == "win-7-zip": v.click(1000, 400); v.keys("alt", "f"); time.sleep(1); v.shot(slug + "-menu"); v.keys("esc"); v.keys("esc"); v.keys("alt", "t"); time.sleep(0.4); v.keys("o"); time.sleep(2); v.shot(slug + "-options"); v.keys("esc")
+        v.keys("meta_l", "shift", "m"); time.sleep(2); v.shot(slug + "-big"); v.keys("meta_l", "shift", "m"); time.sleep(1.5); v.shot(slug + "-again")
+        if slug in ("win-7-zip", "win-notepad"): v.keys("alt", "f4"); time.sleep(2)
+        elif slug != "win-discord": v.user("/usr/lib/orion/orion-wine wineserver -k"); time.sleep(3)
+        else:
+            v.keys("alt", "f4"); time.sleep(4); check("closed Discord", v.user("/usr/lib/orion/orion-ipc state; pgrep -ic discord.exe; true")); v.shot("closed")
+            check("and it is gone after a while", v.user("for i in $(seq 100); do pgrep -i discord.exe >/dev/null || break; sleep 3; done; ! pgrep -il discord.exe; pgrep -fl 'exe' | head; /usr/lib/orion/orion-idle; true", 330)); check("memory back", v.sh("free -m"))
+    v.user("setsid foot >/dev/null 2>&1 &"); time.sleep(3); v.shot("terminal")
+    check("shell log", v.user("tail -20 $XDG_RUNTIME_DIR/orion-shell.log; grep -iE 'error|not found|EE ' $XDG_RUNTIME_DIR/wayfire.log | head -20; true"), 40); check("idle again, by program", v.sh(PSS % 22), 30); v.stop()
+
 def android():
     v = boot("android")
     check("binder", v.sh("modprobe binder_linux; ls /dev/*binder; grep binder /proc/filesystems; test -e /dev/vndbinder || grep -q binder /proc/filesystems"))
@@ -275,6 +312,6 @@ def firmware(kind):
 if __name__ == "__main__":
     for step in sys.argv[1:]:
         log("=====", step)
-        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
+        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "looks": looks, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
         except Exception as e:
             import traceback; log("HARNESS ERROR", traceback.format_exc())

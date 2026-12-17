@@ -1,0 +1,33 @@
+#!/usr/bin/python3 -I
+"""Ends what nobody is using. The shell runs this a while after a Windows or Android window closed.
+
+  orion-idle <app id of every Windows and Android window that is open>
+
+Many Windows programs only hide when you close them, and go on using memory out of sight. Here, closed means closed,
+unless "Keep running after I close them" is on in Settings. Leaves with 3 when something is too young to judge."""
+import json, os, pathlib, signal, subprocess, sys, time
+still = {a.lower()[:15] for a in sys.argv[1:]}          # Linux keeps the first 15 letters of a program's name
+try: s = json.loads((pathlib.Path.home() / ".config/orion/settings.json").read_text())
+except (OSError, ValueError): s = {}
+WINE = {"wineserver", "services.exe", "winedevice.exe", "explorer.exe", "plugplay.exe", "svchost.exe", "rpcss.exe", "conhost.exe", "wineboot.exe", "start.exe"}   # these leave by themselves
+tick, up, young = os.sysconf("SC_CLK_TCK"), time.clock_gettime(time.CLOCK_BOOTTIME), False
+apps = {}
+for p in pathlib.Path("/proc").iterdir():
+    if not p.name.isdigit(): continue
+    try:
+        if p.stat().st_uid != os.getuid(): continue
+        tag = next((e for e in (p / "environ").read_bytes().split(b"\0") if e.startswith(b"ORION_APP=")), None)
+        if tag: apps.setdefault(tag, []).append((int(p.name), (p / "comm").read_text().strip().lower(), up - int((p / "stat").read_text().rsplit(")", 1)[1].split()[19]) / tick))
+    except (OSError, ValueError, IndexError): pass
+if not s.get("keepWindows"):
+    for tag, procs in apps.items():
+        own = [x for x in procs if x[1] not in WINE]
+        if not own or any(name in still for _, name, _ in own): continue
+        if max(age for *_, age in own) < 180: young = True; continue
+        for pid, *_ in own:
+            try: os.kill(pid, signal.SIGTERM)
+            except OSError: pass
+        print("ended", tag.decode(errors="replace")[10:], len(own))
+if not any(a.startswith("waydroid.") for a in still) and subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", "orion-installer"], stdout=subprocess.DEVNULL).returncode:
+    subprocess.run(["/usr/lib/orion/orion-android", "rest"])
+sys.exit(3 if young else 0)

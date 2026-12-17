@@ -47,7 +47,10 @@ ShellRoot {
 
         onLaunchApp: a => {
             starting(a)
-            a.id.startsWith("waydroid.") && a.id !== "waydroid." ? Sys.launch(["/usr/lib/orion/orion-android", "launch", a.id.slice(9)]) : a.raw.execute()
+            if (a.id.startsWith("waydroid.") && a.id !== "waydroid.") Sys.launch(["/usr/lib/orion/orion-android", "launch", a.id.slice(9)])
+            // Orion's own apps ask for the administrator's password, so they stay in the desktop's session. Windows apps find their own place.
+            else if (/^(orion-|win-)/.test(a.id) || a.raw.runInTerminal || !a.raw.command || !a.raw.command.length) a.raw.execute()
+            else Sys.launch(["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", "--"].concat(Array.from(a.raw.command)))
         }
         onActivateWindow: w => { w.raw.minimized = false; w.raw.activate() }
         onMinimizeWindow: w => w.raw.minimized = true
@@ -85,6 +88,15 @@ ShellRoot {
         }
         return out.sort((a, b) => a.name.localeCompare(b.name))
     }
+    // Windows and Android stop by themselves a little after their last window closes.
+    property var foreign: []
+    function watchForeign() {
+        const now = [...new Set(ToplevelManager.toplevels.values.map(t => (t.appId || "").toLowerCase()).filter(i => i.endsWith(".exe") || i.startsWith("waydroid.")))]
+        if (foreign.some(i => !now.includes(i))) idle.restart()
+        foreign = now
+    }
+    Connections { target: st; function onWindowsChanged() { shell.watchForeign() } function onAppsChanged() { idle.restart() } }
+    Timer { id: idle; interval: 90000; onTriggered: Sys.run(["/usr/lib/orion/orion-idle"].concat(shell.foreign), code => { if (code === 3) idle.restart() }) }
     function idFor(appId) {
         if (!appId) return "unknown"
         if (DesktopEntries.byId(appId)) return appId
@@ -174,8 +186,9 @@ ShellRoot {
         const d = Theme.dark
         Sys.run(["sh", "-c", 'g="gsettings set org.gnome.desktop.interface"; $g color-scheme "$1"; $g gtk-theme "$2"; $g icon-theme "$3"; $g font-name "Inter 10"; $g cursor-theme Adwaita', "sh",
                  d ? "prefer-dark" : "prefer-light", d ? "Adwaita-dark" : "Adwaita", d ? "Papirus-Dark" : "Papirus-Light"])
+        Sys.run(["sh", "-c", '[ -e "$HOME/.local/share/orion/windows/system.reg" ] && exec nice /usr/lib/orion/orion-installer look'])
     }
-    Connections { target: Theme; function onDarkChanged() { shell.applyTheme() } }
+    Connections { target: Theme; function onDarkChanged() { shell.applyTheme() } function onAccentChanged() { shell.applyTheme() } }
 
     function readRecent() {
         const seen = {}, out = []

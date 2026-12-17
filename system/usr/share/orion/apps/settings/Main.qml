@@ -117,6 +117,7 @@ AppWindow {
             Page { tab: "apps"
                 Card { width: parent.width
                     SettingRow { icon: "window"; title: "Windows apps"; note: "Open any .exe or .msi, or pick one in the Store"; Btn { text: "Open the Store"; onClicked: Sys.launch(["orion-app", "store"]) } }
+                    SettingRow { icon: "leaf"; title: "Keep Windows apps running after I close them"; note: "Messages still arrive, but closed apps go on using memory"; Toggle { on: win.opt("keepWindows", false); onToggled: v => win.set("keepWindows", v) } }
                     SettingRow { icon: "phone"; title: "Android apps"; note: win.droid ? "Ready" : "Downloads Android once, about 1 GB"; Btn { text: win.droid ? "Open Android" : "Turn on"; onClicked: Sys.launch(win.droid ? ["/usr/lib/orion/orion-android"] : ["orion-app", "install", "--setup", "android"]) } }
                     SettingRow { visible: win.droid; icon: "leaf"; title: "Keep Android ready"; note: "Android apps open faster, but it uses about 700 MB of memory"; Toggle { on: win.opt("androidReady", win.roomy); onToggled: v => win.set("androidReady", v) } } }
                 Head { text: "Installed" }

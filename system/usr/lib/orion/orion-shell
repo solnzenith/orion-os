@@ -3,6 +3,7 @@
 log="${XDG_RUNTIME_DIR:-/tmp}/orion-shell.log"
 export MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072   # hand unused memory back to the PC
 unset LP_NUM_THREADS
+export QT_NO_XDG_DESKTOP_PORTAL=1   # the shell has no use for those three helper programs; apps start them when they need them
 n=0
 while [ "$n" -lt 8 ]; do
     quickshell -p /usr/share/orion/shell/shell.qml >>"$log" 2>&1 && exit 0

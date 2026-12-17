@@ -7,6 +7,7 @@ mkdir -p /var/lib/orion
 /usr/lib/orion/orion-etc
 systemctl --global enable orion-link.socket 2>/dev/null || true
 gtk-update-icon-cache -q -f /usr/share/icons/Orion || true
+fc-cache -s >/dev/null 2>&1 || true
 update-desktop-database -q /usr/share/applications || true
 if [ -d /run/systemd/system ]; then
     systemctl daemon-reload || true

@@ -6,6 +6,7 @@
   orion-installer fetch <url> <name>      download to ~/Downloads, then install
   orion-installer winget <app id>         get a Windows app from the Store catalogue
   orion-installer setup windows|android   prepare a compatibility layer
+  orion-installer look                    fonts, colours and light or dark for Windows apps
   orion-installer tool claude-code|codex  a coding assistant for the terminal
   orion-installer apps                    everything the user can remove
   orion-installer remove <desktop id>
@@ -153,9 +154,47 @@ def setup_windows():
     subprocess.run([WINE, "wineserver", "--wait"], env=env_windows(), timeout=300)
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
     own_folders()
-    reg = PREFIX / "orion.reg"
-    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n\n[HKEY_CURRENT_USER\\Software\\Wine\\Explorer]\n"ShowSystray"=dword:00000000\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineDbg]\n"ShowCrashDialog"=dword:00000000\n')
-    subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    dress()
+
+# What Windows 11 looks like without a dark theme, which most classic programs can't follow: white and very light grey, hairlines, no bevels.
+COLOURS = {"Window": "255 255 255", "WindowText": "0 0 0", "WindowFrame": "200 204 210", "ButtonFace": "243 243 243", "ButtonHilight": "255 255 255", "ButtonLight": "243 243 243",
+    "ButtonShadow": "205 209 215", "ButtonDkShadow": "205 209 215", "ButtonAlternateFace": "236 238 241", "ButtonText": "0 0 0", "GrayText": "131 136 146", "Hilight": "0 120 215", "HilightText": "255 255 255",
+    "HotTrackingColor": "0 103 192", "Menu": "255 255 255", "MenuBar": "255 255 255", "MenuText": "0 0 0", "MenuHilight": "0 120 215", "InfoWindow": "255 255 255", "InfoText": "60 64 72", "Scrollbar": "243 243 243",
+    "AppWorkSpace": "236 238 241", "Background": "14 17 24", "ActiveTitle": "243 243 243", "GradientActiveTitle": "243 243 243", "TitleText": "0 0 0", "InactiveTitle": "243 243 243", "GradientInactiveTitle": "243 243 243", "InactiveTitleText": "131 136 146",
+    "ActiveBorder": "211 214 219", "InactiveBorder": "211 214 219"}     # the last two are how the title-bar plugin knows Wine's own frame: keep them the same there
+ACCENTS = {"betelgeuse": "ff8552", "rigel": "7fa8ff", "nebula": "ec7fb4", "bellatrix": "5fcdbd", "saiph": "b29bff", "meissa": "e9c46a"}
+
+def dress():
+    """Fonts, colours and light or dark for Windows programs. Does nothing when they are right already."""
+    if not (PREFIX / "system.reg").exists(): return
+    s = {}
+    for p in (pathlib.Path("/usr/share/orion/defaults.json"), HOME / ".config/orion/settings.json"):
+        try: s.update(json.loads(p.read_text()))
+        except (OSError, ValueError): pass
+    light, accent = int(not s.get("dark", True)), ACCENTS.get(s.get("accent"), ACCENTS["betelgeuse"])
+    inf = next(iter(sorted(pathlib.Path("/opt").glob("wine-*/share/wine/wine.inf"))), None)     # a newer Wine puts its own settings back
+    mark, want = PREFIX / "orion-look", f"1 {light} {accent} {int(inf.stat().st_mtime) if inf else 0}"
+    if mark.exists() and mark.read_text() == want: return
+    font = lambda weight: "hex:" + struct.pack("<5i8B64s", -12, 0, 0, 0, weight, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI".encode("utf-16-le")).hex(",")
+    abgr = "ff" + accent[4:6] + accent[2:4] + accent[0:2]
+    keys = {
+        r"HKEY_CURRENT_USER\Control Panel\Colors": COLOURS,
+        r"HKEY_CURRENT_USER\Control Panel\Desktop": {"FontSmoothing": "2", "FontSmoothingType": 2, "FontSmoothingGamma": 1400, "FontSmoothingOrientation": 1},
+        r"HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics": {**{k: font(400) for k in ("MenuFont", "MessageFont", "StatusFont", "IconFont", "SmCaptionFont", "CaptionFont")}, "MenuHeight": "-330", "ScrollWidth": "-225", "ScrollHeight": "-225"},
+        r"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize": {"AppsUseLightTheme": light, "SystemUsesLightTheme": light, "EnableTransparency": 0},
+        r"HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM": {"AccentColor": int(abgr, 16), "ColorizationColor": int("c4" + accent, 16), "ColorPrevalence": 0},
+        r"HKEY_CURRENT_USER\Software\Wine\WineBrowser": {"Browsers": "/usr/lib/orion/orion-link"},
+        r"HKEY_CURRENT_USER\Software\Wine\Explorer": {"ShowSystray": 0},
+        r"HKEY_CURRENT_USER\Software\Wine\WineDbg": {"ShowCrashDialog": 0},
+        # Selawik is Microsoft's own free stand-in for Segoe UI: letters of the same widths, so nothing gets cut off.
+        r"HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements": {n: "Selawik" + w for n, w in (("Segoe UI", ""), ("Segoe UI Variable", ""), ("Segoe UI Variable Text", ""), ("Segoe UI Variable Display", ""), ("Segoe UI Variable Small", ""), ("Segoe UI Light", " Light"), ("Segoe UI Semilight", " Semilight"), ("Segoe UI Semibold", " Semibold"))},
+        r"HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes": {n: "Selawik" for n in ("MS Shell Dlg", "MS Shell Dlg 2", "Segoe UI", "MS Sans Serif", "Microsoft Sans Serif", "Tahoma")},
+    }
+    text = "Windows Registry Editor Version 5.00\n"
+    for key, values in keys.items():
+        text += f"\n[{key}]\n" + "".join(f'"{n}"=' + (f"dword:{v:08x}" if isinstance(v, int) else v if v.startswith("hex:") else '"' + v + '"') + "\n" for n, v in values.items())
+    reg = PREFIX / "orion.reg"; reg.write_text(text)
+    if subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0: mark.write_text(want)
 
 def unix_path(win):
     """C:\\Program Files\\X -> real path, ignoring case like Windows does."""
@@ -691,6 +730,7 @@ def main(a):
     if a[0] == "flathub": install_flatpak(a[1], a[2] if len(a) > 2 else a[1]); return {"done": True, "apps": [{"id": a[1], "name": a[2] if len(a) > 2 else a[1]}]}
     if a[0] == "fetch": return {"done": True, **install(fetch(a[1], a[2]))}
     if a[0] == "setup": (setup_windows if a[1] == "windows" else setup_android)(); return {"done": True}
+    if a[0] == "look": dress(); return {"done": True}
     if a[0] == "winget": return {"done": True, **winget(a[1])}
     if a[0] == "tool": return {"done": True, **install_tool(a[1])}
     if a[0] == "apps": return {"apps": installed()}

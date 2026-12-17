@@ -28,6 +28,11 @@ echo "df2dfc1665c2511882e7cabd56eafd0c0a3d94e5a7e86f969277f6c189d418d3  $overlay
 mkdir -p $overlay/usr/share/keyrings; curl -fsSL https://dl.winehq.org/wine-builds/winehq.key -o $overlay/usr/share/keyrings/orion-winehq.asc
 gpg --show-keys --with-colons $overlay/usr/share/keyrings/orion-winehq.asc | grep -q '^fpr:::::::::D43F640145369C51D786DDEA76F1A20FF987672F:'   # really theirs
 for a in x86 x86_64; do curl -fsSL https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-$a.msi -o $overlay/usr/share/wine/gecko/wine-gecko-2.47.4-$a.msi; done
+echo "== A free font with the letter widths of Windows' own"
+curl -fsSL https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip -o /tmp/selawik.zip; sha256sum /tmp/selawik.zip
+install -d $overlay/usr/share/fonts/truetype/orion
+python3 -I -c 'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); [print(n, z.getinfo(n).file_size) for n in z.namelist()]; [open(sys.argv[2] + "/" + n.rsplit("/", 1)[-1], "wb").write(z.read(n)) for n in z.namelist() if n.lower().endswith(".ttf") and "__MACOSX" not in n]' /tmp/selawik.zip $overlay/usr/share/fonts/truetype/orion
+ls -la $overlay/usr/share/fonts/truetype/orion
 chown -R root:root $overlay
 tar -C $overlay --exclude=usr/share/wine -czf "$out/overlay.tar.gz" .
 bash iso/make_deb.sh $overlay "1.0.${ORION_BUILD:-0}" "$out" "${ORION_REPO_ID:-1500565477}"

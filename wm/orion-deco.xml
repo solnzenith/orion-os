@@ -6,12 +6,7 @@
 		<category>Effects</category>
 		<option name="font" type="string"><_short>Font</_short><default>Inter</default></option>
 		<option name="title_height" type="int"><_short>Title bar height</_short><default>34</default></option>
-		<option name="active_color" type="color"><_short>Bar</_short><default>#1B1E24FF</default></option>
-		<option name="inactive_color" type="color"><_short>Bar, inactive</_short><default>#15171CFF</default></option>
-		<option name="text_color" type="color"><_short>Title</_short><default>#ECEEF2FF</default></option>
-		<option name="faint_color" type="color"><_short>Title, inactive</_short><default>#7C8390FF</default></option>
-		<option name="edge_color" type="color"><_short>Hairline</_short><default>#34373DFF</default></option>
-		<option name="button_color" type="color"><_short>Resting buttons</_short><default>#42454BFF</default></option>
+		<option name="bar_color" type="color"><_short>Bar before the app has drawn</_short><default>#1B1E24FF</default></option>
 		<option name="ignore_views" type="string"><_short>Windows without a bar</_short><default>none</default></option>
 	</plugin>
 </wayfire>

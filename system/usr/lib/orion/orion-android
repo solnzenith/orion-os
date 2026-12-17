@@ -2,7 +2,13 @@
 # Android on Orion.   orion-android            the Android home screen
 #                     orion-android launch PKG  one app in its own window
 #                     orion-android warm        start Android quietly after sign-in, so apps open at once
+#                     orion-android rest        stop Android, and give back its memory, now that no app is open
 ready() { [ -f /var/lib/waydroid/waydroid.cfg ] && [ -e /var/lib/waydroid/images/system.img ]; }
+# Kept running in between? Unless you choose in Settings: yes with 6 GB of memory or more, no below that.
+keep() {
+    want=$(python3 -Ic 'import json,pathlib; print(json.loads((pathlib.Path.home()/".config/orion/settings.json").read_text()).get("androidReady"))' 2>/dev/null)
+    [ "$want" = True ] || { [ "$want" != False ] && [ "$(awk '/MemTotal/{print int($2/1048576)}' /proc/meminfo)" -ge 5 ]; }
+}
 running() { waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING'; }
 case "$1" in
     launch)
@@ -20,11 +26,9 @@ case "$1" in
     warm)
         ready || exit 0
         ls "$HOME"/.local/share/applications/waydroid.*.desktop >/dev/null 2>&1 || exit 0
-        want=$(python3 -Ic 'import json,pathlib; print(json.loads((pathlib.Path.home()/".config/orion/settings.json").read_text()).get("androidReady"))' 2>/dev/null)
-        # Unless you choose in Settings: yes with 6 GB of memory or more, no below that.
-        [ "$want" = False ] && exit 0
-        [ "$want" = True ] || [ "$(awk '/MemTotal/{print int($2/1048576)}' /proc/meminfo)" -ge 5 ] || exit 0
+        keep || exit 0
         running || exec nice -n 15 /usr/lib/orion/orion-installer setup android >/dev/null ;;
+    rest) { ready && running && ! keep; } || exit 0; echo "stopping Android"; waydroid session stop ;;
     *)
         ready || exec orion-app install --setup android
         /usr/lib/orion/orion-installer setup android >/dev/null && exec waydroid show-full-ui ;;
