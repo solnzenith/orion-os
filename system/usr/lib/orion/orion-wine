@@ -8,7 +8,7 @@ export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES="winemenub
 run=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"; note="$run/orion-box"
 mkdir -p "$WINEPREFIX" "$HOME/Downloads" "$docs" "$shaders" "$run/orion-wine"
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY
-[ -d /opt/wine-stable/bin ] && PATH="/opt/wine-stable/bin:$PATH"
+for d in /opt/wine-*/bin; do [ -d "$d" ] && PATH="$d:$PATH"; done
 
 box() {   # box <more bwrap options> -- <command>
     hide=; for d in /media /mnt /run/media /run/dbus; do [ -d "$d" ] && hide="$hide --tmpfs $d"; done

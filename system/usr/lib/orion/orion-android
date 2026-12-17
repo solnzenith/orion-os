@@ -8,7 +8,15 @@ case "$1" in
     launch)
         ready || exec orion-app install --setup android
         running || { notify-send -a Android -i orion-android "Starting Android" "The first app after a restart takes a little longer."; /usr/lib/orion/orion-installer setup android >/dev/null; }
-        exec waydroid app launch "$2" ;;
+        # Android drops a start while it is still settling in. Ask again until the window is there.
+        for wait in 5 6 8 10 12; do
+            waydroid app launch "$2"
+            while [ "$wait" -gt 0 ]; do
+                sleep 1; wait=$((wait - 1))
+                /usr/lib/orion/orion-ipc state 2>/dev/null | grep -q "\"waydroid\.$2\"" && exit 0
+            done
+        done
+        notify-send -a Android -i orion-android "This app didn't open" "Restart Android by signing out and in again, then try once more."; exit 1 ;;
     warm)
         ready || exit 0
         ls "$HOME"/.local/share/applications/waydroid.*.desktop >/dev/null 2>&1 || exit 0

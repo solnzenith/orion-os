@@ -14,6 +14,7 @@ import Orion.Shell
 
 ShellRoot {
     id: shell
+    readonly property var state: st   // for items whose own "st" hides this one
     readonly property var mainScreen: Quickshell.screens[0]
     readonly property bool live: Sys.exists("/run/live/medium")
 
@@ -336,6 +337,7 @@ ShellRoot {
         id: notifier
         actionsSupported: true; bodySupported: true; imageSupported: true; persistenceSupported: true
         onNotification: n => {
+            if (n.appName !== "Orion" && /^Finishing system update/.test(n.summary)) return   // Android talking to itself while it starts
             n.tracked = true
             if (!st.dnd || n.urgency === NotificationUrgency.Critical) toasts.append({ note: shell.noteOf(n), key: n.id })
             while (toasts.count > 3) toasts.remove(0)
@@ -358,7 +360,7 @@ ShellRoot {
             move: Transition { NumberAnimation { property: "y"; duration: Theme.normal; easing.type: Easing.OutCubic } }
             Repeater {
                 model: toasts
-                Toast { required property int index; required property var model; st: st; note: model.note; onExpired: toasts.remove(index) }
+                Toast { required property int index; required property var model; st: shell.state; note: model.note; onExpired: toasts.remove(index) }
             }
         }
     }

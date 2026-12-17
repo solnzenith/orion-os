@@ -34,14 +34,24 @@ while 1:
                 curl -fsSL -o "$HOME/DiscordSetup.exe" 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'; $I install "$HOME/DiscordSetup.exe" | tail -1; x=Discord.exe; fi
             exe=$(find "$P/drive_c/users" -path '*/app-*' -iname "$x" | head -1); echo "$exe"; W=/usr/lib/orion/orion-wine
             try() { v=$1; dbg=$2; shift 2; echo "== $v: $*"; (cd "$(dirname "$exe")" && WINEDEBUG=$dbg ORION_SHARE="$exe" exec setsid $W wine "$exe" "$@") >"$out/$n-run-$v.log" 2>&1 &
-                for s in 6 14 20; do sleep $s; echo "   alive: $(ps -eo args | grep -ic "[${x%"${x#?}"}]${x#?}") windows: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; done; shot "$v"; $W wineserver -k; sleep 2; }
+                for s in 10 15; do sleep $s; echo "   alive: $(ps -eo args | grep -ic "[${x%"${x#?}"}]${x#?}") windows: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; done; shot "$v"; $W wineserver -k; sleep 2; }
             try plain -all
-            try trace +process,+seh,+loaddll; grep -nE 'code=c0|code=8000000[34]|NtTerminateProcess|RtlExitUserProcess|ExitProcess|exit_code' "$out/$n-run-trace.log" | tail -40 | cut -c1-260; grep -c . "$out/$n-run-trace.log"; tail -c 180000 "$out/$n-run-trace.log" >"$out/$n-run-trace2.log"; rm "$out/$n-run-trace.log"
-            try ingpu -all --no-sandbox --in-process-gpu
-            try soft -all --no-sandbox --use-gl=angle --use-angle=swiftshader
-            try gl -all --no-sandbox --use-gl=angle --use-angle=gl
-            try nodcomp -all --no-sandbox --disable-direct-composition --disable-gpu-compositing
-            for w in win11 win81; do $W wine winecfg -v $w >/dev/null 2>&1; try $w -all --no-sandbox; done
+            try nosandbox -all --no-sandbox
+            try nodcomp -all --no-sandbox --disable-direct-composition
+            try nogpu -all --no-sandbox --disable-gpu
+            xwininfo -root -tree 2>/dev/null | head -40
+            # every Windows call is far too much to keep: hold the last ones per thread and write them down when the app stops itself
+            (cd "$(dirname "$exe")" && WINEDEBUG=+relay,+seh,+timestamp ORION_SHARE="$exe" timeout 150 $W wine "$exe" --no-sandbox 2>&1) | python3 -c "
+import sys,re,collections
+q=collections.defaultdict(lambda: collections.deque(maxlen=160)); n=0
+for l in sys.stdin.buffer:
+    l=l.decode('utf-8','replace'); m=re.match(r'[\d.]+:(?:[0-9a-f]+:)?([0-9a-f]{4}):',l)
+    if not m: continue
+    q[m[1]].append(l[:260])
+    if 'code=80000003' in l and 'dispatch_exception' in l:
+        n+=1; print('=== stop',n,'thread',m[1]); sys.stdout.writelines(q[m[1]]); q[m[1]].clear(); sys.stdout.flush()
+        if n>3: break
+" >"$out/$n-run-relay.log" 2>&1; $W wineserver -k; tail -70 "$out/$n-run-relay.log" | cut -c1-230
             find "$P/drive_c/users" \( -path '*Claude/logs/*' -o -path '*discord/logs/*' \) -type f -size -300k | while read -r f; do cp "$f" "$out/$n-log-$(basename "$f").txt"; echo "---- $f"; tail -25 "$f" | cut -c1-300; done ;;
         store) C=/usr/lib/orion/orion-catalog; t=$SECONDS; $C shelf home | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d),[a["name"] for a in d])'; echo "shelf $((SECONDS-t))s"
             python3 - <<'EOF'
@@ -64,17 +74,17 @@ EOF
 fi
 export DEBIAN_FRONTEND=noninteractive
 dpkg --add-architecture i386; WINEPKG="wine wine64 wine32:i386"; apt-get update -q >/dev/null
-if [ "$FLAVOUR" = hq ]; then
+case $FLAVOUR in stable|devel|staging)
     apt-get install -yq --no-install-recommends curl ca-certificates gpg >/dev/null 2>&1; curl -fsSL https://dl.winehq.org/wine-builds/winehq.key | gpg --dearmor -o /usr/share/keyrings/winehq.gpg
     echo 'deb [signed-by=/usr/share/keyrings/winehq.gpg arch=amd64,i386] https://dl.winehq.org/wine-builds/debian trixie main' >/etc/apt/sources.list.d/winehq.list
-    apt-get update -q >/dev/null; WINEPKG="wine-stable wine-stable-amd64"; ORION_NO32=1
-fi
-apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri libgl1-mesa-dri:i386 libgl1:i386 libgnutls30t64:i386 libfreetype6:i386 mesa-vulkan-drivers fonts-noto-core xvfb openbox xdotool imagemagick bubblewrap icoutils python3 python3-yaml util-linux xdg-utils desktop-file-utils curl ca-certificates procps git >/tmp/apt.log 2>&1 || tail -20 /tmp/apt.log
-cp -r system/usr/lib/orion /usr/lib/; cp -r system/usr/share/orion /usr/share/; chmod 755 /usr/lib/orion/*; PATH=/opt/wine-stable/bin:$PATH wine --version; dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep -i wine; ls /opt/wine-stable/lib/wine 2>/dev/null
+    apt-get update -q >/dev/null; WINEPKG="wine-$FLAVOUR wine-$FLAVOUR-amd64" ;;
+esac
+apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri libgl1-mesa-dri:i386 libgl1:i386 libgnutls30t64:i386 libfreetype6:i386 mesa-vulkan-drivers fonts-noto-core xvfb openbox xdotool x11-utils imagemagick bubblewrap icoutils python3 python3-yaml util-linux xdg-utils desktop-file-utils curl ca-certificates procps git >/tmp/apt.log 2>&1 || tail -20 /tmp/apt.log
+cp -r system/usr/lib/orion /usr/lib/; cp -r system/usr/share/orion /usr/share/; chmod 755 /usr/lib/orion/*; PATH=/opt/wine-$FLAVOUR/bin:$PATH wine --version; dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep -i wine; ls /opt/wine-*/lib/wine 2>/dev/null
 # "open" cases run without the sandbox, to tell its effects from Wine's
 mv /usr/lib/orion/orion-wine /usr/lib/orion/orion-wine.real
-printf '#!/bin/sh\nif [ -n "$NOBOX" ]; then export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES=winemenubuilder.exe=d; [ -d /opt/wine-stable/bin ] && PATH=/opt/wine-stable/bin:$PATH; exec "$@"; fi\nexec /usr/lib/orion/orion-wine.real "$@"\n' >/usr/lib/orion/orion-wine; chmod 755 /usr/lib/orion/orion-wine
+printf '#!/bin/sh\nif [ -n "$NOBOX" ]; then export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES=winemenubuilder.exe=d; for d in /opt/wine-*/bin; do [ -d "$d" ] && PATH=$d:$PATH; done; exec "$@"; fi\nexec /usr/lib/orion/orion-wine.real "$@"\n' >/usr/lib/orion/orion-wine; chmod 755 /usr/lib/orion/orion-wine; sed -i "s/winemenubuilder.exe=d/winemenubuilder.exe=d;mscoree=d;mshtml=d/" /usr/lib/orion/orion-wine /usr/lib/orion/orion-wine.real
 useradd -m t; mkdir -p /home/t /run/t "$out" /tmp/.X11-unix; chmod 1777 /tmp/.X11-unix; chown t /home/t /run/t "$out"
-d=40; for c in $CASES; do d=$((d+1)); timeout 1500 runuser -u t -- /repo/tests/probe.sh case "$c" $d >"$out/$c.txt" 2>&1 & done; wait
+d=40; for c in $CASES; do d=$((d+1)); timeout 900 runuser -u t -- /repo/tests/probe.sh case "$c" $d >"$out/$c.txt" 2>&1 & done; wait
 for c in $CASES; do mv "$out/$c.txt" "$out/$FLAVOUR-$c.txt"; for f in "$out/$c"-*; do [ -e "$f" ] && mv "$f" "$out/$FLAVOUR-${f##*/}"; done; done
 for c in $CASES; do c=$FLAVOUR-$c; echo "################ $c"; cat "$out/$c.txt"; done

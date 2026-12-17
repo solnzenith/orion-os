@@ -192,7 +192,7 @@ def android():
         v.keys("alt", "f4"); time.sleep(3); v.user("setsid /usr/lib/orion/orion-android launch org.fossify.calendar >/dev/null 2>&1 &"); t = time.time()
         while time.time() - t < 40 and v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")[0]: time.sleep(0.2)
         log(f"    opened again in {time.time() - t:.1f}s")
-    v.shot("again"); check("android log", v.sh("waydroid logcat -d 2>/dev/null | grep -iE 'fatal|crash' | tail -8; true")); check("memory with Android open", v.sh("free -m")); v.stop()
+    v.shot("again"); time.sleep(3); v.shot("again-settled"); check("android log", v.sh("waydroid logcat -d 2>/dev/null | grep -iE 'fatal|crash' | tail -8; true")); check("memory with Android open", v.sh("free -m")); v.stop()
 
 def linux():
     v = boot("linux")

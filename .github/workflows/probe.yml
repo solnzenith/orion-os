@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     if: contains(github.event.head_commit.message, '[windows]')
-    strategy: { fail-fast: false, matrix: { include: [ { flavour: deb, cases: "claude claude-open discord discord-open code" }, { flavour: hq, cases: "claude claude-open discord discord-open code" }, { flavour: hq, cases: "several", tag: b } ] } }
+    strategy: { fail-fast: false, matrix: { flavour: [ stable, staging ], cases: [ several, code ] } }
     steps:
       - uses: actions/checkout@v4
       - name: Run
@@ -18,12 +18,12 @@ jobs:
           docker run --rm --privileged --shm-size=1g -v "$PWD:/repo" -w /repo -e FLAVOUR=${{ matrix.flavour }} -e CASES="${{ matrix.cases }}" debian:trixie bash tests/probe.sh 2>&1 | tee results/all.txt | tail -c 300000
           sudo chown -R "$USER" results; find results -name '*-run*.log' -size +200k -exec truncate -s 200k {} +
       - if: always()
-        run: bash tests/save.sh probe-${{ matrix.flavour }}${{ matrix.tag }} "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
+        run: bash tests/save.sh probe-${{ matrix.flavour }}-${{ matrix.cases }} "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
   why:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     if: contains(github.event.head_commit.message, '[why]')
-    strategy: { fail-fast: false, matrix: { flavour: [ deb, hq ], case: [ why-claude, why-discord ] } }
+    strategy: { fail-fast: false, matrix: { flavour: [ stable, devel, staging ], case: [ why-claude, why-discord ] } }
     steps:
       - uses: actions/checkout@v4
       - name: Run
