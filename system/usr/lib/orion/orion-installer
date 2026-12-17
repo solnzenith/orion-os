@@ -188,7 +188,7 @@ def read_lnk(path):
     for bit, key in ((4, None), (8, None), (16, None), (32, "args"), (64, "icon")):
         if flags & bit:
             n = struct.unpack_from("<H", d, o)[0]; w = 2 if flags & 128 else 1
-            if key: out[key] = d[o + 2:o + 2 + n * w].decode("utf-16-le" if w == 2 else "cp1252", "replace")
+            if key: out[key] = d[o + 2:o + 2 + n * w].decode("utf-16-le" if w == 2 else "cp1252", "replace").rstrip("\0")
             o += 2 + n * w
     return out
 

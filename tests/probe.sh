@@ -42,6 +42,7 @@ while 1:
             ls "$P/drive_c/Program Files" "$P/drive_c/Program Files (x86)" "$P"/drive_c/users/t/AppData/Local "$P"/drive_c/users/t/AppData/Local/Programs
             for e in "$HOME"/.local/share/applications/win-*.desktop; do k=$(basename "$e" .desktop); sed -n 's/^Exec=//p' "$e"; setsid sh -c "$(sed -n 's/^Exec=//p' "$e" | head -1)" >"$out/$n-run-$k.log" 2>&1 & sleep 30; echo "$k: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; shot "$k"; /usr/lib/orion/orion-wine wineserver -k; sleep 2; done ;;
         spotify)   # it closes at once: which way of starting keeps it open?
+            pulseaudio --start --exit-idle-time=-1 --load="module-null-sink" 2>&1 | tail -2; ls "$XDG_RUNTIME_DIR/pulse"
             timeout 300 $I winget Telegram.TelegramDesktop | tail -1; timeout 300 $I winget Spotify.Spotify | tail -1; sleep 5; /usr/lib/orion/orion-wine wineserver -k; sleep 2
             python3 - <<'PY'
 import importlib.machinery, importlib.util
@@ -49,9 +50,9 @@ l = importlib.machinery.SourceFileLoader("oi", "/usr/lib/orion/orion-installer")
 for k, p in m.links().items(): r = m.read_lnk(p); print("link", k, r, m.unix_path(r["target"]))
 PY
             d="$P/drive_c/users/t/AppData/Roaming/Spotify"; ls "$d" | tr '\n' ' '; file "$d/Spotify.exe"; cd "$d"; i=0
-            for v in "" "--no-sandbox" "--disable-gpu --no-sandbox" "--in-process-gpu" "--single-process" "--disable-gpu --disable-features=CalculateNativeWinOcclusion --no-sandbox --disable-gpu-sandbox"; do i=$((i+1))
-                (cd "$d"; ORION_SHARE="$d/Spotify.exe" ORION_WINEDEBUG=err+all,fixme-all,+process,+seh,+loaddll timeout 60 /usr/lib/orion/orion-wine wine "$d/Spotify.exe" $v >"$out/$n-v$i.log" 2>&1; echo "   ended with $?") & sleep 35
-                echo "v$i [$v]: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|') $(ps -eo args | grep -c '[S]potify.exe') processes"; shot "v$i"; /usr/lib/orion/orion-wine wineserver -k; wait; tail -c 400000 "$out/$n-v$i.log" >"$out/x"; mv "$out/x" "$out/$n-v$i.log"
+            for v in "--disable-gpu" "--no-sandbox" "--disable-gpu --no-sandbox"; do i=$((i+1))
+                (cd "$d"; ORION_SHARE="$d/Spotify.exe" WINEDEBUG=err+all,fixme+all,+process,+seh,+loaddll,+pid,+timestamp timeout 60 /usr/lib/orion/orion-wine wine "$d/Spotify.exe" $v >"$out/$n-v$i.log" 2>&1; echo "   ended with $?") & sleep 35
+                echo "v$i [$v]: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|') $(ps -eo args | grep -c '[S]potify.exe') processes"; shot "v$i"; /usr/lib/orion/orion-wine wineserver -k; sleep 3; tail -c 400000 "$out/$n-v$i.log" >"$out/x"; mv "$out/x" "$out/$n-v$i.log"
                 grep -iE 'code=|exception|NtTerminate|err:|CreateProcessInternal' "$out/$n-v$i.log" | cut -c1-230 | tail -14; done
             find "$P/drive_c/users/t/AppData/Local/Spotify" -maxdepth 2 | head -20 ;;
         rest)   # the ones that didn't show a window, with longer to do it
@@ -129,7 +130,7 @@ case $FLAVOUR in stable|devel|staging)
     echo 'deb [signed-by=/usr/share/keyrings/winehq.gpg arch=amd64,i386] https://dl.winehq.org/wine-builds/debian trixie main' >/etc/apt/sources.list.d/winehq.list
     apt-get update -q >/dev/null; WINEPKG="wine-$FLAVOUR wine-$FLAVOUR-amd64" ;;
 esac
-apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri libgl1-mesa-dri:i386 libgl1:i386 libgnutls30t64:i386 libfreetype6:i386 mesa-vulkan-drivers fonts-noto-core xvfb openbox xdotool x11-utils imagemagick bubblewrap 7zip zstd binutils binutils-mingw-w64-x86-64 binutils-mingw-w64-i686 icoutils python3 python3-yaml util-linux xdg-utils desktop-file-utils curl ca-certificates procps git >/tmp/apt.log 2>&1 || tail -20 /tmp/apt.log
+apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri libgl1-mesa-dri:i386 libgl1:i386 libgnutls30t64:i386 libfreetype6:i386 mesa-vulkan-drivers fonts-noto-core pulseaudio xvfb openbox xdotool x11-utils imagemagick bubblewrap 7zip zstd binutils binutils-mingw-w64-x86-64 binutils-mingw-w64-i686 icoutils python3 python3-yaml util-linux xdg-utils desktop-file-utils curl ca-certificates procps git >/tmp/apt.log 2>&1 || tail -20 /tmp/apt.log
 m=11.3.0; [ "$FLAVOUR" = stable ] && m=10.4.1; [ "$FLAVOUR" = deb ] && m=9.4.0; mkdir -p /usr/share/wine/mono /usr/share/wine/gecko
 curl -fsSL "https://dl.winehq.org/wine/wine-mono/$m/wine-mono-$m-x86.msi" -o "/usr/share/wine/mono/wine-mono-$m-x86.msi"; for a in x86 x86_64; do curl -fsSL "https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-$a.msi" -o "/usr/share/wine/gecko/wine-gecko-2.47.4-$a.msi"; done
 cp -r system/usr/lib/orion /usr/lib/; cp -r system/usr/share/orion /usr/share/; chmod 755 /usr/lib/orion/*; PATH=/opt/wine-$FLAVOUR/bin:$PATH wine --version; dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep -i wine; ls /opt/wine-*/lib/wine 2>/dev/null

@@ -224,7 +224,7 @@ def install():
         if i % 6 == 2: v.shot(f"installing{i}")
         if i == 3 and v.sh("grep -q 'Starting job' /root/.cache/calamares/session.log")[0]: log("FAIL the installation never began"); check("installer log", v.sh("tail -25 /root/.cache/calamares/session.log"), 25); v.stop(); return
         if v.sh("grep -q 'ViewManager::onInstallationFailed\\|Installation failed\\|Setup failed' /root/.cache/calamares/session.log")[0] == 0: log("FAIL the installer reported an error"); check("what it left", v.sh("ls -la /tmp/calamares-root*/boot; tail -60 /root/.cache/calamares/session.log"), 75); v.shot("failed"); v.stop(); return
-        if v.sh("tail -3 /root/.cache/calamares/session.log | grep -qiE 'all jobs done|finished'; a=$?; mount | grep -q /tmp/calamares; b=$?; test $a = 0 -a $b = 1")[0] == 0: log(f"    installed in {time.time() - t:.0f}s"); break
+        if v.sh("grep -q '( 30 / 30 )' /root/.cache/calamares/session.log; a=$?; mount | grep -q /tmp/calamares; b=$?; test $a = 0 -a $b = 1")[0] == 0: log(f"    installed in {time.time() - t:.0f}s"); break
     v.shot("finished"); check("installer log", v.sh("grep -iE 'error|fail|warn|Starting job' /root/.cache/calamares/session.log | tail -45; lsblk -f"), 60); v.stop()
     v = VM([*fw, *target], "installed", 4096)
     for i, s in enumerate((5, 5, 8, 12, 15)): time.sleep(s); v.shot(f"boot{i}")
