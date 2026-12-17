@@ -596,6 +596,8 @@ class orion_decorator_t : public wf::custom_data_t
             wf::scene::add_back(v->get_surface_root_node(), bar);
         }
         v->connect(&on_active); v->connect(&on_geometry); v->connect(&on_fullscreen); v->connect(&on_mapped);
+        born = wf::get_current_time();
+        if (v->is_mapped()) sync();
     }
     ~orion_decorator_t()
     {
@@ -628,6 +630,8 @@ class orion_deco_t : public wf::plugin_interface_t
             if (view && (wants_bar(view) || wants_frame(view))) add(view, wants_bar(view));
         }
     };
+    // Before this moment there is no telling whether a window comes from a Windows program.
+    wf::signal::connection_t<wf::view_mapped_signal> on_map = [=] (wf::view_mapped_signal *ev) { update(ev->view); };
     wf::signal::connection_t<wf::view_decoration_state_updated_signal> on_state = [=] (wf::view_decoration_state_updated_signal *ev) { update(ev->view); };
 
     bool wants_bar(wayfire_toplevel_view v) { return v->should_be_decorated() && !ignore.matches(v); }
@@ -689,6 +693,7 @@ class orion_deco_t : public wf::plugin_interface_t
         round_program->compile(vertex, fragment);
         OpenGL::render_end();
         wf::get_core().connect(&on_state);
+        wf::get_core().connect(&on_map);
         wf::get_core().tx_manager->connect(&on_tx);
         for (auto& v : wf::get_core().get_all_views()) update(v);
     }

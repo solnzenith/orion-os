@@ -12,7 +12,8 @@ fi
 export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES="winemenubuilder.exe,windows.media.mediacontrol=d" WINEDEBUG="${WINEDEBUG:--all}"
 # (Wine's media control part is unfinished: Spotify crashes on it, and copes fine when it isn't there.)
 run=$XDG_RUNTIME_DIR; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"; note="$run/orion-box"
-mkdir -p "$WINEPREFIX" "$HOME/Downloads" "$docs" "$shaders" "$run/orion-wine"
+export ORION_SHARED="$WINEPREFIX/orion-shared"   # see core/wine/share.c
+mkdir -p "$ORION_SHARED" "$WINEPREFIX" "$HOME/Downloads" "$docs" "$shaders" "$run/orion-wine"
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY
 for d in /opt/wine-*/bin; do [ -d "$d" ] && PATH="$d:$PATH"; done
 
@@ -28,13 +29,13 @@ inside() { sed -n 's/.*"child-pid": *\([0-9]*\).*/\1/p' "$note" 2>/dev/null; }
 alive() { p=$(inside); [ -n "$p" ] && [ "$(cat "/proc/$p/comm" 2>/dev/null)" = sleep ] && [ -O "/proc/$p" ]; }
 
 # bwrap writes the note outside the sandbox, where the programs inside can't change it.
-if [ "$1" = --hold ]; then exec 3>"$note"; box --info-fd 3 --chdir / -- sleep infinity; fi
+if [ "$1" = --hold ]; then find "$ORION_SHARED" -type f -atime +10 -delete 2>/dev/null; exec 3>"$note"; box --info-fd 3 --chdir / -- sleep infinity; fi
 
 here=$WINEPREFIX
 if [ -n "$ORION_SHARE" ]; then
     here=$(dirname "$ORION_SHARE")
     # Something outside the shared folders gets a sandbox of its own that can also read that one folder.
-    case "$here/" in "$WINEPREFIX"/*|"$HOME/Downloads"/*|"$docs"/*) ;; *) box --ro-bind "$here" "$here" --chdir "$here" -- "$@" ;; esac
+    case "$here/" in "$WINEPREFIX"/*|"$HOME/Downloads"/*|"$docs"/*) ;; *) box --ro-bind "$here" "$here" --chdir "$here" --setenv LD_PRELOAD /usr/lib/orion/liborion-share.so -- "$@" ;; esac
 fi
 if ! alive; then
     exec 9>"$note.lock"; flock 9
@@ -46,6 +47,6 @@ if ! alive; then
     exec 9>&-
 fi
 # Step inside. Starting a program there drops every special right that entering the namespace gave.
-# The call before it (157: prctl, 67: merge memory) lets the kernel keep one copy of what several programs hold identically.
-# Claude and Discord are ten copies of one big program each, and Wine can't share those by itself.
-exec perl -e 'syscall(157, 67, 1, 0, 0, 0); exec @ARGV; exit 127' nsenter --target "$(inside)" --user --mount --preserve-credentials -- setpriv --no-new-privs sh -c 'cd "$1" && shift && exec "$@"' sh "$here" "$@"
+# The call before it (157: prctl, 67: merge memory) lets the kernel keep one copy of what several programs hold identically,
+# for the parts that liborion-share can't give them from one file.
+exec perl -e 'syscall(157, 67, 1, 0, 0, 0); exec @ARGV; exit 127' nsenter --target "$(inside)" --user --mount --preserve-credentials -- setpriv --no-new-privs env LD_PRELOAD=/usr/lib/orion/liborion-share.so sh -c 'cd "$1" && shift && exec "$@"' sh "$here" "$@"
