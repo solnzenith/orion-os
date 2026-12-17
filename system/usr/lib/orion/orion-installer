@@ -292,11 +292,14 @@ def squirrel(path, info):
                 spec = ET.fromstring(p.read(next(n for n in p.namelist() if n.endswith(".nuspec")))); g = lambda k: next((x.text or "" for x in spec.iter() if x.tag.split("}")[-1] == k), "")
                 ident, version, title = g("id"), g("version"), g("title") or g("id")
                 if not re.fullmatch(r"[\w.\- ]+", ident) or not re.fullmatch(r"[\w.\-+]+", version): return None
-                root = local_appdata() / ident; dest = root / f"app-{version}"
+                root = local_appdata() / ident; dest = root / f"app-{version}"; finishes = any(n.endswith("updater_bootstrap.exe") for n in p.namelist())
+                # Discord completes its setup the first time it opens, so its installer has to run as it does on Windows: it ends by opening the app.
                 with open(DATA / "orion/windows-install.log", "wb") as log:
-                    maker = subprocess.Popen([WINE, "wine", str(path), "--silent"], env=env_windows(path), cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=log, stderr=log)
-                    try: maker.wait(240)
-                    except subprocess.TimeoutExpired: maker.kill()
+                    maker = subprocess.Popen([WINE, "wine", str(path), *([] if finishes else ["--silent"])], env=env_windows(path), cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+                    for _ in range(240):
+                        if maker.poll() is not None or finishes and (root / "installer.db").exists(): break
+                        time.sleep(1)
+                    else: maker.kill()
                 if any(dest.glob("*.exe")) and (root / "Update.exe").exists():
                     exe = main_exe(dest, ident, title, info["name"]); start = root / exe.name
                     return title, start if start.exists() else exe, root, exe      # an app's own launcher, as Discord has, is the one Windows starts

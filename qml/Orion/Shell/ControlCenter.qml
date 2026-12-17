@@ -91,7 +91,13 @@ Panel {
         IconBtn { anchors.right: parent.right; icon: "update"; tip: "Scan again"; onClicked: st.scanWifi() }
         ListView {
             y: 42; width: parent.width; height: parent.height - 46; clip: true
-            model: st.networks
+            // Networks come and go while scanning. Hold still while a password is being typed, or it would be lost.
+            property var shown: []
+            Component.onCompleted: shown = st.networks
+            readonly property bool typing: root.joining !== ""
+            onTypingChanged: if (!typing) shown = st.networks
+            Connections { target: st; function onNetworksChanged() { if (!root.joining) list.shown = st.networks } }
+            id: list; model: shown
             boundsBehavior: Flickable.StopAtBounds
             delegate: Rectangle {
                 id: net
@@ -106,7 +112,8 @@ Panel {
                 Label { x: 42; width: parent.width - 130; height: 44; text: modelData.ssid; font.weight: modelData.active ? Font.DemiBold : Font.Normal }
                 Label { visible: !!modelData.active; anchors.right: parent.right; anchors.rightMargin: 12; height: 44; text: "Connected"; color: Theme.accentText; font.pixelSize: 12 }
                 Icon { visible: modelData.secure && !modelData.active; anchors.right: parent.right; anchors.rightMargin: 14; y: 15; name: "lock"; size: 14; color: Theme.dim }
-                Field { id: pw; visible: net.open; x: 10; y: 46; width: parent.width - 98; echoMode: TextInput.Password; placeholderText: st.wifiError || "Password"; onVisibleChanged: if (visible) forceActiveFocus(); onAccepted: st.joinWifi(modelData.ssid, text) }
+                Field { id: pw; visible: net.open; x: 10; y: 46; width: parent.width - 98; echoMode: TextInput.Password; placeholderText: st.wifiError || "Password"; onVisibleChanged: if (visible) forceActiveFocus(); onAccepted: st.joinWifi(modelData.ssid, text)
+                    Connections { target: st; function onWifiErrorChanged() { if (st.wifiError && net.open) { pw.text = ""; pw.forceActiveFocus() } } } }
                 Btn { visible: net.open; anchors.right: parent.right; anchors.rightMargin: 10; y: 46; text: "Join"; primary: true; busy: st.wifiBusy; onClicked: st.joinWifi(modelData.ssid, pw.text) }
             }
         }

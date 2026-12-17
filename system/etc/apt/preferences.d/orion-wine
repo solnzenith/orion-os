@@ -1,5 +1,5 @@
 # Only the series Orion is tested with: fixes to it arrive, the next big version waits for an Orion update.
-Package: wine-devel wine-devel-amd64 wine-devel-i386
+Package: wine-devel:any wine-devel-amd64:any wine-devel-i386:any wine-devel-i386:i386
 Pin: version 12.0*
 Pin-Priority: 990
 
