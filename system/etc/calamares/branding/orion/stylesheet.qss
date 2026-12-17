@@ -12,6 +12,10 @@ QComboBox::drop-down { border: 0; width: 22px; }
 QProgressBar { background: #292d36; border: 0; border-radius: 4px; height: 8px; text-align: center; color: transparent; }
 QProgressBar::chunk { background: #ff8552; border-radius: 4px; }
 QScrollBar:vertical { background: transparent; width: 9px; } QScrollBar::handle:vertical { background: #4a505c; border-radius: 4px; }
+QRadioButton::indicator, QCheckBox::indicator { width: 14px; height: 14px; border: 2px solid #8b93a3; border-radius: 9px; background: #101216; }
+QCheckBox::indicator { border-radius: 5px; }
+QRadioButton::indicator:hover, QCheckBox::indicator:hover { border-color: #ff8552; }
+QRadioButton::indicator:checked, QCheckBox::indicator:checked { border-color: #ff8552; background: #ff8552; }
 QToolTip { background: #292d36; color: #eceef2; border: 0; padding: 6px; }
 PartitionLabelsView { background: #c9ced9; border-radius: 6px; }
 QMessageBox QLabel#qt_msgbox_label { min-width: 440px; min-height: 64px; }

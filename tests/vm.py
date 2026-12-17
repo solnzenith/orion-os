@@ -216,7 +216,7 @@ def install():
     v = boot("install", 4096, None, [*fw, *target], direct=False); check("uefi", v.sh("test -d /sys/firmware/efi && lsblk"))
     v.user("setsid orion-install-os >/tmp/cal.log 2>&1 &"); time.sleep(10); v.shot("welcome")
     for step in ("locale", "keyboard", "partition"): v.keys("alt", "n"); time.sleep(5); v.shot(step)
-    v.click(418, 195); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
+    v.click(500, 166); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
     v.type("Sam\t"); time.sleep(0.5); v.type("\t\torion123\torion123"); time.sleep(1.5); v.shot("users-filled")
     v.keys("alt", "n"); time.sleep(4); v.shot("summary"); v.keys("alt", "i"); time.sleep(3); v.shot("confirm"); v.keys("alt", "i"); t = time.time()
     for i in range(60):

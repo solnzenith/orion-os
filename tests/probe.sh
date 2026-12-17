@@ -41,6 +41,19 @@ while 1:
             for a in Notion.Notion AnyDesk.AnyDesk Google.Chrome; do echo "-- $a"; t=$SECONDS; (sleep 14; shot "$a-14"; echo "   at 14s: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; ps -eo args | grep '[.]exe' | cut -c1-260 | sort -u | head -12; sleep 14; shot "$a-28") & ORION_WINEDEBUG=err+all,fixme-all,+msi timeout 300 $I winget "$a" | tail -1; echo "$((SECONDS-t))s"; wait $!; cp "$HOME/.local/share/orion/windows-install.log" "$out/$n-log-$a.txt"; grep -vE '^[0-9a-f]+:(trace|warn)' "$out/$n-log-$a.txt" | tail -12 | cut -c1-260; done
             ls "$P/drive_c/Program Files" "$P/drive_c/Program Files (x86)" "$P"/drive_c/users/t/AppData/Local "$P"/drive_c/users/t/AppData/Local/Programs
             for e in "$HOME"/.local/share/applications/win-*.desktop; do k=$(basename "$e" .desktop); sed -n 's/^Exec=//p' "$e"; setsid sh -c "$(sed -n 's/^Exec=//p' "$e" | head -1)" >"$out/$n-run-$k.log" 2>&1 & sleep 30; echo "$k: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; shot "$k"; /usr/lib/orion/orion-wine wineserver -k; sleep 2; done ;;
+        spotify)   # it closes at once: which way of starting keeps it open?
+            timeout 300 $I winget Telegram.TelegramDesktop | tail -1; timeout 300 $I winget Spotify.Spotify | tail -1; sleep 5; /usr/lib/orion/orion-wine wineserver -k; sleep 2
+            python3 - <<'PY'
+import importlib.machinery, importlib.util
+l = importlib.machinery.SourceFileLoader("oi", "/usr/lib/orion/orion-installer"); m = importlib.util.module_from_spec(importlib.util.spec_from_loader("oi", l)); l.exec_module(m)
+for k, p in m.links().items(): r = m.read_lnk(p); print("link", k, r, m.unix_path(r["target"]))
+PY
+            d="$P/drive_c/users/t/AppData/Roaming/Spotify"; ls "$d" | tr '\n' ' '; file "$d/Spotify.exe"; cd "$d"; i=0
+            for v in "" "--no-sandbox" "--disable-gpu --no-sandbox" "--in-process-gpu" "--single-process" "--disable-gpu --disable-features=CalculateNativeWinOcclusion --no-sandbox --disable-gpu-sandbox"; do i=$((i+1))
+                (cd "$d"; ORION_SHARE="$d/Spotify.exe" ORION_WINEDEBUG=err+all,fixme-all,+process,+seh,+loaddll timeout 60 /usr/lib/orion/orion-wine wine "$d/Spotify.exe" $v >"$out/$n-v$i.log" 2>&1; echo "   ended with $?") & sleep 35
+                echo "v$i [$v]: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|') $(ps -eo args | grep -c '[S]potify.exe') processes"; shot "v$i"; /usr/lib/orion/orion-wine wineserver -k; wait; tail -c 400000 "$out/$n-v$i.log" >"$out/x"; mv "$out/x" "$out/$n-v$i.log"
+                grep -iE 'code=|exception|NtTerminate|err:|CreateProcessInternal' "$out/$n-v$i.log" | cut -c1-230 | tail -14; done
+            find "$P/drive_c/users/t/AppData/Local/Spotify" -maxdepth 2 | head -20 ;;
         rest)   # the ones that didn't show a window, with longer to do it
             for a in Spotify.Spotify AnyDesk.AnyDesk Valve.Steam Telegram.TelegramDesktop; do echo "-- $a"; timeout 300 $I winget "$a" 2>&1 | tail -4 | cut -c1-600; done
             for e in "$HOME"/.local/share/applications/win-*.desktop; do k=$(basename "$e" .desktop); grep -E '^Exec=' "$e"; setsid sh -c "$(sed -n 's/^Exec=//p' "$e" | head -1)" >"$out/$n-run-$k.log" 2>&1 &
