@@ -1,0 +1,63 @@
+== fresh-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 16s
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+total 8792
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 .
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 ..
+-rwxr-xr-x 1 t t  677304 Dec 17 14:01 Discord.exe
+-rw-r--r-- 1 t t 1596344 Dec 17 14:01 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 app-1.0.9274
+-rw-r--r-- 1 t t  285478 Dec 17 14:01 app.ico
+drwxr-xr-x 2 t t    4096 Dec 17 14:01 packages
+-rwxr-xr-x 1 t t 6419384 Dec 17 14:01 updater_bootstrap.exe
+== plain: 
+   first window after 3s: discord|
+   windows: discord| graphics stops: 3 processes: 5 memory: 1743 MB
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+blackbox: 12/17/2026, 2:02:01 PM UTC 11 Sentry report: {"contexts":{"trace":{"trace_id":"e4d89bdcfe3d4ea4a31cb009fba37167","span_id":"9e955f91e661ef22"},"app":{"app_start_time":"2026-12-17T14:01:54.16
+== nogpu: --disable-gpu
+   first window after 3s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 1804 MB
+splashScreen.updateSplashState checking-for-updates checking-for-updates {}
+splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [ { status: 'checking-for-updates' } ]
+blackbox: 12/17/2026, 2:02:26 PM UTC 5 ✅ webContents.did-finish-load web1
+14:02:26.536 > splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+== nographite: --disable-features=SkiaGraphite
+   first window after 3s: discord|
+   windows: discord| graphics stops: 3 processes: 6 memory: 1750 MB
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+blackbox: 12/17/2026, 2:03:02 PM UTC 11 Sentry report: {"contexts":{"trace":{"trace_id":"fbe5b458962641ee82a8e1a7c82d9bff","span_id":"a2d4742c643a8b12"},"app":{"app_start_time":"2026-12-17T14:02:54.83
+== nodcomp: --disable-direct-composition --disable-features=SkiaGraphite
+   first window after 3s: discord|
+   windows: discord| graphics stops: 3 processes: 6 memory: 1728 MB
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+blackbox: 12/17/2026, 2:03:31 PM UTC 11 Sentry report: {"contexts":{"trace":{"trace_id":"b171c90f922844118c7d435207a73e68","span_id":"b8d84be1e3a8ea24"},"app":{"app_start_time":"2026-12-17T14:03:25.13
+== gl: --use-angle=gl --disable-features=SkiaGraphite
+   first window after 3s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 1524 MB
+[216:1217/140419.945:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[216:1217/140420.727:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[216:1217/140421.515:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[216:1217/140422.318:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+== d3d9: --use-angle=d3d9 --disable-features=SkiaGraphite
+   first window after 3s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 1808 MB
+blackbox: 12/17/2026, 2:04:27 PM UTC 5 ✅ webContents.did-finish-load web1
+14:04:27.574 > splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[212:1217/140428.149:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[584:1217/140428.864:ERROR:gpu\ipc\client\command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+== comp: --disable-gpu-compositing
+   first window after 4s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 1805 MB
+splashScreen.updateSplashState checking-for-updates checking-for-updates {}
+splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [ { status: 'checking-for-updates' } ]
+blackbox: 12/17/2026, 2:04:57 PM UTC 5 ✅ webContents.did-finish-load web1
+14:04:57.859 > splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
