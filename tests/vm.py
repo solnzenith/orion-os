@@ -337,6 +337,6 @@ def firmware(kind):
 if __name__ == "__main__":
     for step in sys.argv[1:]:
         log("=====", step)
-        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "looks": looks, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
+        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "looks": looks, "edges": edges, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
         except Exception as e:
             import traceback; log("HARNESS ERROR", traceback.format_exc())
