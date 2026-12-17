@@ -24,8 +24,8 @@ printf 'Orion OS \\n \\l\n' >/etc/issue
 
 echo "== Permissions and services"
 chmod 755 /usr/lib/orion/* /usr/bin/orion-*
-for s in greetd NetworkManager bluetooth earlyoom orion-live power-profiles-daemon systemd-timesyncd; do systemctl enable "$s.service" || true; done
-for s in NetworkManager-wait-online.service waydroid-container.service e2scrub_reap.service apt-daily.timer apt-daily-upgrade.timer man-db.timer ModemManager.service; do systemctl disable "$s" 2>/dev/null || true; done
+for s in apparmor greetd NetworkManager bluetooth earlyoom orion-live power-profiles-daemon systemd-timesyncd; do systemctl enable "$s.service" || true; done
+for s in NetworkManager-wait-online.service waydroid-container.service e2scrub_reap.service unattended-upgrades.service man-db.timer ModemManager.service; do systemctl disable "$s" 2>/dev/null || true; done
 systemctl set-default graphical.target
 systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service || true
 

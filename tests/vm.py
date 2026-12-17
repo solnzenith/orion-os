@@ -90,6 +90,8 @@ def live():
     check("shell log", v.user("tail -40 $XDG_RUNTIME_DIR/orion-shell.log"), 40)
     check("wayfire log", v.user("grep -iE 'error|fail|could not|EE ' $XDG_RUNTIME_DIR/wayfire.log | head -20; true"), 20)
     time.sleep(8); check("idle memory", v.sh("pkill -f 'orion-app welcome'; sleep 4; free -m; ps -eo rss,comm --sort=-rss | head -14"), 20)
+    check("nothing listens on the network", v.sh("ss -Hltunp; ! ss -Hltn | awk '{print $4}' | grep -vE '^(127\\.|\\[::1\\])' | grep -q ."))
+    check("apparmor on", v.sh("cat /sys/module/apparmor/parameters/enabled; grep -q Y /sys/module/apparmor/parameters/enabled"))
     check("failed units", v.sh("systemctl --failed --no-legend; ! systemctl --failed --no-legend | grep -q ."))
     v.shot("clean"); v.keys("meta_l"); time.sleep(1.5); v.shot("start"); v.type("calc"); time.sleep(1); v.shot("search"); v.keys("ret"); time.sleep(3); v.shot("calculator")
     check("calculator opened", v.user("/usr/lib/orion/orion-ipc state | grep -q orion-calculator"))
