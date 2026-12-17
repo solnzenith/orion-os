@@ -1,0 +1,7 @@
+[2026-12-17 13:41:55.431] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:42:38.268] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:44:01.897] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:44:43.805] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:45:25.722] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:46:08.560] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:46:50.871] [info]  splashScreenPreload: signalReady

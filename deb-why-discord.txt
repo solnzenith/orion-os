@@ -1,0 +1,81 @@
+== why-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 10s
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+/home/t/why-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord/app-1.0.9274/Discord.exe
+== plain: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== trace: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+1523:02d4:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146FA35C9
+1530:02d4:trace:seh:call_vectored_handlers calling handler at 0000000147183DA0 code=80000003 flags=0
+1576:[224:1217/134237.365:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-36862
+1908:031c:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146FA35C9
+1915:031c:trace:seh:call_vectored_handlers calling handler at 0000000147183DA0 code=80000003 flags=0
+2000:00e4:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146717F7A
+2007:00e4:trace:seh:call_vectored_handlers calling handler at 0000000147183DA0 code=80000003 flags=0
+2009:00e4:trace:seh:call_vectored_handlers calling handler at 000000014188A950 code=80000003 flags=0
+2161
+== ingpu: --no-sandbox --in-process-gpu
+   alive: 1 windows: 
+   alive: 1 windows: 
+   alive: 1 windows: 
+== soft: --no-sandbox --use-gl=angle --use-angle=swiftshader
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== gl: --no-sandbox --use-gl=angle --use-angle=gl
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== nodcomp: --no-sandbox --disable-direct-composition --disable-gpu-compositing
+   alive: 0 windows: 
+   alive: 0 windows: 
+   alive: 0 windows: 
+== win11: --no-sandbox
+   alive: 1 windows: 
+   alive: 1 windows: 
+   alive: 1 windows: 
+== win81: --no-sandbox
+   alive: 1 windows: 
+   alive: 1 windows: 
+   alive: 1 windows: 
+---- /home/t/why-discord/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/discord/logs/renderer_js.log
+[2026-12-17 13:41:55.431] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:42:38.268] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:44:01.897] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:44:43.805] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:45:25.722] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:46:08.560] [info]  splashScreenPreload: signalReady
+[2026-12-17 13:46:50.871] [info]  splashScreenPreload: signalReady
+---- /home/t/why-discord/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/discord/logs/Discord_updater_rCURRENT.log
+[2026-12-17 13:45:25.035603 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", 
+[2026-12-17 13:46:07.409914 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:46:07.428041 +00:00] INFO [updater]: Determined platform version: "10.0.22000"
+[2026-12-17 13:46:07.430137 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:46:07.442622 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:46:07.442834 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progre
+[2026-12-17 13:46:07.443085 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:46:07.444346 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:07.445072 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:07.445395 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:46:07.445669 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port:
+[2026-12-17 13:46:07.533968 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:46:07.534095 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.22000", 
+[2026-12-17 13:46:49.755106 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:46:49.770782 +00:00] INFO [updater]: Determined platform version: "6.3.9600"
+[2026-12-17 13:46:49.776293 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:46:49.785847 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:46:49.786283 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progre
+[2026-12-17 13:46:49.787017 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:46:49.787108 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:49.787605 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:49.787795 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:46:49.787908 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port:
+[2026-12-17 13:46:49.938807 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:46:49.939411 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=6.3.9600", so

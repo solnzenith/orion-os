@@ -1,0 +1,1175 @@
+s-schemes=disclip,sentry-ipc --fetch-schemes="...
+01b0:trace:process:InitializeProcThreadAttributeList (0000000000000000 2 0 00007FD093FEEDE8)
+01b0:trace:process:InitializeProcThreadAttributeList (00005E9C017C5C70 2 0 00007FD093FEEDE8)
+01b0:trace:process:UpdateProcThreadAttribute (00005E9C017C5C70 0 00020007 00007FD093FEF040 16 0000000000000000 0000000000000000)
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+01b0:trace:process:UpdateProcThreadAttribute (00005E9C017C5C70 0 00020002 00005E9C017D9160 24 0000000000000000 0000000000000000)
+01b0:trace:process:CreateProcessInternalW app (null) cmdline L"\"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe\" --type=renderer --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\discord\" --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-schemes=disclip,sentry-ipc --fetch-schemes="...
+01b0:trace:process:find_exe_file looking for L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" in L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274;.;C:\\windows\\system32;C:\\windows\\system;C:\\windows;C:\\windows\\system32;C:\\windows;C:\\windows\\system32\\wbem;C:\\windows\\system32\\WindowsPowershell\\v1.0"
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+0134:fixme:process:CreateProcessInternalW Unsupported attribute 0x2000e.
+0134:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 3.
+0134:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_JOB_LIST handle count 1.
+0134:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" image L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe\" --type=renderer --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\discord\" --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-schemes=disclip,sentry-ipc --fetch-schemes="... parent (nil) machine 0
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+01c8:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+01c8:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+01c8:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+01c8:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE94AC10 18)
+01c8:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+01c8:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE94AC40 18)
+00e4:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\reg.exe" pid 0224 tid 0228 handles 0x658/0x610
+01b0:fixme:process:CreateProcessInternalW Unsupported attribute 0x20007.
+01b0:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 3.
+01b0:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" image L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe\" --type=renderer --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\discord\" --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-schemes=disclip,sentry-ipc --fetch-schemes="... parent (nil) machine 0
+00e4:trace:process:CreateProcessInternalW started process pid 0224 tid 0228
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+0228:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\reg.exe" at 0000000140000000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+01e0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+01e0:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0228:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0228:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+0228:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+00e4:trace:process:NtQueryInformationProcess (0x208,0x00000026,0x7ffffe8fca90,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x208,0x7ffffe8fca90,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000000,0x7ffffe8fcab0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000004,0x7ffffe8fca80,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000003,0x7ffffe8fca20,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fce20,0x00000058,(nil))
+01e0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+01e0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE92AC20 18)
+01e0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+01e0:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE92AC50 18)
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+01c8:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x440,0x00000000,0x7ffffe8fe900,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6e4,0x00000000,0x7ffffe8fe8b0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x3e4,0x00000000,0x7ffffe8fe900,0x00000030,(nil))
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+00e4:fixme:thread:QueryThreadCycleTime (FFFFFFFFFFFFFFFE,00007FFFFE8FE960): stub!
+01c8:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 000018B8000D0000 32767)
+01c8:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {"releaseChannel":"stable","sentryDist":"stable-win-x64","sentryRelease":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","version":"1.0.9274","disableUpdater":false}, modulepath: C:\users\t\AppData\Roaming\discord\module_data
+0228:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0228:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE325B40 18)
+0228:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0228:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE325B70 18)
+0228:trace:process:InitializeProcThreadAttributeList (0000000000000000 1 0 00007FFFFE2FE8A0)
+0228:trace:process:InitializeProcThreadAttributeList (00007FFFFE325CA0 1 0 00007FFFFE2FE8A0)
+0228:trace:process:UpdateProcThreadAttribute (00007FFFFE325CA0 0 00020002 00007FFFFE2FE898 8 0000000000000000 0000000000000000)
+0228:trace:process:CreateProcessInternalW app L"C:\\windows\\system32\\conhost.exe" cmdline L"\"C:\\windows\\system32\\conhost.exe\" --server 0x38 --headless"
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+0228:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 1.
+0228:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\conhost.exe" image L"C:\\windows\\system32\\conhost.exe" cmdline L"\"C:\\windows\\system32\\conhost.exe\" --server 0x38 --headless" parent (nil) machine 0
+0228:trace:process:NtCreateUserProcess L"\\??\\C:\\windows\\system32\\conhost.exe" pid 023c tid 0240 handles 0x48/0x4c
+0228:trace:process:CreateProcessInternalW started process pid 023c tid 0240
+0228:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+0240:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe2ffa30,0x00000040,(nil))
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\conhost.exe" at 0000000140000000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+01c8:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+01c8:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+01c8:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+01c8:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+01e0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+0240:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe2ff5d8,0x00000008,(nil))
+01e0:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 00002E98000D0000 32767)
+01e0:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+0240:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE2FF370 85)
+00e4:trace:process:NtQueryInformationProcess (0x658,0x00000000,0x7ffffe8fd930,0x00000030,(nil))
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+01e0:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+01c8:fixme:uxtheme:SetPreferredAppMode 1: stub
+01c8:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+01e0:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+01c8:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 000018B8000D0000 32767)
+01e0:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+01c8:trace:seh:RtlCaptureStackBackTrace (0, 250, 000018B80002CA08, 0000000000000000)
+01c8:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 000018B8000D0000 32767)
+01e0:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+01c8:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\discord_wer.dll", 000000014D993AF0) stub
+01c8:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 000018B8000D0000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 000018B8000D0000 32767)
+0204:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\cryptnet.dll" at 00006FFFF8130000: builtin
+0204:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FD0C4285A90 260)
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c428645c,0x00000004,(nil))
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c428645c,0x00000004,(nil))
+blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 ""
+0204:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 0000000000000000 0)
+0204:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 00007FD1981E6F10 31)
+01c8:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000018B8001200D8, 16) stub
+01c8:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff32c,0x00000004,(nil))
+01c8:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0204:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mpr.dll" at 00006FFFF7E80000: builtin
+0204:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wininet.dll" at 00006FFFF7F00000: builtin
+0204:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FD0C42851B0 260)
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c4285b7c,0x00000004,(nil))
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c4285b7c,0x00000004,(nil))
+0204:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FD0C42851B0 260)
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c4285b7c,0x00000004,(nil))
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c4285b7c,0x00000004,(nil))
+0204:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FD0C42851B0 260)
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c4285b7c,0x00000004,(nil))
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c4285b7c,0x00000004,(nil))
+blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 "discord"
+01e0:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+0204:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\cryptnet.dll" : builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DXCore.dll" at 00006FFFF8160000: builtin
+01c8:fixme:dxcore:DXCoreCreateAdapterFactory riid {78ee5945-c36e-4b13-a669-005dd11c0f06}, ppv 00007FFFFE8FE688 stub!
+01c8:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\DXCore.dll" : builtin
+0204:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\cryptnet.dll" at 00006FFFF7E20000: builtin
+0204:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FD0C4285A90 260)
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c428645c,0x00000004,(nil))
+0204:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7fd0c428645c,0x00000004,(nil))
+0204:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 0000000000000000 0)
+0204:trace:process:ExpandEnvironmentStringsW (L"C:\\windows\\system32\\rsaenh.dll" 00007FD1981E6FD0 31)
+0240:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0240:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE3260E0 18)
+0204:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\cryptnet.dll" : builtin
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FD05E0406C0 18)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FD05E0406C0 18)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FD05E0406C0 18)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0204:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FD05E0406C0 18)
+[2026-12-17 13:42:37.013383 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+0240:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0240:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE326110 18)
+00e4:trace:process:GetEnvironmentVariableW (L"FORCE_COLOR" 00007FFFFE8F95B0 512)
+splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) })
+    at Updater._handleResponse (C:\users\t\AppData\Local\Discord\app-1.0.9274\resources\app.asar\bundle.js:344:11313)
+00e4:trace:process:GetEnvironmentVariableW (L"FORCE_COLOR" 00007FFFFE8F93B0 512)
+splashScreen.updateSplashState update-failure update-failure { seconds: 2 }
+013c:fixme:crypt:CRYPT_SysRegOpenStoreW CERT_SYSTEM_STORE_LOCAL_MACHINE_ENTERPRISE, L"ROOT": stub
+013c:fixme:crypt:CRYPT_SysRegOpenStoreW CERT_SYSTEM_STORE_LOCAL_MACHINE_ENTERPRISE, L"CA": stub
+00e4:trace:process:GetEnvironmentVariableW (L"FORCE_COLOR" 00007FFFFE8F9310 512)
+013c:fixme:crypt:CRYPT_SysRegOpenStoreW CERT_SYSTEM_STORE_LOCAL_MACHINE_ENTERPRISE, L"TrustedPeople": stub
+013c:fixme:crypt:CRYPT_SysRegOpenStoreW CERT_SYSTEM_STORE_LOCAL_MACHINE_ENTERPRISE, L"Disallowed": stub
+013c:fixme:crypt:CRYPT_RegControl CERT_STORE_CTRL_NOTIFY_CHANGE: stub
+013c:fixme:crypt:CRYPT_RegControl CERT_STORE_CTRL_NOTIFY_CHANGE: stub
+013c:fixme:crypt:CRYPT_RegControl CERT_STORE_CTRL_NOTIFY_CHANGE: stub
+013c:fixme:crypt:CRYPT_RegControl CERT_STORE_CTRL_NOTIFY_CHANGE: stub
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\opengl32.dll" at 0000000079190000: builtin
+splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [ { status: 'update-failure', seconds: 2 } ]
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wined3d.dll" at 00006FFFF95D0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dxgi.dll" at 00006FFFFAD10000: builtin
+01e0:fixme:uxtheme:SetPreferredAppMode 1: stub
+01e0:trace:seh:RtlCaptureStackBackTrace (0, 250, 00002E980002CA08, 0000000000000000)
+01e0:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+01e0:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 00002E98000D0000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8FBB20 260)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc4ec,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc4ec,0x00000004,(nil))
+00e4:trace:process:GetEnvironmentVariableW (L"WINEUSERNAME" 00007FFFFE8FBB20 260)
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc4ec,0x00000004,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8fc4ec,0x00000004,(nil))
+01e0:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\discord_wer.dll", 000000014D993AF0) stub
+01e0:fixme:winstation:GetUserObjectSecurity (0000000000000004 00007FFFFE8FF830 0000000000000000 len=0 00007FFFFE8FF7BC),stub!
+01e0:fixme:winstation:GetUserObjectSecurity (0000000000000004 00007FFFFE8FF830 00007FFFFEEC8570 len=40 00007FFFFE8FF7BC),stub!
+01e0:fixme:winstation:GetUserObjectSecurity (0000000000000014 00007FFFFE8FF7D0 0000000000000000 len=0 00007FFFFE8FF75C),stub!
+01e0:fixme:winstation:GetUserObjectSecurity (0000000000000014 00007FFFFE8FF7D0 00007FFFFEEC8570 len=40 00007FFFFE8FF75C),stub!
+01e0:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 00002E98000D0000 32767)
+01e0:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 00002E98000D0000 32767)
+01e0:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00002E98001200D8, 16) stub
+0134:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" pid 022c tid 0230 handles 0x6b4/0x6a4
+0134:trace:process:CreateProcessInternalW started process pid 022c tid 0230
+0264:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0264:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+01b0:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" pid 0234 tid 0238 handles 0x64c/0x654
+0238:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+0238:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" at 0000000140000000: native
+01b0:trace:process:CreateProcessInternalW started process pid 0234 tid 0238
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+01b0:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7fd093fef2f0,0x00000030,(nil))
+01b0:trace:process:NtQueryInformationProcess (0x640,0x00000000,0x7fd093fef430,0x00000030,0x7fd093fef42c)
+00e4:trace:process:NtQueryInformationProcess (0x64c,0x00000000,0x7ffffe8fe880,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x64c,0x00000000,0x7ffffe8fe880,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x64c,0x00000000,0x7ffffe8fe880,0x00000030,(nil))
+00e4:fixme:process:GetProcessInformation Unsupported information class 4.
+00e4:trace:process:NtQueryInformationProcess (0x64c,0x00000000,0x7ffffe8fe880,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x64c,0x00000000,0x7ffffe8fe880,0x00000030,(nil))
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+0268:fixme:winsock:WSALookupServiceBeginW (00007F145979E100 0xff0 00007F145979E178) Stub!
+[476:1217/134237.062:ERROR:net\base\network_change_notifier_win.cc:213] WSALookupServiceBegin failed with: 8
+00e4:trace:process:GetEnvironmentVariableW (L"GOOGLE_API_KEY" 00005E9C003D4000 32767)
+00e4:trace:process:GetEnvironmentVariableW (L"google_api_key" 00005E9C003D4000 32767)
+00e4:trace:process:NtQueryInformationProcess (0x440,0x00000000,0x7ffffe8fe190,0x00000030,(nil))
+026c:fixme:thread:NtSetInformationThread info class 24 not supported yet
+026c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+0240:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+0240:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe2ff9e0,0x00000008,(nil))
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+0058:trace:process:NtQueryInformationProcess (0x70,0x00000000,0x7fffff200208,0x00000030,(nil))
+0058:trace:process:NtQueryInformationProcess (0x70,0x0000001a,0x7ffffeeff658,0x00000008,(nil))
+0268:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dnsapi.dll" at 00006FFFFD690000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+0268:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\nsi.dll" at 00006FFFFD650000: builtin
+0268:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\IPHLPAPI.DLL" at 00006FFFFD6F0000: builtin
+0274:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0274:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+0274:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+0274:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\netprofm.dll" at 00006FFFF8270000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+0238:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+0238:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+01b0:trace:process:NtQueryInformationProcess (0x6b4,0x00000004,0x7fd093fef2a0,0x00000020,(nil))
+0268:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000004,0x7f145979d810,0x00000020,(nil))
+0270:fixme:file:NtLockFile I/O completion on lock not implemented yet
+0230:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+0230:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" at 0000000140000000: native
+0288:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0288:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0274:fixme:netprofm:connection_point_Advise 00007FFFFEF80CC8, 00002E9C00006D60, 00002E9C00006D78 - semi-stub
+0274:fixme:netprofm:cost_manager_GetCost 00007FFFFEF80C58, 00007F144BFEF6A4, 0000000000000000
+0274:fixme:thread:NtSetInformationThread info class 24 not supported yet
+0274:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+0238:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE92AEB0 18)
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0238:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+0238:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE92AEE0 18)
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Unknown IPPROTO_IP optname 0x00000032
+0268:fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
+0268:fixme:winsock:setsockopt Unknown IPPROTO_IP optname 0x00000032
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+0238:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 000034B8000C8000 32767)
+0238:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+0238:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+0238:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+0238:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+0238:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+0238:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+0238:fixme:uxtheme:SetPreferredAppMode 1: stub
+0238:trace:seh:RtlCaptureStackBackTrace (0, 250, 000034B800174008, 0000000000000000)
+0238:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 000034B8000C8000 32767)
+0238:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\discord_wer.dll", 000000014D993AF0) stub
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 000034B8000C8000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 000034B8000C8000 32767)
+0238:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000034B8001180D8, 16) stub
+0238:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0238:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8ff080,0x00000060,(nil))
+02a8:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02a4:fixme:thread:NtSetInformationThread info class 24 not supported yet
+02a4:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:fixme:combase:RoGetActivationFactory (L"Windows.Media.ClosedCaptioning.ClosedCaptionProperties", {9de26870-37de-4197-8845-9a48dc5ac317}, 000000014DADE718): semi-stub
+0238:err:ole:ensure_mta Failed, hr 0x800401f0.
+01c8:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+0134:trace:process:GetEnvironmentVariableW (L"TMP" 00007FD19AC0F0F0 260)
+0134:trace:process:GetEnvironmentVariableW (L"TMP" 00007FD19AC0ED70 260)
+0238:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 000000014D7DE4F5, 8) stub
+01c8:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+01c8:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fdf50,0x00000060,(nil))
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\oleaut32.dll" at 00006FFFFAE90000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\propsys.dll" at 00006FFFF78E0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rtworkq.dll" at 00006FFFF8140000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mfplat.dll" at 00006FFFF7980000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mf.dll" at 00006FFFF7BD0000: builtin
+01c8:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+01c8:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\D3DCompiler_47.dll" at 00006FFFF7440000: native
+01c8:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\libglesv2.dll" at 00006FFFF6D30000: native
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_WAIT_FOR_DEBUGGER" 0000000000000000 0)
+01c8:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\libegl.dll" at 00006FFFF6CA0000: native
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dwmapi.dll" at 00006FFFF84A0000: builtin
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_DEFAULT_PLATFORM" 0000000000000000 0)
+01c8:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+02b4:fixme:thread:QueryThreadCycleTime (0000000000000144,00007F814B28FD40): stub!
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\d3d11.dll" at 00006FFFF6900000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dcomp.dll" at 00006FFFF68D0000: builtin
+01c8:trace:loaddll:build_module Loaded L"C:\\windows\\winsxs\\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef\\comctl32.dll" at 00006FFFF8FE0000: builtin
+01c8:fixme:d3d11:d3d11_device_CheckFeatureSupport Returning fake Options support data.
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 85, format_support 00007FFFFEF6C34C partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 115, format_support 00007FFFFEF6C354 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 86, format_support 00007FFFFEF6C35C partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 88, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 88, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 91, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 91, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 24, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 93, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 93, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 93, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 93, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 11, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 65, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 24, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 11, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 24, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 11, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 55, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 45, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 45, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 61, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 56, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 49, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 35, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 54, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 41, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 34, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 16, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 64, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 62, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 59, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 57, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 43, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 42, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 52, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 50, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 38, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 36, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 18, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 17, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 2, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 2, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 2, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 2, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 2, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 10, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 10, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 10, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 10, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 10, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 45, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 26, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 29, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 29, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 40, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 20, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 45, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 3, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 3, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 12, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 12, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 30, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 30, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 4, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 4, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 14, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 14, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 32, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 32, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 63, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 51, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 31, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 31, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 58, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 37, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 13, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 13, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 25, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 56, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 58, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 35, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 37, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 29, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 29, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 28, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 29, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 87, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 88, format_support 00007FFFFE8FE244 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 88, format_support 00007FFFFE8FE244 partial-stub!
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+01c8:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\vk_swiftshader.dll" at 00006FFFF6360000: native
+01c8:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\dxil.dll" at 00006FFFF61D0000: native
+01c8:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\dxcompiler.dll" at 00006FFFF4920000: native
+01c8:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+01c8:fixme:process:SetProcessMitigationPolicy (3, 00007FFFFE8FEBE0, 4): stub
+01c8:fixme:process:SetProcessMitigationPolicy (8, 00007FFFFE8FEBE0, 4): stub
+01c8:fixme:dcomp:DCompositionCreateDevice3 00007FFFFEF451A0, {5f4633fe-1e08-4cb8-8c75-ce24333f5602}, 00007FFFFE8FEC08.
+01c8:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEFAULT_ERROR_MODE" 000018BC0014C000 32767)
+01c8:trace:process:GetEnvironmentVariableW (L"electron_default_error_mode" 000018BC0014C000 32767)
+02c4:fixme:thread:NtSetInformationThread info class 24 not supported yet
+02c4:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02d4:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02c8:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:process:NtQueryInformationProcess (0x6e4,0x00000000,0x7ffffe8fe3b0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x334,0x00000000,0x7ffffe8fe410,0x00000030,(nil))
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+01c8:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+00e4:trace:process:NtQueryInformationProcess (0x3e4,0x00000000,0x7ffffe8fe190,0x00000030,(nil))
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 103, format_support 00007FFFFE8FDD14 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 103, format_support 00007FFFFE8FDD14 partial-stub!
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 103, format_support 00007FFFFE8FDD14 partial-stub!
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fd020,0x00000060,(nil))
+01c8:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF451F0, format 103, format_support 00007FFFFE8FE154 partial-stub!
+01c8:fixme:dxgi:wined3d_bind_flags_from_dxgi_usage Unhandled DXGI usage 0x40.
+00e4:fixme:ui:uisettings2_get_TextScaleFactor iface 00007FD19822EE68, value 00007FFFFE8FDB40 stub!
+00e4:fixme:win:GetPointerDevices (00007FFFFE8FDBB4 0000000000000000): partial stub
+00e4:fixme:win:GetPointerDevices (00007FFFFE8FDBB4 0000000000000000): partial stub
+00e4:fixme:system:NtUserDisplayConfigGetDeviceInfo Unimplemented packet type 11.
+02d4:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146FA35C9
+02d4:trace:seh:dispatch_exception  info[0]=0000000000000000
+02d4:trace:seh:dispatch_exception rip=0000000146fa35c9 rsp=00007f8100f8daa0 rbp=0000000000000000 eflags=00000246
+02d4:trace:seh:dispatch_exception rax=0000000000000000 rbx=00007f8100f8df60 rcx=0000000000000e40 rdx=0000000000000000
+02d4:trace:seh:dispatch_exception rsi=00007f8100f8e100 rdi=0000000000000134  r8=0000000000000098  r9=00006fffffcbbe40
+02d4:trace:seh:dispatch_exception r10=000000000000010a r11=00000000313d304f r12=00000000ffffffff r13=000018bc001607e0
+02d4:trace:seh:dispatch_exception r14=00007f8100f8daf8 r15=00007f8100f8df61 mxcsr=00001fa1
+02d4:trace:seh:call_vectored_handlers calling handler at 0000000147183DA0 code=80000003 flags=0
+02d4:trace:seh:call_vectored_handlers handler at 0000000147183DA0 returned 0
+02d4:trace:seh:call_seh_handlers calling handler 00006FFFFFC64A40 (rec=00007F8100F8D230, frame=7f8100f8ffb0 context=00007F8100F8CD40, dispatch=00007F8100F8C640)
+017c:trace:process:NtQueryInformationProcess (0xf0,0x0000001a,0x7ff810ecf418,0x00000008,(nil))
+017c:trace:process:NtQueryInformationProcess (0xf0,0x00000000,0x7ff810ecf3c0,0x00000030,0x7ff810ecf3f4)
+017c:warn:seh:dispatch_exception "[1217/134237.364:ERROR:third_party\\crashpad\\crashpad\\util\\win\\process_info.cc:120] ReadProcessMemory bool __cdecl crashpad::(anonymous namespace)::ReadStruct(HANDLE, WinVMAddress, T *) [T = crashpad::process_types::PEB<crashpad::process_types::internal::Traits64>]: Access denied. (0x5)"
+017c:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+017c:trace:seh:dispatch_exception  info[0]=0000000000000120
+017c:trace:seh:dispatch_exception  info[1]=00006B8800130500
+017c:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff810ece540 rbp=00000000000000d1 eflags=00000202
+017c:trace:seh:dispatch_exception rax=00007ff810ece588 rbx=000000007ff70000 rcx=00007ff810ece560 rdx=0000000000000000
+017c:trace:seh:dispatch_exception rsi=0000000000000053 rdi=00007ff810ececa8  r8=00006b8800130500  r9=00007ff810ece648
+017c:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d7899 r12=00006b8800130553 r13=00006b8800070340
+017c:trace:seh:dispatch_exception r14=00007ff810ece921 r15=00000000000000cc mxcsr=00001fa0
+017c:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF810ECE560 frame=00007FF810ECE780 context=00007FF810ECE060 dispatch=00007FF810ECD940) sp=7ff810ece8f0
+017c:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF810ECE780 target_ip=00006FFFFFA542BA
+017c:trace:seh:RtlUnwindEx  info[0]=0000000000000120
+017c:trace:seh:RtlUnwindEx  info[1]=00006b8800130500
+017c:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff810eccc50 rbp=00007ff810ecd310 eflags=00000206
+017c:trace:seh:RtlUnwindEx rax=000000007ff70000 rbx=00007ff810ece560 rcx=00007ff810ecd310 rdx=00006fffffa542ba
+017c:trace:seh:RtlUnwindEx rsi=00007ff810ecd310 rdi=00007ff810ece780  r8=00007ff810ece560  r9=00006fffffa6c440
+017c:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff810eccdb0 r13=000000007ff70000
+017c:trace:seh:RtlUnwindEx r14=00007ff810ece780 r15=00007ff810ece780 mxcsr=00001fa0
+017c:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF810ECE610
+017c:warn:seh:dispatch_exception "[1217/134237.364:ERROR:third_party\\crashpad\\crashpad\\util\\win\\process_info.cc:554] ReadProcessData failed\n"
+017c:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+017c:trace:seh:dispatch_exception  info[0]=000000000000006B
+017c:trace:seh:dispatch_exception  info[1]=00006B88000A7EC0
+017c:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff810ecef60 rbp=000000000000001b eflags=00000206
+017c:trace:seh:dispatch_exception rax=00007ff810ecefa8 rbx=000000007ff70000 rcx=00007ff810ecef80 rdx=0000000000000000
+017c:trace:seh:dispatch_exception rsi=0000000000000053 rdi=00007ff810ecf470  r8=00006b88000a7ec0  r9=00007ff810ecf068
+017c:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78d5 r12=00006b88000a7f13 r13=00006b880014b960
+017c:trace:seh:dispatch_exception r14=00007ff810ecf341 r15=0000000000000017 mxcsr=00001fa0
+017c:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF810ECEF80 frame=00007FF810ECF1A0 context=00007FF810ECEA80 dispatch=00007FF810ECE360) sp=7ff810ecf310
+017c:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF810ECF1A0 target_ip=00006FFFFFA542BA
+017c:trace:seh:RtlUnwindEx  info[0]=000000000000006b
+017c:trace:seh:RtlUnwindEx  info[1]=00006b88000a7ec0
+017c:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff810ecd670 rbp=00007ff810ecdd30 eflags=00000202
+017c:trace:seh:RtlUnwindEx rax=000000007ff70000 rbx=00007ff810ecef80 rcx=00007ff810ecdd30 rdx=00006fffffa542ba
+017c:trace:seh:RtlUnwindEx rsi=00007ff810ecdd30 rdi=00007ff810ecf1a0  r8=00007ff810ecef80  r9=00006fffffa6c440
+017c:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff810ecd7d0 r13=000000007ff70000
+017c:trace:seh:RtlUnwindEx r14=00007ff810ecf1a0 r15=00007ff810ecf1a0 mxcsr=00001fa0
+017c:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF810ECF030
+00e4:trace:process:NtQueryInformationProcess (0x2e4,0x00000026,0x7ffffe8fe450,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x2e4,0x7ffffe8fe450,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x3e4,0x00000000,0x7ffffe8fe410,0x00000030,(nil))
+[224:1217/134237.365:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-36862
+blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {
+  type: 'GPU',
+  reason: 'crashed',
+  exitCode: -36862,
+  serviceName: 'GPU'
+}
+01b0:fixme:ntdll:NtFilterToken flags 0x1 unsupported
+01b0:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+01b0:fixme:advapi:SetEntriesInAclW unhandled access mode 4
+01b0:fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
+01b0:fixme:advapi:SetEntriesInAclW unhandled access mode 4
+01b0:fixme:sync:NtSetInformationJobObject stub: 0x378 4 0x7fd093feef5c 4
+01b0:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 5, 000000014DB41EC8, 16): stub
+01b0:trace:process:InitializeProcThreadAttributeList (0000000000000000 4 0 00007FD093FEF008)
+01b0:trace:process:InitializeProcThreadAttributeList (00005E9C01A50800 4 0 00007FD093FEF008)
+01b0:trace:process:UpdateProcThreadAttribute (00005E9C01A50800 0 0002001a 00005E9C0015E728 4 0000000000000000 0000000000000000)
+01b0:fixme:process:validate_proc_thread_attribute Unhandled attribute 26
+01b0:trace:process:UpdateProcThreadAttribute (00005E9C01A50800 0 0002000e 00005E9C0015E72C 4 0000000000000000 0000000000000000)
+01b0:trace:process:UpdateProcThreadAttribute (00005E9C01A50800 0 00020002 00005E9C019D1FE0 24 0000000000000000 0000000000000000)
+01b0:trace:process:UpdateProcThreadAttribute (00005E9C01A50800 0 0002000d 00005E9C01181780 8 0000000000000000 0000000000000000)
+013c:trace:process:CreateProcessInternalW app L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe\" --type=gpu-process --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\discord\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAABAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAA"...
+013c:fixme:process:CreateProcessInternalW Unsupported attribute 0x2000e.
+013c:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_HANDLE_LIST handle count 3.
+013c:trace:process:CreateProcessInternalW PROC_THREAD_ATTRIBUTE_JOB_LIST handle count 1.
+013c:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" image L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" cmdline L"\"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe\" --type=gpu-process --user-data-dir=\"C:\\users\\t\\AppData\\Roaming\\discord\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAABAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAA"... parent (nil) machine 0
+02e0:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\ffmpeg.dll" at 00006FFFF7B40000: native
+0238:trace:process:GetEnvironmentVariableW (L"NODE_EXTRA_CA_CERTS" 000034BC0063C000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"node_extra_ca_certs" 000034BC0063C000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_OPTIONS" 000034BC0063C000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"node_options" 000034BC0063C000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG_NATIVE" 00007FFFFE8FABF0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_PENDING_DEPRECATION" 00007FFFFE8FA8F0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_PRESERVE_SYMLINKS" 00007FFFFE8FA8F0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_PRESERVE_SYMLINKS_MAIN" 00007FFFFE8FA8F0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_USE_ENV_PROXY" 00007FFFFE8FA8F0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_USE_SYSTEM_CA" 00007FFFFE8FA8F0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_REDIRECT_WARNINGS" 00007FFFFE8FA8F0 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_OPTIONS" 00007FFFFE8FAA20 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_ICU_DATA" 00007FFFFE8FAA20 512)
+0238:trace:process:GetEnvironmentVariableW (L"TZ" 00007FFFFE8FAA20 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_EXTRA_CA_CERTS" 00007FFFFE8FAC50 512)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEFAULT_ERROR_MODE" 000034BC0063C000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"electron_default_error_mode" 000034BC0063C000 32767)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG_NATIVE" 00007FFFFE8FA770 512)
+0238:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0238:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:process:NtQueryInformationProcess (0x64c,0x00000000,0x7ffffe8fe1a0,0x00000030,(nil))
+0238:fixme:ver:GetPackageFamilyName (FFFFFFFFFFFFFFFF 00007FFFFE8FB558 00007FFFFE8FB560): stub
+0238:trace:process:GetEnvironmentVariableW (L"NODE_COMPILE_CACHE" 00007FFFFE8FAC40 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_NO_WARNINGS" 00007FFFFE8F9810 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_V8_COVERAGE" 00007FFFFE8F9820 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_DEBUG" 00007FFFFE8F9820 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_CHANNEL_FD" 00007FFFFE8F9810 512)
+0238:trace:process:GetEnvironmentVariableW (L"NODE_UNIQUE_ID" 00007FFFFE8F9820 512)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_NO_ASAR" 00007FFFFE8F8CA0 512)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_LOG_ASAR_READS" 00007FFFFE8F8D50 512)
+0058:trace:process:NtQueryInformationProcess (0x74,0x00000000,0x7fffff2009c8,0x00000030,(nil))
+0058:trace:process:NtQueryInformationProcess (0x74,0x0000001a,0x7ffffeeff658,0x00000008,(nil))
+0238:trace:process:GetEnvironmentVariableW (L"WATCH_REPORT_DEPENDENCIES" 00007FFFFE8F95E0 512)
+00e4:trace:process:NtQueryInformationProcess (0x208,0x00000026,0x7ffffe8fc370,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x208,0x7ffffe8fc370,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000000,0x7ffffe8fc390,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000004,0x7ffffe8fc360,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000003,0x7ffffe8fc300,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6d8,0x00000026,0x7ffffe8fc370,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x6d8,0x7ffffe8fc370,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x6e0,0x00000000,0x7ffffe8fc390,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6e0,0x00000004,0x7ffffe8fc360,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6e0,0x00000003,0x7ffffe8fc300,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x3e8,0x00000026,0x7ffffe8fc370,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x3e8,0x7ffffe8fc370,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x478,0x00000000,0x7ffffe8fc390,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x478,0x00000004,0x7ffffe8fc360,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x478,0x00000003,0x7ffffe8fc300,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fce70,0x00000058,(nil))
+blackbox: 12/17/2026, 1:42:37 PM GMT 5 Sentry report: {"contexts":{"trace":{"trace_id":"0f6d9c9ed870446ea636e730938a06a1","span_id":"a562caedfd6b2dfb"},"app":{"app_start_time":"2026-12-17T13:41:53.106Z","app_memory":2248757248,"free_memory":13851693056,"app_name":"discord","app_version":"1.0.9274","app_arch":"x64"},"browser":{"name":"Chrome"},"chrome":{"name":"Chrome","type":"runtime","version":"152.0.7977.169"},"device":{"boot_time":"2026-12-17T13:37:42.340Z","arch":"x64","memory_size":16464273408,"free_memory":13851693056,"processor_count":4,"cpu_description":"Intel(R) Xeon(R) 6975P-C","processor_frequency":2699,"family":"Desktop","screen_density":1,"screen_resolution":"1366x768"},"node":{"name":"Node","type":"runtime","version":"24.23.0"},"runtime":{"name":"Electron","version":"44.12.1"},"gpu":{"name":"NVIDIA GeForce GTX 470","active":false,"id":"0x06cd","vendor_id":"0x10de","driver_version":"31.0.13.9135"},"os":{"name":"Windows","version":"10.0.19043"},"culture":{"locale":"en-US","timezone":"Atlantic/Reykjavik"},"cloud_resource":{},"electron":{"crashpad.DelayLoad-LastError":"127","crashpad.DelayLoad-ModuleName":"USER32.dll","crashpad.ever_had_universal_access_exemption":"true","crashpad.LocaleDataPakExists-found_attrs":"32","crashpad.LocaleDataPakExists-found_path":"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\locales\\en-US.pak","crashpad.osarch":"x86_64","crashpad.pid":"224","crashpad.ptype":"browser","crashpad.chrome-trace-id":"10583507806017104154","crashpad.platform":"win32","crashpad.process_type":"browser"},"code_integrity":{"bytes_different":0,"bytes_compared":12288,"nearest_difference_from_instruction_pointer":null,"reloc_bytes_different":0,"reloc_bytes_compared":0,"bytes_skipped":0,"is_crash_page_private":null,"are_relocations_applied":true,"flags":7}},"environment":"stable","release":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","tags":{"event.origin":"electron","event.environment":"native","event.process":"browser","code_integrity":"clean"},"level":"fatal","platform":"native","breadcrumbs":[{"timestamp":1797514913.417,"category":"console","data":{"arguments":["Discord 1.0.9274"],"logger":"console"},"level":"log","message":"Discord 1.0.9274"},{"timestamp":1797514913.738,"category":"electron","message":"app.will-finish-launching","type":"ui"},{"timestamp":1797514913.74,"category":"electron","message":"app.ready","type":"ui"},{"timestamp":1797514913.74,"category":"console","data":{"arguments":["App ready"],"logger":"console"},"level":"log","message":"App ready"},{"timestamp":1797514913.794,"category":"electron","message":"app.session-created","type":"ui"},{"timestamp":1797514913.801,"category":"console","data":{"arguments":["(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"],"logger":"console"},"level":"error","message":"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"},{"timestamp":1797514913.801,"category":"console","data":{"arguments":["Starting app."],"logger":"console"},"level":"log","message":"Starting app."},{"timestamp":1797514913.81,"category":"console","data":{"arguments":["Starting updater."],"logger":"console"},"level":"log","message":"Starting updater."},{"timestamp":1797514913.846,"category":"console","data":{"arguments":["splashScreen.initSplash(false)"],"logger":"console"},"level":"log","message":"splashScreen.initSplash(false)"},{"timestamp":1797514913.847,"category":"console","data":{"arguments":["allowOptionalUpdates: true"],"logger":"console"},"level":"log","message":"allowOptionalUpdates: true"},{"timestamp":1797514913.847,"category":"console","data":{"arguments":["splashScreen.updateSplashState checking-for-updates","checking-for-updates",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState checking-for-updates checking-for-updates [object Object]"},{"timestamp":1797514913.847,"category":"console","data":{"arguments":["splashScreen.updateSplashState: Windows is null."],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState: Windows is null."},{"timestamp":1797514913.857,"category":"electron","message":"app.web-contents-created","type":"ui"},{"timestamp":1797514913.858,"category":"electron","message":"app.browser-window-created","type":"ui"},{"timestamp":1797514913.873,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 0 \n\n----------------------------------------------"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 0 \n\n----------------------------------------------"},{"timestamp":1797514913.881,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"},{"timestamp":1797514913.883,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 2 ✅ webContents.created web1 \"\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 2 ✅ webContents.created web1 \"\""},{"timestamp":1797514913.886,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 3 ✅ window.created win1 \"discord\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 3 ✅ window.created win1 \"discord\""},{"timestamp":1797514914.251,"category":"console","data":{"arguments":["splashScreen: Update failed",{}],"logger":"console"},"level":"error","message":"splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })"},{"timestamp":1797514914.252,"category":"console","data":{"arguments":["splashScreen.updateSplashState update-failure","update-failure",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState update-failure update-failure [object Object]"},{"timestamp":1797514914.252,"category":"console","data":{"arguments":["splashScreen.webContentsSend: SPLASH_UPDATE_STATE","SPLASH_UPDATE_STATE",["[Object]"]],"logger":"console"},"level":"log","message":"splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [object Array]"},{"timestamp":1797514914.473,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514914.475,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514914.492,"category":"electron","message":"app.child-process-gone","type":"ui"},{"timestamp":1797514914.492,"type":"process","category":"child-process","message":"'GPU' process exited with 'crashed'","level":"fatal","data":{"type":"GPU","reason":"crashed","exitCode":-36862,"serviceName":"GPU"}},{"timestamp":1797514914.493,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:54 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:54 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"},{"timestamp":1797514956.431,"category":"console","data":{"arguments":["Discord 1.0.9274"],"logger":"console"},"level":"log","message":"Discord 1.0.9274"},{"timestamp":1797514956.69,"category":"electron","message":"app.will-finish-launching","type":"ui"},{"timestamp":1797514956.691,"category":"electron","message":"app.ready","type":"ui"},{"timestamp":1797514956.692,"category":"console","data":{"arguments":["App ready"],"logger":"console"},"level":"log","message":"App ready"},{"timestamp":1797514956.746,"category":"electron","message":"app.session-created","type":"ui"},{"timestamp":1797514956.75,"category":"console","data":{"arguments":["(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"],"logger":"console"},"level":"error","message":"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"},{"timestamp":1797514956.751,"category":"console","data":{"arguments":["Starting app."],"logger":"console"},"level":"log","message":"Starting app."},{"timestamp":1797514956.762,"category":"console","data":{"arguments":["Starting updater."],"logger":"console"},"level":"log","message":"Starting updater."},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["splashScreen.initSplash(false)"],"logger":"console"},"level":"log","message":"splashScreen.initSplash(false)"},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["allowOptionalUpdates: true"],"logger":"console"},"level":"log","message":"allowOptionalUpdates: true"},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["splashScreen.updateSplashState checking-for-updates","checking-for-updates",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState checking-for-updates checking-for-updates [object Object]"},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["splashScreen.updateSplashState: Windows is null."],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState: Windows is null."},{"timestamp":1797514956.803,"category":"electron","message":"app.web-contents-created","type":"ui"},{"timestamp":1797514956.803,"category":"electron","message":"app.browser-window-created","type":"ui"},{"timestamp":1797514956.81,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:36 PM GMT 0 \n\n----------------------------------------------"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:36 PM GMT 0 \n\n----------------------------------------------"},{"timestamp":1797514956.918,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"},{"timestamp":1797514956.998,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 \"\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 \"\""},{"timestamp":1797514957.005,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 \"discord\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 \"discord\""},{"timestamp":1797514957.013,"category":"console","data":{"arguments":["splashScreen: Update failed",{"message":"(Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })","name":"Error","stack":"Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })\n    at Updater._handleResponse (C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\resources\\app.asar\\bundle.js:344:11313)"}],"logger":"console"},"level":"error","message":"splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })"},{"timestamp":1797514957.015,"category":"console","data":{"arguments":["splashScreen.updateSplashState update-failure","update-failure",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState update-failure update-failure [object Object]"},{"timestamp":1797514957.016,"category":"console","data":{"arguments":["splashScreen.webContentsSend: SPLASH_UPDATE_STATE","SPLASH_UPDATE_STATE",["[Object]"]],"logger":"console"},"level":"log","message":"splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [object Array]"},{"timestamp":1797514957.355,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514957.359,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514957.364,"category":"electron","message":"app.child-process-gone","type":"ui"},{"timestamp":1797514957.365,"type":"process","category":"child-process","message":"'GPU' process exited with 'crashed'","level":"fatal","data":{"type":"GPU","reason":"crashed","exitCode":-36862,"serviceName":"GPU"}},{"timestamp":1797514957.365,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"}],"sdkProcessingMetadata":{"dynamicSamplingContext":{"trace_id":"801c0ead11c14a81ac85c4dd1a2aa7c3","release":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","environment":"stable","public_key":"7a60c374cb0e99ac8a57388db6933711"}},"event_id":"4e67a3ae48984ab18b5cbae3227be46c","timestamp":1797514957.488,"dist":"stable-win-x64","sdk":{"integrations":["SentryMinidump","ElectronBreadcrumbs","ElectronNet","ElectronContext","ChildProcess","OnUncaughtException","PreloadInjection","AdditionalContext","Screenshots","GpuContext","RendererEventLoopBlock","EventFilters","FunctionToString","LinkedErrors","Console","NodeFetch","OnUnhandledRejection","ContextLines","LocalVariablesAsync","Context","NormalizePaths"]},"extra":{"release_channel":"stable","sentry":{"environment":"stable","release":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","dist":"stable-win-x64"}}}
+013c:trace:process:NtCreateUserProcess L"\\??\\C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" pid 02d8 tid 02dc handles 0x3b0/0x3b4
+013c:trace:process:CreateProcessInternalW started process pid 02d8 tid 02dc
+01b0:trace:process:NtQueryInformationProcess (0x31c,0x00000000,0x7fd093fef2f0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x3b4,0x00000000,0x7ffffe8fe8b0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x3b0,0x00000000,0x7ffffe8fe900,0x00000030,(nil))
+02dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000025,0x7ffffe8ffa30,0x00000040,(nil))
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\Discord.exe" at 0000000140000000: native
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFF3F0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFA40000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFEA20000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\VERSION.dll" at 00006FFFFD440000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFEF00000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFEE60000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006FFFFF2B0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\zlib1.dll" at 00006FFFFDC50000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFD900000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006FFFFD960000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFDC90000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msacm32.dll" at 00006FFFFD1E0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006FFFFE690000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006FFFFCC20000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006FFFFCBB0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006FFFFCDE0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WINMM.dll" at 00006FFFFD270000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\WS2_32.dll" at 00006FFFFE950000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcrypt.dll" at 00006FFFFC750000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\CRYPT32.dll" at 00006FFFFC7C0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DWrite.dll" at 00006FFFFC400000: builtin
+02dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000001a,0x7ffffe8ff5d8,0x00000008,(nil))
+02dc:trace:process:GetEnvironmentVariableW (L"WINEUNIXCP" 00007FFFFE8FF370 85)
+02dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 0000000000000000 0)
+02dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47168" 00007FFFFE94AC10 18)
+02dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 0000000000000000 0)
+02dc:trace:process:ExpandEnvironmentStringsW (L"@tzres.dll,-47169" 00007FFFFE94AC40 18)
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFD860000: builtin
+02dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000007,0x7ffffe8ff9e0,0x00000008,(nil))
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\bcryptprimitives.dll" at 00006FFFFC3D0000: builtin
+02dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_MSIX_UPDATER" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"electron_debug_msix_updater" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEBUG_NOTIFICATIONS" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"electron_debug_notifications" 00006FE8000D0000 32767)
+02dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ffd9c,0x00000004,(nil))
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\powrprof.dll" at 00006FFFFC390000: builtin
+02dc:fixme:powrprof:PowerRegisterSuspendResumeNotification (0x00000002,00007FFFFE8FFDC0,00007FFFFE8FFDB8) stub!
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006FFFFB410000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006FFFFB480000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006FFFFB5B0000: builtin
+02dc:fixme:process:SetProcessShutdownParameters (0000027f, 00000001): partial stub.
+02dc:fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 4, 00007FFFFE8FFCC4, 4): stub
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFB330000: builtin
+02dc:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006FFFFB300000: builtin
+02dc:fixme:uxtheme:SetPreferredAppMode 1: stub
+02dc:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+02dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_STACK_DUMPING" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"electron_enable_stack_dumping" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SANDBOX" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"electron_disable_sandbox" 00006FE8000D0000 32767)
+02dc:trace:seh:RtlCaptureStackBackTrace (0, 250, 00006FE80002CA08, 0000000000000000)
+02dc:trace:process:GetEnvironmentVariableW (L"BREAKPAD_DUMP_LOCATION" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"breakpad_dump_location" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"CHROME_CRASHPAD_PIPE_NAME" 00006FE8000D0000 32767)
+02dc:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\discord_wer.dll", 000000014D993AF0) stub
+02dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_LOGGING" 00006FE8000D0000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"electron_enable_logging" 00006FE8000D0000 32767)
+02dc:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006FE8001200D8, 16) stub
+02dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x0000000c,0x7ffffe8ff32c,0x00000004,(nil))
+02dc:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\DXCore.dll" at 00006FFFF8160000: builtin
+02dc:fixme:dxcore:DXCoreCreateAdapterFactory riid {78ee5945-c36e-4b13-a669-005dd11c0f06}, ppv 00007FFFFE8FE688 stub!
+02dc:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\DXCore.dll" : builtin
+00e4:trace:process:NtQueryInformationProcess (0x208,0x00000026,0x7ffffe8fc370,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x208,0x7ffffe8fc370,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000000,0x7ffffe8fc390,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000004,0x7ffffe8fc360,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x20c,0x00000003,0x7ffffe8fc300,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6d8,0x00000026,0x7ffffe8fc370,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x6d8,0x7ffffe8fc370,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x6e0,0x00000000,0x7ffffe8fc390,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6e0,0x00000004,0x7ffffe8fc360,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x6e0,0x00000003,0x7ffffe8fc300,0x00000058,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x3e8,0x00000026,0x7ffffe8fc370,0x00000010,(nil))
+00e4:fixme:process:NtQueryInformationProcess ProcessCycleTime (0x3e8,0x7ffffe8fc370,0x00000010,(nil)) stub
+00e4:trace:process:NtQueryInformationProcess (0x478,0x00000000,0x7ffffe8fc390,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x478,0x00000004,0x7ffffe8fc360,0x00000020,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x478,0x00000003,0x7ffffe8fc300,0x00000058,(nil))
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\opengl32.dll" at 0000000079190000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wined3d.dll" at 00006FFFF95D0000: builtin
+00e4:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fce70,0x00000058,(nil))
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dxgi.dll" at 00006FFFFAD10000: builtin
+blackbox: 12/17/2026, 1:42:37 PM GMT 6 Sentry report: {"contexts":{"trace":{"trace_id":"0f6d9c9ed870446ea636e730938a06a1","span_id":"a0e877f565e3c1f2"},"app":{"app_start_time":"2026-12-17T13:41:53.106Z","app_memory":2349121536,"free_memory":13851693056,"app_name":"discord","app_version":"1.0.9274","app_arch":"x64"},"browser":{"name":"Chrome"},"chrome":{"name":"Chrome","type":"runtime","version":"152.0.7977.169"},"device":{"boot_time":"2026-12-17T13:37:42.340Z","arch":"x64","memory_size":16464273408,"free_memory":13851693056,"processor_count":4,"cpu_description":"Intel(R) Xeon(R) 6975P-C","processor_frequency":2699,"family":"Desktop","screen_density":1,"screen_resolution":"1366x768"},"node":{"name":"Node","type":"runtime","version":"24.23.0"},"runtime":{"name":"Electron","version":"44.12.1"},"gpu":{"name":"NVIDIA GeForce GTX 470","active":false,"id":"0x06cd","vendor_id":"0x10de","driver_version":"31.0.13.9135"},"os":{"name":"Windows","version":"10.0.19043"},"culture":{"locale":"en-US","timezone":"Atlantic/Reykjavik"},"cloud_resource":{},"electron":{"crashpad.context-lost-interval":"0 hours, 0 min, 0 sec, 0 ms","crashpad.context-lost-time":"0 hours, 0 min, 0 sec, 7 ms","crashpad.context-lost-count":"3","crashpad.LOG_FATAL":"skia_output_surface_impl.cc:1270: \n  surface_size=300x350\n  format=4\n  color_type=4\n  backend_format.isValid()=0\n  backend_format.backend()=5\n  GrBackendFormats::AsGLFormat(backend_format)=0\n  sample_count=1\n  surface_origin=0\n  willGlFBO0=1\n","crashpad.gpu-gl-context-is-virtual":"0","crashpad.gpu-url-chunk-chrome":"chrome://gpu/SkiaRenderer","crashpad.num-variations-runtime-overrides":"0","crashpad.num-experiments":"0","crashpad.gr-context-type":"GaneshGL","crashpad.egl-display-type":"angle:D3D11","crashpad.gpu-generation-intel":"0","crashpad.gpu-vsver":"5.0","crashpad.gpu-psver":"5.0","crashpad.gpu-driver":"31.0.13.9135","crashpad.gpu-rev":"0","crashpad.gpu-subid":"0x00000000","crashpad.gpu_count":"1","crashpad.gpu-devid":"0x06cd","crashpad.gpu-venid":"0x10de","crashpad.chrome-trace-id":"13512286659164890843","crashpad.platform":"win32","crashpad.process_type":"gpu-process","crashpad.osarch":"x86_64","crashpad.pid":"780","crashpad.ptype":"gpu-process"},"code_integrity":{"bytes_different":0,"bytes_compared":12288,"nearest_difference_from_instruction_pointer":null,"reloc_bytes_different":0,"reloc_bytes_compared":0,"bytes_skipped":0,"is_crash_page_private":null,"are_relocations_applied":true,"flags":7}},"environment":"stable","release":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","tags":{"event.origin":"electron","event.environment":"native","event.process":"gpu","code_integrity":"clean"},"level":"fatal","platform":"native","breadcrumbs":[{"timestamp":1797514913.417,"category":"console","data":{"arguments":["Discord 1.0.9274"],"logger":"console"},"level":"log","message":"Discord 1.0.9274"},{"timestamp":1797514913.738,"category":"electron","message":"app.will-finish-launching","type":"ui"},{"timestamp":1797514913.74,"category":"electron","message":"app.ready","type":"ui"},{"timestamp":1797514913.74,"category":"console","data":{"arguments":["App ready"],"logger":"console"},"level":"log","message":"App ready"},{"timestamp":1797514913.794,"category":"electron","message":"app.session-created","type":"ui"},{"timestamp":1797514913.801,"category":"console","data":{"arguments":["(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"],"logger":"console"},"level":"error","message":"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"},{"timestamp":1797514913.801,"category":"console","data":{"arguments":["Starting app."],"logger":"console"},"level":"log","message":"Starting app."},{"timestamp":1797514913.81,"category":"console","data":{"arguments":["Starting updater."],"logger":"console"},"level":"log","message":"Starting updater."},{"timestamp":1797514913.846,"category":"console","data":{"arguments":["splashScreen.initSplash(false)"],"logger":"console"},"level":"log","message":"splashScreen.initSplash(false)"},{"timestamp":1797514913.847,"category":"console","data":{"arguments":["allowOptionalUpdates: true"],"logger":"console"},"level":"log","message":"allowOptionalUpdates: true"},{"timestamp":1797514913.847,"category":"console","data":{"arguments":["splashScreen.updateSplashState checking-for-updates","checking-for-updates",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState checking-for-updates checking-for-updates [object Object]"},{"timestamp":1797514913.847,"category":"console","data":{"arguments":["splashScreen.updateSplashState: Windows is null."],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState: Windows is null."},{"timestamp":1797514913.857,"category":"electron","message":"app.web-contents-created","type":"ui"},{"timestamp":1797514913.858,"category":"electron","message":"app.browser-window-created","type":"ui"},{"timestamp":1797514913.873,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 0 \n\n----------------------------------------------"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 0 \n\n----------------------------------------------"},{"timestamp":1797514913.881,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"},{"timestamp":1797514913.883,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 2 ✅ webContents.created web1 \"\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 2 ✅ webContents.created web1 \"\""},{"timestamp":1797514913.886,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:53 PM GMT 3 ✅ window.created win1 \"discord\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:53 PM GMT 3 ✅ window.created win1 \"discord\""},{"timestamp":1797514914.251,"category":"console","data":{"arguments":["splashScreen: Update failed",{}],"logger":"console"},"level":"error","message":"splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })"},{"timestamp":1797514914.252,"category":"console","data":{"arguments":["splashScreen.updateSplashState update-failure","update-failure",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState update-failure update-failure [object Object]"},{"timestamp":1797514914.252,"category":"console","data":{"arguments":["splashScreen.webContentsSend: SPLASH_UPDATE_STATE","SPLASH_UPDATE_STATE",["[Object]"]],"logger":"console"},"level":"log","message":"splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [object Array]"},{"timestamp":1797514914.473,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514914.475,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514914.492,"category":"electron","message":"app.child-process-gone","type":"ui"},{"timestamp":1797514914.492,"type":"process","category":"child-process","message":"'GPU' process exited with 'crashed'","level":"fatal","data":{"type":"GPU","reason":"crashed","exitCode":-36862,"serviceName":"GPU"}},{"timestamp":1797514914.493,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:41:54 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:41:54 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"},{"timestamp":1797514956.431,"category":"console","data":{"arguments":["Discord 1.0.9274"],"logger":"console"},"level":"log","message":"Discord 1.0.9274"},{"timestamp":1797514956.69,"category":"electron","message":"app.will-finish-launching","type":"ui"},{"timestamp":1797514956.691,"category":"electron","message":"app.ready","type":"ui"},{"timestamp":1797514956.692,"category":"console","data":{"arguments":["App ready"],"logger":"console"},"level":"log","message":"App ready"},{"timestamp":1797514956.746,"category":"electron","message":"app.session-created","type":"ui"},{"timestamp":1797514956.75,"category":"console","data":{"arguments":["(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"],"logger":"console"},"level":"error","message":"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `Discord --trace-deprecation ...` to show where the warning was created)"},{"timestamp":1797514956.751,"category":"console","data":{"arguments":["Starting app."],"logger":"console"},"level":"log","message":"Starting app."},{"timestamp":1797514956.762,"category":"console","data":{"arguments":["Starting updater."],"logger":"console"},"level":"log","message":"Starting updater."},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["splashScreen.initSplash(false)"],"logger":"console"},"level":"log","message":"splashScreen.initSplash(false)"},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["allowOptionalUpdates: true"],"logger":"console"},"level":"log","message":"allowOptionalUpdates: true"},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["splashScreen.updateSplashState checking-for-updates","checking-for-updates",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState checking-for-updates checking-for-updates [object Object]"},{"timestamp":1797514956.784,"category":"console","data":{"arguments":["splashScreen.updateSplashState: Windows is null."],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState: Windows is null."},{"timestamp":1797514956.803,"category":"electron","message":"app.web-contents-created","type":"ui"},{"timestamp":1797514956.803,"category":"electron","message":"app.browser-window-created","type":"ui"},{"timestamp":1797514956.81,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:36 PM GMT 0 \n\n----------------------------------------------"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:36 PM GMT 0 \n\n----------------------------------------------"},{"timestamp":1797514956.918,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {\"releaseChannel\":\"stable\",\"sentryDist\":\"stable-win-x64\",\"sentryRelease\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"version\":\"1.0.9274\",\"disableUpdater\":false}, modulepath: C:\\users\\t\\AppData\\Roaming\\discord\\module_data"},{"timestamp":1797514956.998,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 \"\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 \"\""},{"timestamp":1797514957.005,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 \"discord\""],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 \"discord\""},{"timestamp":1797514957.013,"category":"console","data":{"arguments":["splashScreen: Update failed",{"message":"(Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })","name":"Error","stack":"Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })\n    at Updater._handleResponse (C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\resources\\app.asar\\bundle.js:344:11313)"}],"logger":"console"},"level":"error","message":"splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \"OS Error -2146762482 (FormatMessageW() returned error 317)\" }) })"},{"timestamp":1797514957.015,"category":"console","data":{"arguments":["splashScreen.updateSplashState update-failure","update-failure",{"seconds":2}],"logger":"console"},"level":"log","message":"splashScreen.updateSplashState update-failure update-failure [object Object]"},{"timestamp":1797514957.016,"category":"console","data":{"arguments":["splashScreen.webContentsSend: SPLASH_UPDATE_STATE","SPLASH_UPDATE_STATE",["[Object]"]],"logger":"console"},"level":"log","message":"splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [object Array]"},{"timestamp":1797514957.355,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514957.359,"category":"electron","message":"app.gpu-info-update","type":"ui"},{"timestamp":1797514957.364,"category":"electron","message":"app.child-process-gone","type":"ui"},{"timestamp":1797514957.365,"type":"process","category":"child-process","message":"'GPU' process exited with 'crashed'","level":"fatal","data":{"type":"GPU","reason":"crashed","exitCode":-36862,"serviceName":"GPU"}},{"timestamp":1797514957.365,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {\n  type: 'GPU',\n  reason: 'crashed',\n  exitCode: -36862,\n  serviceName: 'GPU'\n}"},{"timestamp":1797514957.492,"category":"console","data":{"arguments":["blackbox: 12/17/2026, 1:42:37 PM GMT 5 Sentry report: {\"contexts\":{\"trace\":{\"trace_id\":\"0f6d9c9ed870446ea636e730938a06a1\",\"span_id\":\"a562caedfd6b2dfb\"},\"app\":{\"app_start_time\":\"2026-12-17T13:41:53.106Z\",\"app_memory\":2248757248,\"free_memory\":13851693056,\"app_name\":\"discord\",\"app_version\":\"1.0.9274\",\"app_arch\":\"x64\"},\"browser\":{\"name\":\"Chrome\"},\"chrome\":{\"name\":\"Chrome\",\"type\":\"runtime\",\"version\":\"152.0.7977.169\"},\"device\":{\"boot_time\":\"2026-12-17T13:37:42.340Z\",\"arch\":\"x64\",\"memory_size\":16464273408,\"free_memory\":13851693056,\"processor_count\":4,\"cpu_description\":\"Intel(R) Xeon(R) 6975P-C\",\"processor_frequency\":2699,\"family\":\"Desktop\",\"screen_density\":1,\"screen_resolution\":\"1366x768\"},\"node\":{\"name\":\"Node\",\"type\":\"runtime\",\"version\":\"24.23.0\"},\"runtime\":{\"name\":\"Electron\",\"version\":\"44.12.1\"},\"gpu\":{\"name\":\"NVIDIA GeForce GTX 470\",\"active\":false,\"id\":\"0x06cd\",\"vendor_id\":\"0x10de\",\"driver_version\":\"31.0.13.9135\"},\"os\":{\"name\":\"Windows\",\"version\":\"10.0.19043\"},\"culture\":{\"locale\":\"en-US\",\"timezone\":\"Atlantic/Reykjavik\"},\"cloud_resource\":{},\"electron\":{\"crashpad.DelayLoad-LastError\":\"127\",\"crashpad.DelayLoad-ModuleName\":\"USER32.dll\",\"crashpad.ever_had_universal_access_exemption\":\"true\",\"crashpad.LocaleDataPakExists-found_attrs\":\"32\",\"crashpad.LocaleDataPakExists-found_path\":\"C:\\\\users\\\\t\\\\AppData\\\\Local\\\\Discord\\\\app-1.0.9274\\\\locales\\\\en-US.pak\",\"crashpad.osarch\":\"x86_64\",\"crashpad.pid\":\"224\",\"crashpad.ptype\":\"browser\",\"crashpad.chrome-trace-id\":\"10583507806017104154\",\"crashpad.platform\":\"win32\",\"crashpad.process_type\":\"browser\"},\"code_integrity\":{\"bytes_different\":0,\"bytes_compared\":12288,\"nearest_difference_from_instruction_pointer\":null,\"reloc_bytes_different\":0,\"reloc_bytes_compared\":0,\"bytes_skipped\":0,\"is_crash_page_private\":null,\"are_relocations_applied\":true,\"flags\":7}},\"environment\":\"stable\",\"release\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"tags\":{\"event.origin\":\"electron\",\"event.environment\":\"native\",\"event.process\":\"browser\",\"code_integrity\":\"clean\"},\"level\":\"fatal\",\"platform\":\"native\",\"breadcrumbs\":[{\"timestamp\":1797514913.417,\"category\":\"console\",\"data\":{\"arguments\":[\"Discord 1.0.9274\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"Discord 1.0.9274\"},{\"timestamp\":1797514913.738,\"category\":\"electron\",\"message\":\"app.will-finish-launching\",\"type\":\"ui\"},{\"timestamp\":1797514913.74,\"category\":\"electron\",\"message\":\"app.ready\",\"type\":\"ui\"},{\"timestamp\":1797514913.74,\"category\":\"console\",\"data\":{\"arguments\":[\"App ready\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"App ready\"},{\"timestamp\":1797514913.794,\"category\":\"electron\",\"message\":\"app.session-created\",\"type\":\"ui\"},{\"timestamp\":1797514913.801,\"category\":\"console\",\"data\":{\"arguments\":[\"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\\n(Use `Discord --trace-deprecation ...` to show where the warning was created)\"],\"logger\":\"console\"},\"level\":\"error\",\"message\":\"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\\n(Use `Discord --trace-deprecation ...` to show where the warning was created)\"},{\"timestamp\":1797514913.801,\"category\":\"console\",\"data\":{\"arguments\":[\"Starting app.\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"Starting app.\"},{\"timestamp\":1797514913.81,\"category\":\"console\",\"data\":{\"arguments\":[\"Starting updater.\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"Starting updater.\"},{\"timestamp\":1797514913.846,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.initSplash(false)\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.initSplash(false)\"},{\"timestamp\":1797514913.847,\"category\":\"console\",\"data\":{\"arguments\":[\"allowOptionalUpdates: true\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"allowOptionalUpdates: true\"},{\"timestamp\":1797514913.847,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.updateSplashState checking-for-updates\",\"checking-for-updates\",{\"seconds\":2}],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.updateSplashState checking-for-updates checking-for-updates [object Object]\"},{\"timestamp\":1797514913.847,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.updateSplashState: Windows is null.\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.updateSplashState: Windows is null.\"},{\"timestamp\":1797514913.857,\"category\":\"electron\",\"message\":\"app.web-contents-created\",\"type\":\"ui\"},{\"timestamp\":1797514913.858,\"category\":\"electron\",\"message\":\"app.browser-window-created\",\"type\":\"ui\"},{\"timestamp\":1797514913.873,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:41:53 PM GMT 0 \\n\\n----------------------------------------------\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:41:53 PM GMT 0 \\n\\n----------------------------------------------\"},{\"timestamp\":1797514913.881,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:41:53 PM GMT 1 Discord starting: {\\\"releaseChannel\\\":\\\"stable\\\",\\\"sentryDist\\\":\\\"stable-win-x64\\\",\\\"sentryRelease\\\":\\\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\\\",\\\"version\\\":\\\"1.0.9274\\\",\\\"disableUpdater\\\":false}, modulepath: C:\\\\users\\\\t\\\\AppData\\\\Roaming\\\\discord\\\\module_data\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:41:53 PM GMT 1 Discord starting: {\\\"releaseChannel\\\":\\\"stable\\\",\\\"sentryDist\\\":\\\"stable-win-x64\\\",\\\"sentryRelease\\\":\\\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\\\",\\\"version\\\":\\\"1.0.9274\\\",\\\"disableUpdater\\\":false}, modulepath: C:\\\\users\\\\t\\\\AppData\\\\Roaming\\\\discord\\\\module_data\"},{\"timestamp\":1797514913.883,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:41:53 PM GMT 2 ✅ webContents.created web1 \\\"\\\"\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:41:53 PM GMT 2 ✅ webContents.created web1 \\\"\\\"\"},{\"timestamp\":1797514913.886,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:41:53 PM GMT 3 ✅ window.created win1 \\\"discord\\\"\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:41:53 PM GMT 3 ✅ window.created win1 \\\"discord\\\"\"},{\"timestamp\":1797514914.251,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen: Update failed\",{}],\"logger\":\"console\"},\"level\":\"error\",\"message\":\"splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \\\"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\\\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \\\"OS Error -2146762482 (FormatMessageW() returned error 317)\\\" }) })\"},{\"timestamp\":1797514914.252,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.updateSplashState update-failure\",\"update-failure\",{\"seconds\":2}],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.updateSplashState update-failure update-failure [object Object]\"},{\"timestamp\":1797514914.252,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.webContentsSend: SPLASH_UPDATE_STATE\",\"SPLASH_UPDATE_STATE\",[\"[Object]\"]],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [object Array]\"},{\"timestamp\":1797514914.473,\"category\":\"electron\",\"message\":\"app.gpu-info-update\",\"type\":\"ui\"},{\"timestamp\":1797514914.475,\"category\":\"electron\",\"message\":\"app.gpu-info-update\",\"type\":\"ui\"},{\"timestamp\":1797514914.492,\"category\":\"electron\",\"message\":\"app.child-process-gone\",\"type\":\"ui\"},{\"timestamp\":1797514914.492,\"type\":\"process\",\"category\":\"child-process\",\"message\":\"'GPU' process exited with 'crashed'\",\"level\":\"fatal\",\"data\":{\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-36862,\"serviceName\":\"GPU\"}},{\"timestamp\":1797514914.493,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:41:54 PM GMT 4 ❌ child-process-gone {\\n  type: 'GPU',\\n  reason: 'crashed',\\n  exitCode: -36862,\\n  serviceName: 'GPU'\\n}\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:41:54 PM GMT 4 ❌ child-process-gone {\\n  type: 'GPU',\\n  reason: 'crashed',\\n  exitCode: -36862,\\n  serviceName: 'GPU'\\n}\"},{\"timestamp\":1797514956.431,\"category\":\"console\",\"data\":{\"arguments\":[\"Discord 1.0.9274\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"Discord 1.0.9274\"},{\"timestamp\":1797514956.69,\"category\":\"electron\",\"message\":\"app.will-finish-launching\",\"type\":\"ui\"},{\"timestamp\":1797514956.691,\"category\":\"electron\",\"message\":\"app.ready\",\"type\":\"ui\"},{\"timestamp\":1797514956.692,\"category\":\"console\",\"data\":{\"arguments\":[\"App ready\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"App ready\"},{\"timestamp\":1797514956.746,\"category\":\"electron\",\"message\":\"app.session-created\",\"type\":\"ui\"},{\"timestamp\":1797514956.75,\"category\":\"console\",\"data\":{\"arguments\":[\"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\\n(Use `Discord --trace-deprecation ...` to show where the warning was created)\"],\"logger\":\"console\"},\"level\":\"error\",\"message\":\"(node:224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\\n(Use `Discord --trace-deprecation ...` to show where the warning was created)\"},{\"timestamp\":1797514956.751,\"category\":\"console\",\"data\":{\"arguments\":[\"Starting app.\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"Starting app.\"},{\"timestamp\":1797514956.762,\"category\":\"console\",\"data\":{\"arguments\":[\"Starting updater.\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"Starting updater.\"},{\"timestamp\":1797514956.784,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.initSplash(false)\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.initSplash(false)\"},{\"timestamp\":1797514956.784,\"category\":\"console\",\"data\":{\"arguments\":[\"allowOptionalUpdates: true\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"allowOptionalUpdates: true\"},{\"timestamp\":1797514956.784,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.updateSplashState checking-for-updates\",\"checking-for-updates\",{\"seconds\":2}],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.updateSplashState checking-for-updates checking-for-updates [object Object]\"},{\"timestamp\":1797514956.784,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.updateSplashState: Windows is null.\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.updateSplashState: Windows is null.\"},{\"timestamp\":1797514956.803,\"category\":\"electron\",\"message\":\"app.web-contents-created\",\"type\":\"ui\"},{\"timestamp\":1797514956.803,\"category\":\"electron\",\"message\":\"app.browser-window-created\",\"type\":\"ui\"},{\"timestamp\":1797514956.81,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:42:36 PM GMT 0 \\n\\n----------------------------------------------\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:42:36 PM GMT 0 \\n\\n----------------------------------------------\"},{\"timestamp\":1797514956.918,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {\\\"releaseChannel\\\":\\\"stable\\\",\\\"sentryDist\\\":\\\"stable-win-x64\\\",\\\"sentryRelease\\\":\\\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\\\",\\\"version\\\":\\\"1.0.9274\\\",\\\"disableUpdater\\\":false}, modulepath: C:\\\\users\\\\t\\\\AppData\\\\Roaming\\\\discord\\\\module_data\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:42:36 PM GMT 1 Discord starting: {\\\"releaseChannel\\\":\\\"stable\\\",\\\"sentryDist\\\":\\\"stable-win-x64\\\",\\\"sentryRelease\\\":\\\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\\\",\\\"version\\\":\\\"1.0.9274\\\",\\\"disableUpdater\\\":false}, modulepath: C:\\\\users\\\\t\\\\AppData\\\\Roaming\\\\discord\\\\module_data\"},{\"timestamp\":1797514956.998,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 \\\"\\\"\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:42:36 PM GMT 2 ✅ webContents.created web1 \\\"\\\"\"},{\"timestamp\":1797514957.005,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 \\\"discord\\\"\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:42:37 PM GMT 3 ✅ window.created win1 \\\"discord\\\"\"},{\"timestamp\":1797514957.013,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen: Update failed\",{\"message\":\"(Other) Reqwest(reqwest::Error { kind: Request, url: \\\"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\\\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \\\"OS Error -2146762482 (FormatMessageW() returned error 317)\\\" }) })\",\"name\":\"Error\",\"stack\":\"Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \\\"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\\\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \\\"OS Error -2146762482 (FormatMessageW() returned error 317)\\\" }) })\\n    at Updater._handleResponse (C:\\\\users\\\\t\\\\AppData\\\\Local\\\\Discord\\\\app-1.0.9274\\\\resources\\\\app.asar\\\\bundle.js:344:11313)\"}],\"logger\":\"console\"},\"level\":\"error\",\"message\":\"splashScreen: Update failed Error: (Other) Reqwest(reqwest::Error { kind: Request, url: \\\"https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043\\\", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: \\\"OS Error -2146762482 (FormatMessageW() returned error 317)\\\" }) })\"},{\"timestamp\":1797514957.015,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.updateSplashState update-failure\",\"update-failure\",{\"seconds\":2}],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.updateSplashState update-failure update-failure [object Object]\"},{\"timestamp\":1797514957.016,\"category\":\"console\",\"data\":{\"arguments\":[\"splashScreen.webContentsSend: SPLASH_UPDATE_STATE\",\"SPLASH_UPDATE_STATE\",[\"[Object]\"]],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [object Array]\"},{\"timestamp\":1797514957.355,\"category\":\"electron\",\"message\":\"app.gpu-info-update\",\"type\":\"ui\"},{\"timestamp\":1797514957.359,\"category\":\"electron\",\"message\":\"app.gpu-info-update\",\"type\":\"ui\"},{\"timestamp\":1797514957.364,\"category\":\"electron\",\"message\":\"app.child-process-gone\",\"type\":\"ui\"},{\"timestamp\":1797514957.365,\"type\":\"process\",\"category\":\"child-process\",\"message\":\"'GPU' process exited with 'crashed'\",\"level\":\"fatal\",\"data\":{\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-36862,\"serviceName\":\"GPU\"}},{\"timestamp\":1797514957.365,\"category\":\"console\",\"data\":{\"arguments\":[\"blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {\\n  type: 'GPU',\\n  reason: 'crashed',\\n  exitCode: -36862,\\n  serviceName: 'GPU'\\n}\"],\"logger\":\"console\"},\"level\":\"log\",\"message\":\"blackbox: 12/17/2026, 1:42:37 PM GMT 4 ❌ child-process-gone {\\n  type: 'GPU',\\n  reason: 'crashed',\\n  exitCode: -36862,\\n  serviceName: 'GPU'\\n}\"}],\"sdkProcessingMetadata\":{\"dynamicSamplingContext\":{\"trace_id\":\"801c0ead11c14a81ac85c4dd1a2aa7c3\",\"release\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"environment\":\"stable\",\"public_key\":\"7a60c374cb0e99ac8a57388db6933711\"}},\"event_id\":\"4e67a3ae48984ab18b5cbae3227be46c\",\"timestamp\":1797514957.488,\"dist\":\"stable-win-x64\",\"sdk\":{\"integrations\":[\"SentryMinidump\",\"ElectronBreadcrumbs\",\"ElectronNet\",\"ElectronContext\",\"ChildProcess\",\"OnUncaughtException\",\"PreloadInjection\",\"AdditionalContext\",\"Screenshots\",\"GpuContext\",\"RendererEventLoopBlock\",\"EventFilters\",\"FunctionToString\",\"LinkedErrors\",\"Console\",\"NodeFetch\",\"OnUnhandledRejection\",\"ContextLines\",\"LocalVariablesAsync\",\"Context\",\"NormalizePaths\"]},\"extra\":{\"release_channel\":\"stable\",\"sentry\":{\"environment\":\"stable\",\"release\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"dist\":\"stable-win-x64\"}}}"],"logger":"console"},"level":"log","message":"blackbox: 12/17/2026, 1:42:37 PM GMT 5 Sentry report: {\"contexts\":{\"trace\":{\"trace_id\":\"0f6d9c9ed870446ea636e730938a06a1\",\"span_id\":\"a562caedfd6b2dfb\"},\"app\":{\"app_start_time\":\"2026-12-17T13:41:53.106Z\",\"app_memory\":2248757248,\"free_memory\":13851693056,\"app_name\":\"discord\",\"app_version\":\"1.0.9274\",\"app_arch\":\"x64\"},\"browser\":{\"name\":\"Chrome\"},\"chrome\":{\"name\":\"Chrome\",\"type\":\"runtime\",\"version\":\"152.0.7977.169\"},\"device\":{\"boot_time\":\"2026-12-17T13:37:42.340Z\",\"arch\":\"x64\",\"memory_size\":16464273408,\"free_memory\":13851693056,\"processor_count\":4,\"cpu_description\":\"Intel(R) Xeon(R) 6975P-C\",\"processor_frequency\":2699,\"family\":\"Desktop\",\"screen_density\":1,\"screen_resolution\":\"1366x768\"},\"node\":{\"name\":\"Node\",\"type\":\"runtime\",\"version\":\"24.23.0\"},\"runtime\":{\"name\":\"Electron\",\"version\":\"44.12.1\"},\"gpu\":{\"name\":\"NVIDIA GeForce GTX 470\",\"active\":false,\"id\":\"0x06cd\",\"vendor_id\":\"0x10de\",\"driver_version\":\"31.0.13.9135\"},\"os\":{\"name\":\"Windows\",\"version\":\"10.0.19043\"},\"culture\":{\"locale\":\"en-US\",\"timezone\":\"Atlantic/Reykjavik\"},\"cloud_resource\":{},\"electron\":{\"crashpad.DelayLoad-LastError\":\"127\",\"crashpad.DelayLoad-ModuleName\":\"USER32.dll\",\"crashpad.ever_had_universal_access_exemption\":\"true\",\"crashpad.LocaleDataPakExists-found_attrs\":\"32\",\"crashpad.LocaleDataPakExists-found_path\":\"C:\\\\users\\\\t\\\\AppData\\\\Local\\\\Discord\\\\app-1.0.9274\\\\locales\\\\en-US.pak\",\"crashpad.osarch\":\"x86_64\",\"crashpad.pid\":\"224\",\"crashpad.ptype\":\"browser\",\"crashpad.chrome-trace-id\":\"10583507806017104154\",\"crashpad.platform\":\"win32\",\"crashpad.process_type\":\"browser\"},\"code_integrity\":{\"bytes_different\":0,\"bytes_compared\":12288,\"nearest_difference_from_instruction_pointer\":null,\"reloc_bytes_different\":0,\"reloc_bytes_compared\":0,\"bytes_skipped\":0,\"is_crash_page_private\":null,\"are_relocations_applied\":true,\"flags\":7}},\"environment\":\"stable\",\"release\":\"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15\",\"tags\":{\"event.origin\":\"electron\",\"event.environment\":\"native\",\"event.process\":\"browser\",\"code_integrity\":\"clean\"},\"level\":\"fatal\",\"platform\":\"native\",..."}],"sdkProcessingMetadata":{"dynamicSamplingContext":{"trace_id":"801c0ead11c14a81ac85c4dd1a2aa7c3","release":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","environment":"stable","public_key":"7a60c374cb0e99ac8a57388db6933711"}},"event_id":"104cdf7dcff04ce3ac4e23eee17b58a8","timestamp":1797514957.588,"dist":"stable-win-x64","sdk":{"integrations":["SentryMinidump","ElectronBreadcrumbs","ElectronNet","ElectronContext","ChildProcess","OnUncaughtException","PreloadInjection","AdditionalContext","Screenshots","GpuContext","RendererEventLoopBlock","EventFilters","FunctionToString","LinkedErrors","Console","NodeFetch","OnUnhandledRejection","ContextLines","LocalVariablesAsync","Context","NormalizePaths"]},"extra":{"release_channel":"stable","sentry":{"environment":"stable","release":"discord-desktop-f327f87239804923ee9d39594de69b59e4f7ba15","dist":"stable-win-x64"}}}
+02dc:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+02dc:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+02dc:trace:process:NtQueryInformationProcess (0xffffffffffffffff,0x00000003,0x7ffffe8fdf50,0x00000060,(nil))
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\oleaut32.dll" at 00006FFFFAE90000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\propsys.dll" at 00006FFFF75A0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rtworkq.dll" at 00006FFFF8140000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mfplat.dll" at 00006FFFF7640000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mf.dll" at 00006FFFF7890000: builtin
+02dc:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\D3DCompiler_47.dll" at 00006FFFF7100000: native
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\libglesv2.dll" at 00006FFFF69F0000: native
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_WAIT_FOR_DEBUGGER" 0000000000000000 0)
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\libegl.dll" at 00006FFFF6960000: native
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dwmapi.dll" at 00006FFFF84A0000: builtin
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_DEFAULT_PLATFORM" 0000000000000000 0)
+02dc:fixme:d3d:wined3d_guess_card No card selector available for card vendor 0000 (using GL_RENDERER "llvmpipe (LLVM 19.1.7, 256 bits)").
+02fc:fixme:thread:QueryThreadCycleTime (0000000000000144,00007FE5CE31FD40): stub!
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\d3d11.dll" at 00006FFFF65C0000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dcomp.dll" at 00006FFFF6590000: builtin
+02dc:trace:loaddll:build_module Loaded L"C:\\windows\\winsxs\\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef\\comctl32.dll" at 00006FFFF8FE0000: builtin
+02dc:fixme:d3d11:d3d11_device_CheckFeatureSupport Returning fake Options support data.
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 85, format_support 00007FFFFEF6F48C partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 115, format_support 00007FFFFEF6F494 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 86, format_support 00007FFFFEF6F49C partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 88, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 88, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 91, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 91, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 24, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 93, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 93, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 93, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 93, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 11, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 65, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 24, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 11, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 24, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 11, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 55, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 45, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 45, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 61, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 56, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 49, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 35, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 54, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 41, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 34, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 16, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 64, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 62, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 59, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 57, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 43, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 42, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 52, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 50, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 38, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 36, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 18, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 17, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 2, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 2, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 2, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 2, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 2, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 10, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 10, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 10, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 10, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 10, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 45, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 26, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 29, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 29, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 40, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 20, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 45, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 3, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 3, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 12, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 12, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 30, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 30, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 4, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 4, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 14, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 14, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 32, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 32, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 63, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 51, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 31, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 31, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 58, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 37, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 13, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 13, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 25, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 56, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 58, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 35, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 37, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 29, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 29, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 28, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 29, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 87, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 88, format_support 00007FFFFE8FE244 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 88, format_support 00007FFFFE8FE244 partial-stub!
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_ENABLED" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_FEATURE_OVERRIDES_DISABLED" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\vk_swiftshader.dll" at 00006FFFF6020000: native
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\dxil.dll" at 00006FFFF5E90000: native
+02dc:trace:loaddll:build_module Loaded L"C:\\users\\t\\AppData\\Local\\Discord\\app-1.0.9274\\dxcompiler.dll" at 00006FFFF45E0000: native
+02dc:fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
+02dc:fixme:process:SetProcessMitigationPolicy (3, 00007FFFFE8FEBE0, 4): stub
+02dc:fixme:process:SetProcessMitigationPolicy (8, 00007FFFFE8FEBE0, 4): stub
+02dc:fixme:dcomp:DCompositionCreateDevice3 00007FFFFEF44AD0, {5f4633fe-1e08-4cb8-8c75-ce24333f5602}, 00007FFFFE8FEC08.
+02dc:trace:process:GetEnvironmentVariableW (L"ELECTRON_DEFAULT_ERROR_MODE" 00006FEC00168000 32767)
+02dc:trace:process:GetEnvironmentVariableW (L"electron_default_error_mode" 00006FEC00168000 32767)
+030c:fixme:thread:NtSetInformationThread info class 24 not supported yet
+030c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+0310:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+031c:fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+00e4:trace:process:NtQueryInformationProcess (0x3b4,0x00000000,0x7ffffe8fe3b0,0x00000030,(nil))
+00e4:trace:process:NtQueryInformationProcess (0x4fc,0x00000000,0x7ffffe8fe410,0x00000030,(nil))
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_RENDERER" 0000000000000000 0)
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VENDOR" 0000000000000000 0)
+00e4:trace:process:NtQueryInformationProcess (0x3b0,0x00000000,0x7ffffe8fe190,0x00000030,(nil))
+02dc:trace:process:GetEnvironmentVariableW (L"ANGLE_GL_VERSION" 0000000000000000 0)
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 103, format_support 00007FFFFE8FDD14 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 103, format_support 00007FFFFE8FDD14 partial-stub!
+02dc:fixme:d3d11:d3d11_device_CheckFormatSupport iface 00007FFFFEF44B20, format 103, format_support 00007FFFFE8FE154 partial-stub!
+02dc:fixme:dxgi:wined3d_bind_flags_from_dxgi_usage Unhandled DXGI usage 0x40.
+031c:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146FA35C9
+031c:trace:seh:dispatch_exception  info[0]=0000000000000000
+031c:trace:seh:dispatch_exception rip=0000000146fa35c9 rsp=00007fe57efcde00 rbp=0000000000000000 eflags=00000246
+031c:trace:seh:dispatch_exception rax=0000000000000000 rbx=00007fe57efce2c0 rcx=0000000000000e40 rdx=0000000000000000
+031c:trace:seh:dispatch_exception rsi=00007fe57efce460 rdi=0000000000000134  r8=0000000000000098  r9=00006fffffcbbe40
+031c:trace:seh:dispatch_exception r10=000000000000010a r11=00000000313d304f r12=00000000ffffffff r13=00006fec0017cd20
+031c:trace:seh:dispatch_exception r14=00007fe57efcde58 r15=00007fe57efce2c1 mxcsr=00001fa1
+031c:trace:seh:call_vectored_handlers calling handler at 0000000147183DA0 code=80000003 flags=0
+031c:trace:seh:call_vectored_handlers handler at 0000000147183DA0 returned 0
+031c:trace:seh:call_seh_handlers calling handler 00006FFFFFC64A40 (rec=00007FE57EFCD5B0, frame=7fe57efcffb0 context=00007FE57EFCD0C0, dispatch=00007FE57EFCC9C0)
+017c:trace:process:NtQueryInformationProcess (0xf0,0x0000001a,0x7ff810ecf418,0x00000008,(nil))
+017c:trace:process:NtQueryInformationProcess (0xf0,0x00000000,0x7ff810ecf3c0,0x00000030,0x7ff810ecf3f4)
+[564:1217/134237.858:ERROR:gpu\ipc\client\command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+0320:fixme:kernelbase:AppPolicyGetThreadInitializationType FFFFFFFFFFFFFFFA, 00007FEC33FEFF50
+017c:trace:process:NtQueryInformationProcess (0xf0,0x0000001a,0x7ff810ecf2e8,0x00000008,(nil))
+017c:trace:process:NtQueryInformationProcess (0xf0,0x00000000,0x7ff810ecf290,0x00000030,0x7ff810ecf2c4)
+017c:trace:process:NtQueryInformationProcess (0xf0,0x00000000,0x7ff810ecf110,0x00000030,(nil))
+017c:trace:process:NtQueryInformationProcess (0xf0,0x00000004,0x7ff810ecf120,0x00000020,(nil))
+017c:trace:process:NtQueryInformationProcess (0xf0,0x00000004,0x7ff810ecf110,0x00000020,(nil))
+017c:trace:seh:GetPerformanceInfo (00007FF810ECF520, 104)
+017c:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+017c:trace:process:NtQueryInformationProcess (0x138,0x00000003,0x7ff810ecf490,0x00000058,(nil))
+017c:trace:process:NtQueryInformationProcess (0x138,0x00000014,0x7ff810ecf58c,0x00000004,(nil))
+017c:fixme:process:NtQueryInformationProcess ProcessHandleCount (0x138,0x7ff810ecf58c,0x00000004,(nil)) stub
+017c:trace:seh:RtlCaptureStackBackTrace (0, 250, 00006B880018DE08, 0000000000000000)
+017c:trace:seh:QueryWorkingSetEx (000000000000013C, 00007FF810ECF580, 48)
+017c:fixme:virtual:get_working_set_ex (process=0x13c,addr=(nil)) Unimplemented information class: MemoryWorkingSetExInformation
+0174:warn:seh:dispatch_exception "[1217/134238.263:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef100 rbp=0000000000000089 eflags=00000206
+0174:trace:seh:dispatch_exception rax=00007ff811eef148 rbx=000000007ff90000 rcx=00007ff811eef120 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef610  r8=00006b88001800e0  r9=00007ff811eef208
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef4e1 r15=0000000000000086 mxcsr=00001f80
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF120 frame=00007FF811EEF340 context=00007FF811EEEC20 dispatch=00007FF811EEE500) sp=7ff811eef4b0
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF340 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed810 rbp=00007ff811eeded0 eflags=00000202
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef120 rcx=00007ff811eeded0 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eeded0 rdi=00007ff811eef340  r8=00007ff811eef120  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed970 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef340 r15=00007ff811eef340 mxcsr=00001f80
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF1D0
+0174:warn:seh:dispatch_exception "[1217/134238.264:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef080 rbp=0000000000000089 eflags=00000202
+0174:trace:seh:dispatch_exception rax=00007ff811eef0c8 rbx=000000007ff90000 rcx=00007ff811eef0a0 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef590  r8=00006b88001800e0  r9=00007ff811eef188
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef461 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF0A0 frame=00007FF811EEF2C0 context=00007FF811EEEBA0 dispatch=00007FF811EEE480) sp=7ff811eef430
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF2C0 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed790 rbp=00007ff811eede50 eflags=00000206
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef0a0 rcx=00007ff811eede50 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eede50 rdi=00007ff811eef2c0  r8=00007ff811eef0a0  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed8f0 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef2c0 r15=00007ff811eef2c0 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF150
+0174:warn:seh:dispatch_exception "[1217/134238.265:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef110 rbp=0000000000000089 eflags=00000202
+0174:trace:seh:dispatch_exception rax=00007ff811eef158 rbx=000000007ff90000 rcx=00007ff811eef130 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef620  r8=00006b88001800e0  r9=00007ff811eef218
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef4f1 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF130 frame=00007FF811EEF350 context=00007FF811EEEC30 dispatch=00007FF811EEE510) sp=7ff811eef4c0
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF350 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed820 rbp=00007ff811eedee0 eflags=00000202
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef130 rcx=00007ff811eedee0 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eedee0 rdi=00007ff811eef350  r8=00007ff811eef130  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed980 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef350 r15=00007ff811eef350 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF1E0
+0238:fixme:dwrite:dwritefontface5_HasVariations 00007FFFFEF2C7A0: stub
+(electron) 'console-message' arguments are deprecated and will be removed. Please use Event<WebContentsConsoleMessageEventParams> object instead.
+13:42:38.268 > splashScreenPreload: signalReady
+00e4:trace:process:GetEnvironmentVariableW (L"USERPROFILE" 00007FFFFE8FC4C0 512)
+00e4:trace:process:GetEnvironmentVariableW (L"TEMP" 00007FFFFE8FBA50 512)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_DISABLE_SECURITY_WARNINGS" 00007FFFFE8FC900 512)
+0238:trace:process:GetEnvironmentVariableW (L"ELECTRON_ENABLE_SECURITY_WARNINGS" 00007FFFFE8FC900 512)
+splashScreen: SPLASH_SCREEN_READY
+00e4:trace:seh:dispatch_exception code=80000003 (EXCEPTION_BREAKPOINT) flags=0 addr=0000000146717F7A
+00e4:trace:seh:dispatch_exception  info[0]=0000000000000000
+00e4:trace:seh:dispatch_exception rip=0000000146717f7a rsp=00007ffffe8fcd90 rbp=00007ffffe8fd120 eflags=00000246
+00e4:trace:seh:dispatch_exception rax=00007ffffe8fcdb8 rbx=00007ffffe8fcde0 rcx=00007ffffe8fcdc8 rdx=00005e9c0015f050
+00e4:trace:seh:dispatch_exception rsi=00007ffffe8fcdc8 rdi=00007ffffe8fcdb8  r8=0000000000000037  r9=00000001432d76af
+00e4:trace:seh:dispatch_exception r10=0000000140000000 r11=0000000000000001 r12=000000014da70e20 r13=0000000140000000
+00e4:trace:seh:dispatch_exception r14=00007ffffe8fcdf0 r15=0000000000000000 mxcsr=00001fa7
+00e4:trace:seh:call_vectored_handlers calling handler at 0000000147183DA0 code=80000003 flags=0
+00e4:trace:seh:call_vectored_handlers handler at 0000000147183DA0 returned 0
+00e4:trace:seh:call_vectored_handlers calling handler at 000000014188A950 code=80000003 flags=0
+00e4:trace:seh:call_vectored_handlers handler at 000000014188A950 returned 0
+00e4:trace:seh:call_seh_handlers calling handler 00000001454CC440 (rec=00007FFFFE8FC530, frame=7ffffe8fd4f8 context=00007FFFFE8FC040, dispatch=00007FFFFE8FB940)
+017c:trace:process:NtQueryInformationProcess (0x23c,0x0000001a,0x7ff810ecf418,0x00000008,(nil))
+017c:trace:process:NtQueryInformationProcess (0x23c,0x00000000,0x7ff810ecf3c0,0x00000030,0x7ff810ecf3f4)
+017c:trace:process:NtQueryInformationProcess (0x23c,0x0000001a,0x7ff810ecf2e8,0x00000008,(nil))
+017c:trace:process:NtQueryInformationProcess (0x23c,0x00000000,0x7ff810ecf290,0x00000030,0x7ff810ecf2c4)
+017c:trace:process:NtQueryInformationProcess (0x23c,0x00000000,0x7ff810ecf110,0x00000030,(nil))
+017c:trace:process:NtQueryInformationProcess (0x23c,0x00000004,0x7ff810ecf120,0x00000020,(nil))
+017c:trace:process:NtQueryInformationProcess (0x23c,0x00000004,0x7ff810ecf110,0x00000020,(nil))
+017c:trace:seh:GetPerformanceInfo (00007FF810ECF520, 104)
+017c:trace:process:NtQueryInformationProcess (0x104,0x00000003,0x7ff810ecf490,0x00000058,(nil))
+017c:trace:process:NtQueryInformationProcess (0x104,0x00000014,0x7ff810ecf58c,0x00000004,(nil))
+017c:fixme:process:NtQueryInformationProcess ProcessHandleCount (0x104,0x7ff810ecf58c,0x00000004,(nil)) stub
+017c:trace:seh:QueryWorkingSetEx (0000000000000108, 00007FF810ECF580, 48)
+017c:fixme:virtual:get_working_set_ex (process=0x108,addr=(nil)) Unimplemented information class: MemoryWorkingSetExInformation
+017c:warn:seh:dispatch_exception "[1217/134239.706:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+017c:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+017c:trace:seh:dispatch_exception  info[0]=00000000000000DD
+017c:trace:seh:dispatch_exception  info[1]=00006B88001801C0
+017c:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff810ecea40 rbp=0000000000000089 eflags=00000202
+017c:trace:seh:dispatch_exception rax=00007ff810ecea88 rbx=000000007ff70000 rcx=00007ff810ecea60 rdx=0000000000000000
+017c:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff810ecef50  r8=00006b88001801c0  r9=00007ff810eceb48
+017c:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180216 r13=00006b88000ae5b0
+017c:trace:seh:dispatch_exception r14=00007ff810ecee21 r15=0000000000000086 mxcsr=00001fa0
+017c:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF810ECEA60 frame=00007FF810ECEC80 context=00007FF810ECE560 dispatch=00007FF810ECDE40) sp=7ff810ecedf0
+017c:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF810ECEC80 target_ip=00006FFFFFA542BA
+017c:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+017c:trace:seh:RtlUnwindEx  info[1]=00006b88001801c0
+017c:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff810ecd150 rbp=00007ff810ecd810 eflags=00000206
+017c:trace:seh:RtlUnwindEx rax=000000007ff70000 rbx=00007ff810ecea60 rcx=00007ff810ecd810 rdx=00006fffffa542ba
+017c:trace:seh:RtlUnwindEx rsi=00007ff810ecd810 rdi=00007ff810ecec80  r8=00007ff810ecea60  r9=00006fffffa6c440
+017c:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff810ecd2b0 r13=000000007ff70000
+017c:trace:seh:RtlUnwindEx r14=00007ff810ecec80 r15=00007ff810ecec80 mxcsr=00001fa0
+017c:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF810ECEB10
+0174:warn:seh:dispatch_exception "[1217/134239.707:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef100 rbp=0000000000000089 eflags=00000206
+0174:trace:seh:dispatch_exception rax=00007ff811eef148 rbx=000000007ff90000 rcx=00007ff811eef120 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef610  r8=00006b88001800e0  r9=00007ff811eef208
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef4e1 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF120 frame=00007FF811EEF340 context=00007FF811EEEC20 dispatch=00007FF811EEE500) sp=7ff811eef4b0
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF340 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed810 rbp=00007ff811eeded0 eflags=00000202
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef120 rcx=00007ff811eeded0 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eeded0 rdi=00007ff811eef340  r8=00007ff811eef120  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed970 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef340 r15=00007ff811eef340 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF1D0
+0024:trace:process:NtQueryInformationProcess (0x60,0x00000000,0x63fe2c,0x00000018,(nil))
+016c:trace:process:NtQueryInformationProcess (0x84,0x00000000,0x7fffffaaf210,0x00000030,(nil))
+0174:warn:seh:dispatch_exception "[1217/134239.728:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\505485bc-5c34-45b1-85e2-a0eae17fd40f: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef100 rbp=0000000000000089 eflags=00000206
+0174:trace:seh:dispatch_exception rax=00007ff811eef148 rbx=000000007ff90000 rcx=00007ff811eef120 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef610  r8=00006b88001800e0  r9=00007ff811eef208
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef4e1 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF120 frame=00007FF811EEF340 context=00007FF811EEEC20 dispatch=00007FF811EEE500) sp=7ff811eef4b0
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF340 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed810 rbp=00007ff811eeded0 eflags=00000202
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef120 rcx=00007ff811eeded0 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eeded0 rdi=00007ff811eef340  r8=00007ff811eef120  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed970 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef340 r15=00007ff811eef340 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF1D0
+0174:warn:seh:dispatch_exception "[1217/134239.731:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B8800180000
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef080 rbp=0000000000000089 eflags=00000202
+0174:trace:seh:dispatch_exception rax=00007ff811eef0c8 rbx=000000007ff90000 rcx=00007ff811eef0a0 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef590  r8=00006b8800180000  r9=00007ff811eef188
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180056 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef461 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF0A0 frame=00007FF811EEF2C0 context=00007FF811EEEBA0 dispatch=00007FF811EEE480) sp=7ff811eef430
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF2C0 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b8800180000
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed790 rbp=00007ff811eede50 eflags=00000206
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef0a0 rcx=00007ff811eede50 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eede50 rdi=00007ff811eef2c0  r8=00007ff811eef0a0  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed8f0 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef2c0 r15=00007ff811eef2c0 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF150
+0174:warn:seh:dispatch_exception "[1217/134239.733:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\505485bc-5c34-45b1-85e2-a0eae17fd40f: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B8800180000
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef080 rbp=0000000000000089 eflags=00000202
+0174:trace:seh:dispatch_exception rax=00007ff811eef0c8 rbx=000000007ff90000 rcx=00007ff811eef0a0 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef590  r8=00006b8800180000  r9=00007ff811eef188
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180056 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef461 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF0A0 frame=00007FF811EEF2C0 context=00007FF811EEEBA0 dispatch=00007FF811EEE480) sp=7ff811eef430
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF2C0 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b8800180000
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed790 rbp=00007ff811eede50 eflags=00000206
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef0a0 rcx=00007ff811eede50 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eede50 rdi=00007ff811eef2c0  r8=00007ff811eef0a0  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed8f0 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef2c0 r15=00007ff811eef2c0 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF150
+0174:warn:seh:dispatch_exception "[1217/134239.733:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\ea2e8d6f-9b57-4fde-9cb6-ded48939cec8: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef110 rbp=0000000000000089 eflags=00000202
+0174:trace:seh:dispatch_exception rax=00007ff811eef158 rbx=000000007ff90000 rcx=00007ff811eef130 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef620  r8=00006b88001800e0  r9=00007ff811eef218
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef4f1 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF130 frame=00007FF811EEF350 context=00007FF811EEEC30 dispatch=00007FF811EEE510) sp=7ff811eef4c0
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF350 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed820 rbp=00007ff811eedee0 eflags=00000202
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef130 rcx=00007ff811eedee0 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eedee0 rdi=00007ff811eef350  r8=00007ff811eef130  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed980 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef350 r15=00007ff811eef350 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF1E0
+0174:warn:seh:dispatch_exception "[1217/134239.734:ERROR:third_party\\crashpad\\crashpad\\util\\file\\filesystem_win.cc:128] GetFileAttributes C:\\users\\t\\AppData\\Roaming\\discord\\Crashpad\\attachments\\505485bc-5c34-45b1-85e2-a0eae17fd40f: File not found. (0x2)\n"
+0174:trace:seh:dispatch_exception code=40010006 (DBG_PRINTEXCEPTION_C) flags=0 addr=00006FFFFF3FCF77
+0174:trace:seh:dispatch_exception  info[0]=00000000000000DD
+0174:trace:seh:dispatch_exception  info[1]=00006B88001800E0
+0174:trace:seh:dispatch_exception rip=00006fffff3fcf77 rsp=00007ff811eef110 rbp=0000000000000089 eflags=00000202
+0174:trace:seh:dispatch_exception rax=00007ff811eef158 rbx=000000007ff90000 rcx=00007ff811eef130 rdx=0000000000000000
+0174:trace:seh:dispatch_exception rsi=0000000000000056 rdi=00007ff811eef620  r8=00006b88001800e0  r9=00007ff811eef218
+0174:trace:seh:dispatch_exception r10=0000000140000000 r11=00000001432d78c1 r12=00006b8800180136 r13=00006b88000accf0
+0174:trace:seh:dispatch_exception r14=00007ff811eef4f1 r15=0000000000000086 mxcsr=00001fa0
+0174:trace:seh:call_seh_handlers calling TEB handler 00006FFFFFA69450 (rec=00007FF811EEF130 frame=00007FF811EEF350 context=00007FF811EEEC30 dispatch=00007FF811EEE510) sp=7ff811eef4c0
+0174:trace:seh:RtlUnwindEx code=40010006 flags=2 end_frame=00007FF811EEF350 target_ip=00006FFFFFA542BA
+0174:trace:seh:RtlUnwindEx  info[0]=00000000000000dd
+0174:trace:seh:RtlUnwindEx  info[1]=00006b88001800e0
+0174:trace:seh:RtlUnwindEx rip=00006fffffc553f5 rsp=00007ff811eed820 rbp=00007ff811eedee0 eflags=00000202
+0174:trace:seh:RtlUnwindEx rax=000000007ff90000 rbx=00007ff811eef130 rcx=00007ff811eedee0 rdx=00006fffffa542ba
+0174:trace:seh:RtlUnwindEx rsi=00007ff811eedee0 rdi=00007ff811eef350  r8=00007ff811eef130  r9=00006fffffa6c440
+0174:trace:seh:RtlUnwindEx r10=0000000000000000 r11=0000000000000246 r12=00007ff811eed980 r13=000000007ff90000
+0174:trace:seh:RtlUnwindEx r14=00007ff811eef350 r15=00007ff811eef350 mxcsr=00001fa0
+0174:trace:seh:RtlRestoreContext returning to 00006FFFFFA542BA stack 00007FF811EEF1E0
+0168:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\OLEAUT32.dll" at 00006FFFFAE90000: builtin
+0168:trace:process:GetEnvironmentVariableW (L"oanocache" 0000000000000000 0)
+0168:fixme:kernelbase:AppPolicyGetProcessTerminationMethod FFFFFFFFFFFFFFFA, 00007FFFFE8FFEE0

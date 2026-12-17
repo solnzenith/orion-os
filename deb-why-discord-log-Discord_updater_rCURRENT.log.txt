@@ -1,0 +1,97 @@
+[2026-12-17 13:41:53.825810 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:41:53.845198 +00:00] INFO [updater]: Determined platform version: "10.0.19043"
+[2026-12-17 13:41:53.846360 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:41:53.854414 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:41:53.854564 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:41:53.854711 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:41:53.854866 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:41:53.856759 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:41:53.857203 +00:00] INFO [updater_client::db]: Set install_id Some("a74eee34-7439-4956-ad38-514a017b3544")
+[2026-12-17 13:41:53.858469 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:41:53.858709 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:41:54.220266 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:41:54.220500 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:42:36.774062 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:42:36.783612 +00:00] INFO [updater]: Determined platform version: "10.0.19043"
+[2026-12-17 13:42:36.784430 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:42:36.797003 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:42:36.797380 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:42:36.797521 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:42:36.797721 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:42:36.798544 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:42:36.798933 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:42:36.799130 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:42:37.012718 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:42:37.013383 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:43:18.865716 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:43:18.879755 +00:00] INFO [updater]: Determined platform version: "10.0.19043"
+[2026-12-17 13:43:18.880639 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:43:18.888200 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:43:18.888360 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:43:18.888606 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:43:18.888704 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:43:18.889177 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:43:18.889406 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:43:18.890274 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:43:18.972034 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:43:18.972173 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:44:01.042045 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:44:01.060349 +00:00] INFO [updater]: Determined platform version: "10.0.19043"
+[2026-12-17 13:44:01.061139 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:44:01.068818 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:44:01.069605 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:44:01.070279 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:44:01.070509 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:44:01.071204 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:44:01.071657 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:44:01.071894 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:44:01.147310 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:44:01.147439 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:44:42.915624 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:44:42.940462 +00:00] INFO [updater]: Determined platform version: "10.0.19043"
+[2026-12-17 13:44:42.942273 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:44:42.951041 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:44:42.951289 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:44:42.951588 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:44:42.951776 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:44:42.953405 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:44:42.954201 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:44:42.954557 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:44:43.038469 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:44:43.038598 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:45:24.925446 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:45:24.949311 +00:00] INFO [updater]: Determined platform version: "10.0.19043"
+[2026-12-17 13:45:24.950930 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:45:24.958268 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:45:24.960939 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:45:24.961116 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:45:24.961341 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:45:24.962172 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:45:24.963632 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:45:24.963945 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:45:25.035453 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:45:25.035603 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.19043", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:46:07.409914 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:46:07.428041 +00:00] INFO [updater]: Determined platform version: "10.0.22000"
+[2026-12-17 13:46:07.430137 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:46:07.442622 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:46:07.442834 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:46:07.443085 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:46:07.444346 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:07.445072 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:07.445395 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:46:07.445669 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:46:07.533968 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:46:07.534095 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=10.0.22000", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
+[2026-12-17 13:46:49.755106 +00:00] INFO [updater]: Logging initialized
+[2026-12-17 13:46:49.770782 +00:00] INFO [updater]: Determined platform version: "6.3.9600"
+[2026-12-17 13:46:49.776293 +00:00] INFO [updater_client]: Starting updater main thread. Application root: "C:\\users\\t\\AppData\\Local\\Discord"
+[2026-12-17 13:46:49.785847 +00:00] INFO [updater_client]: Updater initialization complete
+[2026-12-17 13:46:49.786283 +00:00] INFO [updater_client]: Updater received command 0: UpdateToLatest { options: Some(UpdateOptions { skip_host_delta: false, skip_module_delta: {}, skip_all_module_delta: false, allow_optional_updates: true, manifest_timeout_ms: None, allow_interleaved_install_progress: true }) }
+[2026-12-17 13:46:49.787017 +00:00] INFO [updater_client::install]: Starting update to latest.
+[2026-12-17 13:46:49.787108 +00:00] INFO [updater_client::db]: Opening installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:49.787605 +00:00] INFO [updater_client::db]: Opened installer database (exclusive: true, caller: update_to_latest).
+[2026-12-17 13:46:49.787795 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: true, caller: "update_to_latest", strong count: 1)
+[2026-12-17 13:46:49.787908 +00:00] INFO [updater_client::api]: Requesting manifest for HostIdentifier { name: APP, release_channel: STABLE, platform: WIN, arch: X64 }, from Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("updates.discord.com")), port: None, path: "/", query: None, fragment: None }
+[2026-12-17 13:46:49.938807 +00:00] INFO [updater_client::db]: Dropping database reference (exclusive: false, caller: "update_to_latest (snapshot)", strong count: 1)
+[2026-12-17 13:46:49.939411 +00:00] ERROR [updater_client]: Failed 0: Other(Reqwest(reqwest::Error { kind: Request, url: "https://updates.discord.com/distributions/app/manifests/latest?install_id=a74eee34-7439-4956-ad38-514a017b3544&channel=stable&platform=win&arch=x64&platform_version=6.3.9600", source: hyper_util::client::legacy::Error(Connect, Os { code: -2146762482, kind: Uncategorized, message: "OS Error -2146762482 (FormatMessageW() returned error 317)" }) }))
