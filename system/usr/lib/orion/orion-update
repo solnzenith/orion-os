@@ -10,7 +10,8 @@ def out(*c, t=60):
 def orion():
     have = (share / "version").read_text().strip(); r = {"have": have, "new": "", "notes": "", "online": False}
     try:
-        with urllib.request.urlopen((share / "update-source").read_text().strip() + "update.json", timeout=20) as f: m = json.load(f)
+        with urllib.request.urlopen((share / "update-source").read_text().strip(), timeout=20) as f: files = {a["name"]: a["browser_download_url"] for a in json.load(f)["assets"]}
+        with urllib.request.urlopen(files["update.json"], timeout=20) as f: m = json.load(f)
         r["online"] = True
         if subprocess.run(["dpkg", "--compare-versions", str(m["version"]), "gt", have]).returncode == 0: r.update(new=m["version"], notes=m.get("notes", ""))
     except (OSError, ValueError, KeyError): pass

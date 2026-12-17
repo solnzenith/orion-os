@@ -19,7 +19,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build results
-          docker run --rm --privileged -v "$PWD:/repo" -w /repo -e OVERLAY_ONLY=$([ "$TEST_ONLY" = true ] && echo 1) -e ORION_BUILD=${{ github.run_number }} -e ORION_REPO=${{ github.repository }} -e ORION_NOTES debian:trixie bash iso/build.sh 2>&1 | tee results/build.txt
+          docker run --rm --privileged -v "$PWD:/repo" -w /repo -e OVERLAY_ONLY=$([ "$TEST_ONLY" = true ] && echo 1) -e ORION_BUILD=${{ github.run_number }} -e ORION_REPO_ID=${{ github.repository_id }} -e ORION_NOTES debian:trixie bash iso/build.sh 2>&1 | tee results/build.txt
           sudo chown -R "$USER" build
           cp build/lb-tail.txt build/packages.txt build/SHA256SUMS results/ 2>/dev/null || true
       - name: Fetch the last ISO

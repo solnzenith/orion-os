@@ -169,10 +169,11 @@ def updates(v):
     c.write_text(c.read_text().replace(f"Version: {old}", f"Version: {new}")); pathlib.Path("/tmp/newer/usr/share/orion/version").write_text(new + "\n"); pathlib.Path("/tmp/newer/usr/share/orion/added-by-update").write_text("yes\n")
     name = f"orion-desktop_{new}_amd64.deb"; subprocess.run(["dpkg-deb", "--root-owner-group", "-Zxz", "-b", "/tmp/newer", str(www / name)], check=True, stdout=subprocess.DEVNULL)
     import hashlib; b = (www / name).read_bytes(); (www / "update.json").write_text(json.dumps({"version": new, "deb": name, "sha256": hashlib.sha256(b).hexdigest(), "size": len(b), "notes": "Test"}))
+    (www / "release.json").write_text(json.dumps({"assets": [{"name": n, "browser_download_url": f"http://10.0.2.2:8099/{n}"} for n in ("update.json", name)]}))
     srv = subprocess.Popen(["python3", "-m", "http.server", "8099", "-d", str(www)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         v.user("mkdir -p Documents; echo my-work > Documents/keep.txt; echo '{\"dark\": false}' > .config/orion/settings.json; sha256sum Documents/keep.txt .config/orion/settings.json > /tmp/before")
-        v.sh("echo '# my own change' >> /etc/nftables.conf; sed -e 's#\"https://\"#\"http://\"#' -e 's#/run/live/medium#/run/none#' /usr/lib/orion/orion-admin > /tmp/oa; echo http://10.0.2.2:8099/ > /usr/share/orion/update-source")
+        v.sh("echo '# my own change' >> /etc/nftables.conf; sed -e 's#\"https://\"#\"http://\"#g' -e 's#/run/live/medium#/run/none#' /usr/lib/orion/orion-admin > /tmp/oa; echo http://10.0.2.2:8099/release.json > /usr/share/orion/update-source")
         t = time.time(); r = v.sh("python3 -I /tmp/oa update > /tmp/up.txt 2>&1; c=$?; grep -vE '^(dl|pm)status' /tmp/up.txt | grep -E '^(@|E:|W:|dpkg|Err)' | tail -15; exit $c", 900); ok = check("update installs", r, 16); log(f"    took {time.time() - t:.0f}s")
         ok &= check("new version in place", v.sh(f"dpkg-query -W orion-desktop; grep -qx '{new}' /usr/share/orion/version && test -e /usr/share/orion/added-by-update && grep -q '@restart' /tmp/up.txt"))
         ok &= check("home files untouched", v.user("sha256sum -c /tmp/before")); ok &= check("own changes in /etc kept", v.sh("grep -q 'my own change' /etc/nftables.conf"))
@@ -185,7 +186,7 @@ def updates(v):
 
 def tampered(v, www, new):
     m = json.loads((www / "update.json").read_text()); good = m["version"]; m["version"] = new + ".9"; m["sha256"] = "0" * 64; (www / "update.json").write_text(json.dumps(m))
-    v.sh("echo http://10.0.2.2:8099/ > /usr/share/orion/update-source"); return check("damaged download refused", v.sh(f"python3 -I /tmp/oa update 2>&1 | grep -E '^E:' | grep damaged; dpkg-query -W -f '${{Version}}' orion-desktop | grep -qx '{new}'", 400))
+    v.sh("echo http://10.0.2.2:8099/release.json > /usr/share/orion/update-source"); return check("damaged download refused", v.sh(f"python3 -I /tmp/oa update 2>&1 | grep -E '^E:' | grep damaged; dpkg-query -W -f '${{Version}}' orion-desktop | grep -qx '{new}'", 400))
 
 def cpu():
     """Do the coding tools start on a 2012 Intel processor (no AVX2)? An unsupported instruction would stop them here."""

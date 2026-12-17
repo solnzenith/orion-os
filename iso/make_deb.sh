@@ -1,5 +1,5 @@
 #!/bin/bash
-# make_deb.sh <overlay> <version> <output dir> <repository> : packs Orion itself as one Debian package,
+# make_deb.sh <overlay> <version> <output dir> <repository id> : packs Orion itself as one Debian package,
 # so installed PCs can update in place.
 set -euo pipefail
 overlay=$1 ver=$2 out=$3 repo=$4 here=$(dirname "$0")
@@ -8,7 +8,8 @@ rsync -a --exclude /etc --exclude /usr/share/wine "$overlay/" "$p/"
 # Files in /etc may belong to other packages or be changed by the owner, so orion-etc places them.
 mkdir -p "$p/usr/share/orion/etc" "$p/DEBIAN"; rsync -a --exclude /calamares "$overlay/etc/" "$p/usr/share/orion/etc/"
 echo "$ver" >"$p/usr/share/orion/version"
-echo "https://github.com/$repo/releases/download/updates/" >"$p/usr/share/orion/update-source"
+# By number, not by name: an account name can change, and a stranger could then register the old one.
+echo "https://api.github.com/repositories/$repo/releases/tags/updates" >"$p/usr/share/orion/update-source"
 deps=$(grep -v '^#' "$here/orion-depends.list" | tr -s ' \n' '\n' | sed '/^$/d' | paste -sd, | sed 's/,/, /g')
 cat >"$p/DEBIAN/control" <<EOF
 Package: orion-desktop

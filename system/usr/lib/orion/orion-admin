@@ -21,12 +21,14 @@ def newest():
     """Orion's own newest package, checked against the size and checksum its makers published."""
     src = pathlib.Path("/usr/share/orion/update-source").read_text().strip()
     if not src.startswith("https://"): sys.exit("E: updates must come over a secure connection")
-    with urllib.request.urlopen(src + "update.json", timeout=30) as r: m = json.load(r)
+    with urllib.request.urlopen(src, timeout=30) as r: files = {f["name"]: f["browser_download_url"] for f in json.load(r)["assets"]}
+    if not all(u.startswith("https://") for u in files.values()): sys.exit("E: updates must come over a secure connection")
+    with urllib.request.urlopen(files["update.json"], timeout=30) as r: m = json.load(r)
     have = subprocess.run(["dpkg-query", "-W", "-f", "${Version}", "orion-desktop"], capture_output=True, text=True).stdout
     if subprocess.run(["dpkg", "--compare-versions", str(m["version"]), "gt", have or "0"]).returncode: return None
     if not re.fullmatch(r"orion-desktop_[0-9.]+_amd64\.deb", m["deb"]) or not 0 < int(m["size"]) < 300 << 20: sys.exit("E: the update list looks wrong")
     say("@step Downloading Orion " + m["version"])
-    with urllib.request.urlopen(src + m["deb"], timeout=60) as r: data = r.read(int(m["size"]) + 1)
+    with urllib.request.urlopen(files[m["deb"]], timeout=60) as r: data = r.read(int(m["size"]) + 1)
     if len(data) != int(m["size"]) or hashlib.sha256(data).hexdigest() != m["sha256"]: sys.exit("E: the Orion update was damaged on the way. Try again.")
     new = CACHE / "new"; shutil.rmtree(new, ignore_errors=True); new.mkdir(parents=True, mode=0o755); (new / m["deb"]).write_bytes(data); return new / m["deb"]
 def update():
