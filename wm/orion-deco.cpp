@@ -2,15 +2,13 @@
 // A bar takes the colour of the app below it, so the two read as one window. Windows programs get the
 // bar they were made for (title on the left, three flat buttons on the right); the rest match
 // qml/Orion/Ui/AppWindow.qml. Every floating window also gets round corners and a fine outline, and
-// the grey frame Wine paints where real Windows has an invisible resize edge is cut away. Grown from Wayfire 0.9's "decoration" plugin,
+// the grey frame Wine paints where real Windows has an invisible resize edge is painted over with the app's own colours next to it. Grown from Wayfire 0.9's "decoration" plugin,
 // Copyright (c) 2018 Ilia Bozhinov and the Wayfire contributors, MIT licence.
 #include <cairo.h>
 #include <cmath>
 #include <linux/input-event-codes.h>
 #include <pango/pangocairo.h>
 #include <wayfire/core.hpp>
-#include <wayfire/debug.hpp>
-#include <unistd.h>
 #include <wayfire/matcher.hpp>
 #include <wayfire/nonstd/wlroots-full.hpp>
 #include <wayfire/opengl.hpp>
@@ -74,12 +72,14 @@ uniform vec4 edge;
 uniform float radius;
 uniform float scale;
 uniform vec4 veil;
+uniform vec4 keep;
+uniform vec2 pixel;
 void main()
 {
     vec2 half_size = box.zw * 0.5;
     vec2 q = abs(at - box.xy - half_size) - half_size + radius;
     float d = (length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius) * scale;
-    vec4 c = mix(get_pixel(uvpos), vec4(veil.rgb, 1.0), veil.a);
+    vec4 c = mix(get_pixel(uvpos + (clamp(at, keep.xy, keep.zw) - at) * pixel), vec4(veil.rgb, 1.0), veil.a);
     float line = clamp(d + 1.5, 0.0, 1.0) * edge.a;
     c = vec4(mix(c.rgb, edge.rgb * c.a, line), c.a);
     gl_FragColor = c * clamp(0.5 - d, 0.0, 1.0);
@@ -94,6 +94,7 @@ class orion_frame_node_t : public wf::scene::transformer_base_node_t
     std::weak_ptr<wf::toplevel_view_interface_t> view;
     wf::geometry_t box{0, 0, 0, 0};
     bool light = false, square = false;
+    std::array<int, 4> over{};         // how much to paint over: left, top, right, bottom
     std::optional<wf::color_t> veil;   // shown instead of the app until it has drawn something
 
     orion_frame_node_t(wayfire_toplevel_view v) : transformer_base_node_t(false) { view = v->weak_from_this(); }
@@ -146,6 +147,11 @@ class orion_frame_node_t : public wf::scene::transformer_base_node_t
                 p.uniform4f("veil", self->veil ? glm::vec4(self->veil->r, self->veil->g, self->veil->b, 1) : glm::vec4(0));
                 p.uniform1f("radius", self->square ? 0 : RADIUS);
                 p.uniform1f("scale", target.scale);
+                auto lo = [] (float edge, int n) { return n ? edge + n + 0.5f : -1e6f; };
+                auto hi = [] (float edge, int n) { return n ? edge - n - 0.5f : 1e6f; };
+                const auto& o = self->over;
+                p.uniform4f("keep", {lo(x1, o[0]), lo(y1, o[1]), hi(x2, o[2]), hi(y2, o[3])});
+                p.uniform2f("pixel", 1.0f / all.width, -1.0f / all.height);
                 for (const auto& b : rim) { target.logic_scissor(wlr_box_from_pixman_box(b)); GL_CALL(glDrawArrays(GL_TRIANGLE_FAN, 0, 4)); }
                 p.deactivate();
             }
@@ -449,17 +455,15 @@ class orion_decorator_t : public wf::custom_data_t
     std::weak_ptr<wf::toplevel_view_interface_t> held;
     std::shared_ptr<orion_deco_node_t> bar;       // not there for windows that draw their own
     std::shared_ptr<orion_frame_node_t> frame;    // only while the window floats
-    // Wine painted its frame into the picture: cut it away. [1]: while maximised, when nearly every such window has one.
-    struct frame_t { int sides = 0, top = 0; };
-    using frames_t = std::array<frame_t, 2>;
-    frames_t edge{};
-    static std::map<std::string, frames_t>& known() { static std::map<std::string, frames_t> k; return k; }   // so an app's second window is right at once
-    int without = 0;                              // looks in a row that found less frame than there was
+    // Where Wine painted its frame into the picture: left, top, right, bottom. The window keeps its size, the frame node hides it.
+    using sides_t = std::array<int, 4>;
+    sides_t over{};
+    static std::map<std::pair<std::string, bool>, sides_t>& known() { static std::map<std::pair<std::string, bool>, sides_t> k; return k; }   // so it is never seen twice
     uint32_t tiled = 0;
     uint32_t born = 0;
     bool drew = false;                            // the app has put something in its window
     wf::option_wrapper_t<wf::color_t> bar_color{"orion-deco/bar_color"};
-    wf::wl_idle_call again;
+    wf::wl_idle_call again, resync;
     bool light = false;
 
     // ── What colour is the app? ─────────────────────────────────────────────
@@ -481,7 +485,7 @@ class orion_decorator_t : public wf::custom_data_t
         looks = 0;
         arm();
     }
-    void unwatch() { on_commit.disconnect(); on_gone.disconnect(); timer.disconnect(); again.disconnect(); surface = nullptr; }
+    void unwatch() { on_commit.disconnect(); on_gone.disconnect(); timer.disconnect(); again.disconnect(); resync.disconnect(); surface = nullptr; }
     void arm()   // soon after the window first draws, seldom after that, never while nothing changes
     {
         if (!timer.is_connected()) timer.set_timeout(looks < 4 ? 60 : looks < 20 ? 300 : 2000, [=] () { looks++; look(); });
@@ -520,26 +524,13 @@ class orion_decorator_t : public wf::custom_data_t
         const bool calm = (next.tiled_edges == state.tiled_edges) && (next.fullscreen == state.fullscreen) && (next.geometry == state.geometry);
         if (!bar && calm && !state.fullscreen && is_windows_app(view->get_app_id()))
         {
-            auto wines = [&] (int x, int y) { auto p = pixel(x, y); return (std::abs(p[0] - WINE_KEY[0]) < 3) && (std::abs(p[1] - WINE_KEY[1]) < 3) && (std::abs(p[2] - WINE_KEY[2]) < 3); };
-            const int hits = wines(2, h / 2) + wines(2, h / 3) + wines(w - 3, h / 2) + wines(w / 2, h - 3);
-            const frame_t now{hits >= 3 || (hits && edge[state.tiled_edges ? 1 : 0].sides) ? WINE_EDGE : 0, wines(w / 2, 2) && wines(w / 3, 2) ? WINE_EDGE : 0};
-            auto& was = edge[state.tiled_edges ? 1 : 0];
-            const bool differs = (now.sides != was.sides) || (now.top != was.top), less = (now.sides < was.sides) || (now.top < was.top);
-            without = less ? without + 1 : 0;
-            // An app that has not repainted since its size changed shows an old picture. Don't believe the first one.
-            if (less && (without < 6)) again.run_once([=] () { arm(); });
-            else if (differs)
-            {
-                // A floating window keeps the size the app gave it; a maximised one fills its place without the frame.
-                const auto old = margins(state);
-                was = now;
-                without = 0;
-                if (!state.tiled_edges && now.top && !known().count(view->get_app_id())) edge[1] = now;   // it will look the same when maximised
-                known()[view->get_app_id()] = edge;
-                next.margins = margins(next);
-                if (!state.tiled_edges) next.geometry = wf::expand_geometry_by_margins(wf::shrink_geometry_by_margins(next.geometry, old), next.margins);
-                wf::get_core().tx_manager->schedule_object(view->toplevel());
-            }
+            // Its third pixel has a colour of its own, and the app begins after the fourth.
+            auto key = [&] (int x, int y) { auto p = pixel(x, y); return (std::abs(p[0] - WINE_KEY[0]) < 3) && (std::abs(p[1] - WINE_KEY[1]) < 3) && (std::abs(p[2] - WINE_KEY[2]) < 3); };
+            auto wines = [&] (int x, int y, int dx, int dy) { return key(x, y) && !key(x + dx * 4, y + dy * 4); };
+            const int a = w / 3, b = w * 3 / 4, c = h / 3, d = h * 3 / 4;
+            const sides_t now{wines(2, c, 1, 0) || wines(2, d, 1, 0) ? WINE_EDGE : 0, wines(a, 2, 0, 1) || wines(b, 2, 0, 1) ? WINE_EDGE : 0,
+                wines(w - 3, c, -1, 0) || wines(w - 3, d, -1, 0) ? WINE_EDGE : 0, wines(a, h - 3, 0, -1) || wines(b, h - 3, 0, -1) ? WINE_EDGE : 0};
+            if (now != over) { over = now; known()[{view->get_app_id(), state.tiled_edges != 0}] = now; resync.run_once([=] () { sync(); }); }
         }
         // Windows programs like to put themselves under the top bar, where nobody can reach their buttons.
         if (calm && !state.fullscreen && !state.tiled_edges && view->get_output())
@@ -560,13 +551,19 @@ class orion_decorator_t : public wf::custom_data_t
 
         // The colour most of the app's top edge has. A picture or a game has no such colour: keep the last one.
         std::map<rgb, int> votes;
-        for (int i = 1; i <= 7; i++) votes[pixel(w * i / 8, std::min(h - 1, 3 + (bar ? 0 : edge[state.tiled_edges ? 1 : 0].top)))]++;
+        for (int i = 1; i <= 7; i++) votes[pixel(w * i / 8, std::min(h - 1, 3 + over[1]))]++;
         auto best = std::max_element(votes.begin(), votes.end(), [] (auto& a, auto& b) { return a.second < b.second; });
         if (best->second < 3) return;
         const wf::color_t seen{best->first[0] / 255.0, best->first[1] / 255.0, best->first[2] / 255.0, 1};
         if (bar && !(bar->seen && (*bar->seen == seen))) { bar->seen = seen; bar->redraw(); }
         if (frame && (frame->light != is_light(seen))) { frame->light = is_light(seen); view->damage(); }
         light = is_light(seen);
+    }
+
+    void recall(wayfire_toplevel_view view)
+    {
+        auto k = known().find({view->get_app_id(), view->toplevel()->current().tiled_edges != 0});
+        if (!bar && (k != known().end())) over = k->second;
     }
 
     // ── Keeping up with the window ──────────────────────────────────────────
@@ -577,9 +574,9 @@ class orion_decorator_t : public wf::custom_data_t
         const auto state = view->toplevel()->current();
         if (bar) bar->sync(wf::dimensions(view->get_geometry()), state);
         const bool floats = !state.fullscreen && !state.tiled_edges;
-        if (tiled != state.tiled_edges) { tiled = state.tiled_edges; looks = without = 0; if (surface) arm(); }   // look closely again
+        if (tiled != state.tiled_edges) { tiled = state.tiled_edges; looks = 0; recall(view); if (surface) arm(); }   // look closely again
         auto chain = view->get_transformed_node();
-        const bool wanted = floats || (!state.fullscreen && (edge[1].sides || edge[1].top));
+        const bool wanted = floats || (!state.fullscreen && (over != sides_t{}));
         if (wanted && !frame)
         {
             frame = std::make_shared<orion_frame_node_t>(view);
@@ -591,6 +588,7 @@ class orion_decorator_t : public wf::custom_data_t
         {
             auto box = view->get_geometry();
             if (frame->square == floats) { frame->square = !floats; view->damage(); }
+            if (frame->over != over) { frame->over = over; view->damage(); }
             if (bar && floats) box = {box.x + GRIP, box.y + GRIP, box.width - 2 * GRIP, box.height - 2 * GRIP};
             if (box != frame->box) { chain->begin_transform_update(); frame->box = box; chain->end_transform_update(); }
         }
@@ -605,11 +603,7 @@ class orion_decorator_t : public wf::custom_data_t
     const bool has_bar;
     orion_decorator_t(wayfire_toplevel_view v, bool with_bar) : held(v->weak_from_this()), has_bar(with_bar)
     {
-        if (!with_bar && is_windows_app(v->get_app_id()))
-        {
-            auto k = known().find(v->get_app_id());
-            if (k != known().end()) edge = k->second; else edge[1].sides = WINE_EDGE;
-        }
+        if (!with_bar) recall(v);
         if (with_bar)
         {
             bar = std::make_shared<orion_deco_node_t>(v);
@@ -629,9 +623,7 @@ class orion_decorator_t : public wf::custom_data_t
     wf::decoration_margins_t margins(const wf::toplevel_state_t& s)
     {
         if (bar) return margins_for(s, bar->title());
-        if (s.fullscreen) return {0, 0, 0, 0};
-        const auto& cut = edge[s.tiled_edges ? 1 : 0];
-        return wf::decoration_margins_t{.left = -cut.sides, .right = -cut.sides, .bottom = -cut.sides, .top = -cut.top};
+        return {0, 0, 0, 0};
     }
 };
 
@@ -645,11 +637,6 @@ class orion_deco_t : public wf::plugin_interface_t
         {
             auto top = std::dynamic_pointer_cast<wf::toplevel_t>(obj);
             if (!top) continue;
-            if (access("/run/orion-deco-log", F_OK) == 0)   // TRIAL
-            {
-                auto& n = top->pending(); auto& c = top->current();
-                LOGI("orion-tx tiled ", c.tiled_edges, "->", n.tiled_edges, " fs ", n.fullscreen, " geo ", c.geometry, "->", n.geometry, " margins ", n.margins.left, ",", n.margins.top, ",", n.margins.bottom);
-            }
             if (auto d = top->get_data<orion_decorator_t>()) { top->pending().margins = d->margins(top->pending()); continue; }
             if (top->current().mapped || !top->pending().mapped) continue;
             auto view = wf::find_view_for_toplevel(top);
@@ -659,6 +646,14 @@ class orion_deco_t : public wf::plugin_interface_t
     // Before this moment there is no telling whether a window comes from a Windows program.
     wf::signal::connection_t<wf::view_mapped_signal> on_map = [=] (wf::view_mapped_signal *ev) { update(ev->view); };
     wf::signal::connection_t<wf::view_decoration_state_updated_signal> on_state = [=] (wf::view_decoration_state_updated_signal *ev) { update(ev->view); };
+
+    // Some programs draw their window's shadow with thin windows of their own. Those must not take the keyboard away from it.
+    wf::signal::connection_t<wf::view_focus_request_signal> on_focus = [=] (wf::view_focus_request_signal *ev)
+    {
+        if (!ev->view || wf::toplevel_cast(ev->view)) return;
+        auto s = ev->view->get_wlr_surface();
+        if (s && wlr_xwayland_surface_try_from_wlr_surface(s) && (std::min(s->current.width, s->current.height) <= 24)) ev->carried_out = true;
+    };
 
     bool wants_bar(wayfire_toplevel_view v) { return v->should_be_decorated() && !ignore.matches(v); }
     bool wants_frame(wayfire_toplevel_view v)   // programs from the Windows and old Linux world that draw their own bar
@@ -720,6 +715,7 @@ class orion_deco_t : public wf::plugin_interface_t
         OpenGL::render_end();
         wf::get_core().connect(&on_state);
         wf::get_core().connect(&on_map);
+        wf::get_core().connect(&on_focus);
         wf::get_core().tx_manager->connect(&on_tx);
         for (auto& v : wf::get_core().get_all_views()) update(v);
     }
