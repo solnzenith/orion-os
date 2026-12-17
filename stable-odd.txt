@@ -1,0 +1,72 @@
+== odd
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 21s
+-- Notion.Notion
+   at 14s: 
+{"error": "The installer closed before it finished. If you cancelled it, you can open the file again."}
+35s
+00e8:err:shell:SHGetFileInfoW pidl is null!
+-- AnyDesk.AnyDesk
+   at 14s: 
+{"error": "The installer closed before it finished. If you cancelled it, you can open the file again."}
+29s
+002c:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
+00a4:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+-- Google.Chrome
+   at 14s: 
+{"error": "The installer closed before it finished. If you cancelled it, you can open the file again."}
+33s
+0188:err:ole:create_server class {4b0e051d-1299-582c-bd97-9fda419030b1} not registered
+0214:err:ole:com_get_class_object no class object {4b0e051d-1299-582c-bd97-9fda419030b1} could be created for context 0x1
+0214:err:dllhost:wWinMain Can't create instance of {4b0e051d-1299-582c-bd97-9fda419030b1}
+0188:err:ole:com_get_class_object no class object {4b0e051d-1299-582c-bd97-9fda419030b1} could be created for context 0x4
+0188:err:ole:create_server class {8018f647-bf07-55bb-82be-a2d7049f7ce4} not registered
+0188:err:ole:com_get_class_object no class object {8018f647-bf07-55bb-82be-a2d7049f7ce4} could be created for context 0x4
+0188:err:ole:create_server class {8018f647-bf07-55bb-82be-a2d7049f7ce4} not registered
+0188:err:ole:com_get_class_object no class object {8018f647-bf07-55bb-82be-a2d7049f7ce4} could be created for context 0x4
+0188:err:ole:create_server class {8018f647-bf07-55bb-82be-a2d7049f7ce4} not registered
+0188:err:ole:com_get_class_object no class object {8018f647-bf07-55bb-82be-a2d7049f7ce4} could be created for context 0x4
+00e0:err:msi:execute_script Execution of script 0 halted; action L"DoInstall" returned 1627
+00e0:err:msi:ITERATE_Actions Execution halted, action L"InstallFinalize" returned 1627
+/home/t/odd/.local/share/orion/windows/drive_c/Program Files:
+Common Files
+Internet Explorer
+Windows Media Player
+Windows NT
+
+/home/t/odd/.local/share/orion/windows/drive_c/Program Files (x86):
+Common Files
+Google
+Internet Explorer
+Windows Media Player
+Windows NT
+
+/home/t/odd/.local/share/orion/windows/drive_c/users/t/AppData/Local:
+Microsoft
+Programs
+Temp
+
+/home/t/odd/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs:
+ * * * * * * * * * * * * * * * * * *
+   info 2026-12-17 14:10:45.008  installer     32     36                                  main - * AnyDesk Windows Startup *
+   info 2026-12-17 14:10:45.008  installer     32     36                                  main - * Version 9.8.6 (release/win_9.8.6 702d6f2acb86959a0cd4408617ae62f01b1c265f)
+   info 2026-12-17 14:10:45.008  installer     32     36                                  main - 
+   info 2026-12-17 14:10:45.008  installer     32     36                                  main - Command Line params: "Z:\home\t\odd\.local\share\orion\windows\incoming\tmppj42y5so\AnyDesk.exe" --inst
+   info 2026-12-17 14:10:45.008  installer     32     36                                  main - Process started at 2026-12-17. PID 32. OS is Windows 10 (64 bit)
+   info 2026-12-17 14:10:45.008  installer     32     36                         impl_selector - using sse2 (intrinsics)
+warning 2026-12-17 14:10:45.009  installer     32     36                       installer_utils - Key SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\AnyDesk is not valid.
+   info 2026-12-17 14:10:45.009  installer     32     36          base.data.config_application - Adding GPO defaults layer.
+   info 2026-12-17 14:10:45.009  installer     32     36          base.data.config_application - Adding GPO overrides layer.
+warning 2026-12-17 14:10:45.010  installer     32     36                       installer_utils - Key SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\AnyDesk is not valid.
+warning 2026-12-17 14:10:45.011  installer     32     36                       installer_utils - 	1 times: Key SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\AnyDesk is not valid.
+   info 2026-12-17 14:10:45.011  installer     32     36          base.data.config_application - Adding GPO defaults layer.
+   info 2026-12-17 14:10:45.011  installer     32     36          base.data.config_application - Adding GPO overrides layer.
+warning 2026-12-17 14:10:45.022  installer     32     36                            terminator - All clear!
+   info 2026-12-17 14:10:45.022  installer     32     36                   installer.installer - Installing AnyDesk on this computer (0/0).
+   info 2026-12-17 14:10:45.024  installer     32     36            installation.svc_installer - Stopping the service.
+   info 2026-12-17 14:10:45.024  installer     32     36            installation.svc_installer - Old service is not running.
+   info 2026-12-17 14:10:45.024  installer     32     36            installation.svc_installer - Stopping the volatile service.
+   info 2026-12-17 14:10:45.025  installer     32     36            installation.svc_installer - Old service is not running.
+   info 2026-12-17 14:10:45.025  installer     32     36                   installer.installer - Previous version of AnyDesk found.
+   info 2026-12-17 14:10:45.026  installer     32     36                                  main - Terminated (11341828).
