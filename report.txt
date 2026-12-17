@@ -1,0 +1,176 @@
+[   0.0] ===== android
+[  11.3] serial shell: True
+[  14.0] PASS overlay applied
+[  20.1] PASS binder
+[  20.1]     /dev/binder
+[  20.1]     /dev/hwbinder
+[  20.1]     /dev/vndbinder
+[ 109.7] PASS android image download
+[ 109.7]     [Downloading] 795.02 MB/847.45 MB       7.21 MB/s(approx.) 
+[ 109.7]     [Downloading] 817.95 MB/847.45 MB      11.46 MB/s(approx.) 
+[ 109.7]     [Downloading] 841.02 MB/847.45 MB      11.53 MB/s(approx.) 
+[ 109.7]     [Downloading]    0.0 MB/189.82 MB        0.0 kB/s(approx.) Created symlink '/etc/systemd/system/multi-user.target.wants/waydroid-container.service' → '/usr/lib/systemd/system/waydroid-container.service'.
+[ 109.7]     [properties]
+[ 109.7]     persist.waydroid.multi_windows = true
+[ 109.7]     debug.sf.nobootanimation = 1
+[ 109.7]     pm.dexopt.install = speed
+[ 109.7]     pm.dexopt.first-boot = verify
+[ 109.7]     dalvik.vm.dex2oat-threads = 2
+[ 109.7]     ro.hardware.gralloc = default
+[ 109.7]     ro.hardware.egl = swiftshader
+[ 109.7]     took 90s
+[ 124.5] PASS android .apk installed
+[ 124.5]     {"stage": "Starting Android", "progress": -1}
+[ 124.5]     {"stage": "Installing Org fossify calendar", "progress": -1}
+[ 124.5]     {"stage": "Preparing Org fossify calendar so it opens quickly", "progress": -1}
+[ 124.5]     {"done": true, "apps": [{"id": "waydroid.org.fossify.calendar", "name": "Calendar"}], "kind": "android"}
+[ 124.5]     took 15s
+[ 125.2] PASS waydroid
+[ 125.2]     Session:	RUNNING
+[ 125.2]     Container:	RUNNING
+[ 125.2]     Vendor type:	MAINLINE
+[ 125.2]     IP address:	192.168.240.112
+[ 125.2]     Session user:	orion(1000)
+[ 125.2]     Wayland display:	wayland-1
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:07] Save config: /var/lib/waydroid/waydroid.cfg
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:07] % lxc-start -P /var/lib/waydroid/lxc -F -n waydroid -- /init
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:07] New background process: pid=1990, output=background
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:07] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:07] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:08] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:08] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:15] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:15] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:16] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:17] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:17] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:18] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:18] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:18] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:18] RUNNING
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:19] % lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH
+[ 125.2]     (1915) [Thu, 17 Dec 2026 19:48:19] RUNNING
+[ 125.2]     active
+[ 152.9] PASS android app has its own window
+[ 152.9]     {"panel":"","apps":21,"windows":["waydroid.org.fossify.calendar"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","waydroid.org.fossify.calendar"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 152.9]     {"panel":"","apps":21,"windows":["waydroid.org.fossify.calendar"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","waydroid.org.fossify.calendar"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 153.9] PASS android settings
+[ 153.9]     persist.waydroid.multi_windows=true
+[ 153.9]     waydroid.active_apps=org.fossify.calendar
+[ 153.9]     ro.hardware.egl=angle
+[ 153.9]     ro.hardware.gralloc=default
+[ 153.9]     sys.boot_completed=1
+[ 153.9]     sys.user.0.ce_available=true
+[ 153.9]     dev.bootcomplete=1
+[ 153.9]     waydroid.open_windows=1
+[ 154.3] PASS what android shows
+[ 154.3]     topResumedActivity=ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 154.3]         * Hist  #0: ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 154.3]           keysPaused=false inHistory=true idle=true
+[ 154.3]           topResumedActivity=ActivityRecord{6f971f4 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t13}
+[ 154.3]           * Hist  #0: ActivityRecord{6f971f4 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t13}
+[ 154.3]             keysPaused=false inHistory=true idle=true
+[ 154.3]       ResumedActivity: ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 154.3]       mNoHistoryActivities=[]
+[ 154.3]         init=1366x660 180dpi mMinSizeOfResizeableTaskDp=220 cur=1366x660 app=1366x660 rng=660x660-1366x1366
+[ 154.3]       mCurrentFocus=Window{e93bcae u0 org.fossify.calendar/org.fossify.calendar.activities.MainActivity}
+[ 154.3]       mFocusedApp=ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 154.3]     12-17 19:48:19.595   250   563 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=org.fossify.calendar cmp=org.fossify.calendar/.activities.SplashActivity.Gree
+[ 154.3]     12-17 19:48:19.608   250   270 E ActivityManager: 	at com.android.server.wm.ActivityTaskManagerService$$ExternalSyntheticLambda0.accept(Unknown Source:29)
+[ 154.3]     12-17 19:48:19.610   900   934 W ShellStartingWindow: android.os.BinderProxy@694a4d9 already running, starting window not displayed. Unable to add window -- token android.os.BinderProxy@694a4d9 is not valid; is your activity runni
+[ 154.3]     12-17 19:48:19.654   250   563 I ActivityTaskManager: Config changes=400 {1.0 ?mcc?mnc [en_US] ldltr sw539dp w1214dp h539dp 180dpi lrg long land night finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1366, 660) mAppBounds=
+[ 154.3]     12-17 19:48:19.659   250   265 I ActivityTaskManager: Config changes=20000c00 {1.0 ?mcc?mnc [en_US] ldltr sw587dp w1214dp h587dp 180dpi lrg long land night finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1366, 660) mAppBo
+[ 154.3]     12-17 19:48:22.381   250  1789 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+[ 154.3]     12-17 19:48:22.381   250  1789 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 0ms
+[ 154.3]     12-17 19:48:22.382   250  1789 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_org.lineageos.platform.internal.LineageGlobalActionsService
+[ 154.3]     12-17 19:48:22.382   250  1789 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_org.lineageos.platform.internal.LineageGlobalActionsService took to complete: 0ms
+[ 154.3]     12-17 19:48:25.017   250   597 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=org.fossify.calendar cmp=org.fossify.calendar/.activities.SplashActivity.Gree
+[ 154.3]     12-17 19:48:25.086    77   898 I Gralloc4: mapper 4.x is not supported
+[ 154.3]     12-17 19:48:25.086    77   898 W Gralloc3: mapper 3.x is not supported
+[ 154.3]     12-17 19:48:25.170  1839  1859 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 154.3]     12-17 19:48:25.184   250   729 I ActivityTaskManager: START u0 {cmp=org.fossify.calendar/.activities.MainActivity} from uid 10125
+[ 154.3]     12-17 19:48:25.233   250   729 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (130494)
+[ 154.3]     12-17 19:48:25.238  1839  1863 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 154.3]     12-17 19:48:25.427  1839  1858 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 154.3]     12-17 19:48:25.443  1839  1858 W libEGL  : ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[ 154.3]     12-17 19:48:25.449  1839  1858 I ANGLE   : Version (2.1.20440 git hash: 353815e0d958), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+[ 154.3]     12-17 19:48:25.450  1839  1858 I Gralloc4: mapper 4.x is not supported
+[ 154.3]     12-17 19:48:25.450  1839  1858 W Gralloc3: mapper 3.x is not supported
+[ 154.3]     12-17 19:48:25.452  1839  1858 E Gralloc4: AIDL IAllocator declared but failed to get service
+[ 154.3]     12-17 19:48:25.452  1839  1858 W Gralloc4: allocator 4.x is not supported
+[ 154.3]     12-17 19:48:25.452  1839  1858 W Gralloc3: allocator 3.x is not supported
+[ 154.3]     12-17 19:48:25.480   120   148 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+[ 154.3]     12-17 19:48:25.830   250   267 I ActivityTaskManager: Displayed org.fossify.calendar/.activities.MainActivity: +806ms
+[ 162.6] PASS after a second start
+[ 162.6]     {"panel":"","apps":21,"windows":["waydroid.org.fossify.calendar"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","waydroid.org.fossify.calendar"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[ 163.1] PASS what android shows now
+[ 163.1]     topResumedActivity=ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 163.1]         * Hist  #0: ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 163.1]           keysPaused=false inHistory=true idle=true
+[ 163.1]           topResumedActivity=ActivityRecord{6f971f4 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t13}
+[ 163.1]           * Hist  #0: ActivityRecord{6f971f4 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t13}
+[ 163.1]             keysPaused=false inHistory=true idle=true
+[ 163.1]       ResumedActivity: ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 163.1]       mNoHistoryActivities=[]
+[ 163.1]         init=1366x660 180dpi mMinSizeOfResizeableTaskDp=220 cur=1366x660 app=1366x660 rng=660x660-1366x1366
+[ 163.1]       mCurrentFocus=Window{e93bcae u0 org.fossify.calendar/org.fossify.calendar.activities.MainActivity}
+[ 163.1]       mFocusedApp=ActivityRecord{a887168 u0 org.fossify.calendar/.activities.MainActivity} t15}
+[ 163.1]     12-17 19:48:19.595   250   563 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=org.fossify.calendar cmp=org.fossify.calendar/.activities.SplashActivity.Gree
+[ 163.1]     12-17 19:48:19.608   250   270 E ActivityManager: 	at com.android.server.wm.ActivityTaskManagerService$$ExternalSyntheticLambda0.accept(Unknown Source:29)
+[ 163.1]     12-17 19:48:19.610   900   934 W ShellStartingWindow: android.os.BinderProxy@694a4d9 already running, starting window not displayed. Unable to add window -- token android.os.BinderProxy@694a4d9 is not valid; is your activity runni
+[ 163.1]     12-17 19:48:19.654   250   563 I ActivityTaskManager: Config changes=400 {1.0 ?mcc?mnc [en_US] ldltr sw539dp w1214dp h539dp 180dpi lrg long land night finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1366, 660) mAppBounds=
+[ 163.1]     12-17 19:48:19.659   250   265 I ActivityTaskManager: Config changes=20000c00 {1.0 ?mcc?mnc [en_US] ldltr sw587dp w1214dp h587dp 180dpi lrg long land night finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1366, 660) mAppBo
+[ 163.1]     12-17 19:48:22.381   250  1789 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+[ 163.1]     12-17 19:48:22.381   250  1789 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 0ms
+[ 163.1]     12-17 19:48:22.382   250  1789 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_org.lineageos.platform.internal.LineageGlobalActionsService
+[ 163.1]     12-17 19:48:22.382   250  1789 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_org.lineageos.platform.internal.LineageGlobalActionsService took to complete: 0ms
+[ 163.1]     12-17 19:48:25.017   250   597 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=org.fossify.calendar cmp=org.fossify.calendar/.activities.SplashActivity.Gree
+[ 163.1]     12-17 19:48:25.086    77   898 I Gralloc4: mapper 4.x is not supported
+[ 163.1]     12-17 19:48:25.086    77   898 W Gralloc3: mapper 3.x is not supported
+[ 163.1]     12-17 19:48:25.170  1839  1859 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 163.2]     12-17 19:48:25.184   250   729 I ActivityTaskManager: START u0 {cmp=org.fossify.calendar/.activities.MainActivity} from uid 10125
+[ 163.2]     12-17 19:48:25.233   250   729 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (130494)
+[ 163.2]     12-17 19:48:25.238  1839  1863 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 163.2]     12-17 19:48:25.427  1839  1858 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 163.2]     12-17 19:48:25.443  1839  1858 W libEGL  : ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[ 163.2]     12-17 19:48:25.449  1839  1858 I ANGLE   : Version (2.1.20440 git hash: 353815e0d958), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+[ 163.2]     12-17 19:48:25.450  1839  1858 I Gralloc4: mapper 4.x is not supported
+[ 163.2]     12-17 19:48:25.450  1839  1858 W Gralloc3: mapper 3.x is not supported
+[ 163.2]     12-17 19:48:25.452  1839  1858 E Gralloc4: AIDL IAllocator declared but failed to get service
+[ 163.2]     12-17 19:48:25.452  1839  1858 W Gralloc4: allocator 4.x is not supported
+[ 163.2]     12-17 19:48:25.452  1839  1858 W Gralloc3: allocator 3.x is not supported
+[ 163.2]     12-17 19:48:25.480   120   148 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+[ 163.2]     12-17 19:48:25.830   250   267 I ActivityTaskManager: Displayed org.fossify.calendar/.activities.MainActivity: +806ms
+[ 163.2]     12-17 19:48:48.637   250   730 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=org.fossify.calendar cmp=org.fossify.calendar/.activities.SplashActivity.Gree
+[ 163.2]     12-17 19:48:48.642   250   616 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (130673)
+[ 163.2]     12-17 19:48:48.648  1839  1943 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 163.2]     12-17 19:48:48.650   250   616 I ActivityTaskManager: START u0 {cmp=org.fossify.calendar/.activities.MainActivity} from uid 10125
+[ 163.2]     12-17 19:48:48.658   250   616 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{525776f u0 org.fossify.calendar/.activities.SplashActivity.Green} t15 f}}
+[ 163.2]     12-17 19:48:48.688   250  1945 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x756e809ebb0b6d79
+[ 163.2]     12-17 19:48:48.688   250  1945 W libEGL  : ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[ 163.2]     12-17 19:48:48.698   250  1945 I ANGLE   : Version (2.1.20440 git hash: 353815e0d958), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+[ 169.2]     opened again in 0.5s
+[ 173.0]     opened again in 0.6s
+[ 176.5] PASS android log
+[ 176.5] PASS memory with Android open
+[ 176.5]     total        used        free      shared  buff/cache   available
+[ 176.5]     Mem:            3921        1637         163          70        2439        2283
+[ 176.5]     Swap:           3920           0        3920
+[ 269.2]     Android left after 88s
+[ 269.5] PASS Android stops when no app of it is open
+[ 269.5]     Session:	STOPPED
+[ 269.5]     Vendor type:	MAINLINE
+[ 274.5] PASS memory after that
+[ 274.5]     total        used        free      shared  buff/cache   available
+[ 274.5]     Mem:            3921         706        2463          31        1010        3215
+[ 274.5]     Swap:           3920           0        3920
+[ 283.3]     opened from nothing in 9s
+[ 283.5] PASS an app starts Android again
+[ 283.5]     {"panel":"","apps":21,"windows":["waydroid.org.fossify.calendar"],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings","waydroid.org.fossify.calendar"],"notes":1,"wired":true,"ssid":"","networks":[]}
