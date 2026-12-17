@@ -5,7 +5,7 @@ trap 'echo "build.sh stopped at line $LINENO: $BASH_COMMAND"' ERR
 repo=$PWD; work=/work; out=$repo/build; mkdir -p "$out" "$work"
 echo 'deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware' >/etc/apt/sources.list.d/all.list
 apt-get update -q
-apt-get install -yq --no-install-recommends live-build debootstrap ca-certificates curl cmake g++ make pkg-config qt6-base-dev qt6-declarative-dev libgl-dev xorriso squashfs-tools mtools dosfstools python3 rsync file shellcheck fonts-inter grub-pc-bin grub-efi-amd64-bin cpio
+apt-get install -yq --no-install-recommends live-build debootstrap ca-certificates curl cmake g++ make pkg-config qt6-base-dev qt6-declarative-dev libgl-dev gnupg xorriso squashfs-tools mtools dosfstools python3 rsync file shellcheck fonts-inter grub-pc-bin grub-efi-amd64-bin cpio
 echo "== Native core"
 cmake -S core -B /tmp/core -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build /tmp/core -j"$(nproc)"
@@ -22,7 +22,11 @@ curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o $overlay/usr/share
 python3 tools/app_art.py $overlay
 chmod 755 $overlay/usr/lib/orion/* $overlay/usr/bin/*
 install -d $overlay/usr/share/wine/mono $overlay/usr/share/wine/gecko
-curl -fsSL https://dl.winehq.org/wine/wine-mono/9.4.0/wine-mono-9.4.0-x86.msi -o $overlay/usr/share/wine/mono/wine-mono-9.4.0-x86.msi
+# The add-on Wine 12.0 asks for, by the checksum Wine itself expects.
+curl -fsSL https://dl.winehq.org/wine/wine-mono/11.3.0/wine-mono-11.3.0-x86.msi -o $overlay/usr/share/wine/mono/wine-mono-11.3.0-x86.msi
+echo "df2dfc1665c2511882e7cabd56eafd0c0a3d94e5a7e86f969277f6c189d418d3  $overlay/usr/share/wine/mono/wine-mono-11.3.0-x86.msi" | sha256sum -c
+mkdir -p $overlay/usr/share/keyrings; curl -fsSL https://dl.winehq.org/wine-builds/winehq.key -o $overlay/usr/share/keyrings/orion-winehq.asc
+gpg --show-keys --with-colons $overlay/usr/share/keyrings/orion-winehq.asc | grep -q '^fpr:::::::::D43F640145369C51D786DDEA76F1A20FF987672F:'   # really theirs
 for a in x86 x86_64; do curl -fsSL https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-$a.msi -o $overlay/usr/share/wine/gecko/wine-gecko-2.47.4-$a.msi; done
 chown -R root:root $overlay
 tar -C $overlay --exclude=usr/share/wine -czf "$out/overlay.tar.gz" .

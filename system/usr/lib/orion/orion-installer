@@ -154,7 +154,7 @@ def setup_windows():
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
     own_folders()
     reg = PREFIX / "orion.reg"
-    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n')
+    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n\n[HKEY_CURRENT_USER\\Software\\Wine\\Explorer\\Desktops]\n"ShowSystray"=dword:00000000\n')
     subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def unix_path(win):

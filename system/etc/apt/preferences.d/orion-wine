@@ -1,0 +1,8 @@
+# Only the series Orion is tested with: fixes to it arrive, the next big version waits for an Orion update.
+Package: wine-staging wine-staging-amd64 wine-staging-i386
+Pin: version 12.0*
+Pin-Priority: 990
+
+Package: *
+Pin: origin dl.winehq.org
+Pin-Priority: -10

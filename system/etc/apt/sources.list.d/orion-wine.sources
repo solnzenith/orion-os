@@ -1,0 +1,7 @@
+# Wine's own builds. Debian's is too old for apps such as Discord and Claude.
+Types: deb
+URIs: https://dl.winehq.org/wine-builds/debian
+Suites: trixie
+Components: main
+Architectures: amd64 i386
+Signed-By: /usr/share/keyrings/orion-winehq.asc
