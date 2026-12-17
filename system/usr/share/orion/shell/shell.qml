@@ -57,7 +57,7 @@ ShellRoot {
         onSetMuted: m => { if (shell.sink) shell.sink.audio.muted = m }
         onSetBrightness: v => { brightness = v; Sys.run(["brightnessctl", "-q", "-c", "backlight", "set", Math.round(v * 100) + "%"]) }
         onSetWifi: on => { wifiOn = on; Sys.run(["nmcli", "radio", "wifi", on ? "on" : "off"], () => net.restart()) }
-        onScanWifi: { wifiError = ""; Sys.run(["nmcli", "device", "wifi", "rescan"], () => shell.readNetworks()); shell.readNetworks(); rescan.left = 5; rescan.restart() }
+        onScanWifi: { wifiError = ""; Sys.run(["nmcli", "device", "wifi", "rescan"], () => shell.readNetworks()); shell.readNetworks(); rescan.left = 12; rescan.restart() }
         onJoinWifi: (ssid, pw) => shell.join(ssid, pw)
         onSetBluetooth: on => { btOn = on; Sys.run(["sh", "-c", on ? "rfkill unblock bluetooth; bluetoothctl power on" : "bluetoothctl power off"], () => shell.readBluetooth()) }
         onSetNight: on => { nightOn = on; on ? night.running = true : night.running = false }
@@ -155,7 +155,10 @@ ShellRoot {
         })
     }
     // A scan takes a few seconds and nobody says when it is done, so look again for a while.
-    Timer { id: rescan; property int left: 0; interval: 2000; repeat: true; onTriggered: { shell.readNetworks(); if (--left <= 0) stop() } }
+    Timer { id: rescan; property int left: 0; interval: 2000; repeat: true; onTriggered: {
+        // The first request can be turned down when a scan has only just ended, so ask again while the list is empty.
+        if (left % 3 === 0 && !st.networks.length) Sys.run(["nmcli", "device", "wifi", "rescan"], () => {})
+        shell.readNetworks(); if (--left <= 0) stop() } }
     Timer { id: net; interval: 400; onTriggered: shell.readNet() }
     Process { running: true; command: ["nmcli", "monitor"]; stdout: SplitParser { onRead: net.restart() } }
     Component.onCompleted: {

@@ -89,7 +89,7 @@ def boot(name, mem=4096, disk="26G", extra=(), direct=True):
         img, conf = pathlib.Path(f"/tmp/{name}.img"), pathlib.Path(f"/tmp/{name}-conf"); conf.mkdir(exist_ok=True); (conf / "persistence.conf").write_text("/ union\n")
         subprocess.run(["truncate", "-s", disk, str(img)], check=True); subprocess.run(["mkfs.ext4", "-q", "-L", "persistence", "-d", str(conf), str(img)], check=True)
         args += ["-drive", f"file={img},format=raw,if=virtio,cache=unsafe"]
-    v = VM(args, name, mem); log("serial shell:", v.ready()); overlay(v)
+    v = VM(args, name, mem); time.sleep(0 if direct else 30); log("serial shell:", v.ready()); overlay(v)
     for _ in range(60):
         if v.sh("pgrep -u orion -x quickshell")[0] == 0: break
         time.sleep(1)
@@ -146,7 +146,9 @@ def wifi():
 modprobe mac80211_hwsim radios=2; sleep 2; ip netns add cafe; iw phy "$(cat /sys/class/net/wlan1/phy80211/name)" set netns name cafe
 printf 'interface=wlan1\\nssid=Cafe: 5\\nhw_mode=g\\nchannel=6\\nwpa=2\\nwpa_key_mgmt=WPA-PSK\\nrsn_pairwise=CCMP\\nwpa_passphrase=pass word1\\n' >/tmp/ap.conf
 ip netns exec cafe sh -c 'ip link set lo up; ip addr add 10.9.9.1/24 dev wlan1; hostapd -B /tmp/ap.conf; dnsmasq --interface=wlan1 --bind-interfaces --dhcp-range=10.9.9.20,10.9.9.90'; sleep 3; nmcli device; ip netns exec cafe iw dev wlan1 info | grep 'type AP'""", 200), 16)
-    v.user("/usr/lib/orion/orion-ipc panel control"); time.sleep(1.5); v.shot("panel"); v.click(1110, 84); time.sleep(8); v.shot("list")
+    v.user("/usr/lib/orion/orion-ipc panel control"); time.sleep(1.5); v.shot("panel"); v.click(1110, 84); t = time.time()
+    while time.time() - t < 45 and v.user("/usr/lib/orion/orion-ipc state | grep -q 'Cafe: 5'")[0]: time.sleep(1)
+    log(f"    listed after {time.time() - t:.0f}s"); time.sleep(1); v.shot("list")
     check("network is listed", v.user("/usr/lib/orion/orion-ipc state >/tmp/st; cat /tmp/st; grep -q 'Cafe: 5' /tmp/st"))
     v.click(1176, 119); time.sleep(1); v.shot("chosen"); v.type("wrongpass1\n"); time.sleep(30); v.shot("wrong-password")
     v.type("pass word1\n"); time.sleep(14); v.shot("joined"); check("joined by clicking", v.sh("nmcli -t -f DEVICE,TYPE,STATE,CONNECTION device; nmcli -t -f DEVICE,STATE,CONNECTION device | grep -q '^wlan0:connected:'"))

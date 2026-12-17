@@ -293,9 +293,10 @@ def squirrel(path, info):
                 ident, version, title = g("id"), g("version"), g("title") or g("id")
                 if not re.fullmatch(r"[\w.\- ]+", ident) or not re.fullmatch(r"[\w.\-+]+", version): return None
                 root = local_appdata() / ident; dest = root / f"app-{version}"
-                p = subprocess.Popen([WINE, "wine", str(path), "--silent"], env=env_windows(path), cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                try: p.wait(240)
-                except subprocess.TimeoutExpired: p.kill()
+                with open(DATA / "orion/windows-install.log", "wb") as log:
+                    maker = subprocess.Popen([WINE, "wine", str(path), "--silent"], env=env_windows(path), cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+                    try: maker.wait(240)
+                    except subprocess.TimeoutExpired: maker.kill()
                 if any(dest.glob("*.exe")) and (root / "Update.exe").exists():
                     exe = main_exe(dest, ident, title, info["name"]); start = root / exe.name
                     return title, start if start.exists() else exe, root, exe      # an app's own launcher, as Discord has, is the one Windows starts
@@ -404,7 +405,15 @@ def winget(ident):
     return {"apps": [{"id": i, "name": n} for i, n in got], "kind": "windows"}
 
 def install_windows(path, info, quiet=(), extra=()):
-    setup_windows(); known = reg_apps()
+    setup_windows()
+    if path.is_relative_to(HOME) and not any(path.is_relative_to(d) for d in (PREFIX, HOME / "Downloads", HOME / "Documents/Windows apps")):
+        room = PREFIX / "incoming"; room.mkdir(exist_ok=True); copy = pathlib.Path(shutil.copy2(path, room))   # other folders are out of sight for Windows programs
+        try: return run_installer(copy, info, quiet, extra)
+        finally: copy.unlink(missing_ok=True)
+    return run_installer(path, info, quiet, extra)
+
+def run_installer(path, info, quiet, extra):
+    known = reg_apps()
     direct = msix(path, info) if re.search(r"\.(msix|appx)(bundle)?$", path.name, re.I) else squirrel(path, info)
     if direct:
         name, exe, root, *art = direct; add_links([slugify(name).split("-")[0]])
@@ -417,8 +426,6 @@ def install_windows(path, info, quiet=(), extra=()):
         slug = add_windows_entry(info["name"], dest, extra)
         if not extra: subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return [(slug, info["name"])]
-    if path.is_relative_to(HOME) and not any(path.is_relative_to(d) for d in (PREFIX, HOME / "Downloads", HOME / "Documents/Windows apps")):
-        room = PREFIX / "incoming"; room.mkdir(exist_ok=True); path = pathlib.Path(shutil.copy2(path, room))   # other folders are out of sight for Windows programs
     before = links()
     say(stage=f"Installing {info['name']}" if quiet else f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
     cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path), *quiet]
