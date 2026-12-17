@@ -1,0 +1,63 @@
+== fresh-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 16s
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+total 8792
+drwxr-xr-x 4 t t    4096 Dec 17 14:03 .
+drwxr-xr-x 5 t t    4096 Dec 17 14:03 ..
+-rwxr-xr-x 1 t t  677304 Dec 17 14:03 Discord.exe
+-rw-r--r-- 1 t t 1596344 Dec 17 14:03 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 14:03 app-1.0.9274
+-rw-r--r-- 1 t t  285478 Dec 17 14:03 app.ico
+drwxr-xr-x 2 t t    4096 Dec 17 14:03 packages
+-rwxr-xr-x 1 t t 6419384 Dec 17 14:03 updater_bootstrap.exe
+== plain: 
+   first window after 3s: discord|
+   windows: discord| graphics stops: 3 processes: 5 memory: 2442 MB
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+blackbox: 12/17/2026, 2:03:53 PM GMT 11 Sentry report: {"contexts":{"trace":{"trace_id":"43ed4b82687b4370b577fc6c382f440a","span_id":"804401e7a4c0671d"},"app":{"app_start_time":"2026-12-17T14:03:45.79
+== nogpu: --disable-gpu
+   first window after 4s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 2508 MB
+splashScreen.updateSplashState checking-for-updates checking-for-updates {}
+splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [ { status: 'checking-for-updates' } ]
+blackbox: 12/17/2026, 2:04:19 PM GMT 5 ✅ webContents.did-finish-load web1
+14:04:19.586 > splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+== nographite: --disable-features=SkiaGraphite
+   first window after 4s: discord|
+   windows: discord| graphics stops: 3 processes: 6 memory: 2457 MB
+  serviceName: 'GPU'
+}
+blackbox: 12/17/2026, 2:04:55 PM GMT 10 Sentry report: {"contexts":{"trace":{"trace_id":"4a2f9e46d7e44d36a9d3fec5c5ebd29c","span_id":"9137fb61103f3365"},"app":{"app_start_time":"2026-12-17T14:04:48.33
+blackbox: 12/17/2026, 2:04:56 PM GMT 11 Sentry report: {"contexts":{"trace":{"trace_id":"4a2f9e46d7e44d36a9d3fec5c5ebd29c","span_id":"a22d1709cf13cbb1"},"app":{"app_start_time":"2026-12-17T14:04:48.33
+== nodcomp: --disable-direct-composition --disable-features=SkiaGraphite
+   first window after 3s: discord|
+   windows: discord| graphics stops: 3 processes: 6 memory: 2456 MB
+  exitCode: -2147483645,
+  serviceName: 'GPU'
+}
+blackbox: 12/17/2026, 2:05:27 PM GMT 11 Sentry report: {"contexts":{"trace":{"trace_id":"83a46ea4acec4f96a57238108589311d","span_id":"9e081701e0f4d57b"},"app":{"app_start_time":"2026-12-17T14:05:19.85
+== gl: --use-angle=gl --disable-features=SkiaGraphite
+   first window after 4s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 2105 MB
+[216:1217/140615.412:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[216:1217/140616.328:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[216:1217/140617.258:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[216:1217/140618.197:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+== d3d9: --use-angle=d3d9 --disable-features=SkiaGraphite
+   first window after 4s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 2513 MB
+blackbox: 12/17/2026, 2:06:25 PM GMT 5 ✅ webContents.did-finish-load web1
+14:06:25.435 > splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
+[220:1217/140625.926:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\discord\GPUPersistentCache
+[548:1217/140626.811:ERROR:gpu\ipc\client\command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+== comp: --disable-gpu-compositing
+   first window after 4s: discord|
+   windows: discord| graphics stops: 0 processes: 6 memory: 2509 MB
+splashScreen.updateSplashState checking-for-updates checking-for-updates {}
+splashScreen.webContentsSend: SPLASH_UPDATE_STATE SPLASH_UPDATE_STATE [ { status: 'checking-for-updates' } ]
+blackbox: 12/17/2026, 2:06:56 PM GMT 5 ✅ webContents.did-finish-load web1
+14:06:56.636 > splashScreenPreload: onStateUpdate: {"status":"checking-for-updates"}
