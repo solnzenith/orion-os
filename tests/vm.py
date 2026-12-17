@@ -66,9 +66,10 @@ class VM:
     def ready(self, timeout=240):
         end = time.time() + timeout
         while time.time() < end:
-            self.s.sendall(b"\n"); time.sleep(1); self.buf = b""; self.s.sendall(b"echo up$((40+2))\n")
+            try: self.s.settimeout(5); self.s.sendall(b"\n"); time.sleep(1); self.buf = b""; self.s.sendall(b"echo up$((40+2))\n")
+            except socket.timeout: break   # nobody is reading: it never got that far
             if self.read(b"up42", 3): self.s.sendall(b"stty -echo cols 400; PS1=; PS2=\n"); time.sleep(0.3); return True
-        return False
+        self.shot("stuck"); raise SystemExit(f"{self.name}: the system never started")
 
 APPEND = "boot=live components quiet splash loglevel=3 systemd.show_status=false vt.global_cursor_default=0 username=orion user-fullname=Orion hostname=orion plymouth.ignore-serial-consoles systemd.debug_shell=ttyS0"
 def check(label, res, show=12):

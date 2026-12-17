@@ -21,14 +21,16 @@
 "name": "Zoom",
 "about": "Video meetings",
 "cat": "Internet",
-"site": "zoom.us"
+"site": "zoom.us",
+"art": "us.zoom.Zoom"
 },
 {
 "id": "SlackTechnologies.Slack",
 "name": "Slack",
 "about": "Chat for teams",
 "cat": "Internet",
-"site": "slack.com"
+"site": "slack.com",
+"art": "com.slack.Slack"
 },
 {
 "id": "OpenWhisperSystems.Signal",
@@ -78,7 +80,8 @@
 "name": "qBittorrent",
 "about": "Torrent downloads",
 "cat": "Internet",
-"site": "qbittorrent.org"
+"site": "qbittorrent.org",
+"art": "org.qbittorrent.qBittorrent"
 },
 {
 "id": "WinSCP.WinSCP",
@@ -136,7 +139,8 @@
 "name": "RetroArch",
 "about": "Classic game emulators",
 "cat": "Game",
-"site": "retroarch.com"
+"site": "retroarch.com",
+"art": "org.libretro.RetroArch"
 },
 {
 "id": "Playnite.Playnite",
@@ -151,7 +155,8 @@
 "about": "Documents, spreadsheets and slides",
 "cat": "Office",
 "site": "libreoffice.org",
-"top": true
+"top": true,
+"art": "org.libreoffice.LibreOffice"
 },
 {
 "id": "ONLYOFFICE.DesktopEditors",
@@ -173,7 +178,8 @@
 "name": "Obsidian",
 "about": "Linked notes",
 "cat": "Office",
-"site": "obsidian.md"
+"site": "obsidian.md",
+"art": "md.obsidian.Obsidian"
 },
 {
 "id": "Notepad++.Notepad++",
@@ -218,7 +224,8 @@
 "about": "Photo editor",
 "cat": "Graphics",
 "site": "gimp.org",
-"top": true
+"top": true,
+"art": "org.gimp.GIMP"
 },
 {
 "id": "KDE.Krita",
@@ -304,7 +311,8 @@
 "name": "HandBrake",
 "about": "Convert videos",
 "cat": "AudioVideo",
-"site": "handbrake.fr"
+"site": "handbrake.fr",
+"art": "fr.handbrake.ghb"
 },
 {
 "id": "PeterPawlowski.foobar2000",
@@ -355,7 +363,8 @@
 "name": "GitHub Desktop",
 "about": "GitHub without the command line",
 "cat": "Development",
-"site": "desktop.github.com"
+"site": "desktop.github.com",
+"art": "io.github.shiftey.Desktop"
 },
 {
 "id": "Python.Python.3.13",
@@ -390,7 +399,8 @@
 "name": "PuTTY",
 "about": "Connect to servers",
 "cat": "Development",
-"site": "putty.org"
+"site": "putty.org",
+"art": "uk.org.greenend.chiark.sgtatham.putty"
 },
 {
 "id": "Anki.Anki",
@@ -411,7 +421,8 @@
 "name": "GeoGebra",
 "about": "Maths, drawn",
 "cat": "Education",
-"site": "geogebra.org"
+"site": "geogebra.org",
+"art": "org.geogebra.GeoGebra"
 },
 {
 "id": "Google.EarthPro",
@@ -425,7 +436,8 @@
 "name": "Zotero",
 "about": "Collect and cite sources",
 "cat": "Education",
-"site": "zotero.org"
+"site": "zotero.org",
+"art": "org.zotero.Zotero"
 }
 ],
 "blocked": {

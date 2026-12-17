@@ -2,7 +2,7 @@ name: Quick trials
 on:
   push:
     branches: [probe]
-concurrency: { group: probe, cancel-in-progress: true }
+concurrency: { group: "probe-${{ contains(github.event.head_commit.message, '[windows]') }}-${{ contains(github.event.head_commit.message, '[desktop]') }}", cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
   windows:
@@ -30,9 +30,9 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p build results
-          (gh release download nightly -D build --clobber; cat build/*.iso.part* > build/orion-os-1.0-amd64.iso 2>/dev/null && rm build/*.part*; true) &
+          gh release download nightly -D build --clobber &
           set -o pipefail; docker run --rm --privileged -v "$PWD:/repo" -w /repo -e OVERLAY_ONLY=1 -e ORION_BUILD=0 debian:trixie bash iso/build.sh 2>&1 | tee results/build.txt | tail -60
-          wait; sudo chown -R "$USER" build
+          wait; sudo chown -R "$USER" build; ls build/*.iso.part* >/dev/null 2>&1 && cat build/*.iso.part* > build/orion-os-1.0-amd64.iso && rm build/*.part*; test "$(stat -c%s build/*.iso)" -gt 1000000000
       - name: Boot it in a VM
         run: |
           sudo chmod 666 /dev/kvm; sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends qemu-system-x86 ovmf imagemagick

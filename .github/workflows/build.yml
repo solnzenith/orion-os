@@ -47,7 +47,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p build results; gh release download nightly -D build --clobber
-          cat build/*.iso.part* > build/orion-os-1.0-amd64.iso 2>/dev/null && rm build/*.part* || true
+          ls build/*.iso.part* >/dev/null 2>&1 && cat build/*.iso.part* > build/orion-os-1.0-amd64.iso && rm build/*.part*; test "$(stat -c%s build/*.iso)" -gt 1000000000
           sudo chmod 666 /dev/kvm; (sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends qemu-system-x86 ovmf imagemagick) >/dev/null
       - name: Test
         run: |
