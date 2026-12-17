@@ -1,2 +1,0 @@
-# When memory is nearly gone, end the app that took it, never the desktop or the sign-in itself.
-EARLYOOM_ARGS="-r 0 -m 5 -s 8 --avoid ^(systemd|[(]sd-pam[)]|wayfire|quickshell|Xwayland|pipewire.*|wireplumber|greetd|dbus-daemon|dbus-broker|NetworkManager|polkitd|wineserver|login|bash|sh)$ --prefer ^(Cr|chrome|.*[.]exe|.*Utili|Web.Content|Isolated)"

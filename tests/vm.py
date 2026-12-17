@@ -216,6 +216,29 @@ def looks():
     v.user("setsid foot >/dev/null 2>&1 &"); time.sleep(3); v.shot("terminal")
     check("shell log", v.user("tail -20 $XDG_RUNTIME_DIR/orion-shell.log; grep -iE 'error|not found|EE ' $XDG_RUNTIME_DIR/wayfire.log | head -20; true"), 40); check("idle again, by program", v.sh(PSS % 22), 30); v.stop()
 
+def edges():
+    """Opens the apps that draw their own title bar again and again, and follows their windows from second to second."""
+    v = boot("edges"); time.sleep(8); tree = (pathlib.Path(__file__).parent / "xtree.py").read_text()
+    v.sh("cat >/tmp/xtree.py <<'EOF'\n" + tree + "\nEOF\nsystemctl restart earlyoom"); check("earlyoom", v.sh("systemctl is-active earlyoom && tr '\\0' ' ' </proc/$(pgrep -x earlyoom)/cmdline"))
+    check("windows support set up", v.user("/usr/lib/orion/orion-installer setup windows", 400))
+    for ident, slug, wait, times in (("Discord.Discord", "win-discord", 64, 3), ("Anthropic.Claude", "win-claude", 45, 1), ("Telegram.TelegramDesktop", "win-telegram", 14, 1), ("Google.Chrome", "win-google-chrome", 20, 1)):
+        check(f"{ident} installs", v.user(f"/usr/lib/orion/orion-installer winget {ident} | tail -1", 600))
+        for i in range(times):
+            n = f"{slug[4:]}{i + 1}"; v.user(f"setsid gtk-launch $(basename $(ls .local/share/applications/{slug}*.desktop | head -1) .desktop) >/dev/null 2>&1 &"); t = time.time(); last = ""
+            while time.time() - t < wait:
+                now = v.user("python3 /tmp/xtree.py; /usr/lib/orion/orion-ipc state | grep -o '\"windows\":[^]]*'")[1].strip()
+                if now != last: last = now; log(f"  {n} after {time.time() - t:.0f}s"); [log("    " + l[:200]) for l in now.splitlines()]
+                time.sleep(1.5)
+            if slug == "win-discord": check("its own log", v.user("cd .local/share/orion/windows/drive_c/users/*/AppData/Roaming/discord/ && ls; tail -25 logs/*main*.log 2>/dev/null | cut -c1-230"), 45 if i == 0 else 6)
+            if slug == "win-discord" and i: v.user("pkill firefox"); time.sleep(2)
+            v.shot(n)
+            for label in ("big", "again"):
+                v.keys("meta_l", "shift", "m"); t = time.time()
+                for at in (0.4, 1, 2, 4, 8):
+                    time.sleep(max(0, t + at - time.time())); v.shot(f"{n}-{label}-{at}")
+            v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox"); time.sleep(4)
+    check("window log", v.user("grep -iE 'error|EE |critical' $XDG_RUNTIME_DIR/wayfire.log | tail -20; true"), 20); v.stop()
+
 def android():
     v = boot("android")
     check("binder", v.sh("modprobe binder_linux; ls /dev/*binder; grep binder /proc/filesystems; test -e /dev/vndbinder || grep -q binder /proc/filesystems"))

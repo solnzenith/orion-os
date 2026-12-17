@@ -13,6 +13,7 @@ if [ -d /run/systemd/system ]; then
     systemctl daemon-reload || true
     systemd-tmpfiles --create orion.conf || true
     udevadm control --reload || true
+    systemctl try-restart earlyoom || true
     nft -f /etc/nftables.conf || true
 fi
 # Rebuild the boot image only when something inside it changed.

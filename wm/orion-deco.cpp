@@ -447,8 +447,13 @@ class orion_decorator_t : public wf::custom_data_t
     std::weak_ptr<wf::toplevel_view_interface_t> held;
     std::shared_ptr<orion_deco_node_t> bar;       // not there for windows that draw their own
     std::shared_ptr<orion_frame_node_t> frame;    // only while the window floats
+    // Wine painted its frame into the picture: cut it away. [1]: while maximised, when nearly every such window has one.
     struct frame_t { int sides = 0, top = 0; };
-    frame_t edge[2];                              // Wine painted its frame into the picture: cut it away. [1]: while maximised
+    using frames_t = std::array<frame_t, 2>;
+    frames_t edge{};
+    static std::map<std::string, frames_t>& known() { static std::map<std::string, frames_t> k; return k; }   // so an app's second window is right at once
+    int without = 0;                              // looks in a row that found less frame than there was
+    uint32_t tiled = 0;
     uint32_t born = 0;
     bool drew = false;                            // the app has put something in its window
     wf::option_wrapper_t<wf::color_t> bar_color{"orion-deco/bar_color"};
@@ -516,11 +521,17 @@ class orion_decorator_t : public wf::custom_data_t
             auto wines = [&] (int x, int y) { auto p = pixel(x, y); return (std::abs(p[0] - WINE_KEY[0]) < 3) && (std::abs(p[1] - WINE_KEY[1]) < 3) && (std::abs(p[2] - WINE_KEY[2]) < 3); };
             const frame_t now{wines(2, h / 2) + wines(2, h / 3) + wines(w - 3, h / 2) + wines(w / 2, h - 3) >= 3 ? WINE_EDGE : 0, wines(w / 2, 2) && wines(w / 3, 2) ? WINE_EDGE : 0};
             auto& was = edge[state.tiled_edges ? 1 : 0];
-            if ((now.sides != was.sides) || (now.top != was.top))
+            const bool differs = (now.sides != was.sides) || (now.top != was.top), less = (now.sides < was.sides) || (now.top < was.top);
+            without = less ? without + 1 : 0;
+            // An app that has not repainted since its size changed shows an old picture. Don't believe the first one.
+            if (less && (without < 6)) again.run_once([=] () { arm(); });
+            else if (differs)
             {
                 // A floating window keeps the size the app gave it; a maximised one fills its place without the frame.
                 const auto old = margins(state);
                 was = now;
+                without = 0;
+                known()[view->get_app_id()] = edge;
                 next.margins = margins(next);
                 if (!state.tiled_edges) next.geometry = wf::expand_geometry_by_margins(wf::shrink_geometry_by_margins(next.geometry, old), next.margins);
                 wf::get_core().tx_manager->schedule_object(view->toplevel());
@@ -562,6 +573,7 @@ class orion_decorator_t : public wf::custom_data_t
         const auto state = view->toplevel()->current();
         if (bar) bar->sync(wf::dimensions(view->get_geometry()), state);
         const bool floats = !state.fullscreen && !state.tiled_edges;
+        if (tiled != state.tiled_edges) { tiled = state.tiled_edges; looks = without = 0; if (surface) arm(); }   // look closely again
         auto chain = view->get_transformed_node();
         const bool wanted = floats || (!state.fullscreen && (edge[1].sides || edge[1].top));
         if (wanted && !frame)
@@ -589,6 +601,11 @@ class orion_decorator_t : public wf::custom_data_t
     const bool has_bar;
     orion_decorator_t(wayfire_toplevel_view v, bool with_bar) : held(v->weak_from_this()), has_bar(with_bar)
     {
+        if (!with_bar && is_windows_app(v->get_app_id()))
+        {
+            auto k = known().find(v->get_app_id());
+            if (k != known().end()) edge = k->second; else edge[1].sides = WINE_EDGE;
+        }
         if (with_bar)
         {
             bar = std::make_shared<orion_deco_node_t>(v);
