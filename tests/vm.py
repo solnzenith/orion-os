@@ -239,7 +239,7 @@ def edges():
             log(f"  {n} {label}: " + v.user(look)[1].strip().replace("\n", " ; ")[:300])
             if label == "again": v.move(700, 300); v.move(720, 320); time.sleep(1); v.shot(f"{n}-{label}-moved")
         v.user("/usr/lib/orion/orion-wine wineserver -k; pkill firefox"); time.sleep(4)
-v.stop()
+    v.stop()
 
 def android():
     v = boot("android")
