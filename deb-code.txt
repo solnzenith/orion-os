@@ -1,0 +1,32 @@
+== code
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 41s
+{"stage": "Installing Git", "progress": -1}
+{"done": true, "apps": [{"id": "win-git", "name": "Git"}], "kind": "windows"}
+total 311608
+drwxr-xr-x 2 t t      4096 Dec 17 13:31 .
+drwxr-xr-x 8 t t      4096 Dec 17 13:31 ..
+-rw-r--r-- 1 t t 319077536 Dec 17 13:31 claude.exe
+002c:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
+00a8:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+00e4:fixme:virtual:prefetch_memory (process=0xffffffffffffffff,flags=0) NtSetInformationVirtualMemory(VmPrefetchInformation) partial stub
+00e4:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+00e4:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e4:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e4:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e4:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e4:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+2.1.351 (Claude Code)
+claude --version: 0
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+git version 2.56.1.windows.2
+git bash: 124
+git version 2.56.1.windows.2
+git: 0

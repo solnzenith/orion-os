@@ -1,0 +1,45 @@
+== claude-open
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 40s
+{"stage": "Installing Claude", "progress": 0.987}
+{"stage": "Installing Claude", "progress": 0.999}
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+install 25s
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/claude-open/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe"
+Icon=/home/t/claude-open/.local/share/orion/icons/win-claude.png
+Terminal=false
+StartupWMClass=claude.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/claude-open/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude
+X-Orion-Winget=Anthropic.Claude
+-- processes
+-- files
+002c:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
+00ac:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+Traceback (most recent call last):
+  File "/usr/lib/orion/orion-link", line 10, in <module>
+    with socket.socket(socket.AF_UNIX) as s: s.connect("/tmp/link"); s.sendall(" ".join(sys.argv[1:]).encode())
+                                             ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+cat: /repo/results/claude-open-links.txt: No such file or directory
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/claude-open/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe"
+Icon=/home/t/claude-open/.local/share/orion/icons/win-claude.png
+Terminal=false
+StartupWMClass=claude.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/claude-open/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude
+X-Orion-Winget=Anthropic.Claude
+002c:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
+00a8:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+Application could not be started, or no application associated with the specified file.
+ShellExecuteEx failed: Path not found.
+

@@ -1,0 +1,20 @@
+== discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 41s
+{"file": "/home/t/discord/DiscordSetup.exe", "name": "Discord", "kind": "windows", "size": 164737976, "ok": true, "action": "Install", "note": "", "setup": null, "warn": "", "label": "Windows app", "portable": false}
+{"stage": "Installing Discord", "progress": 0.981}
+{"stage": "Installing Discord", "progress": 1.0}
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+install 12s
+[Desktop Entry]
+Type=Application
+Name=Discord
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord/app-1.0.9274/Discord.exe"
+Icon=/home/t/discord/.local/share/orion/icons/win-discord.png
+Terminal=false
+StartupWMClass=discord.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord
+2.2G	/home/t/discord/.local/share/orion/windows
