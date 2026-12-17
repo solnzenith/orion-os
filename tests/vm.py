@@ -193,8 +193,8 @@ def looks():
     """How Windows apps look on the desktop, what is running when nothing is, and whether closed apps really leave."""
     v = boot("looks"); time.sleep(10)
     check("idle, by program", v.sh(PSS % 22), 30)
-    for label, env in (("as shipped", ""), ("one drawing thread", "QSG_RENDER_LOOP=basic"), ("no compiled code", "QV4_FORCE_INTERPRETER=1")):
-        v.user("pkill -x quickshell; pkill -f orion-shell; sleep 1; %s setsid /usr/lib/orion/orion-shell >/dev/null 2>&1 &" % env); time.sleep(14)
+    for label, env in (("as shipped", ""), ("one drawing thread", "QSG_RENDER_LOOP=basic"), ("no compiled code", "QV4_FORCE_INTERPRETER=1"), ("one drawing thread, no cache", "QSG_RENDER_LOOP=basic QML_DISABLE_DISTANCEFIELD=1"), ("as shipped again", "")):
+        v.user("pkill -f '[o]rion/orion-shell'; pkill -x quickshell; sleep 1; %s setsid /usr/lib/orion/orion-shell >/dev/null 2>&1 &" % env); time.sleep(14)
         check("shell " + label, v.sh("p=$(pgrep -u orion -x quickshell | head -1); grep -E '^(Pss|Pss_Anon)' /proc/$p/smaps_rollup; ls /proc/$p/task | wc -l; free -m | sed -n 2p"), 5)
     check("shares", v.sh("cat /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cgroup.controllers; cat /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max /sys/fs/cgroup/user.slice/user-1000.slice/session-*.scope/cpu.weight /sys/fs/cgroup/user.slice/cpu.weight"))
     v.sh(BUSY); t = time.time(); check("windows support set up", v.user("/usr/lib/orion/orion-installer setup windows", 400)); busy(v, "setting up Windows apps")

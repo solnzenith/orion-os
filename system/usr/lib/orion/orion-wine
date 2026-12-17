@@ -5,12 +5,13 @@
 # All of them share one sandbox per sign-in, because Windows programs need to reach each other.
 #   ORION_SHARE=<file on a USB drive or disc>  also shows that file's folder, read-only.
 # Apps share the part of the processor the desktop can spare, so the desktop itself never stutters.
-if [ -z "$ORION_SLICED" ] && [ "$1" != --hold ] && [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/bus" ]; then
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [ -z "$ORION_SLICED" ] && [ "$1" != --hold ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
     export ORION_SLICED=1; exec systemd-run --user --scope --quiet --collect --slice=app-windows.slice -- "$0" "$@"
 fi
 export WINEPREFIX="$HOME/.local/share/orion/windows" WINEDLLOVERRIDES="winemenubuilder.exe,windows.media.mediacontrol=d" WINEDEBUG="${WINEDEBUG:--all}"
 # (Wine's media control part is unfinished: Spotify crashes on it, and copes fine when it isn't there.)
-run=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"; note="$run/orion-box"
+run=$XDG_RUNTIME_DIR; docs="$HOME/Documents/Windows apps"; shaders="$HOME/.cache/mesa_shader_cache"; note="$run/orion-box"
 mkdir -p "$WINEPREFIX" "$HOME/Downloads" "$docs" "$shaders" "$run/orion-wine"
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY
 for d in /opt/wine-*/bin; do [ -d "$d" ] && PATH="$d:$PATH"; done

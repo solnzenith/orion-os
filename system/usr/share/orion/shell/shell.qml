@@ -50,7 +50,7 @@ ShellRoot {
             if (a.id.startsWith("waydroid.") && a.id !== "waydroid.") Sys.launch(["/usr/lib/orion/orion-android", "launch", a.id.slice(9)])
             // Orion's own apps ask for the administrator's password, so they stay in the desktop's session. Windows apps find their own place.
             else if (/^(orion-|win-)/.test(a.id) || a.raw.runInTerminal || !a.raw.command || !a.raw.command.length) a.raw.execute()
-            else Sys.launch(["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", "--"].concat(Array.from(a.raw.command)))
+            else Sys.launch(["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", "--", "env", "-u", "QT_NO_XDG_DESKTOP_PORTAL"].concat(Array.from(a.raw.command)))
         }
         onActivateWindow: w => { w.raw.minimized = false; w.raw.activate() }
         onMinimizeWindow: w => w.raw.minimized = true

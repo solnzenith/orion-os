@@ -7,6 +7,7 @@
 #include <cstdio>
 
 int main(int argc, char **argv) {
+    if (qEnvironmentVariableIsEmpty("QT_NO_XDG_DESKTOP_PORTAL")) qputenv("QT_NO_XDG_DESKTOP_PORTAL", "1");   // Orion's own apps have no use for those helper programs
     if (argc < 2) {
         std::fprintf(stderr, "usage: orion-app <name> [args...]\n");
         return 2;
