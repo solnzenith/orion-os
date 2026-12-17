@@ -1,0 +1,76 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-11.0
+996 fonts-wine:all
+13820 wine-stable:amd64
+822844 wine-stable-amd64:amd64
+690615 wine-stable-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ stable-several
+== several
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 16s
+-- Notepad++.Notepad++
+{"done": true, "apps": [{"id": "win-notepad", "name": "Notepad++"}], "kind": "windows"}
+8s
+-- 7zip.7zip
+{"done": true, "apps": [{"id": "win-7-zip", "name": "7-Zip"}], "kind": "windows"}
+5s
+-- Telegram.TelegramDesktop
+{"done": true, "apps": [{"id": "win-telegram", "name": "Telegram"}], "kind": "windows"}
+13s
+-- Spotify.Spotify
+{"done": true, "apps": [{"id": "win-spotify", "name": "Spotify"}], "kind": "windows"}
+18s
+14:00:01.129 I [/f:238                          ] TransactedFileInstaller - Commit completed successfully.
+14:00:01.129 I [/f:256                          ] TransactedFileInstaller - Attempt Rollback.
+14:00:01.129 I [/f:264                          ] TransactedFileInstaller - Rollback completed successfully.
+14:00:01.178 I [/f:928                          ] Spotify Installer - Normal installer success
+-- Google.Chrome
+{"error": "The installer closed before it finished. If you cancelled it, you can open the file again."}
+35s
+-- Microsoft.VisualStudioCode
+{"done": true, "apps": [{"id": "win-visual-studio-code", "name": "Visual Studio Code"}], "kind": "windows"}
+31s
+-- Valve.Steam
+{"done": true, "apps": [{"id": "win-steam", "name": "Steam"}], "kind": "windows"}
+4s
+-- Notion.Notion
+{"error": "The installer closed before it finished. If you cancelled it, you can open the file again."}
+36s
+-- AnyDesk.AnyDesk
+{"error": "The installer closed before it finished. If you cancelled it, you can open the file again."}
+29s
+{"apps": [{"id": "win-7-zip", "name": "7-Zip", "icon": "/home/t/several/.local/share/orion/icons/win-7-zip.png", "kind": "windows", "winget": "7zip.7zip"}, {"id": "display-im7.q16", "name": "ImageMagick (color depth=q16)", "icon": "display-im7.q16", "kind": "system", "winget": ""}, {"id": "win-notepad", "name": "Notepad++", "icon": "/home/t/several/.local/share/orion/icons/win-notepad.png", "kind": "windows", "winget": "Notepad++.Notepad++"}, {"id": "win-spotify", "name": "Spotify", "icon": "/home/t/several/.local/share/orion/icons/win-spotify.png", "kind": "windows", "winget": "Spotify.Spotify"}, {"id": "win-steam", "name": "Steam", "icon": "/home/t/several/.local/share/orion/icons/win-steam.png", "kind": "windows", "winget": "Valve.Steam"}, {"id": "win-telegram", "name": "Telegram", "icon": "/home/t/several/.local/share/orion/icons/win-telegram.png", "kind": "windows", "winget": "Telegram.TelegramDesktop"}, {"id": "win-visual-studio-code", "name": "Visual Studio Code", "icon": "/home/t/several/.local/share/orion/icons/win-visual-studio-code.png", "kind": "windows", "winget": "Microsoft.VisualStudioCode"}]}
+Exec=/usr/lib/orion/orion-windows "/home/t/several/.local/share/orion/windows/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/7-Zip/7-Zip File Manager.lnk"
+Icon=/home/t/several/.local/share/orion/icons/win-7-zip.png
+StartupWMClass=7zfm.exe
+7-Zip
+Exec=/usr/lib/orion/orion-windows "/home/t/several/.local/share/orion/windows/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/Notepad++.lnk"
+Icon=/home/t/several/.local/share/orion/icons/win-notepad.png
+StartupWMClass=notepad++.exe
+new 1 - Notepad++ [Administrator]
+Exec=/usr/lib/orion/orion-windows "/home/t/several/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Spotify.lnk"
+Icon=/home/t/several/.local/share/orion/icons/win-spotify.png
+StartupWMClass=spotify.exe
+Exec=/usr/lib/orion/orion-windows "/home/t/several/.local/share/orion/windows/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/Steam/Steam.lnk"
+Icon=/home/t/several/.local/share/orion/icons/win-steam.png
+StartupWMClass=steam.exe
+Steam
+Exec=/usr/lib/orion/orion-windows "/home/t/several/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Telegram Desktop/Telegram.lnk"
+Icon=/home/t/several/.local/share/orion/icons/win-telegram.png
+StartupWMClass=telegram.exe
+Exec=/usr/lib/orion/orion-windows "/home/t/several/.local/share/orion/windows/drive_c/users/t/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Visual Studio Code/Visual Studio Code.lnk"
+Icon=/home/t/several/.local/share/orion/icons/win-visual-studio-code.png
+StartupWMClass=code.exe
+Welcome - Visual Studio Code [Administrator]
