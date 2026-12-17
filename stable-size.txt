@@ -1,0 +1,36 @@
+== size
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 15s
+1.5G	/opt/wine-stable
+packed: 372324545
+491M	/home/t/size/w
+packed, stripped: 109093186
+wine-11.0
+wine: created the configuration directory '/home/t/size/.wine'
+002c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+004c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+0054:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+0054:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+0054:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+0054:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+0054:err:ole:start_rpcss Failed to open RpcSs service
+004c:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+004c:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+004c:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+0024:err:environ:run_wineboot boot event wait timed out
+wine: could not load kernel32.dll, status c0000135
+5935 librsvg2-2:i386
+5999 libaom3:i386
+7147 libssl3t64:i386
+12424 libc6:i386
+13600 libsane1:i386
+16481 libcodec2-1.2:i386
+16541 libavcodec61:i386
+23641 libperl5.40:i386
+28868 libz3-4:i386
+44085 mesa-libgallium:i386
+142823 libllvm19:i386
+690615 wine-stable-i386:i386
+1162727 KB in 32-bit packages
+319678109
