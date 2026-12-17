@@ -1,0 +1,86 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-11.0
+996 fonts-wine:all
+13820 wine-stable:amd64
+822844 wine-stable-amd64:amd64
+690615 wine-stable-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ stable-use-discord
+== use-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 23s
+{"done": true, "apps": [{"id": "win-discord", "name": "Discord"}], "kind": "windows"}
+install 5s
+[Desktop Entry]
+Type=Application
+Name=Discord
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord/Discord.exe"
+Icon=/home/t/use-discord/.local/share/orion/icons/win-discord.png
+Terminal=false
+StartupWMClass=discord.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord
+r1-8: discord| graphics stops: 0 memory: 1125 MB with angle=gl: 2
+r1-20: discord| graphics stops: 0 memory: 1387 MB with angle=gl: 3
+r1-40: discord| graphics stops: 0 memory: 1353 MB with angle=gl: 3
+r1-60: discord| graphics stops: 0 memory: 1353 MB with angle=gl: 3
+r1-90: discord| graphics stops: 0 memory: 1317 MB with angle=gl: 3
+r1-120: discord| graphics stops: 0 memory: 1350 MB with angle=gl: 3
+      1 /bin/bash /repo/tests/probe.sh case use-discord 41
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\discord /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\users\
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=gpu-process --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\discord --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAA
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-sche
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\discord --
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --use-angle=gl --disable-features=SkiaGraphite
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-discord --bind /home/t/use-discord/.local/share/orion/windows /home/t/use-discord/.local/share/orion/windows --bind /home/t/use-disc
+      1 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/use-discord-links.txt','ab').write(c.recv(9000)+b'\n'
+      1 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+      1 timeout 900 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+[Desktop Entry]
+Type=Application
+Name=Discord
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord/Discord.exe"
+Icon=/home/t/use-discord/.local/share/orion/icons/win-discord.png
+Terminal=false
+StartupWMClass=discord.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/use-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord
+r2-8: discord| graphics stops: 0 memory: 1438 MB with angle=gl: 3
+r2-20: discord| graphics stops: 0 memory: 1128 MB with angle=gl: 3
+r2-40: discord| graphics stops: 0 memory: 1494 MB with angle=gl: 3
+      1 /bin/bash /repo/tests/probe.sh case use-discord 41
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\discord /prefetch:4 --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=C:\users\
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=gpu-process --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\discord --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAA
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=renderer --user-data-dir=C:\users\t\AppData\Roaming\discord --standard-schemes=disclip --secure-schemes=disclip,sentry-ipc --bypasscsp-schemes=sentry-ipc --cors-sche
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --use-angle=gl --user-data-dir=C:\users\t\AppData\Roaming\discord --
+      1 C:\users\t\AppData\Local\Discord\app-1.0.9274\Discord.exe --use-angle=gl --disable-features=SkiaGraphite
+      1 bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/use-discord --bind /home/t/use-discord/.local/share/orion/windows /home/t/use-discord/.local/share/orion/windows --bind /home/t/use-disc
+      1 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/use-discord-links.txt','ab').write(c.recv(9000)+b'\n'
+      1 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+      1 timeout 900 runuser -u t -- /repo/tests/probe.sh case use-discord 41
+total 8812
+drwxr-xr-x 4 t t    4096 Dec 17 14:11 .
+drwxr-xr-x 5 t t    4096 Dec 17 14:11 ..
+-rwxr-xr-x 1 t t  677304 Dec 17 14:11 Discord.exe
+-rw-r--r-- 1 t t    2643 Dec 17 14:11 SquirrelSetup.log
+-rw-r--r-- 1 t t 1596344 Dec 17 14:11 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 14:11 app-1.0.9274
+-rw-r--r-- 1 t t  285478 Dec 17 14:11 app.ico
+-rw-r--r-- 1 t t   12288 Dec 17 14:11 installer.db
+drwxr-xr-x 2 t t    4096 Dec 17 14:11 packages
+-rwxr-xr-x 1 t t 6419384 Dec 17 14:11 updater_bootstrap.exe
+-rw-r--r-- 1 t t     184 Dec 17 14:13 updater_launcher.log
+tail: option used in invalid context -- 2
