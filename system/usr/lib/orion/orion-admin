@@ -24,7 +24,7 @@ elif v == "update":
     if subprocess.run(["apt-get", "update", "-q"]).returncode: sys.exit("E: Couldn't reach the update servers")
     sh(*APT, "full-upgrade")
 elif v == "android-setup":
-    subprocess.run(["modprobe", "binder_linux"], stderr=subprocess.DEVNULL)
+    subprocess.run(["modprobe", "binder_linux", "devices=binder,hwbinder,vndbinder"], stderr=subprocess.DEVNULL)
     r = subprocess.run(["waydroid", "init", "-s", "VANILLA"]).returncode
     if r: sys.exit(r)
     sh("systemctl", "enable", "--now", "waydroid-container.service")

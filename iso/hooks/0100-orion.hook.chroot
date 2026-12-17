@@ -31,7 +31,7 @@ printf 'Orion OS \\n \\l\n' >/etc/issue
 echo "== Permissions and services"
 chmod 755 /usr/lib/orion/* /usr/bin/orion-*
 for s in apparmor nftables greetd NetworkManager bluetooth earlyoom orion-live power-profiles-daemon systemd-timesyncd; do systemctl enable "$s.service" || true; done
-for s in NetworkManager-wait-online.service waydroid-container.service e2scrub_reap.service unattended-upgrades.service man-db.timer ModemManager.service; do systemctl disable "$s" 2>/dev/null || true; done
+for s in NetworkManager-wait-online.service waydroid-container.service e2scrub_reap.service unattended-upgrades.service lxc.service lxc-net.service networking.service man-db.timer ModemManager.service; do systemctl disable "$s" 2>/dev/null || true; done
 systemctl set-default graphical.target
 systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service || true
 
@@ -56,7 +56,10 @@ echo "== Slim down"
 apt-get clean
 rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /usr/share/icons/ePapirus* /var/cache/apt/*.bin
 find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'hi' ! -name 'es*' ! -name 'fr*' ! -name 'de*' ! -name 'pt*' ! -name 'ar' ! -name 'zh*' ! -name 'ja' ! -name 'ru' ! -name locale.alias -exec rm -rf {} +
+# The library cache and user database are fresh, so the first boot has no need to rebuild them.
+ldconfig; touch /etc/.updated /var/.updated; touch -r /etc/.updated /usr
+getent passwd _greetd || { echo "E: no _greetd user"; exit 1; }
 echo "== Facts for the build log"
 for p in wayfire quickshell waydroid wine flatpak calamares linux-image-amd64; do dpkg-query -W "$p"; done
 ls /usr/lib/x86_64-linux-gnu/wayfire/ | tr '\n' ' '
-grep -E 'BINDER' /boot/config-* || true
+grep -hE 'ANDROID_BINDER' /boot/config-* || true

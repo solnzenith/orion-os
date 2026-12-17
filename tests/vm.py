@@ -81,10 +81,16 @@ def live():
     if os.environ.get("APPLY_OVERLAY") == "1":
         srv = subprocess.Popen(["python3", "-m", "http.server", "8099", "-d", str(build)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         check("overlay applied", v.sh("until curl -fs http://10.0.2.2:8099/overlay.tar.gz -o /tmp/o.tgz; do sleep 1; done; systemctl stop greetd; tar -C / -xzf /tmp/o.tgz; chmod 755 /usr/lib/orion/* /usr/bin/orion-*; systemctl daemon-reload; /usr/lib/orion/orion-live; rm -f /run/greetd.run; systemctl start greetd", 120)); srv.terminate()
+    up = False
     for _ in range(60):
-        if v.sh("pgrep -x quickshell")[0] == 0: break
+        if v.sh("pgrep -u orion -x quickshell")[0] == 0: up = True; break
         time.sleep(1)
-    log(f"shell process up {time.time() - v.t:.0f}s after power on"); time.sleep(6); v.shot("desktop")
+    log(f"desktop process up {time.time() - v.t:.0f}s after power on" if up else "FAIL the desktop never started"); time.sleep(6); v.shot("desktop")
+    check("sign-in service log", v.sh("journalctl -b --no-pager -o cat -u greetd -u orion-live -u live-config | tail -25; systemctl is-active greetd"), 26)
+    check("system errors", v.sh("journalctl -b --no-pager -p 3 -o short-monotonic | tail -25"), 25)
+    if not up:
+        check("session files", v.sh("cat /etc/greetd/config.toml; getent passwd | tail -4; ls -la /run/orion-greeter; cat /run/orion-greeter/log; cat /run/user/*/wayfire.log | tail -40; cat /run/user/*/orion-shell.log | tail -40"), 90); v.stop(); return
+    (out / "desktop-ok").write_text("yes\n")
     check("boot time", v.sh("systemd-analyze; systemd-analyze blame | head -12"), 14)
     check("shell answers", v.user("/usr/lib/orion/orion-ipc state"))
     check("shell log", v.user("tail -40 $XDG_RUNTIME_DIR/orion-shell.log"), 40)
@@ -121,8 +127,8 @@ def apps(v):
     check("discord .exe installed", v.user("cat /tmp/discord.jsonl; grep -q '\"done\"' /tmp/discord.jsonl && ls .local/share/applications && cat .local/share/applications/win-discord.desktop"), 24); time.sleep(40); v.shot("discord-running")
     check("discord process", v.user("pgrep -af -i discord | cut -c1-160 | head; pgrep -i discord >/dev/null; tail -5 .local/share/orion/windows-install.log")); check("windows sandbox hides home", v.user("echo secret > ~/private.txt; /usr/lib/orion/orion-wine sh -c 'ls -A ~; ! test -e ~/private.txt && ! test -e $XDG_RUNTIME_DIR/bus && echo x > ~/Downloads/w.txt' && cat ~/Downloads/w.txt")); v.user("/usr/lib/orion/orion-wine wineserver -k"); time.sleep(2); v.shot("after-discord")
     log("== Android apps")
-    check("binder", v.sh("modprobe binder_linux && grep binder /proc/filesystems"))
-    t = time.time(); check("android image download", v.sh("/usr/lib/orion/orion-admin android-setup 2>&1 | tail -4", 900)); log(f"    took {time.time() - t:.0f}s")
+    check("binder", v.sh("modprobe binder_linux; ls -la /dev/binder* /dev/*binder; grep binder /proc/filesystems; test -e /dev/vndbinder || grep -q binder /proc/filesystems"))
+    t = time.time(); check("android image download", v.sh("set -o pipefail; /usr/lib/orion/orion-admin android-setup 2>&1 | tail -4", 900)); log(f"    took {time.time() - t:.0f}s")
     v.user("cd Downloads; curl -fsSL -o clock.apk https://f-droid.org/repo/org.fossify.calendar_25.apk; ls -la clock.apk", 120)
     check("android .apk installed", v.user("/usr/lib/orion/orion-installer install Downloads/clock.apk", 400)); v.shot("android-installed")
     v.user("setsid waydroid app launch org.fossify.calendar >/dev/null 2>&1 &"); time.sleep(25); v.shot("android-app")

@@ -36,7 +36,7 @@ jobs:
           python3 tests/vm.py live $([ "$TEST_ONLY" = true ] || echo bios uefi) || true
           mogrify -format jpg -quality 82 results/*.png && rm results/*.png || true
       - name: Publish the ISO
-        if: env.TEST_ONLY != 'true'
+        if: env.TEST_ONLY != 'true' && hashFiles('results/desktop-ok') != ''
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd build; iso=orion-os-1.0-amd64.iso
@@ -50,3 +50,5 @@ jobs:
           cd results; git init -q -b ci-results; git config user.name "Orion OS Builder"; git config user.email builder@orion-os.invalid
           echo "${{ github.sha }} ${{ job.status }}" > status.txt; git add -A; git commit -qm "Results for ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-results
+      - name: Did the desktop start?
+        run: test -e results/desktop-ok
