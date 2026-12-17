@@ -1,0 +1,59 @@
+== odd
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 18s
+-- Notion.Notion
+   at 14s: 
+{"done": true, "apps": [{"id": "win-notion", "name": "Notion"}], "kind": "windows"}
+39s
+00ec:err:wgl:egl_init Failed to load libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+00e4:err:shell:SHGetFileInfoW pidl is null!
+-- AnyDesk.AnyDesk
+{"done": true, "apps": [{"id": "win-anydesk", "name": "AnyDesk"}], "kind": "windows"}
+1s
+   at 14s: 
+00ec:err:wgl:egl_init Failed to load libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+00e4:err:shell:SHGetFileInfoW pidl is null!
+-- Google.Chrome
+   at 14s: 
+{"done": true, "apps": [{"id": "win-google-chrome", "name": "Google Chrome"}], "kind": "windows"}
+41s
+01b4:err:ole:create_server class {4b0e051d-1299-582c-bd97-9fda419030b1} not registered
+0244:err:ole:com_get_class_object no class object {4b0e051d-1299-582c-bd97-9fda419030b1} could be created for context 0x1
+0244:err:dllhost:wWinMain Can't create instance of {4b0e051d-1299-582c-bd97-9fda419030b1}
+01b4:err:ole:com_get_class_object no class object {4b0e051d-1299-582c-bd97-9fda419030b1} could be created for context 0x4
+01cc:err:ole:create_server class {8018f647-bf07-55bb-82be-a2d7049f7ce4} not registered
+01cc:err:ole:com_get_class_object no class object {8018f647-bf07-55bb-82be-a2d7049f7ce4} could be created for context 0x4
+01b4:err:ole:create_server class {8018f647-bf07-55bb-82be-a2d7049f7ce4} not registered
+01b4:err:ole:com_get_class_object no class object {8018f647-bf07-55bb-82be-a2d7049f7ce4} could be created for context 0x4
+01b4:err:ole:create_server class {8018f647-bf07-55bb-82be-a2d7049f7ce4} not registered
+01b4:err:ole:com_get_class_object no class object {8018f647-bf07-55bb-82be-a2d7049f7ce4} could be created for context 0x4
+00e0:err:msi:execute_script Execution of script 0 halted; action L"DoInstall" returned 1627
+00e0:err:msi:ITERATE_Actions Execution halted, action L"InstallFinalize" returned 1627
+/home/t/odd/.local/share/orion/windows/drive_c/Program Files:
+Common Files
+Internet Explorer
+Windows Media Player
+Windows NT
+
+/home/t/odd/.local/share/orion/windows/drive_c/Program Files (x86):
+Common Files
+Google
+Internet Explorer
+Windows Media Player
+Windows NT
+
+/home/t/odd/.local/share/orion/windows/drive_c/users/t/AppData/Local:
+Google
+Microsoft
+Programs
+Temp
+
+/home/t/odd/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs:
+notion
+/usr/lib/orion/orion-windows "/home/t/odd/.local/share/orion/windows/drive_c/Orion Apps/anydesk/AnyDesk.exe"
+win-anydesk: AnyDesk|
+/usr/lib/orion/orion-windows "/home/t/odd/.local/share/orion/windows/drive_c/users/t/AppData/Local/Google/Chrome/Application/chrome.exe"
+win-google-chrome: Google Chrome|
+/usr/lib/orion/orion-windows "/home/t/odd/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/notion/Notion.exe"
+win-notion: Log in|

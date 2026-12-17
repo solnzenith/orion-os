@@ -1,0 +1,609 @@
+
+15:31:55.951                          > Run on Login: Value of HKCU:\\Software\Microsoft\Windows\CurrentVersion\Run,notion.id: ""
+15:31:55.955                          > Run on Login: Value of HKCU:\\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,notion.id: "ERROR: Error: Unable to open registry key"
+15:31:55.955                          > Setting open at login to true
+15:31:55.956                          > Run on Login: Value of HKCU:\\Software\Microsoft\Windows\CurrentVersion\Run,notion.id: ""
+15:31:55.958                          > Run on Login: Value of HKCU:\\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,notion.id: ""
+15:31:56.056                                        > ERROR READING HKEY_LOCAL_MACHINE\Software\Policies\Notion\notion.id,enterpriseDomain: Error: Unable to open registry key
+15:31:56.057                                        > Value for HKEY_LOCAL_MACHINE\Software\Policies\Notion\notion.id,enterpriseDomain: undefined
+15:31:56.057                                        > ERROR READING HKEY_CURRENT_USER\Software\Policies\Notion\notion.id,enterpriseDomain: Error: Unable to open registry key
+15:31:56.057                                        > Value for HKEY_CURRENT_USER\Software\Policies\Notion\notion.id,enterpriseDomain: undefined
+15:31:56.060                                        > App starting with version 7.48.0 (3f5f029) { system: 'win32 x64', electron: '45.3.1' }
+15:31:56.061                                        > Generated new install ID: 958c5bd1-bcda-4a84-988b-b0e824bf7a0b
+(node:468) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 resume listeners added to [PowerMonitor]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `Notion --trace-warnings ...` to show where the warning was created)
+(node:468) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 suspend listeners added to [PowerMonitor]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+[468:1217/153156.070:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+15:31:56.118                                        > {
+  eventName: 'electron_performance_event',
+  eventProperties: {
+    performance_event: 'app_launch_to_app_ready',
+    duration_ms: 721.6692
+  }
+}
+15:31:56.139 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:56.143 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:56.144 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:56.144 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:56.144 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:56.144 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:56.145 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:56.145 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:56.146 (auto-updater)                         > Setting autoUpdater channel to "latest" (for x64)
+15:31:56.147                                        > {
+  eventName: 'electron_auto_update_event',
+  eventProperties: {
+    action: 'initialized',
+    desktop_target_platform: 'windows',
+    is_running_under_arm64_translation: false
+  }
+}
+15:31:56.148 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:56.148 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:56.300 (MeetingNotesExtensionNativeMessaging) > Native messaging bridge started {
+  bridgeEndpoint: '\\\\.\\pipe\\LOCAL\\notion-meeting-notes-267221ad39b47f29'
+}
+15:31:56.302                                        > {
+  eventName: 'electron_meeting_notes_extension_native_messaging',
+  eventProperties: { event_type: 'bridge_started' }
+}
+[664:1217/153156.421:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+15:31:56.422 (MeetingNotesExtensionNativeMessaging) > Installed native messaging host manifest {
+  manifestPath: 'C:\\users\\t\\AppData\\Roaming\\Notion\\NativeMessagingHosts\\com.notion.meeting_notes.v2.json'
+}
+15:31:56.423                                        > {
+  eventName: 'electron_meeting_notes_extension_native_messaging',
+  eventProperties: { event_type: 'manifest_installed' }
+}
+15:31:56.488 (SqliteServer)                         > Child process running
+15:31:56.503 (DomainMigration)                      > Migration check {
+  newBaseUrl: 'https://app.notion.com',
+  oldBaseUrl: 'https://www.notion.so'
+}
+15:31:56.525 (DomainMigration)                      > Old-origin cookies {
+  oldBaseUrl: 'https://www.notion.so',
+  hasOldAuth: false,
+  oldCookieNames: []
+}
+15:31:56.529 (DomainMigration)                      > Migration telemetry {
+  type: 'migration_result',
+  status: 'no_old_auth',
+  oldBaseUrl: 'https://www.notion.so',
+  newBaseUrl: 'https://app.notion.com',
+  oldCookieCount: 0,
+  durationMs: 26
+}
+15:31:56.533                                        > ServerLoggerForOffline Message {
+  os: 'windows',
+  platform: 'electron',
+  desktopVersion: '7.48.0',
+  desktopCPU: 'Intel(R) Xeon(R) 6973P-C',
+  desktopRAM: '16G',
+  desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+  environment: 'production',
+  data: {
+    miscDataString: '{"status":"no_old_auth","oldBaseUrl":"https://www.notion.so","newBaseUrl":"https://app.notion.com","oldCookieCount":0,"durationMs":26}'
+  },
+  level: 'info',
+  from: 'domainMigration',
+  type: 'migration_result'
+}
+15:31:56.537 (MeetingNotesExtensionNativeMessaging) > Installed native messaging host manifest {
+  manifestPath: 'C:\\users\\t\\AppData\\Roaming\\Notion\\NativeMessagingHosts\\com.notion.meeting_notes.json'
+}
+15:31:56.537                                        > {
+  eventName: 'electron_meeting_notes_extension_native_messaging',
+  eventProperties: { event_type: 'manifest_installed' }
+}
+15:31:56.539 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:56.541 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:56.541                                        > AppController previousRestorationState {}
+15:31:56.543                                        > Invalid workspace filter will be ignored: undefined
+15:31:56.552                                        > Activated { options: { source: 'cold-start' } }
+15:31:56.552                                        > Startup coordinator: received launch intent {
+  source: 'cold-start',
+  hasUrl: false,
+  openMode: 'foreground',
+  isActivationPrevented: false,
+  forceNewWindow: false
+}
+15:31:56.553                                        > Startup coordinator: finished rehydrating entire app in foreground { success: false, source: 'cold-start' }
+15:31:56.553                                        > {
+  eventName: 'electron_new_window',
+  eventProperties: {
+    desktop_tab_count: 0,
+    desktop_window_count: 1,
+    desktop_tab_space_count: 0,
+    desktop_loaded_tab_count: 0
+  }
+}
+15:31:56.554                                        > Window restoration: no stored state, using default placement { width: 1320, height: 860 }
+15:31:56.605                                        > Window not found
+15:31:56.607                                        > New window created {
+  windowId: '55f22384-7452-43d0-a8aa-3058a3f1f5e4',
+  showWhenLoaded: true
+}
+15:31:56.639                                        > {
+  eventName: 'electron_new_tab',
+  eventProperties: {
+    desktop_tab_count: 1,
+    desktop_window_count: 1,
+    desktop_tab_space_count: 0,
+    desktop_loaded_tab_count: 1,
+    tab_section_id: 'ungrouped',
+    is_prewarmed_tab: false,
+    is_app_rehydrating: false
+  }
+}
+15:31:56.640                                        > New Tab Controller {
+  id: 'a8e5263f-afe6-4556-891d-07fe9eaca418',
+  initialUrl: 'https://app.notion.com/?loadOrigin=new_tab',
+  windowId: '55f22384-7452-43d0-a8aa-3058a3f1f5e4',
+  isAppRehydrating: false,
+  tabId: 'a8e5263f-afe6-4556-891d-07fe9eaca418',
+  fromPrewarmTab: false
+}
+(node:468) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+15:31:56.652                                        > Unable to prewarm service worker { error: 'Error: Failed to start service worker.' }
+15:31:56.667                                        > {
+  eventName: 'electron_app_lifecycle_event',
+  eventProperties: { lifecycle_event: 'app_start', desktop_target_platform: 'windows' }
+}
+15:31:56.669                                        > {
+  eventName: 'electron_app_preferences',
+  eventProperties: {
+    event_source: 'app_start',
+    is_auto_updater_disabled: false,
+    is_auto_updater_o_s_support_bypass: false,
+    is_hardware_acceleration_disabled: false,
+    updater_channel: null,
+    is_quick_search_enabled: true,
+    is_hide_last_window_on_close_enabled: true,
+    is_open_at_login_enabled: true,
+    quick_search_shortcut: 'Shift+CommandOrControl+K',
+    notion_ai_shortcut: 'shift+ctrl+j',
+    is_menu_bar_icon_enabled: true,
+    is_using_https: true,
+    is_new_tab_search_enabled: true,
+    is_navigation_history_enabled: true,
+    is_tab_preview_enabled: true,
+    is_pinned_tab_new_tab_enabled: true,
+    is_tab_spaces_enabled: true,
+    is_universal_links_enabled: true,
+    is_event_trail_extension_enabled: false,
+    sqlite_connection_type: 'message-ports',
+    on_startup: 'continue',
+    ignore_log_messages: [ 'Electron Security Warning', 'chrome-extension://' ],
+    disabled_extensions: [ 'React Developer Tools' ],
+    is_always_on_tab_bar_enabled: true,
+    is_zen_mode_enabled: true,
+    is_prewarmed_tab_throttling_enabled: true,
+    is_prewarmed_tab_hidden_behind_enabled: false,
+    should_use_prewarmed_tab_heuristic: false,
+    is_tab_virtualization_enabled: false,
+    is_update_alert_enabled: true,
+    is_desktop_beta_enrolled: false,
+    corner_smoothing: 0,
+    desktop_beta_cta_dismissed_at: 1797521515949
+  }
+}
+15:31:56.896 (SqliteServer)                         > stderr: [836:1217/153156.887:ERROR:net\base\network_change_notifier_win.cc:224] WSALookupServiceBegin failed with: 8
+
+15:31:57.055 (AppStatePersister)                    > Failed to validate PersistedAppState from disk: Error: payload failed validation: payload should be defined, instead was `undefined`.
+15:31:57.056 (AppStatePersister)                    > recoverAppStateFieldByField: appState is not an object, returning defaults
+15:31:57.414 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:57.416 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:57.417 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:57.420 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:57.423 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:57.425 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:58.534 (SqliteServer)                         > stdout: 15:31:58.530 > Listening to 1 MessagePort(s) for renderer 4 (https://app.notion.com/?loadOrigin=new_tab&tabCount=0&tabVirtualization=0)
+
+15:31:58.539 (SqliteServer)                         > stdout: 15:31:58.538 > Enabling corruption repair
+
+15:31:58.652 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:58.801                                        > notion:set-user-preference { key: 'tabUnloadThreshold', value: 36000000 }
+15:31:58.804                                        > {
+  eventName: 'electron_app_preferences',
+  eventProperties: {
+    event_source: 'preferences_changed',
+    is_auto_updater_disabled: false,
+    is_auto_updater_o_s_support_bypass: false,
+    is_hardware_acceleration_disabled: false,
+    updater_channel: null,
+    is_quick_search_enabled: true,
+    is_hide_last_window_on_close_enabled: true,
+    is_open_at_login_enabled: true,
+    quick_search_shortcut: 'Shift+CommandOrControl+K',
+    notion_ai_shortcut: 'shift+ctrl+j',
+    is_menu_bar_icon_enabled: true,
+    is_using_https: true,
+    is_new_tab_search_enabled: true,
+    is_navigation_history_enabled: true,
+    is_tab_preview_enabled: true,
+    is_pinned_tab_new_tab_enabled: true,
+    is_tab_spaces_enabled: true,
+    is_universal_links_enabled: true,
+    is_event_trail_extension_enabled: false,
+    sqlite_connection_type: 'message-ports',
+    on_startup: 'continue',
+    ignore_log_messages: [ 'Electron Security Warning', 'chrome-extension://' ],
+    disabled_extensions: [ 'React Developer Tools' ],
+    is_always_on_tab_bar_enabled: true,
+    tab_unload_threshold: 36000000,
+    is_zen_mode_enabled: true,
+    is_prewarmed_tab_throttling_enabled: true,
+    is_prewarmed_tab_hidden_behind_enabled: false,
+    should_use_prewarmed_tab_heuristic: false,
+    is_tab_virtualization_enabled: false,
+    is_update_alert_enabled: true,
+    is_desktop_beta_enrolled: false,
+    corner_smoothing: 0,
+    desktop_beta_cta_dismissed_at: 1797521515949
+  }
+}
+15:31:58.807                                        > notion:set-user-preference { key: 'tabUnloadPolicy', value: 'inactive_threshold' }
+15:31:58.809                                        > {
+  eventName: 'electron_app_preferences',
+  eventProperties: {
+    event_source: 'preferences_changed',
+    is_auto_updater_disabled: false,
+    is_auto_updater_o_s_support_bypass: false,
+    is_hardware_acceleration_disabled: false,
+    updater_channel: null,
+    is_quick_search_enabled: true,
+    is_hide_last_window_on_close_enabled: true,
+    is_open_at_login_enabled: true,
+    quick_search_shortcut: 'Shift+CommandOrControl+K',
+    notion_ai_shortcut: 'shift+ctrl+j',
+    is_menu_bar_icon_enabled: true,
+    is_using_https: true,
+    is_new_tab_search_enabled: true,
+    is_navigation_history_enabled: true,
+    is_tab_preview_enabled: true,
+    is_pinned_tab_new_tab_enabled: true,
+    is_tab_spaces_enabled: true,
+    is_universal_links_enabled: true,
+    is_event_trail_extension_enabled: false,
+    sqlite_connection_type: 'message-ports',
+    on_startup: 'continue',
+    ignore_log_messages: [ 'Electron Security Warning', 'chrome-extension://' ],
+    disabled_extensions: [ 'React Developer Tools' ],
+    is_always_on_tab_bar_enabled: true,
+    tab_unload_threshold: 36000000,
+    tab_unload_policy: 'inactive_threshold',
+    is_zen_mode_enabled: true,
+    is_prewarmed_tab_throttling_enabled: true,
+    is_prewarmed_tab_hidden_behind_enabled: false,
+    should_use_prewarmed_tab_heuristic: false,
+    is_tab_virtualization_enabled: false,
+    is_update_alert_enabled: true,
+    is_desktop_beta_enrolled: false,
+    corner_smoothing: 0,
+    desktop_beta_cta_dismissed_at: 1797521515949
+  }
+}
+15:31:58.814                                        > notion:set-user-preference { key: 'isPrewarmedTabThrottlingEnabled', value: true }
+15:31:58.818                                        > notion:set-user-preference { key: 'isPrewarmedTabHiddenBehindEnabled', value: false }
+15:31:58.821                                        > notion:set-user-preference { key: 'shouldUsePrewarmedTabHeuristic', value: true }
+15:31:58.822                                        > {
+  eventName: 'electron_app_preferences',
+  eventProperties: {
+    event_source: 'preferences_changed',
+    is_auto_updater_disabled: false,
+    is_auto_updater_o_s_support_bypass: false,
+    is_hardware_acceleration_disabled: false,
+    updater_channel: null,
+    is_quick_search_enabled: true,
+    is_hide_last_window_on_close_enabled: true,
+    is_open_at_login_enabled: true,
+    quick_search_shortcut: 'Shift+CommandOrControl+K',
+    notion_ai_shortcut: 'shift+ctrl+j',
+    is_menu_bar_icon_enabled: true,
+    is_using_https: true,
+    is_new_tab_search_enabled: true,
+    is_navigation_history_enabled: true,
+    is_tab_preview_enabled: true,
+    is_pinned_tab_new_tab_enabled: true,
+    is_tab_spaces_enabled: true,
+    is_universal_links_enabled: true,
+    is_event_trail_extension_enabled: false,
+    sqlite_connection_type: 'message-ports',
+    on_startup: 'continue',
+    ignore_log_messages: [ 'Electron Security Warning', 'chrome-extension://' ],
+    disabled_extensions: [ 'React Developer Tools' ],
+    is_always_on_tab_bar_enabled: true,
+    tab_unload_threshold: 36000000,
+    tab_unload_policy: 'inactive_threshold',
+    is_zen_mode_enabled: true,
+    is_prewarmed_tab_throttling_enabled: true,
+    is_prewarmed_tab_hidden_behind_enabled: false,
+    should_use_prewarmed_tab_heuristic: true,
+    is_tab_virtualization_enabled: false,
+    is_update_alert_enabled: true,
+    is_desktop_beta_enrolled: false,
+    corner_smoothing: 0,
+    desktop_beta_cta_dismissed_at: 1797521515949
+  }
+}
+15:31:58.831                                        > notion:set-user-preference { key: 'deferredPrewarmingDelayMs', value: 3000 }
+15:31:58.832                                        > {
+  eventName: 'electron_app_preferences',
+  eventProperties: {
+    event_source: 'preferences_changed',
+    is_auto_updater_disabled: false,
+    is_auto_updater_o_s_support_bypass: false,
+    is_hardware_acceleration_disabled: false,
+    updater_channel: null,
+    is_quick_search_enabled: true,
+    is_hide_last_window_on_close_enabled: true,
+    is_open_at_login_enabled: true,
+    quick_search_shortcut: 'Shift+CommandOrControl+K',
+    notion_ai_shortcut: 'shift+ctrl+j',
+    is_menu_bar_icon_enabled: true,
+    is_using_https: true,
+    is_new_tab_search_enabled: true,
+    is_navigation_history_enabled: true,
+    is_tab_preview_enabled: true,
+    is_pinned_tab_new_tab_enabled: true,
+    is_tab_spaces_enabled: true,
+    is_universal_links_enabled: true,
+    is_event_trail_extension_enabled: false,
+    sqlite_connection_type: 'message-ports',
+    on_startup: 'continue',
+    ignore_log_messages: [ 'Electron Security Warning', 'chrome-extension://' ],
+    disabled_extensions: [ 'React Developer Tools' ],
+    is_always_on_tab_bar_enabled: true,
+    tab_unload_threshold: 36000000,
+    tab_unload_policy: 'inactive_threshold',
+    is_zen_mode_enabled: true,
+    is_prewarmed_tab_throttling_enabled: true,
+    is_prewarmed_tab_hidden_behind_enabled: false,
+    should_use_prewarmed_tab_heuristic: true,
+    deferred_prewarming_delay_ms: 3000,
+    is_tab_virtualization_enabled: false,
+    is_update_alert_enabled: true,
+    is_desktop_beta_enrolled: false,
+    corner_smoothing: 0,
+    desktop_beta_cta_dismissed_at: 1797521515949
+  }
+}
+15:31:58.839                                        > {
+  eventName: 'electron_slo_outcome',
+  eventProperties: {
+    flow: 'new_tab_open',
+    desktop_tab_count: 1,
+    desktop_window_count: 1,
+    desktop_tab_space_count: 0,
+    desktop_loaded_tab_count: 1,
+    desktop_load_origin: 'new_tab',
+    desktop_tab_mode: 'native',
+    tab_section_id: 'ungrouped',
+    is_prewarmed_tab: false,
+    is_app_rehydrating: false,
+    success: true,
+    duration_ms: 2199
+  }
+}
+15:31:58.841                                        > {
+  eventName: 'electron_slo_outcome',
+  eventProperties: {
+    flow: 'app_shell_launch',
+    desktop_target_platform: 'windows',
+    success: true,
+    duration_ms: 2892
+  }
+}
+15:31:58.843 (SqliteServer)                         > stdout: 15:31:58.797 > Enabling corruption repair
+
+15:31:58.846 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:58.848 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:58.848 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:58.857                                        > Checked the predicted service worker client version { outcome: 'unknown', rendererVersion: '23.13.20261217.1040' }
+15:31:58.858                                        > ServerLogger Message {
+  os: 'windows',
+  platform: 'electron',
+  desktopVersion: '7.48.0',
+  desktopCPU: 'Intel(R) Xeon(R) 6973P-C',
+  desktopRAM: '16G',
+  desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+  clientEnvironmentData: {
+    idbSessionId: '2aec9393-bb50-4fba-8e21-573183f48c78',
+    version: '23.13.20261217.1040',
+    isElectron: true,
+    os: 'windows',
+    platform: 'electron',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Notion/7.48.0 Chrome/156.0.8078.96 Electron/45.3.1 Safari/537.36 WantsServiceWorker',
+    is_experimental_build: false,
+    is_mobile_build: false,
+    storageUsageEstimate: 1572,
+    storageQuotaEstimate: 86621128228,
+    storageQuotaEstimateIsUnreliable: false,
+    desktopOsVersion: '10.0.19045',
+    desktopKernelVersion: '10.0.19045',
+    desktopElectronVersion: '45.3.1',
+    desktopChromiumVersion: '156.0.8078.96',
+    desktopArch: 'x64',
+    desktopPlatform: 'win32',
+    desktopMachineModelIdentifier: 'Unknown',
+    desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+    desktopIsPostStartupGracePeriod: false,
+    desktopTargetPlatform: 'windows',
+    desktopBuildTimestamp: '2026-12-14T20:24:20.458Z',
+    desktopVersion: '7.48.0'
+  },
+  environment: 'production',
+  data: {
+    miscDataString: '{"outcome":"unknown","rendererVersion":"23.13.20261217.1040"}'
+  },
+  level: 'info',
+  from: 'AssetCache',
+  type: 'serviceWorkerClientVersionPrediction'
+}
+15:31:59.382 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.384 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.386 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.389 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.391 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.391 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.392                                        > ServerLoggerForOffline Message {
+  os: 'windows',
+  platform: 'electron',
+  desktopVersion: '7.48.0',
+  desktopCPU: 'Intel(R) Xeon(R) 6973P-C',
+  desktopRAM: '16G',
+  desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+  clientEnvironmentData: {
+    idbSessionId: '2aec9393-bb50-4fba-8e21-573183f48c78',
+    version: '23.13.20261217.1040',
+    isElectron: true,
+    os: 'windows',
+    platform: 'electron',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Notion/7.48.0 Chrome/156.0.8078.96 Electron/45.3.1 Safari/537.36 WantsServiceWorker',
+    is_experimental_build: false,
+    is_mobile_build: false,
+    storageUsageEstimate: 1572,
+    storageQuotaEstimate: 86621128228,
+    storageQuotaEstimateIsUnreliable: false,
+    desktopOsVersion: '10.0.19045',
+    desktopKernelVersion: '10.0.19045',
+    desktopElectronVersion: '45.3.1',
+    desktopChromiumVersion: '156.0.8078.96',
+    desktopArch: 'x64',
+    desktopPlatform: 'win32',
+    desktopMachineModelIdentifier: 'Unknown',
+    desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+    desktopIsPostStartupGracePeriod: false,
+    desktopTargetPlatform: 'windows',
+    desktopBuildTimestamp: '2026-12-14T20:24:20.458Z',
+    desktopVersion: '7.48.0'
+  },
+  environment: 'production',
+  data: {
+    tabModeRollout: {
+      launchMode: 'native',
+      assignment: 'virtual',
+      failedMigrations: 0,
+      previousSessionEnd: 'unknown',
+      platform: 'win32'
+    }
+  },
+  level: 'info',
+  from: 'TabModeRollout',
+  type: 'tabModeRolloutLaunch'
+}
+15:31:59.653 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:31:59.926                                        > ServerLogger Message {
+  os: 'windows',
+  platform: 'electron',
+  desktopVersion: '7.48.0',
+  desktopCPU: 'Intel(R) Xeon(R) 6973P-C',
+  desktopRAM: '16G',
+  desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+  clientEnvironmentData: {
+    idbSessionId: '2aec9393-bb50-4fba-8e21-573183f48c78',
+    version: '23.13.20261217.1040',
+    isElectron: true,
+    os: 'windows',
+    platform: 'electron',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Notion/7.48.0 Chrome/156.0.8078.96 Electron/45.3.1 Safari/537.36 WantsServiceWorker',
+    is_experimental_build: false,
+    is_mobile_build: false,
+    storageUsageEstimate: 1572,
+    storageQuotaEstimate: 86621128228,
+    storageQuotaEstimateIsUnreliable: false,
+    desktopOsVersion: '10.0.19045',
+    desktopKernelVersion: '10.0.19045',
+    desktopElectronVersion: '45.3.1',
+    desktopChromiumVersion: '156.0.8078.96',
+    desktopArch: 'x64',
+    desktopPlatform: 'win32',
+    desktopMachineModelIdentifier: 'Unknown',
+    desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+    desktopIsPostStartupGracePeriod: false,
+    desktopTargetPlatform: 'windows',
+    desktopBuildTimestamp: '2026-12-14T20:24:20.458Z',
+    desktopVersion: '7.48.0'
+  },
+  environment: 'production',
+  data: {
+    serviceWorkerV3_1Version: '23.13.20261217.1040',
+    miscDataString: '{"selectionContext":"install","selectionMode":"confirmed_cold","selectionReason":"empty","targetSlot":"a","presumedHotSlot":"none","nextGeneration":1,"validSlotCount":0,"targetMatchedLastActivated":false,"aGeneration":-1,"bGeneration":-1,"aOwnerVersion":"none","bOwnerVersion":"none","aCommitValid":false,"bCommitValid":false,"aStateValid":false,"bStateValid":false}'
+  },
+  level: 'info',
+  from: 'serviceWorker',
+  type: 'serviceWorkerV3_1SlotSelection'
+}
+15:32:00.427                                        > ServerLogger Message {
+  os: 'windows',
+  platform: 'electron',
+  desktopVersion: '7.48.0',
+  desktopCPU: 'Intel(R) Xeon(R) 6973P-C',
+  desktopRAM: '16G',
+  desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+  clientEnvironmentData: {
+    idbSessionId: '2aec9393-bb50-4fba-8e21-573183f48c78',
+    version: '23.13.20261217.1040',
+    isElectron: true,
+    os: 'windows',
+    platform: 'electron',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Notion/7.48.0 Chrome/156.0.8078.96 Electron/45.3.1 Safari/537.36 WantsServiceWorker',
+    is_experimental_build: false,
+    is_mobile_build: false,
+    storageUsageEstimate: 1572,
+    storageQuotaEstimate: 86621128228,
+    storageQuotaEstimateIsUnreliable: false,
+    desktopOsVersion: '10.0.19045',
+    desktopKernelVersion: '10.0.19045',
+    desktopElectronVersion: '45.3.1',
+    desktopChromiumVersion: '156.0.8078.96',
+    desktopArch: 'x64',
+    desktopPlatform: 'win32',
+    desktopMachineModelIdentifier: 'Unknown',
+    desktopInstallId: '958c5bd1-bcda-4a84-988b-b0e824bf7a0b',
+    desktopIsPostStartupGracePeriod: false,
+    desktopTargetPlatform: 'windows',
+    desktopBuildTimestamp: '2026-12-14T20:24:20.458Z',
+    desktopVersion: '7.48.0'
+  },
+  environment: 'production',
+  data: { serviceWorkerV3_1Version: '23.13.20261217.1040' },
+  level: 'info',
+  from: 'serviceWorker',
+  type: 'staticRoutesRegistered'
+}
+15:32:00.540 (SqliteServer)                         > stdout: 15:32:00.538 > Listening to 1 MessagePort(s) for renderer 3 (https://app.notion.com/blank?tabCount=0&tabVirtualization=0)
+
+15:32:00.552 (SqliteServer)                         > stdout: 15:32:00.551 > Enabling corruption repair
+
+15:32:00.783 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:32:00.914                                        > notion:set-user-preference { key: 'tabUnloadThreshold', value: 36000000 }
+15:32:00.918                                        > notion:set-user-preference { key: 'tabUnloadPolicy', value: 'inactive_threshold' }
+15:32:00.924                                        > notion:set-user-preference { key: 'isPrewarmedTabThrottlingEnabled', value: true }
+15:32:00.927                                        > notion:set-user-preference { key: 'isPrewarmedTabHiddenBehindEnabled', value: false }
+15:32:00.935                                        > notion:set-user-preference { key: 'shouldUsePrewarmedTabHeuristic', value: true }
+15:32:00.939                                        > notion:set-user-preference { key: 'deferredPrewarmingDelayMs', value: 3000 }
+15:32:00.948 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:32:00.973 (SqliteServer)                         > stdout: 15:32:00.971 > Enabling corruption repair
+
+15:32:01.783 (AppStatePersister)                    > Successfully read and validated PersistedAppState from disk
+15:32:06.149 (auto-updater)                         > Checking for update
+15:32:06.150 (auto-updater)                         > Checking for update
+15:32:06.157 (auto-updater)                         > Generated new staging user ID: 5566426f-3786-5138-a158-c311f57ba60b
+15:32:06.462 (auto-updater)                         > Update for version 7.48.0 is not available (latest version: 7.48.0, downgrade is disallowed).
