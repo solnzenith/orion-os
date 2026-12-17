@@ -1,0 +1,77 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2
+996 fonts-wine:all
+44334 wine-devel:amd64
+927339 wine-devel-amd64:amd64
+812033 wine-devel-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+slimmed 1606 Windows files, left 0 as they were
+Wine: 1747 MB before, 599 MB after
+7.0.0-1020-azure
+################ devel-fresh-claude
+== fresh-claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 18s
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+total 2512
+drwxr-xr-x 4 t t    4096 Dec 17 14:29 .
+drwxr-xr-x 7 t t    4096 Dec 17 14:29 ..
+-rw-r--r-- 1 t t     968 Dec 17 14:29 Squirrel-Shortcut.log
+-rwxr-xr-x 1 t t 2093216 Dec 17 14:29 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 14:29 app-19.9903.1
+-rw-r--r-- 1 t t    2445 Dec 17 14:29 app.ico
+-rwxr-xr-x 1 t t  449184 Dec 17 14:29 claude.exe
+drwxr-xr-x 3 t t    4096 Dec 17 14:29 packages
+== nogpu: --disable-gpu
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 2985 MB
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[816:1217/142931.932:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:29:31.933] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[816:1217/142931.933:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:29:31.934] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[816:1217/142944.538:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nogpu-again: --disable-gpu
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 2988 MB
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[216:1217/143001.477:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:30:01.479] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/143001.478:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:30:01.480] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/143014.330:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== noraster: --disable-gpu --disable-software-rasterizer
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 2662 MB
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[216:1217/143030.668:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:30:30.669] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/143030.678:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:30:30.679] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/143043.639:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== comp: --disable-gpu-compositing
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 3158 MB
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[216:1217/143101.376:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:31:01.377] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/143101.377:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:31:01.378] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/143113.394:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== inproc: --in-process-gpu --disable-gpu
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 0 processes: 9 memory: 2714 MB
+[212:1217/143130.111:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:31:30.112] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[212:1217/143130.391:ERROR:gpu\ipc\service\gles2_command_buffer_stub.cc:118] ContextResult::kFatalFailure: fail_if_major_perf_caveat + software gl
+[212:1217/143130.970:ERROR:gpu\ipc\service\gles2_command_buffer_stub.cc:118] ContextResult::kFatalFailure: fail_if_major_perf_caveat + software gl
+[212:1217/143142.741:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== noglx: --use-gl=disabled
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 0 processes: 10 memory: 2834 MB
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[220:1217/143200.770:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:32:00.772] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/143200.771:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:32:00.773] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[220:1217/143213.099:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
