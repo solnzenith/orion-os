@@ -154,7 +154,7 @@ def setup_windows():
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
     own_folders()
     reg = PREFIX / "orion.reg"
-    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n\n[HKEY_CURRENT_USER\\Software\\Wine\\Explorer\\Desktops]\n"ShowSystray"=dword:00000000\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineDbg]\n"ShowCrashDialog"=dword:00000000\n')
+    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n\n[HKEY_CURRENT_USER\\Software\\Wine\\Explorer]\n"ShowSystray"=dword:00000000\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineDbg]\n"ShowCrashDialog"=dword:00000000\n')
     subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def unix_path(win):
@@ -235,6 +235,7 @@ def add_windows_entry(name, path, extra=(), art=None):
         l = read_lnk(path); target = unix_path(l["target"])
         m = re.search(r'--processStart[ =]"?([^"\s]+)', l["args"]); wm = (m[1] if m else (l["target"] or "").split("\\")[-1]).lower() or None
         if l["icon"]: icon = extract_icon(unix_path(l["icon"]), slug)
+        if target and target.is_file() and target.suffix.lower() == ".exe" and not l["args"].strip(): path = target   # start the program itself, so orion-windows can see what it is
     else: wm = path.name.lower()
     icon = icon or extract_icon(art, slug) or extract_icon(target, slug) or "orion-windows"
     return entry(slug, name, f"/usr/lib/orion/orion-windows {q(path)}", icon, "Windows app", wm, ["X-Orion-Kind=windows", *extra])
@@ -385,7 +386,7 @@ def winget(ident):
     """One click from the Store: find the maker's installer, check it, install it without questions."""
     r = subprocess.run(["/usr/lib/orion/orion-catalog", "show", ident], capture_output=True, text=True)
     try: a = json.loads(r.stdout)
-    except ValueError: raise Stop("The Store can't be reached. Check your internet connection.")
+    except ValueError: print(r.stderr[-600:], file=sys.stderr); raise Stop("The Store can't be reached. Check your internet connection.")
     if a.get("error") or a.get("blocked"): raise Stop(a.get("error") or a["blocked"])
     g = a["get"]; setup_windows(); room = PREFIX / "incoming"; room.mkdir(exist_ok=True)   # inside the sandbox's own disk
     with tempfile.TemporaryDirectory(dir=room) as t:
@@ -664,7 +665,8 @@ def remove(app):
         subprocess.run([WINE, "wine", "uninstaller"], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         m = re.search(r'^Exec=\S+ "(.+)"$', t, re.M); target = pathlib.Path(re.sub(r"\\(.)", r"\1", m[1]).replace("%%", "%")) if m else None
         if target and target.exists() and "/Orion Apps/" in str(target): shutil.rmtree(target.parent); target = None
-        if target and target.exists() and target.suffix.lower() == ".lnk" and (w := unix_path(read_lnk(target)["target"])) and w.exists(): raise Stop("The app is still installed.")
+        if target and target.suffix.lower() == ".lnk" and target.exists(): target = unix_path(read_lnk(target)["target"])
+        if target and target.exists(): raise Stop("The app is still installed.")
         f.unlink(missing_ok=True)
     elif m := re.search(r"^X-Orion-Tool=(.+)$", t, re.M): remove_tool(m[1]); f.unlink()
     elif m := re.search(r"^X-Orion-File=(.+)$", t, re.M): pathlib.Path(m[1]).unlink(missing_ok=True); f.unlink()
