@@ -144,11 +144,11 @@ def wifi():
     check("pretend router", v.sh("""(apt-get install -yq dnsmasq-base || (apt-get update -q; apt-get install -yq dnsmasq-base)) >/dev/null 2>&1
 modprobe mac80211_hwsim radios=2; sleep 2; nft insert rule inet orion input iifname wlan1 accept
 nmcli con add type wifi ifname wlan1 con-name router autoconnect no ssid 'Cafe: 5' 802-11-wireless.mode ap 802-11-wireless.band bg wifi-sec.key-mgmt wpa-psk wifi-sec.psk 'pass word1' ipv4.method shared ipv6.method ignore; nmcli con up router; sleep 3; nmcli device""", 200), 16)
-    v.user("/usr/lib/orion/orion-ipc panel control"); time.sleep(1.5); v.shot("panel"); v.click(1144, 84); time.sleep(7); v.shot("list")
-    check("network is listed", v.user("/usr/lib/orion/orion-ipc state | tee /dev/stderr | grep -q 'Cafe: 5'"))
+    v.user("/usr/lib/orion/orion-ipc panel control"); time.sleep(1.5); v.shot("panel"); v.click(1110, 84); time.sleep(8); v.shot("list")
+    check("network is listed", v.user("/usr/lib/orion/orion-ipc state >/tmp/st; cat /tmp/st; grep -q 'Cafe: 5' /tmp/st"))
     v.click(1176, 119); time.sleep(1); v.shot("chosen"); v.type("wrongpass1\n"); time.sleep(30); v.shot("wrong-password")
     v.type("pass word1\n"); time.sleep(14); v.shot("joined"); check("joined by clicking", v.sh("nmcli -t -f DEVICE,TYPE,STATE,CONNECTION device; nmcli -t -f DEVICE,STATE,CONNECTION device | grep -q '^wlan0:connected:'"))
-    check("shell knows", v.user("/usr/lib/orion/orion-ipc state | tee /dev/stderr | grep -q '\"ssid\":\"Cafe'")); v.stop()
+    check("shell knows", v.user("/usr/lib/orion/orion-ipc state >/tmp/st; cat /tmp/st; grep -q '\"ssid\":\"Cafe' /tmp/st")); v.stop()
 
 def update():
     v = boot("update", 3072)

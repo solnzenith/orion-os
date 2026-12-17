@@ -23,7 +23,7 @@ Panel {
         width: (main.width - 10) / 2; height: 58; radius: 13
         color: on ? Theme.tint(Theme.accent, Theme.dark ? 0.2 : 0.26) : Theme.hover
         Behavior on color { ColorAnimation { duration: Theme.normal } }
-        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: q.clicked() }
+        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: e => q.more && e.x > 50 ? q.expand() : q.clicked() }   // the round icon switches it, the rest opens the list
         Rectangle {
             x: 11; width: 34; height: 34; radius: 17; anchors.verticalCenter: parent.verticalCenter
             color: q.on ? Theme.accent : Theme.press
