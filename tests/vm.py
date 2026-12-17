@@ -141,9 +141,11 @@ def live():
 def wifi():
     """Two pretend Wi-Fi cards: one plays the router, the other is the PC's. Joins it by clicking, like a person."""
     v = boot("wifi", 2048, None)
-    check("pretend router", v.sh("""(apt-get install -yq dnsmasq-base || (apt-get update -q; apt-get install -yq dnsmasq-base)) >/dev/null 2>&1
-modprobe mac80211_hwsim radios=2; sleep 2; nft insert rule inet orion input iifname wlan1 accept
-nmcli con add type wifi ifname wlan1 con-name router autoconnect no ssid 'Cafe: 5' 802-11-wireless.mode ap 802-11-wireless.band bg wifi-sec.key-mgmt wpa-psk wifi-sec.psk 'pass word1' ipv4.method shared ipv6.method ignore; nmcli con up router; sleep 3; nmcli device""", 200), 16)
+    # The router gets a network world of its own, or Orion would find itself "connected" to it from the start.
+    check("pretend router", v.sh("""(apt-get install -yq dnsmasq-base hostapd iw || (apt-get update -q; apt-get install -yq dnsmasq-base hostapd iw)) >/dev/null 2>&1
+modprobe mac80211_hwsim radios=2; sleep 2; ip netns add cafe; iw phy "$(cat /sys/class/net/wlan1/phy80211/name)" set netns name cafe
+printf 'interface=wlan1\\nssid=Cafe: 5\\nhw_mode=g\\nchannel=6\\nwpa=2\\nwpa_key_mgmt=WPA-PSK\\nrsn_pairwise=CCMP\\nwpa_passphrase=pass word1\\n' >/tmp/ap.conf
+ip netns exec cafe sh -c 'ip link set lo up; ip addr add 10.9.9.1/24 dev wlan1; hostapd -B /tmp/ap.conf; dnsmasq --interface=wlan1 --bind-interfaces --dhcp-range=10.9.9.20,10.9.9.90'; sleep 3; nmcli device; ip netns exec cafe iw dev wlan1 info | grep 'type AP'""", 200), 16)
     v.user("/usr/lib/orion/orion-ipc panel control"); time.sleep(1.5); v.shot("panel"); v.click(1110, 84); time.sleep(8); v.shot("list")
     check("network is listed", v.user("/usr/lib/orion/orion-ipc state >/tmp/st; cat /tmp/st; grep -q 'Cafe: 5' /tmp/st"))
     v.click(1176, 119); time.sleep(1); v.shot("chosen"); v.type("wrongpass1\n"); time.sleep(30); v.shot("wrong-password")
@@ -219,7 +221,7 @@ def install():
         time.sleep(10)
         if i % 6 == 2: v.shot(f"installing{i}")
         if i == 3 and v.sh("grep -q 'Starting job' /root/.cache/calamares/session.log")[0]: log("FAIL the installation never began"); check("installer log", v.sh("tail -25 /root/.cache/calamares/session.log"), 25); v.stop(); return
-        if v.sh("grep -q 'ViewManager::onInstallationFailed\\|Installation failed\\|Setup failed' /root/.cache/calamares/session.log")[0] == 0: log("FAIL the installer reported an error"); break
+        if v.sh("grep -q 'ViewManager::onInstallationFailed\\|Installation failed\\|Setup failed' /root/.cache/calamares/session.log")[0] == 0: log("FAIL the installer reported an error"); check("what it left", v.sh("ls -la /tmp/calamares-root*/boot; tail -60 /root/.cache/calamares/session.log"), 75); v.shot("failed"); v.stop(); return
         if v.sh("tail -3 /root/.cache/calamares/session.log | grep -qiE 'all jobs done|finished'; a=$?; mount | grep -q /tmp/calamares; b=$?; test $a = 0 -a $b = 1")[0] == 0: log(f"    installed in {time.time() - t:.0f}s"); break
     v.shot("finished"); check("installer log", v.sh("grep -iE 'error|fail|warn|Starting job' /root/.cache/calamares/session.log | tail -45; lsblk -f"), 60); v.stop()
     v = VM([*fw, *target], "installed", 4096)

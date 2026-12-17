@@ -17,7 +17,7 @@ export ORION_SHARE="$1"
 case "$1" in
     *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;;
     *)  d=$(dirname "$1"); cd "$d" || exit 1
-        # Apps built on Chrome's engine draw straight through the graphics driver. Their usual way, Direct3D, crashes under Wine.
-        for f in "$d/resources/app.asar" "$d"/app-[0-9]*/resources/app.asar; do [ -e "$f" ] && { set -- "$@" --use-angle=gl --disable-features=SkiaGraphite; break; }; done
+        # Apps built on Chrome's engine crash or stay blank when they draw through the graphics driver under Wine. Drawing on the processor is right every time.
+        for f in "$d/chrome_proxy.exe" "$d/resources/app.asar" "$d"/app-[0-9]*/resources/app.asar; do [ -e "$f" ] && { set -- "$@" --disable-gpu; break; }; done
         exec $w wine "$@" ;;
 esac

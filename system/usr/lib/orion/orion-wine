@@ -40,4 +40,6 @@ if ! alive; then
     exec 9>&-
 fi
 # Step inside. Starting a program there drops every special right that entering the namespace gave.
-exec nsenter --target "$(inside)" --user --mount --preserve-credentials -- setpriv --no-new-privs sh -c 'cd "$1" && shift && exec "$@"' sh "$here" "$@"
+# The call before it (157: prctl, 67: merge memory) lets the kernel keep one copy of what several programs hold identically.
+# Claude and Discord are ten copies of one big program each, and Wine can't share those by itself.
+exec perl -e 'syscall(157, 67, 1, 0, 0, 0); exec @ARGV; exit 127' nsenter --target "$(inside)" --user --mount --preserve-credentials -- setpriv --no-new-privs sh -c 'cd "$1" && shift && exec "$@"' sh "$here" "$@"

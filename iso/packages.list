@@ -19,4 +19,4 @@ flatpak waydroid libfuse2t64 rpm2cpio cpio icoutils
 # Apps
 firefox-esr mpv python3 pciutils procps iproute2 curl nano bash-completion less
 # Installer
-cryptsetup cryptsetup-initramfs calamares squashfs-tools rsync os-prober efibootmgr grub2-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed
+util-linux-extra cryptsetup cryptsetup-initramfs calamares squashfs-tools rsync os-prober efibootmgr grub2-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed

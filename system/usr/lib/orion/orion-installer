@@ -154,7 +154,7 @@ def setup_windows():
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
     own_folders()
     reg = PREFIX / "orion.reg"
-    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n\n[HKEY_CURRENT_USER\\Software\\Wine\\Explorer\\Desktops]\n"ShowSystray"=dword:00000000\n')
+    reg.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"FontSmoothing"="2"\n"FontSmoothingType"=dword:00000002\n"FontSmoothingGamma"=dword:00000578\n"FontSmoothingOrientation"=dword:00000001\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineBrowser]\n"Browsers"="/usr/lib/orion/orion-link"\n\n[HKEY_CURRENT_USER\\Software\\Wine\\Explorer\\Desktops]\n"ShowSystray"=dword:00000000\n\n[HKEY_CURRENT_USER\\Software\\Wine\\WineDbg]\n"ShowCrashDialog"=dword:00000000\n')
     subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def unix_path(win):
@@ -263,7 +263,7 @@ def main_exe(folder, *hints):
     return max(exes, key=lambda e: (any(e.stem.lower() in (h, ) or e.stem.lower() in h for h in want), e.stat().st_size))
 
 def squirrel(path, info):
-    """Discord, Claude, Slack and many others wrap a ready-to-run app in a small installer. Take the app out directly: quicker, and it can't get stuck."""
+    """Discord, Claude, Slack and many others wrap a ready-to-run app in a small installer. Let that do its work quietly, and take the app out directly if it can't."""
     if path.suffix.lower() != ".exe" or path.stat().st_size < 2 << 20: return None
     with tempfile.TemporaryDirectory(dir=PREFIX) as t:
         arc = None
@@ -292,7 +292,14 @@ def squirrel(path, info):
                 spec = ET.fromstring(p.read(next(n for n in p.namelist() if n.endswith(".nuspec")))); g = lambda k: next((x.text or "" for x in spec.iter() if x.tag.split("}")[-1] == k), "")
                 ident, version, title = g("id"), g("version"), g("title") or g("id")
                 if not re.fullmatch(r"[\w.\- ]+", ident) or not re.fullmatch(r"[\w.\-+]+", version): return None
-                root = local_appdata() / ident; dest = root / f"app-{version}"; shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True)
+                root = local_appdata() / ident; dest = root / f"app-{version}"
+                p = subprocess.Popen([WINE, "wine", str(path), "--silent"], env=env_windows(path), cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                try: p.wait(240)
+                except subprocess.TimeoutExpired: p.kill()
+                if any(dest.glob("*.exe")) and (root / "Update.exe").exists():
+                    exe = main_exe(dest, ident, title, info["name"]); start = root / exe.name
+                    return title, start if start.exists() else exe, root, exe      # an app's own launcher, as Discord has, is the one Windows starts
+                shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True)
                 unpack(p, [n for n in p.namelist() if n.startswith("lib/") and n.count("/") >= 2], dest, 2, label)
             for n in z.namelist():
                 if n.lower() == "update.exe": z.extract(n, root)
@@ -300,14 +307,31 @@ def squirrel(path, info):
     exe = main_exe(dest, ident, title, info["name"])
     for old in root.glob("app-*"):
         if old != dest: shutil.rmtree(old, ignore_errors=True)
-    # The real installer ends by telling the app it is installed. Discord keeps a record of that and won't start without it.
+    # The real installer ends by telling the app it is installed.
     say(stage=f"Finishing {info['name']}", progress=-1)
     p = subprocess.Popen([WINE, "wine", str(exe), "--squirrel-install", version], env=env_windows(exe), cwd=str(exe.parent), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try: p.wait(30)
     except subprocess.TimeoutExpired: p.kill()
-    # Where the app brings a launcher of its own, as Discord does, that is the one Windows starts.
     start = root / exe.name
     return title, start if start.exists() else exe, root, exe
+
+def unwrap(path, info):
+    """Last resort when a maker's installer gives up: look inside it for the app itself. Covers Electron's usual installer and Chrome's."""
+    with tempfile.TemporaryDirectory(dir=PREFIX) as t:
+        t = pathlib.Path(t); todo = [path]; say(stage=f"Trying another way to install {info['name']}", progress=-1)
+        for step in range(9):
+            if not todo: return None
+            f = todo.pop(0); d = t / str(step)
+            subprocess.run(["7z", "x", "-y", "-bd", f"-o{d}", str(f)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if not d.is_dir(): continue
+            chrome = next(d.rglob("Chrome-bin/chrome.exe"), None); app = next((p.parent.parent for p in d.rglob("resources/app.asar")), None)
+            got, root = (chrome.parent, local_appdata() / "Google/Chrome/Application") if chrome else (app, local_appdata() / "Programs" / slugify(info["name"]))
+            if got:
+                shutil.rmtree(root, ignore_errors=True); root.parent.mkdir(parents=True, exist_ok=True); shutil.move(got, root)
+                exe = root / "chrome.exe" if chrome else main_exe(root, info["name"])
+                return info["name"], exe, root, exe
+            big = sorted((p for p in d.rglob("*") if p.is_file() and not p.is_symlink() and p.stat().st_size > 20 << 20), key=lambda p: -p.stat().st_size)
+            todo = [p for p in big if p.name == "app-64.7z"] or big + todo
 
 def msix(path, info):
     """Microsoft's newer packages are zip files with a manifest. Works for ordinary desktop programs, not for Store-only ones."""
@@ -365,7 +389,7 @@ def winget(ident):
         with open(f, "rb") as h:
             if hashlib.file_digest(h, "sha256").hexdigest() != g["sha256"]: raise Stop("The download doesn't match what the maker published, so Orion didn't install it. Try again later.")
         kind, quiet = g["inner"] or g["type"], g["quiet"]
-        info = {"name": a["name"], "kind": "windows", "portable": kind == "portable"}
+        info = {"name": a["name"], "kind": "windows", "portable": kind == "portable" or ident == "AnyDesk.AnyDesk"}      # AnyDesk won't install quietly here, but is complete without installing
         if g["type"] == "zip":
             d = pathlib.Path(t) / "x"; d.mkdir()
             with zipfile.ZipFile(f) as z: unpack(z, z.namelist(), d, 0, f"Unpacking {a['name']}")
@@ -415,6 +439,9 @@ def install_windows(path, info, quiet=(), extra=()):
     if fresh: return [(add_windows_entry(l.stem, l), l.stem) for l in fresh.values()]
     new = {k: unix_path(v) for k, v in reg_apps().items() if k not in known}
     if any(new.values()): return [(add_windows_entry(info["name"], next(v for v in new.values() if v), extra), info["name"])]
+    if direct := unwrap(path, info) if p.returncode else None:
+        name, exe, root, art = direct
+        return [(add_windows_entry(name, exe, [f"X-Orion-Folder={root}", *extra], art), name)]
     if p.returncode: raise Stop("The installer closed before it finished. If you cancelled it, you can open the file again.")
     return []
 
