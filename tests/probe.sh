@@ -29,6 +29,26 @@ while 1:
             /usr/lib/orion/orion-wine timeout 60 wine 'C:\Program Files\Git\cmd\git.exe' --version; echo "git: $?" ;;
         discord|discord-open) curl -fsSL -o "$HOME/DiscordSetup.exe" 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'
             $I inspect "$HOME/DiscordSetup.exe"; t=$SECONDS; $I install "$HOME/DiscordSetup.exe" | tail -3; echo "install $((SECONDS-t))s"; launch "" 1; for i in 25 45 45; do sleep $i; shot "a$i"; done; ps -eo rss,args | grep -i '[d]iscord.exe' | cut -c1-200 | head; du -sh "$P" ;;
+        size)   # how much room this Wine takes in the ISO, as it comes and without debugging data
+            for d in /opt/wine-*; do du -sh "$d" "$d"/lib/wine/* "$d"/lib*/*.so* 2>/dev/null | sort -h | tail -8; echo "packed: $(tar -C / -c "${d#/}" | zstd -15 -T0 -q | wc -c)"
+                cp -a "$d" "$HOME/w"; find "$HOME/w" -type f \( -name '*.dll' -o -name '*.exe' -o -name '*.drv' -o -name '*.sys' -o -name '*.ocx' -o -name '*.cpl' \) -path '*x86_64-windows*' -exec x86_64-w64-mingw32-strip --strip-debug {} + 2>&1 | tail -2
+                find "$HOME/w" -type f -path '*i386-windows*' -exec i686-w64-mingw32-strip --strip-debug {} + 2>&1 | tail -2; find "$HOME/w" -type f \( -name '*.so*' -o -path '*/bin/*' \) -exec strip --strip-unneeded {} + 2>/dev/null; rm -rf "$HOME"/w/include "$HOME"/w/share/man; find "$HOME/w" -name '*.a' -delete
+                du -sh "$HOME/w" "$HOME"/w/lib/wine/*; echo "packed, stripped: $(tar -C "$HOME" -c w | zstd -15 -T0 -q | wc -c)"; "$HOME/w/bin/wine" --version; "$HOME/w/bin/wine" cmd /c echo stripped-works; done
+            dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep ':i386' | sort -n | tail -12; dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep ':i386' | awk '{s+=$1} END{print s, "KB in 32-bit packages"}'; p=$(dpkg -l | awk '/^ii +(lib)?wine/{print $2}'); dpkg -L $p | while read -r f; do [ -f "$f" ] && echo "$f"; done | sort -u | tar -c -T - 2>/dev/null | zstd -15 -T0 -q | wc -c ;;
+        real-discord)   # Discord's own installer, untouched
+            curl -fsSL -o "$HOME/Downloads/DiscordSetup.exe" --create-dirs 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'; W=/usr/lib/orion/orion-wine
+            (cd "$HOME/Downloads" && exec setsid $W wine "$HOME/Downloads/DiscordSetup.exe") >"$out/$n-run-real.log" 2>&1 &
+            for i in 20 30 40 60; do sleep $i; shot "t$i"; echo "$i: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; done; ls -la "$P"/drive_c/users/*/AppData/Local/Discord "$P"/drive_c/users/*/AppData/Local/SquirrelTemp 2>/dev/null; find "$P/drive_c/users" \( -name 'SquirrelSetup.log' -o -name '*updater*.log' \) -exec tail -20 {} + | cut -c1-260 ;;
+        fresh-claude|fresh-discord)   # each setting on a first start, as a new user meets it
+            if [ "$n" = fresh-claude ]; then $I winget Anthropic.Claude | tail -1; x=claude.exe; k=Claude; else
+                curl -fsSL -o "$HOME/DiscordSetup.exe" 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'; $I install "$HOME/DiscordSetup.exe" | tail -1; x=Discord.exe; k=discord; fi
+            exe=$(find "$P/drive_c/users" -path '*/app-*' -iname "$x" | head -1); W=/usr/lib/orion/orion-wine
+            fresh() { v=$1; shift; find "$P/drive_c/users" -maxdepth 5 -path "*AppData/*/$k" -not -path "*/Local/Discord" -type d -prune -exec rm -rf {} +; echo "== $v: $*"; t=$SECONDS
+                (cd "$(dirname "$exe")" && ORION_SHARE="$exe" WINEDEBUG=-all exec setsid $W wine "$exe" "$@") >"$out/$n-run-$v.log" 2>&1 &
+                for s in $(seq 60); do sleep 0.5; w=$(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|'); [ -n "$w" ] && break; done; echo "   first window after $((SECONDS-t))s: $w"
+                sleep 25; shot "$v"; echo "   windows: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|') graphics stops: $(grep -c 'GPU process exited' "$out/$n-run-$v.log") processes: $(ps -eo args | grep -ic "[${x%"${x#?}"}]${x#?}") memory: $(ps -eo rss,args | grep -i "[${x%"${x#?}"}]${x#?}" | awk '{s+=$1} END{print int(s/1024)}') MB"; tail -4 "$out/$n-run-$v.log" | cut -c1-200; $W wineserver -k; sleep 2; }
+            ls -la "$(dirname "$(dirname "$exe")")"
+            fresh plain; fresh nogpu --disable-gpu; fresh nographite --disable-features=SkiaGraphite; fresh nodcomp --disable-direct-composition --disable-features=SkiaGraphite; fresh gl --use-angle=gl --disable-features=SkiaGraphite; fresh d3d9 --use-angle=d3d9 --disable-features=SkiaGraphite; fresh comp --disable-gpu-compositing ;;
         why-claude|why-discord)   # which setting, if any, keeps it open, and what exactly ends it
             if [ "$n" = why-claude ]; then $I winget Anthropic.Claude | tail -1; x=claude.exe; else
                 curl -fsSL -o "$HOME/DiscordSetup.exe" 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'; $I install "$HOME/DiscordSetup.exe" | tail -1; x=Discord.exe; fi
@@ -79,7 +99,7 @@ case $FLAVOUR in stable|devel|staging)
     echo 'deb [signed-by=/usr/share/keyrings/winehq.gpg arch=amd64,i386] https://dl.winehq.org/wine-builds/debian trixie main' >/etc/apt/sources.list.d/winehq.list
     apt-get update -q >/dev/null; WINEPKG="wine-$FLAVOUR wine-$FLAVOUR-amd64" ;;
 esac
-apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri libgl1-mesa-dri:i386 libgl1:i386 libgnutls30t64:i386 libfreetype6:i386 mesa-vulkan-drivers fonts-noto-core xvfb openbox xdotool x11-utils imagemagick bubblewrap icoutils python3 python3-yaml util-linux xdg-utils desktop-file-utils curl ca-certificates procps git >/tmp/apt.log 2>&1 || tail -20 /tmp/apt.log
+apt-get install -yq --no-install-recommends $WINEPKG fonts-wine libgl1-mesa-dri libgl1-mesa-dri:i386 libgl1:i386 libgnutls30t64:i386 libfreetype6:i386 mesa-vulkan-drivers fonts-noto-core xvfb openbox xdotool x11-utils imagemagick bubblewrap zstd binutils binutils-mingw-w64-x86-64 binutils-mingw-w64-i686 icoutils python3 python3-yaml util-linux xdg-utils desktop-file-utils curl ca-certificates procps git >/tmp/apt.log 2>&1 || tail -20 /tmp/apt.log
 cp -r system/usr/lib/orion /usr/lib/; cp -r system/usr/share/orion /usr/share/; chmod 755 /usr/lib/orion/*; PATH=/opt/wine-$FLAVOUR/bin:$PATH wine --version; dpkg-query -W -f '${Installed-Size} ${Package}:${Architecture}\n' | grep -i wine; ls /opt/wine-*/lib/wine 2>/dev/null
 # "open" cases run without the sandbox, to tell its effects from Wine's
 mv /usr/lib/orion/orion-wine /usr/lib/orion/orion-wine.real
