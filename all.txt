@@ -1,0 +1,61 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
+133e21d3e00f: Download complete
+133e21d3e00f: Pull complete
+Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Status: Downloaded newer image for debian:trixie
+wine-12.0-rc2 (Staging)
+996 fonts-wine:all
+49150 wine-staging:amd64
+930930 wine-staging-amd64:amd64
+815040 wine-staging-i386:i386
+i386-unix
+i386-windows
+x86_64-unix
+x86_64-windows
+################ staging-size
+== size
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 12s
+1.8G	/opt/wine-staging
+packed: 447890775
+569M	/home/t/size/w
+packed, stripped: 134308973
+wine-12.0-rc2 (Staging)
+wine: created the configuration directory '/home/t/size/.wine'
+002c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+002c:fixme:winediag:loader_init wine-staging 12.0-rc2 is a testing version containing experimental patches.
+002c:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+004c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+0054:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+004c:err:wgl:egl_init Failed to load libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+0054:err:wgl:egl_init Failed to load libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+0054:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+0054:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+0054:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+0054:err:ole:start_rpcss Failed to open RpcSs service
+004c:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+004c:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+004c:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+0080:err:ntoskrnl:ServiceMain Failed to load L"C:\\windows\\system32\\win32k.sys"
+0080:err:ntoskrnl:ServiceMain Failed to load L"C:\\windows\\system32\\drivers\\dxgkrnl.sys"
+0080:err:ntoskrnl:ServiceMain Failed to load L"C:\\windows\\system32\\drivers\\dxgmms1.sys"
+0024:err:environ:run_wineboot boot event wait timed out
+wine: could not load kernel32.dll, status c0000135
+5935 librsvg2-2:i386
+5999 libaom3:i386
+7147 libssl3t64:i386
+12424 libc6:i386
+13600 libsane1:i386
+16481 libcodec2-1.2:i386
+16541 libavcodec61:i386
+23641 libperl5.40:i386
+28868 libz3-4:i386
+44085 mesa-libgallium:i386
+142823 libllvm19:i386
+815040 wine-staging-i386:i386
+1299898 KB in 32-bit packages
+394599032
