@@ -56,7 +56,7 @@ ShellRoot {
         onSetMuted: m => { if (shell.sink) shell.sink.audio.muted = m }
         onSetBrightness: v => { brightness = v; Sys.run(["brightnessctl", "-q", "-c", "backlight", "set", Math.round(v * 100) + "%"]) }
         onSetWifi: on => { wifiOn = on; Sys.run(["nmcli", "radio", "wifi", on ? "on" : "off"], () => net.restart()) }
-        onScanWifi: { wifiError = ""; Sys.run(["nmcli", "device", "wifi", "rescan"], () => shell.readNetworks()); shell.readNetworks() }
+        onScanWifi: { wifiError = ""; Sys.run(["nmcli", "device", "wifi", "rescan"], () => shell.readNetworks()); shell.readNetworks(); rescan.left = 5; rescan.restart() }
         onJoinWifi: (ssid, pw) => shell.join(ssid, pw)
         onSetBluetooth: on => { btOn = on; Sys.run(["sh", "-c", on ? "rfkill unblock bluetooth; bluetoothctl power on" : "bluetoothctl power off"], () => shell.readBluetooth()) }
         onSetNight: on => { nightOn = on; on ? night.running = true : night.running = false }
@@ -153,6 +153,8 @@ ShellRoot {
             st.hasBt = /hci/.test(l[0]); st.btOn = l[l.length - 1] === "1"
         })
     }
+    // A scan takes a few seconds and nobody says when it is done, so look again for a while.
+    Timer { id: rescan; property int left: 0; interval: 2000; repeat: true; onTriggered: { shell.readNetworks(); if (--left <= 0) stop() } }
     Timer { id: net; interval: 400; onTriggered: shell.readNet() }
     Process { running: true; command: ["nmcli", "monitor"]; stdout: SplitParser { onRead: net.restart() } }
     Component.onCompleted: {
@@ -210,7 +212,7 @@ ShellRoot {
         }
         function brightness(step: string): void { if (!st.hasBacklight) return; st.setBrightness(Math.max(0.05, Math.min(1, st.brightness + Number(step) / 100))); osd.flash("sun", st.brightness) }
         function media(key: string): void { st.mediaKey(key) }
-        function state(): string { return JSON.stringify({ panel: st.panel, apps: st.apps.length, windows: st.windows.map(w => w.id), dock: st.dockItems.map(d => d.id), notes: st.notes.length }) }
+        function state(): string { return JSON.stringify({ panel: st.panel, apps: st.apps.length, windows: st.windows.map(w => w.id), dock: st.dockItems.map(d => d.id), notes: st.notes.length, wired: st.wired, ssid: st.ssid, networks: st.networks.map(n => n.ssid) }) }
     }
 
     // ── Windows ──────────────────────────────────────────────────────────────

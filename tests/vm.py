@@ -138,6 +138,18 @@ def live():
     check("lock screen log", v.sh("journalctl -b --no-pager -o short-monotonic | grep -iE 'pam|orion-lock|unix_chkpwd' | tail -8; tail -15 /run/user/1000/orion-shell.log; ps -eo pid,etimes,args | grep -iE 'chkpwd|quickshell' | head"), 30)
     v.stop()
 
+def wifi():
+    """Two pretend Wi-Fi cards: one plays the router, the other is the PC's. Joins it by clicking, like a person."""
+    v = boot("wifi", 2048, None)
+    check("pretend router", v.sh("""(apt-get install -yq dnsmasq-base || (apt-get update -q; apt-get install -yq dnsmasq-base)) >/dev/null 2>&1
+modprobe mac80211_hwsim radios=2; sleep 2; nft insert rule inet orion input iifname wlan1 accept
+nmcli con add type wifi ifname wlan1 con-name router autoconnect no ssid 'Cafe: 5' 802-11-wireless.mode ap 802-11-wireless.band bg wifi-sec.key-mgmt wpa-psk wifi-sec.psk 'pass word1' ipv4.method shared ipv6.method ignore; nmcli con up router; sleep 3; nmcli device""", 200), 16)
+    v.user("/usr/lib/orion/orion-ipc panel control"); time.sleep(1.5); v.shot("panel"); v.click(1144, 84); time.sleep(7); v.shot("list")
+    check("network is listed", v.user("/usr/lib/orion/orion-ipc state | tee /dev/stderr | grep -q 'Cafe: 5'"))
+    v.click(1176, 119); time.sleep(1); v.shot("chosen"); v.type("wrongpass1\n"); time.sleep(30); v.shot("wrong-password")
+    v.type("pass word1\n"); time.sleep(14); v.shot("joined"); check("joined by clicking", v.sh("nmcli -t -f DEVICE,TYPE,STATE,CONNECTION device; nmcli -t -f DEVICE,STATE,CONNECTION device | grep -q '^wlan0:connected:'"))
+    check("shell knows", v.user("/usr/lib/orion/orion-ipc state | tee /dev/stderr | grep -q '\"ssid\":\"Cafe'")); v.stop()
+
 def update():
     v = boot("update", 3072)
     check("orion is a package", v.sh("dpkg-query -W orion-desktop; ls /etc/*/*.orion-new /etc/*.orion-new 2>/dev/null; true"))
@@ -258,6 +270,6 @@ def firmware(kind):
 if __name__ == "__main__":
     for step in sys.argv[1:]:
         log("=====", step)
-        try: {"live": live, "smoke": live, "update": update, "windows": windows, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
+        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
         except Exception as e:
             import traceback; log("HARNESS ERROR", traceback.format_exc())
