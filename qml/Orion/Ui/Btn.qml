@@ -6,6 +6,7 @@ Rectangle {
     property bool primary: false
     property bool danger: false
     property bool flat: false
+    property bool soft: false      // accent-tinted: an invitation, not the one main action
     property bool busy: false
     signal clicked()
     implicitHeight: 34
@@ -14,6 +15,7 @@ Rectangle {
     opacity: enabled ? 1 : 0.45
     color: primary ? (ma.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent)
          : danger ? Theme.tint(Theme.bad, ma.containsMouse ? 0.28 : 0.18)
+         : soft ? Theme.tint(Theme.accent, ma.containsMouse ? 0.3 : Theme.dark ? 0.18 : 0.24)
          : flat ? (ma.containsMouse ? Theme.hover : "transparent")
          : (ma.containsMouse ? Theme.press : Theme.hover)
     border.width: activeFocus ? 2 : 0
@@ -24,7 +26,7 @@ Rectangle {
     activeFocusOnTab: true
     Keys.onReturnPressed: if (!busy) clicked()
     Keys.onSpacePressed: if (!busy) clicked()
-    readonly property color ink: primary ? Theme.accentInk : danger ? Theme.bad : Theme.text
+    readonly property color ink: primary ? Theme.accentInk : danger ? Theme.bad : soft ? Theme.accentText : Theme.text
     Accessible.role: Accessible.Button
     Accessible.name: text
     Row {

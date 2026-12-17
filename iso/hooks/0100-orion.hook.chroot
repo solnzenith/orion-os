@@ -57,6 +57,8 @@ fc-cache -f || true
 echo "en_US.UTF-8 UTF-8" >>/etc/locale.gen; locale-gen; update-locale LANG=en_US.UTF-8
 
 echo "== Slim down"
+rm -f /etc/dpkg/dpkg.cfg.d/orion-build
+apt-get purge -y ifupdown || true   # NetworkManager looks after every connection
 apt-get clean
 rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /usr/share/icons/ePapirus* /var/cache/apt/*.bin
 find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'hi' ! -name 'es*' ! -name 'fr*' ! -name 'de*' ! -name 'pt*' ! -name 'ar' ! -name 'zh*' ! -name 'ja' ! -name 'ru' ! -name locale.alias -exec rm -rf {} +

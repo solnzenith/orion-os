@@ -1,6 +1,6 @@
 # Orion OS
 
-A light, easy Linux desktop for everyday PCs. A dock and top bar in familiar places, a Start menu that works like Windows 11's, and one installer that opens Windows, Android and Linux apps.
+A light, easy Linux desktop for everyday PCs. A dock and top bar in familiar places, a Start menu that works like Windows 11's, and a Store full of Windows apps. Open an `.exe` and it installs. Android and Linux apps work too, and are marked as such.
 
 ## Try it
 
@@ -9,7 +9,11 @@ A light, easy Linux desktop for everyday PCs. A dock and top bar in familiar pla
 3. Restart, open your PC's boot menu (often F12, F9 or Esc) and pick the USB drive.
 4. Look around. Nothing on the PC changes until you choose **Install Orion**.
 
-Needs a 64-bit Intel or AMD PC. 2 GB of memory works, 4 GB is comfortable.
+| | Minimum | Comfortable |
+| --- | --- | --- |
+| Processor | 64-bit Intel or AMD, 2 cores | 4 threads |
+| Memory | 2 GB | 4 GB, or 8 GB to use Android apps alongside others |
+| Disk | 16 GB | 40 GB |
 
 ## What opens
 
@@ -25,6 +29,7 @@ Needs a 64-bit Intel or AMD PC. 2 GB of memory works, 4 GB is comfortable.
 - `core/` the small C++ plugin and app host
 - `qml/` the design system and the shell's views
 - `system/` files copied into the OS: shell, apps, installer engine, settings
+- `wm/` the title bars for windows that don't draw their own
 - `iso/` the Debian live-build recipe
 - `tests/` boots the ISO in a VM, installs real apps and takes screenshots
 - `preview/` runs the interface on any PC without Linux

@@ -33,11 +33,12 @@ cd $work
 lb config noauto --distribution trixie --architectures amd64 --archive-areas "main contrib non-free non-free-firmware" \
     --binary-images iso-hybrid --bootloaders "grub-pc,grub-efi" --debian-installer none --backports true --security true --updates true \
     --apt-recommends false --firmware-chroot false --memtest none --checksums sha256 --zsync false --cache false \
-    --chroot-squashfs-compression-type zstd --chroot-squashfs-compression-level 19 \
+    --chroot-squashfs-compression-type zstd --chroot-squashfs-compression-level 15 \
     --iso-volume ORION --iso-application "Orion OS" --iso-publisher "Orion OS" --image-name orion \
     --bootappend-live "boot=live components quiet splash loglevel=3 systemd.show_status=false rd.udev.log_level=3 vt.global_cursor_default=0 username=orion user-fullname=Orion hostname=orion"
 grep -v '^#' "$repo/iso/packages.list" | tr ' ' '\n' | sed '/^$/d' >config/package-lists/orion.list.chroot
-mkdir -p config/hooks/normal config/includes.chroot config/bootloaders
+mkdir -p config/hooks/normal config/includes.chroot config/bootloaders config/includes.chroot_before_packages/etc/dpkg/dpkg.cfg.d
+echo force-unsafe-io >config/includes.chroot_before_packages/etc/dpkg/dpkg.cfg.d/orion-build   # no need to survive a power cut while building
 install -m755 "$repo"/iso/hooks/*.hook.chroot config/hooks/normal/
 mkdir -p config/includes.chroot/usr/share config/includes.chroot/etc config/includes.chroot/var/cache/orion/current
 rsync -a $overlay/usr/share/wine config/includes.chroot/usr/share/; rsync -a $overlay/etc/calamares config/includes.chroot/etc/
@@ -47,7 +48,7 @@ mkdir -p config/bootloaders/grub-pc/live-theme
 cp "$repo"/iso/grub/*.cfg config/bootloaders/grub-pc/
 cp "$repo/iso/theme.txt" config/bootloaders/grub-pc/live-theme/theme.txt
 cp "$repo/system/boot-theme/background.png" config/bootloaders/grub-pc/splash.png
-lb build 2>&1 | tee "$out/lb.log" | grep -E '^(==|E:|W: |P: Begin|-- )|Unable|rror' || true
+lb build 2>&1 | tee "$out/lb.log" | grep --line-buffered -E '^(==|E:|W: |P: Begin|-- )|Unable|rror' || true
 ls orion*.iso >/dev/null 2>&1 || { tail -80 "$out/lb.log"; tail -60 "$out/lb.log" >"$out/lb-tail.txt"; echo 'live-build made no ISO'; exit 1; }
 iso=$(ls orion*.iso | head -1)
 cp "$iso" "$out/orion-os-1.0-amd64.iso"; cp chroot.packages.install "$out/packages.txt" 2>/dev/null || true

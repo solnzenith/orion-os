@@ -137,7 +137,7 @@ AppWindow {
         readonly property bool have: !!(win.installed[a.id.toLowerCase()] || win.installed[win.realId(a.id)])
         readonly property bool no: !!a.blocked && !have
         implicitWidth: 84; implicitHeight: 32
-        Btn { anchors.fill: parent; visible: !g.no && (!g.j || !!g.j.error); text: g.have ? "Open" : g.j ? "Retry" : "Get"; primary: !g.have; implicitHeight: 32; onClicked: g.have ? Sys.launch(["gtk-launch", win.realId(g.a.id)]) : win.install(g.a) }
+        Btn { anchors.fill: parent; visible: !g.no && (!g.j || !!g.j.error); text: g.have ? "Open" : g.j ? "Retry" : "Get"; primary: !g.have && win.app !== null; soft: !g.have; implicitHeight: 32; onClicked: g.have ? Sys.launch(["gtk-launch", win.realId(g.a.id)]) : win.install(g.a) }
         Label { visible: g.no; anchors.centerIn: parent; text: "Doesn't run"; dim: true; font.pixelSize: 12 }
         Column { visible: !!g.j && !g.j.error; anchors.centerIn: parent; width: parent.width; spacing: 5
             Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; font.pixelSize: 11; dim: true; text: g.j && g.j.progress >= 0 ? Math.round(g.j.progress * 100) + "%" : "Working" }
@@ -197,7 +197,7 @@ AppWindow {
             Column {
                 visible: !win.query && win.tab === "home"; width: parent.width; spacing: 12
                 Label { text: "Windows apps, straight from their makers"; font.pixelSize: 22; font.weight: Font.Bold; height: 34 }
-                Label { width: parent.width; dim: true; wrapMode: Text.Wrap; lineHeight: 1.3; text: "One click downloads and installs the app's own Windows version. An .exe or .msi from any website works the same way: open it. Most apps run well. Games with strict anti-cheat and apps that need their own drivers don't." }
+                Label { width: parent.width; dim: true; wrapMode: Text.Wrap; lineHeight: 1.3; text: "One click downloads and installs the app's own Windows version. An .exe or .msi from any website works the same way: open it. Games with strict anti-cheat and apps that need their own drivers don't work." }
                 Shelf { title: ""; apps: win.lists.home || [] }
             }
             Shelf { visible: !win.query && !["home", "linux", "android", "mine"].includes(win.tab); title: (win.cats.find(c => c[0] === win.tab) || ["", ""])[1]; apps: win.lists[win.tab] || [] }
