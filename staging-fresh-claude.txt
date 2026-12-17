@@ -1,0 +1,60 @@
+== fresh-claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 11s
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+total 1884
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 .
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 ..
+-rw-r--r-- 1 t t 1909920 Dec 17 14:01 Update.exe
+drwxr-xr-x 4 t t    4096 Dec 17 14:01 app-19.9903.1
+drwxr-xr-x 2 t t    4096 Dec 17 14:01 packages
+== plain: 
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 6 processes: 9 memory: 2873 MB
+[692:1217/140139.929:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[692:1217/140140.720:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[692:1217/140140.721:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[692:1217/140151.359:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nogpu: --disable-gpu
+   first window after 1s: Claude|
+   windows: Claude| graphics stops: 3 processes: 8 memory: 2266 MB
+[216:1217/140206.585:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[216:1217/140207.477:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[216:1217/140207.479:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[216:1217/140220.077:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nographite: --disable-features=SkiaGraphite
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 6 processes: 10 memory: 2941 MB
+[212:1217/140237.949:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[212:1217/140238.759:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[212:1217/140238.760:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[212:1217/140249.265:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== nodcomp: --disable-direct-composition --disable-features=SkiaGraphite
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 3 processes: 10 memory: 2903 MB
+[216:1217/140306.869:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[216:1217/140307.203:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:03:07.204] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/140307.204:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:03:07.205] FIDO: webauthn_api.cc:238 Windows WebAuthn API failed to load
+[216:1217/140318.549:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== gl: --use-angle=gl --disable-features=SkiaGraphite
+   first window after 3s: Claude|
+   windows: Claude| graphics stops: 3 processes: 10 memory: 3192 MB
+[216:1217/140341.990:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[216:1217/140342.794:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[216:1217/140342.795:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[216:1217/140347.763:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== d3d9: --use-angle=d3d9 --disable-features=SkiaGraphite
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 3 processes: 10 memory: 3101 MB
+[220:1217/140404.836:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[220:1217/140405.642:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[220:1217/140405.643:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[220:1217/140417.584:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
+== comp: --disable-gpu-compositing
+   first window after 2s: Claude|
+   windows: Claude| graphics stops: 6 processes: 10 memory: 2860 MB
+[216:1217/140435.252:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[216:1217/140436.035:ERROR:content\browser\gpu\gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=-2147483645
+[216:1217/140436.036:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory "C:\users\t\AppData\Roaming\Claude\GPUPersistentCache\
+[216:1217/140446.741:ERROR:electron\shell\browser\api\electron_api_app.cc:1409] Failed to begin Jump List transaction.
