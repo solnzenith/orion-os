@@ -1,0 +1,32 @@
+== real-discord
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 22s
+20: DiscordSetup.exe|
+30: DiscordSetup.exe|
+40: DiscordSetup.exe|
+60: DiscordSetup.exe|
+/home/t/real-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/Discord:
+total 9240
+drwxr-xr-x 6 t t    4096 Dec 17 14:11 .
+drwxr-xr-x 6 t t    4096 Dec 17 14:10 ..
+-rwxr-xr-x 1 t t  677304 Dec 14 18:46 Discord.exe
+-rw-r--r-- 1 t t    3210 Dec 17 14:10 SquirrelSetup.log
+-rwxr-xr-x 1 t t 1596344 Dec 14 18:35 Update.exe
+drwxr-xr-x 5 t t    4096 Dec 17 14:11 app-1.0.9274
+-rw-r--r-- 1 t t  285478 Dec 17 14:10 app.ico
+drwxr-xr-x 3 t t    4096 Dec 17 14:11 download-app
+drwxr-xr-x 2 t t    4096 Dec 17 14:11 install-state
+-rw-r--r-- 1 t t  446464 Dec 17 14:11 installer.db
+drwxr-xr-x 3 t t    4096 Dec 17 14:11 packages
+-rwxr-xr-x 1 t t 6419384 Dec 14 18:46 updater_bootstrap.exe
+
+/home/t/real-discord/.local/share/orion/windows/drive_c/users/t/AppData/Local/SquirrelTemp:
+total 161588
+drwxr-xr-x 2 t t      4096 Dec 17 14:10 .
+drwxr-xr-x 6 t t      4096 Dec 17 14:10 ..
+-rw-r--r-- 1 t t 163842908 Dec 14 18:46 Discord-1.0.9274-full.nupkg
+-rw-r--r-- 1 t t        81 Dec 14 18:46 RELEASES
+-rw-r--r-- 1 t t     10356 Dec 17 14:10 SquirrelSetup.log
+-rwxr-xr-x 1 t t   1596344 Dec 14 18:35 Update.exe
+tail: option used in invalid context -- 2
