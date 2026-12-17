@@ -29,6 +29,20 @@ while 1:
             /usr/lib/orion/orion-wine timeout 60 wine 'C:\Program Files\Git\cmd\git.exe' --version; echo "git: $?" ;;
         discord|discord-open) curl -fsSL -o "$HOME/DiscordSetup.exe" 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'
             $I inspect "$HOME/DiscordSetup.exe"; t=$SECONDS; $I install "$HOME/DiscordSetup.exe" | tail -3; echo "install $((SECONDS-t))s"; launch "" 1; for i in 25 45 45; do sleep $i; shot "a$i"; done; ps -eo rss,args | grep -i '[d]iscord.exe' | cut -c1-200 | head; du -sh "$P" ;;
+        why-claude|why-discord)   # which setting, if any, keeps it open, and what exactly ends it
+            if [ "$n" = why-claude ]; then $I winget Anthropic.Claude | tail -1; x=claude.exe; else
+                curl -fsSL -o "$HOME/DiscordSetup.exe" 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64'; $I install "$HOME/DiscordSetup.exe" | tail -1; x=Discord.exe; fi
+            exe=$(find "$P/drive_c/users" -path '*/app-*' -iname "$x" | head -1); echo "$exe"; W=/usr/lib/orion/orion-wine
+            try() { v=$1; dbg=$2; shift 2; echo "== $v: $*"; (cd "$(dirname "$exe")" && WINEDEBUG=$dbg ORION_SHARE="$exe" exec setsid $W wine "$exe" "$@") >"$out/$n-run-$v.log" 2>&1 &
+                for s in 6 14 20; do sleep $s; echo "   alive: $(ps -eo args | grep -ic "[${x%"${x#?}"}]${x#?}") windows: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; done; shot "$v"; $W wineserver -k; sleep 2; }
+            try plain -all
+            try trace +process,+seh,+loaddll; grep -nE 'code=c0|code=8000000[34]|NtTerminateProcess|RtlExitUserProcess|ExitProcess|exit_code' "$out/$n-run-trace.log" | tail -40 | cut -c1-260; grep -c . "$out/$n-run-trace.log"; tail -c 180000 "$out/$n-run-trace.log" >"$out/$n-run-trace2.log"; rm "$out/$n-run-trace.log"
+            try ingpu -all --no-sandbox --in-process-gpu
+            try soft -all --no-sandbox --use-gl=angle --use-angle=swiftshader
+            try gl -all --no-sandbox --use-gl=angle --use-angle=gl
+            try nodcomp -all --no-sandbox --disable-direct-composition --disable-gpu-compositing
+            for w in win11 win81; do $W wine winecfg -v $w >/dev/null 2>&1; try $w -all --no-sandbox; done
+            find "$P/drive_c/users" \( -path '*Claude/logs/*' -o -path '*discord/logs/*' \) -type f -size -300k | while read -r f; do cp "$f" "$out/$n-log-$(basename "$f").txt"; echo "---- $f"; tail -25 "$f" | cut -c1-300; done ;;
         store) C=/usr/lib/orion/orion-catalog; t=$SECONDS; $C shelf home | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d),[a["name"] for a in d])'; echo "shelf $((SECONDS-t))s"
             python3 - <<'EOF'
 import json, subprocess

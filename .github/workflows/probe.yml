@@ -19,6 +19,20 @@ jobs:
           sudo chown -R "$USER" results; find results -name '*-run*.log' -size +200k -exec truncate -s 200k {} +
       - if: always()
         run: bash tests/save.sh probe-${{ matrix.flavour }}${{ matrix.tag }} "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
+  why:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    if: contains(github.event.head_commit.message, '[why]')
+    strategy: { fail-fast: false, matrix: { flavour: [ deb, hq ], case: [ why-claude, why-discord ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; mkdir -p results; chmod 755 tests/probe.sh
+          docker run --rm --privileged --shm-size=1g -v "$PWD:/repo" -w /repo -e FLAVOUR=${{ matrix.flavour }} -e CASES="${{ matrix.case }}" debian:trixie bash tests/probe.sh 2>&1 | tee results/all.txt | tail -c 300000
+          sudo chown -R "$USER" results; find results -name '*-run*.log' -size +200k -exec truncate -s 200k {} +
+      - if: always()
+        run: bash tests/save.sh probe-${{ matrix.flavour }}-${{ matrix.case }} "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
   desktop:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
