@@ -1,0 +1,86 @@
+== code
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 42s
+{"stage": "Installing Git", "progress": -1}
+{"done": true, "apps": [{"id": "win-git", "name": "Git"}], "kind": "windows"}
+total 311608
+drwxr-xr-x 2 t t      4096 Dec 17 13:18 .
+drwxr-xr-x 8 t t      4096 Dec 17 13:18 ..
+-rw-r--r-- 1 t t 319077536 Dec 17 13:18 claude.exe
+002c:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
+00ac:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+00e8:fixme:virtual:prefetch_memory (process=0xffffffffffffffff,flags=0) NtSetInformationVirtualMemory(VmPrefetchInformation) partial stub
+00e8:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+00e8:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e8:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e8:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e8:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+00e8:fixme:file:NtFsControlFile FSCTL_GET_REPARSE_POINT semi-stub
+2.1.351 (Claude Code)
+claude --version: 0
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+      0 [main] bash (276) child_copy: cygheap read copy failed, 0x800000000..0x800020FC0, done 0, windows pid 276, Win32 error 5
+  43975 [main] bash 1038 child_copy: dll data read copy failed, 0x6FFFFC38D000..0x6FFFFC3A6C30, done 0, windows pid 276, Win32 error 5
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+      0 [main] bash 1020 child_copy: stack write copy failed, 0x7FFFF8F90..0x800000000, done 0, windows pid 252, Win32 error 5
+  72380 [main] bash 1020 dofork: child 0 - pid 276, exitval 0x103, errno 11
+/etc/profile.d/git-prompt.sh: fork: retry: Resource temporarily unavailable
+      0 [main] bash (288) child_copy: cygheap read copy failed, 0x800000000..0x800020FC0, done 0, windows pid 288, Win32 error 5
+   1642 [main] bash 1043 child_copy: dll data read copy failed, 0x6FFFFC38D000..0x6FFFFC3A6C30, done 0, windows pid 288, Win32 error 5
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+1206178 [main] bash 1020 child_copy: stack write copy failed, 0x7FFFF8F90..0x800000000, done 0, windows pid 252, Win32 error 5
+1207075 [main] bash 1020 dofork: child 0 - pid 288, exitval 0x103, errno 11
+/etc/profile.d/git-prompt.sh: fork: retry: Resource temporarily unavailable
+      0 [main] bash (300) child_copy: cygheap read copy failed, 0x800000000..0x800020FC0, done 0, windows pid 300, Win32 error 5
+   1476 [main] bash 1048 child_copy: dll data read copy failed, 0x6FFFFC38D000..0x6FFFFC3A6C30, done 0, windows pid 300, Win32 error 5
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+3285380 [main] bash 1020 child_copy: stack write copy failed, 0x7FFFF8F90..0x800000000, done 0, windows pid 252, Win32 error 5
+3286399 [main] bash 1020 dofork: child 0 - pid 300, exitval 0x103, errno 11
+/etc/profile.d/git-prompt.sh: fork: retry: Resource temporarily unavailable
+      0 [main] bash (312) child_copy: cygheap read copy failed, 0x800000000..0x800020FC0, done 0, windows pid 312, Win32 error 5
+  69905 [main] bash 1053 child_copy: dll data read copy failed, 0x6FFFFC38D000..0x6FFFFC3A6C30, done 0, windows pid 312, Win32 error 5
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+7720072 [main] bash 1020 child_copy: stack write copy failed, 0x7FFFF8F90..0x800000000, done 0, windows pid 252, Win32 error 5
+7831082 [main] bash 1020 dofork: child 0 - pid 312, exitval 0x103, errno 11
+/etc/profile.d/git-prompt.sh: fork: retry: Resource temporarily unavailable
+      0 [main] bash (324) child_copy: cygheap read copy failed, 0x800000000..0x800020FC0, done 0, windows pid 324, Win32 error 5
+   1452 [main] bash 1058 child_copy: dll data read copy failed, 0x6FFFFC38D000..0x6FFFFC3A6C30, done 0, windows pid 324, Win32 error 5
+Cygwin WARNING:
+  Couldn't compute FAST_CWD pointer.  This typically occurs if you're using
+  an older Cygwin version on a newer Windows.  Please update to the latest
+  available Cygwin version from https://cygwin.com/.  If the problem persists,
+  please see https://cygwin.com/problems.html
+
+15975086 [main] bash 1020 child_copy: stack write copy failed, 0x7FFFF8F90..0x800000000, done 0, windows pid 252, Win32 error 5
+15976039 [main] bash 1020 dofork: child 0 - pid 324, exitval 0x103, errno 11
+/etc/profile.d/git-prompt.sh: fork: Resource temporarily unavailable
+git bash: 254
+git version 2.56.1.windows.2
+git: 0

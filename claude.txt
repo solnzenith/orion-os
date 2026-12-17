@@ -1,0 +1,40 @@
+== claude
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 44s
+{"stage": "Installing Claude", "progress": 0.987}
+{"stage": "Installing Claude", "progress": 0.999}
+{"done": true, "apps": [{"id": "win-claude", "name": "Claude"}], "kind": "windows"}
+install 10s
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe"
+Icon=/home/t/claude/.local/share/orion/icons/win-claude.png
+Terminal=false
+StartupWMClass=claude.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude
+X-Orion-Winget=Anthropic.Claude
+-- processes
+ 1688 timeout 1500 runuser -u t -- /repo/tests/probe.sh case claude 41
+ 3500 runuser -u t -- /repo/tests/probe.sh case claude 41
+ 3604 /bin/bash /repo/tests/probe.sh case claude 41
+10024 python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/claude-links.txt'
+-- files
+https://example.com/from-wine
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude/app-19.9903.1/claude.exe"
+Icon=/home/t/claude/.local/share/orion/icons/win-claude.png
+Terminal=false
+StartupWMClass=claude.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/claude/.local/share/orion/windows/drive_c/users/t/AppData/Local/AnthropicClaude
+X-Orion-Winget=Anthropic.Claude
+Application could not be started, or no application associated with the specified file.
+ShellExecuteEx failed: Path not found.
+

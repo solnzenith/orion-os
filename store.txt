@@ -1,0 +1,72 @@
+== store
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 45s
+14 ['Discord', 'Telegram', 'Google Chrome', 'Steam', 'Epic Games', 'LibreOffice', 'Notion', 'Notepad++', '7-Zip', 'GIMP', 'Spotify', 'VLC', 'Claude', 'Visual Studio Code']
+shelf 0s
+not in catalogue: []
+Discord.Discord 1.0.9274 exe None '' 
+Telegram.TelegramDesktop 7.5.3 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 
+Zoom.Zoom 7.2.51704 msi None '/qn /norestart' 
+SlackTechnologies.Slack 4.53.304 exe None '--silent' 
+OpenWhisperSystems.Signal 8.38.0 nullsoft None '/S' 
+Google.Chrome 159.0.8154.108 wix None '/qn /norestart' 
+Mozilla.Firefox 162.0.1 nullsoft None '/S /PreventRebootRequired=true' 
+Brave.Brave 159.1.101.66 exe None '' 
+Opera.Opera 142.0.6098.32 exe None '/silent /allusers=0' 
+Mozilla.Thunderbird 162.0 nullsoft None '/S /PreventRebootRequired=true' 
+qBittorrent.qBittorrent 5.3.1 nullsoft None '/S' 
+WinSCP.WinSCP 6.7.2 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' 
+BAD AnyDesk.AnyDesk {"error": "The maker's download page couldn't be reached. Try again."}
+
+Valve.Steam 2.10.91.91 nullsoft None '/S' 
+EpicGames.EpicGamesLauncher 1.3.210.0 wix None '/qn /norestart' 
+GOG.Galaxy 2.1.10.56 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 
+Ubisoft.Connect 175.4.0.13459 nullsoft None '/S' 
+PrismLauncher.PrismLauncher 12.0.0 nullsoft None '/S' 
+Libretro.RetroArch 1.22.2 nullsoft None '/S' 
+Playnite.Playnite 10.67 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NORESTART' 
+TheDocumentFoundation.LibreOffice 26.8.3.1 msi None '/qn /norestart' 
+ONLYOFFICE.DesktopEditors 10.0.0 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 
+Notion.Notion 7.48.0 nullsoft None '/S' 
+Obsidian.Obsidian 1.15.1 nullsoft None '/S /currentuser' 
+Notepad++.Notepad++ 8.9.9.1 nullsoft None '/S' 
+SumatraPDF.SumatraPDF 3.6.1 exe None '-s -install -with-preview' 
+Foxit.FoxitReader 2026.2.2.39862 exe None '/quiet' 
+7zip.7zip 26.06 exe None '/S' 
+RARLab.WinRAR 7.30.0 exe None '-s1' 
+GIMP.GIMP.3 3.2.8.0 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' 
+KDE.Krita 5.3.5.0 nullsoft None '/S' 
+Inkscape.Inkscape 1.4.4 nullsoft None '/S' 
+BlenderFoundation.Blender 5.3.1 wix None '/qn /norestart' 
+dotPDN.PaintDotNet 5.2.1 zip portable '' 
+Figma.Figma 126.13.5 exe None '--silent' 
+IrfanSkiljan.IrfanView 4.76 exe None '/silent /desktop=1 /group=1 /allusers=1' 
+Canva.Canva 1.130.0 nullsoft None '/S' 
+BAD Spotify.Spotify {"error": "The maker's download page couldn't be reached. Try again."}
+
+VideoLAN.VLC 3.0.24 nullsoft None '/S' 
+Audacity.Audacity 4.0.2.263060742 wix None '/qn /norestart' 
+OBSProject.OBSStudio 33.0.3 nullsoft None '/S' 
+HandBrake.HandBrake 1.11.2 nullsoft None '/S' 
+PeterPawlowski.foobar2000 2.26.4 nullsoft None '/S' 
+KDE.Kdenlive 26.12.0 nullsoft None '/S /CurrentUser' 
+Anthropic.Claude 19.9903.1 exe None '--silent' 
+Microsoft.VisualStudioCode 1.151.0 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /mergetasks=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath' 
+Anysphere.Cursor 3.34.23 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /mergetasks=!runcode' 
+Git.Git 2.56.1.2 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 
+GitHub.GitHubDesktop 4.0.1 exe None '--silent' 
+Python.Python.3.13 3.13.17 burn None '/quiet /norestart InstallAllUsers=0 PrependPath=1' 
+OpenJS.NodeJS.LTS 26.15.0 wix None '/qn /norestart' 
+SublimeHQ.SublimeText.4 4.0.0.421500 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 
+Postman.Postman 12.41.3 exe None '--silent' 
+PuTTY.PuTTY 0.85.0.0 wix None '/qn /norestart' 
+Anki.Anki 26.11 wix None '/qn /norestart' 
+Stellarium.Stellarium 26.3 inno None '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' 
+GeoGebra.Classic 6.0.938 exe None '--silent' 
+Google.EarthPro 7.3.7.1463 exe None 'OMAHA=1' 
+DigitalScholar.Zotero 10.0.11 nullsoft None '/S' 
+discord -> ['winget:Discord.Discord', 'winget:Discord.Discord.x86', 'winget:Discord.Discord.arm64', 'winget:hdrover.DiscordDrover', 'winget:aiko-chan-ai.DiscordBotClient', 'winget:ThatOneCalculator.DiscordRPCMaker']
+vs code -> ['winget:Guyutongxue.Vscch', 'winget:JonahFintzDEV.CommandPalette-VSCode', 'winget:VovSoft.RetailBarcode', 'winget:VovSoft.BulkQRCodeGenerator', 'winget:VovSoft.BulkBarcodeGenerator', 'winget:VovSoft.TextDecoderAndEncoder']
+photoshop -> ['winget:Hex.MirrorForPhotoshopServer', 'winget:JinweiZhiguang.Lanhu.Photoshop']
+vlc -> ['winget:VideoLAN.VLC', 'winget:CrySer66.JellyfinVlcBridge', 'winget:VideoLAN.VLC.Nightly']
