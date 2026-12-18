@@ -1,27 +1,66 @@
 #!/bin/sh
 # Opens a Windows program, shortcut or link inside Orion's Windows environment.
-c="$HOME/.local/share/orion/windows"; w=/usr/lib/orion/orion-wine
+#   orion-windows <program> [arguments]
+#   orion-windows --link <address>    discord://…, claude://… : sign-in in the browser ends with one of these
+#   orion-windows --plain <app.exe>   from now on, draw this app without the graphics chip
+c="$HOME/.local/share/orion/windows"; w=/usr/lib/orion/orion-wine; run="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"; plain="$c/orion-plain"
 [ -f "$c/system.reg" ] || /usr/lib/orion/orion-installer setup windows >/dev/null
 [ $# -gt 0 ] || set -- "$c/drive_c"
-if [ "$1" = --link ]; then
-    case "$2" in http:*|https:*|file:*|"") exit 1 ;; [a-zA-Z]*:*) cd "$c" && exec $w wine start "$2" ;; *) exit 1 ;; esac
-fi
-[ -d "$1" ] && { cd "$c"; exec $w wine explorer; }
-# Apps that update themselves move to a new app-<version> folder. Follow them there.
-case "$1" in */app-[0-9]*/*)
-    root=${1%/app-*}; exe=${1##*/}
-    new=$(find "$root" -mindepth 2 -maxdepth 2 -iname "$exe" -path '*/app-*' | sort -V | tail -1)
-    [ -n "$new" ] && { shift; set -- "$new" "$@"; } ;;
-esac
-export ORION_SHARE="$1" ORION_APP="${1##*/}"   # the second one marks everything this app starts, for orion-idle
+low() { printf %s "$1" | tr '[:upper:]' '[:lower:]'; }
+is_plain() { grep -qxF "$1" "$plain" 2>/dev/null; }
+make_plain() { is_plain "$1" || echo "$1" >>"$plain"; }
 case "$1" in
-    *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;;
-    *)  d=$(dirname "$1"); cd "$d" || exit 1
-        # Apps built on Chrome's engine crash or stay blank when they draw through the graphics driver under Wine. Drawing on the processor is right every time.
-        # It has to happen in the program that owns the window: from a helper, Wine loses pictures after a resize. One helper less also saves memory.
-        case "$1" in
-            */[Ss]team.exe) set -- "$@" -cef-disable-gpu ;;
-            *) for f in "$d/chrome_proxy.exe" "$d/libcef.dll" "$d/chrome_100_percent.pak" "$d"/*/chrome_100_percent.pak; do [ -e "$f" ] && { set -- "$@" --disable-gpu --in-process-gpu --disable-backgrounding-occluded-windows; break; }; done ;;
-        esac
-        exec $w wine "$@" ;;
+    --link) exec /usr/lib/orion/orion-installer open-link "$2" ;;
+    --plain)   # the title-bar plugin saw a window that stayed empty
+        a=$(low "$2"); [ -e "$run/orion-drawn-$a" ] && ! is_plain "$a" || exit 0
+        make_plain "$a"; exec notify-send -i orion-windows "${2%.*} didn't draw its window" "Orion will use a safer way to draw it. Close the app and open it again." ;;
 esac
+[ -d "$1" ] && { cd "$c" && exec $w wine explorer; }
+# Apps that update themselves move to a new app-<version> folder. Follow them there.
+newest() { find "$1" -mindepth 2 -maxdepth 2 -iname "$2" -path '*/app-*' 2>/dev/null | sort -V | tail -1; }
+exe=${1##*/}; new=
+case "$1" in
+    */app-[0-9]*/*) new=$(newest "${1%/app-*}" "$exe") ;;
+    # The small program next to those folders only starts the newest one. Doing that here shows whether the app itself stays open.
+    *) d=${1%/*}; [ -e "$d/Update.exe" ] && [ ! -e "$d/installer.db" ] && new=$(newest "$d" "$exe") ;;
+esac
+[ -n "$new" ] && { shift; set -- "$new" "$@"; }
+app=$(low "$exe")
+export ORION_SHARE="$1" ORION_APP="$exe"   # the second one marks everything this app starts, for orion-idle and Task Manager
+# Apps tell Windows which links are theirs (discord://) while they run. Pass that on to the browser a little later.
+(sleep 45; exec nice /usr/lib/orion/orion-installer links) >/dev/null 2>&1 &
+
+# ── Who draws? ──────────────────────────────────────────────────────────────
+[ -s "$run/orion-gpu" ] || /usr/lib/orion/orion-gpu >"$run/orion-gpu" 2>/dev/null
+read -r gpu calm <"$run/orion-gpu"
+grep -q '"windowsGpu": *false' "$HOME/.config/orion/settings.json" 2>/dev/null && gpu=none   # Settings > Apps
+is_plain "$app" && gpu=none
+[ "$gpu" = vulkan ] && [ -e "$c/orion-dxvk" ] && export ORION_DXVK=1
+case "$1" in *.lnk|*.LNK|*.msi|*.MSI) cd "$c" && exec $w wine start /unix "$@" ;; esac
+d=$(dirname "$1"); cd "$d" || exit 1
+
+chrome=
+for f in "$d/chrome_proxy.exe" "$d/libcef.dll" "$d/chrome_100_percent.pak" "$d"/*/chrome_100_percent.pak; do [ -e "$f" ] && { chrome=1; break; }; done
+case "$app" in steam.exe) exec $w wine "$@" -cef-disable-gpu ;; esac
+[ "$chrome" ] || exec $w wine "$@"
+
+# Apps built on Chrome's engine. The drawing has to happen in the program that owns the window: from a helper, Wine loses
+# pictures after a resize, and one helper less saves memory. Cameras only work the older way under Wine, and Chrome's test for
+# "nobody can see this window" goes wrong here.
+# The options go before the app's own arguments: Electron refuses to start when anything follows a link.
+common="--in-process-gpu --disable-features=MediaFoundationVideoCapture,CalculateNativeWinOcclusion"
+safe="$common --disable-gpu --disable-smooth-scrolling"   # the processor draws, so spare it the needless frames
+prog=$1; shift
+# shellcheck disable=SC2086
+[ "$ORION_DXVK" ] || exec $w wine "$prog" $safe "$@"
+[ -n "$calm" ] && export DXVK_FILTER_DEVICE_NAME="$calm"   # a chat app has no need to wake the second, hotter chip
+open=$(pgrep -u "$(id -u)" -fic "\\\\$exe"); : >"$run/orion-drawn-$app"; began=$(date +%s)
+# shellcheck disable=SC2086
+$w wine "$prog" $common --disable-direct-composition --disable-accelerated-video-decode "$@"; code=$?
+# A graphics driver that can't do it ends the app at once. Start it again the safe way, and remember.
+if [ $code -ne 0 ] && [ "${open:-0}" = 0 ] && [ $(($(date +%s) - began)) -lt 20 ]; then
+    rm -f "$run/orion-drawn-$app"; make_plain "$app"; unset ORION_DXVK DXVK_FILTER_DEVICE_NAME
+    # shellcheck disable=SC2086
+    exec $w wine "$prog" $safe "$@"
+fi
+exit $code

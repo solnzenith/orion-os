@@ -103,13 +103,19 @@ AppWindow {
                     SettingRow { visible: !win.sinks.length; title: "No speakers or headphones found" } }
                 Head { text: "Record sound from" }
                 Card { width: parent.width; Repeater { model: win.sources; SettingRow { required property var modelData; icon: "music"; title: modelData.name; clickable: true; onClicked: Sys.run(["wpctl", "set-default", modelData.id], () => win.snd()); Icon { name: "check"; visible: modelData.def; color: Theme.accentText } } }
+                    SettingRow { visible: win.sources.length > 0; icon: "volume"; title: "Microphone level"; note: "Raise it if people can't hear you well"; Slide { width: 190; from: 0; to: 1.5; value: win.micLevel; onMoved: v => { win.micLevel = v; mic.restart() } Timer { id: mic; interval: 150; onTriggered: Sys.run(["sh", "-c", 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0; wpctl set-volume @DEFAULT_AUDIO_SOURCE@ "$1"', "sh", win.micLevel.toFixed(2)]) } } }
+                    SettingRow { visible: win.sources.length > 0; icon: "play"; title: "Test the microphone"; note: win.micTest || "Records for four seconds, then plays it back"; Btn { text: "Test"; implicitHeight: 30; busy: win.micTest !== ""; onClicked: { win.micTest = "Speak now"; heard.start(); Sys.run(["sh", "-c", 'f=$(mktemp -p "$XDG_RUNTIME_DIR" mic.XXXX.wav); timeout 4 pw-record "$f"; pw-play "$f"; rm -f "$f"'], () => { win.micTest = ""; heard.stop() }) } Timer { id: heard; interval: 4000; onTriggered: win.micTest = "Playing it back" } } }
                     SettingRow { visible: !win.sources.length; title: "No microphone found" } }
             }
             Page { tab: "input"
                 Card { width: parent.width
-                    SettingRow { icon: "mouse"; title: "Pointer speed"; Slide { width: 190; from: -1; to: 1; value: win.opt("pointerSpeed", 0); onMoved: v => spd.go(v); Timer { id: spd; property real v; interval: 250; function go(x) { v = x; restart() } onTriggered: win.wm("pointerSpeed", Math.round(v * 20) / 20) } } }
+                    SettingRow { icon: "mouse"; title: "Mouse speed"; Slide { width: 190; from: -1; to: 1; value: win.opt("pointerSpeed", 0.4); onMoved: v => spd.go("pointerSpeed", v) } }
+                    SettingRow { icon: "mouse"; title: "Touchpad speed"; Slide { width: 190; from: -1; to: 1; value: win.opt("touchpadSpeed", 0.3); onMoved: v => spd.go("touchpadSpeed", v) } }
+                    SettingRow { icon: "down"; title: "Wheel speed"; Slide { width: 190; from: 0.3; to: 3; value: win.opt("wheelSpeed", 1); onMoved: v => spd.go("wheelSpeed", v) } }
+                    SettingRow { icon: "mouse"; title: "Enhance pointer precision"; note: "Quick movements go further, as on Windows. Turn it off for games"; Toggle { on: win.opt("pointerAccel", true); onToggled: v => win.wm("pointerAccel", v) } }
+                    SettingRow { icon: "mouse"; title: "Swap left and right buttons"; Toggle { on: win.opt("leftHanded", false); onToggled: v => win.wm("leftHanded", v) } }
                     SettingRow { icon: "keyboard"; title: "Tap the touchpad to click"; Toggle { on: win.opt("tapToClick", true); onToggled: v => win.wm("tapToClick", v) } }
-                    SettingRow { icon: "down"; title: "Natural scrolling"; note: "The page follows your fingers"; Toggle { on: win.opt("naturalScroll", true); onToggled: v => win.wm("naturalScroll", v) } } }
+                    SettingRow { icon: "down"; title: "Natural scrolling on the touchpad"; note: "The page follows your fingers"; Toggle { on: win.opt("naturalScroll", true); onToggled: v => win.wm("naturalScroll", v) } } }
                 Head { text: "Keyboard layout" }
                 Card { width: parent.width; Repeater { model: [["us", "English (US)"], ["gb", "English (UK)"], ["in", "Indian"], ["de", "German"], ["fr", "French"], ["es", "Spanish"], ["it", "Italian"], ["pt", "Portuguese"], ["br", "Portuguese (Brazil)"], ["ru", "Russian"], ["ara", "Arabic"], ["jp", "Japanese"], ["tr", "Turkish"], ["pl", "Polish"]]
                     SettingRow { required property var modelData; implicitHeight: 42; title: modelData[1]; clickable: true; onClicked: win.wm("kbLayout", modelData[0]); Icon { name: "check"; visible: win.opt("kbLayout", "us") === modelData[0]; color: Theme.accentText } } } }
@@ -118,14 +124,17 @@ AppWindow {
                 Card { width: parent.width
                     SettingRow { icon: "window"; title: "Windows apps"; note: "Open any .exe or .msi, or pick one in the Store"; Btn { text: "Open the Store"; onClicked: Sys.launch(["orion-app", "store"]) } }
                     SettingRow { icon: "leaf"; title: "Keep Windows apps running after I close them"; note: "Messages still arrive, but closed apps go on using memory"; Toggle { on: win.opt("keepWindows", false); onToggled: v => win.set("keepWindows", v) } }
-                    SettingRow { icon: "phone"; title: "Android apps"; note: win.droid ? "Ready" : "Downloads Android once, about 1 GB"; Btn { text: win.droid ? "Open Android" : "Turn on"; onClicked: Sys.launch(win.droid ? ["/usr/lib/orion/orion-android"] : ["orion-app", "install", "--setup", "android"]) } }
+                    SettingRow { icon: "sun"; title: "Use the graphics chip"; note: "Faster and cooler. Takes effect the next time an app opens"; Toggle { on: win.opt("windowsGpu", true); onToggled: v => { win.set("windowsGpu", v); if (v) Sys.run(["/usr/lib/orion/orion-installer", "plain", "--none"], () => win.lsApps()) } } }
+                    SettingRow { visible: win.droid; icon: "phone"; title: "Android apps"; Btn { text: "Open Android"; onClicked: Sys.launch(["/usr/lib/orion/orion-android"]) } }
                     SettingRow { visible: win.droid; icon: "leaf"; title: "Keep Android ready"; note: "Android apps open faster, but it uses about 700 MB of memory"; Toggle { on: win.opt("androidReady", win.roomy); onToggled: v => win.set("androidReady", v) } } }
                 Head { text: "Installed" }
                 Label { visible: !win.mine.length; text: "Apps you install will be listed here."; dim: true }
                 Card { width: parent.width; visible: win.mine.length > 0; Repeater { model: win.mine
-                    SettingRow { id: ar; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: ({ windows: "Windows app", android: "Android app", java: "Java app" })[modelData.kind] || "Linux app"
+                    SettingRow { id: ar; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: ({ windows: "Windows app", android: "Android app", java: "Java app" })[modelData.kind] || "App"
                         color: Sys.args[1] === modelData.id ? Theme.tint(Theme.accent, 0.12) : "transparent"
-                        Btn { text: "Remove"; danger: true; implicitHeight: 30; busy: win.removing === ar.modelData.id; onClicked: { rm.target = ar.modelData; rm.open() } } } } }
+                        Row { spacing: 6
+                            Btn { visible: ar.modelData.kind === "windows" && win.opt("windowsGpu", true); text: ar.modelData.plain ? "Use graphics chip" : "Window looks wrong?"; implicitHeight: 30; onClicked: Sys.run(["/usr/lib/orion/orion-installer", "plain", ar.modelData.id], () => { msg.text = ar.modelData.name + (ar.modelData.plain ? " will use the graphics chip" : " will be drawn in a safer, slower way") + " the next time it opens."; page.contentY = 0; win.lsApps() }) }
+                            Btn { text: "Remove"; danger: true; implicitHeight: 30; busy: win.removing === ar.modelData.id; onClicked: { rm.target = ar.modelData; rm.open() } } } } } }
             }
             Page { tab: "account"
                 Card { width: parent.width
@@ -187,7 +196,10 @@ AppWindow {
     function disp() { Sys.run(["wlr-randr", "--json"], (c, o) => { try { screens = JSON.parse(o).filter(d => d.enabled).map(d => { const cur = d.modes.find(m => m.current) || {}; const seen = {}; return { name: d.name, label: [d.make, d.model].filter(x => x && x !== "Unknown").join(" ") || d.name, scale: d.scale, mode: cur.width + "x" + cur.height + " at " + Math.round(cur.refresh) + " Hz", modes: d.modes.map(m => m.width + "x" + m.height).filter(m => !seen[m] && (seen[m] = true)) } }) } catch (e) { screens = [] } }) }
     property var sinks: []
     property var sources: []
+    property real micLevel: 1
+    property string micTest: ""
     function snd() {
+        Sys.run(["wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"], (c, o) => { const m = /([\d.]+)/.exec(o); if (c === 0 && m) micLevel = Number(m[1]) })
         Sys.run(["sh", "-c", "pactl get-default-sink; pactl get-default-source; pactl -f json list sinks; echo; echo ====; pactl -f json list sources"], (c, o) => {
             try {
                 const l = o.split("\n"), def = [l[0], l[1]], j = l.slice(2).join("\n").split("====")
@@ -196,6 +208,7 @@ AppWindow {
             } catch (e) { sinks = []; sources = [] }
         })
     }
+    Timer { id: spd; property string key; property real v; interval: 250; function go(k, x) { key = k; v = x; restart() } onTriggered: win.wm(key, Math.round(v * 20) / 20) }
     property var mine: []
     property string removing: ""
     function lsApps() { Sys.run(["/usr/lib/orion/orion-installer", "apps"], (c, o) => { try { mine = JSON.parse(o).apps } catch (e) { mine = [] } }) }
@@ -237,7 +250,7 @@ AppWindow {
     function update() {
         runUpdate("update", () => {
             updLine = "Updating apps"; updAt = -1
-            Sys.stream(["flatpak", "update", "--user", "-y", "--noninteractive"], l => {}, c => {
+            Sys.stream(["sh", "-c", "! command -v flatpak >/dev/null || exec flatpak update --user -y --noninteractive"], l => {}, c => {
                 updLine = c ? "Orion is current, but some Store apps couldn't be updated." : "Everything is current as of " + Theme.clock(new Date()) + "."
                 upd = updRestart ? "restart" : "done"
                 Sys.run(["/usr/lib/orion/orion-update", "check"], (c2, o) => { try { upds = JSON.parse(o) } catch (e) {} })

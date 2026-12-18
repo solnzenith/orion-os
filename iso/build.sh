@@ -5,7 +5,7 @@ trap 'echo "build.sh stopped at line $LINENO: $BASH_COMMAND"' ERR
 repo=$PWD; work=/work; out=$repo/build; mkdir -p "$out" "$work"
 echo 'deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware' >/etc/apt/sources.list.d/all.list
 apt-get update -q
-apt-get install -yq --no-install-recommends live-build debootstrap ca-certificates curl cmake g++ make pkg-config qt6-base-dev qt6-declarative-dev libgl-dev gnupg xorriso squashfs-tools mtools dosfstools python3 rsync file shellcheck fonts-inter grub-pc-bin grub-efi-amd64-bin cpio
+apt-get install -yq --no-install-recommends live-build debootstrap ca-certificates curl cmake g++ make pkg-config libvulkan-dev qt6-base-dev qt6-declarative-dev libgl-dev gnupg xorriso squashfs-tools mtools dosfstools python3 rsync file shellcheck fonts-inter grub-pc-bin grub-efi-amd64-bin cpio
 echo "== Native core"
 cmake -S core -B /tmp/core -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build /tmp/core -j"$(nproc)"
@@ -13,6 +13,14 @@ overlay=/tmp/overlay; rm -rf $overlay; mkdir -p $overlay
 DESTDIR=$overlay cmake --install /tmp/core >/dev/null
 rsync -a --exclude boot-theme system/ $overlay/
 gcc -O2 -fPIC -shared -Wall -o $overlay/usr/lib/orion/liborion-share.so core/wine/share.c
+gcc -O2 -Wall -o $overlay/usr/lib/orion/orion-gpu core/wine/gpu.c -ldl
+echo "== Fast graphics for Windows apps"
+# 2.7 and not 3: the newer one leaves out many graphics chips that people still use.
+dx=2.7.1; curl -fsSL "https://github.com/doitsujin/dxvk/releases/download/v$dx/dxvk-$dx.tar.gz" -o /tmp/dxvk.tar.gz
+echo "d85ce7c79f57ecd765aaa1b9e7007cb875e6fde9f6d331df799bce73d513ce87  /tmp/dxvk.tar.gz" | sha256sum -c
+rm -rf /tmp/dxvk; mkdir /tmp/dxvk; tar -xzf /tmp/dxvk.tar.gz -C /tmp/dxvk --strip-components=1
+for a in x64 x32; do for f in d3d9 d3d10core d3d11 dxgi; do install -Dm644 /tmp/dxvk/$a/$f.dll $overlay/usr/share/orion/dxvk/$a/$f.dll; done; done
+echo $dx >$overlay/usr/share/orion/dxvk/version
 echo "== Title bars"
 apt-get install -yq --no-install-recommends wayfire-dev libpango1.0-dev libxcb1-dev >/tmp/wm.log 2>&1 || tail -20 /tmp/wm.log
 gcc -O2 -Wall -o $overlay/usr/lib/orion/orion-xarea core/wine/area.c -lxcb
@@ -20,7 +28,6 @@ sh wm/build.sh $overlay
 qmldir=$overlay/usr/lib/x86_64-linux-gnu/qt6/qml/Orion; mkdir -p "$qmldir"; rsync -a qml/Orion/ "$qmldir/"
 cp system/usr/share/icons/Orion/scalable/apps/orion-logo.svg $overlay/etc/calamares/branding/orion/logo.svg
 python3 tools/make_desktop.py $overlay
-curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o $overlay/usr/share/orion/flathub.flatpakrepo
 python3 tools/app_art.py $overlay
 chmod 755 $overlay/usr/lib/orion/* $overlay/usr/bin/*
 install -d $overlay/usr/share/wine/mono $overlay/usr/share/wine/gecko

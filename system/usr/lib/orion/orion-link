@@ -2,9 +2,13 @@
 """Lets sandboxed Windows apps open web pages in your browser, and nothing else.
 Inside the sandbox it sends one address through a socket. Outside, --serve checks it and opens it."""
 import re, socket, subprocess, sys
-OK = re.compile(r"(https?://|mailto:)[^\s\x00-\x1f\"'`<>\\]{1,8000}")
+OK = re.compile(r"(https?://|mailto:)[^\s\x00-\x1f\"`<>\\]{1,16000}", re.I)
 if sys.argv[1:] == ["--serve"]:
-    url = sys.stdin.buffer.read(8200).decode("utf-8", "replace").strip()
-    if OK.fullmatch(url): subprocess.run(["xdg-open", url])
+    url = b""
+    while len(url) < 16200 and (more := sys.stdin.buffer.read1(16200)): url += more
+    url = url.decode("utf-8", "replace").strip()
+    # The browser gets a place of its own: it would otherwise belong to this service, which ends after half a minute.
+    url = url.replace("'", "%27")
+    if OK.fullmatch(url): subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", "--", "setsid", "--fork", "xdg-open", url])
 else:
     with socket.socket(socket.AF_UNIX) as s: s.connect("/tmp/link"); s.sendall(" ".join(sys.argv[1:]).encode())

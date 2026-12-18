@@ -1,7 +1,7 @@
 # What every Orion PC needs. An update can add to this list and the new packages come along.
-# Android (waydroid) is not here: it is a choice when installing, and leaving it out must not take the desktop with it.
+# Apps are Windows apps. Android (waydroid) and Flatpak are not part of Orion any more; where they are installed they go on working.
 python3 polkitd pkexec bubblewrap nftables apparmor unattended-upgrades curl ca-certificates git
 wayfire quickshell xwayland cage greetd foot swayidle wlr-randr gammastep grim slurp wl-clipboard
 qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-shapes qml6-module-qtquick-effects qml6-module-qtqml-workerscript qt6-svg-plugins qt6-wayland
 fonts-inter fonts-jetbrains-mono papirus-icon-theme plymouth plymouth-label
-network-manager bluez pipewire pipewire-pulse wireplumber mpv flatpak wine-devel|wine icoutils python3-yaml rpm2cpio cpio
+network-manager bluez pipewire pipewire-pulse wireplumber mpv libvulkan1 mesa-vulkan-drivers pulseaudio-utils wine-devel|wine icoutils python3-yaml

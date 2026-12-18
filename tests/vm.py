@@ -272,11 +272,6 @@ def android():
     while time.time() - t < 120 and v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")[0]: time.sleep(0.5)
     log(f"    opened from nothing in {time.time() - t:.0f}s"); check("an app starts Android again", v.user("/usr/lib/orion/orion-ipc state | grep waydroid.org.fossify.calendar")); time.sleep(3); v.shot("from-rest"); v.stop()
 
-def linux():
-    v = boot("linux")
-    check("flatpak from Flathub", v.user("set -o pipefail; /usr/lib/orion/orion-installer flathub org.gnome.clocks Clocks | tail -3; flatpak list --user --app", 600)); v.user("setsid flatpak run org.gnome.clocks >/dev/null 2>&1 &"); time.sleep(10); v.shot("flatpak")
-    check("installed list", v.user("/usr/lib/orion/orion-installer apps"), 4); v.stop()
-
 OVMF = ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd"]
 def install():
     """Installs Orion to an empty disk the way a person would, then starts the PC from that disk."""
@@ -292,7 +287,6 @@ def install():
     for step in ("locale", "keyboard", "partition"): v.keys("alt", "n"); time.sleep(5); v.shot(step)
     v.click(500, 166); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
     v.type("Sam\t"); time.sleep(0.5); v.type("\t\torion123\torion123"); time.sleep(1.5); v.shot("users-filled")
-    v.keys("alt", "n"); time.sleep(3); v.shot("android-choice")
     v.keys("alt", "n"); time.sleep(4); v.shot("summary"); v.keys("alt", "i"); time.sleep(3); v.shot("confirm"); v.keys("alt", "i"); t = time.time()
     for i in range(60):
         time.sleep(10)
@@ -351,6 +345,6 @@ def firmware(kind):
 if __name__ == "__main__":
     for step in sys.argv[1:]:
         log("=====", step)
-        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "looks": looks, "edges": edges, "android": android, "linux": linux, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
+        try: {"live": live, "smoke": live, "update": update, "wifi": wifi, "windows": windows, "looks": looks, "edges": edges, "android": android, "install": install, "cpu": cpu}.get(step, lambda: firmware(step))()
         except Exception as e:
             import traceback; log("HARNESS ERROR", traceback.format_exc())

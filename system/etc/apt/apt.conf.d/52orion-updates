@@ -6,3 +6,5 @@ APT::Periodic::AutocleanInterval "7";
 Unattended-Upgrade::Origins-Pattern { "origin=Debian,codename=trixie-security,label=Debian-Security"; };
 Unattended-Upgrade::Skip-Updates-On-Metered-Connections "true";
 Unattended-Upgrade::Automatic-Reboot "false";
+// A new browser version needs a new identity line, see orion-browser.
+DPkg::Post-Invoke { "[ ! -x /usr/lib/orion/orion-browser ] || /usr/lib/orion/orion-browser || true"; };

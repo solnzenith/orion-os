@@ -35,8 +35,18 @@ AppWindow {
         const span = total - (last.total || total)
         Sys.run(["orion-procs"], (code, out) => {
             const was = last.p || {}, cur = {}, l = []
-            for (const s of out.split("\n")) { const f = s.split("\t"); if (f.length < 5) continue; const id = Number(f[0]), j = Number(f[1]); cur[id] = j; l.push({ pid: id, mem: Number(f[2]), mine: f[3] === "1", name: f[4], cpu: was[id] !== undefined && span > 0 ? Math.max(0, (j - was[id]) / span) : 0 }) }
-            procs = l; last = { at: now, idle: idle, total: total, r: r, t: t, p: cur }
+            for (const s of out.split("\n")) { const f = s.split("\t"); if (f.length < 5) continue; const id = Number(f[0]), j = Number(f[1]); cur[id] = j; l.push({ pid: id, mem: Number(f[2]), mine: f[3] === "1", name: f[4], app: f[5] || "", cpu: was[id] !== undefined && span > 0 ? Math.max(0, (j - was[id]) / span) : 0 }) }
+            // A Windows app is many processes. Show it as one line, named after the app.
+            const apps = {}, rows = []
+            for (const x of l) {
+                x.pids = [x.pid]
+                if (!x.app) { rows.push(x); continue }
+                const a = apps[x.app.toLowerCase()]
+                if (!a) { x.name = x.app.replace(/\.exe$/i, ""); x.name = x.name.charAt(0).toUpperCase() + x.name.slice(1); apps[x.app.toLowerCase()] = x; rows.push(x); continue }
+                a.pids.push(x.pid); a.pid = Math.min(a.pid, x.pid); a.mem += x.mem; a.cpu += x.cpu
+            }
+            for (const a of Object.values(apps)) if (a.pids.length > 1) a.name += " (" + a.pids.length + ")"
+            procs = rows; last = { at: now, idle: idle, total: total, r: r, t: t, p: cur }
         })
     }
     Timer { interval: 2000; running: win.visibility !== Window.Minimized; repeat: true; triggeredOnStart: true; onTriggered: win.tick() }
@@ -66,8 +76,8 @@ AppWindow {
     }
     Item {
         x: 12; y: 132; width: parent.width - 24; height: 34
-        Field { width: 240; icon: "search"; placeholderText: "Find a process"; onTextEdited: win.query = text }
-        Btn { anchors.right: parent.right; text: "End task"; icon: "close"; danger: true; enabled: win.sel > 0; onClicked: { const p = win.sel; win.sel = 0; Sys.run(["sh", "-c", 'kill "$1"; sleep 2; kill -9 "$1" 2>/dev/null', "sh", String(p)], () => win.tick()) } }
+        Field { width: 240; icon: "search"; placeholderText: "Find an app or process"; onTextEdited: win.query = text }
+        Btn { anchors.right: parent.right; text: "End task"; icon: "close"; danger: true; enabled: win.sel > 0; onClicked: { const p = win.procs.find(x => x.pid === win.sel); win.sel = 0; if (p) Sys.run(["sh", "-c", 'kill "$@"; sleep 2; kill -9 "$@" 2>/dev/null', "sh"].concat(p.pids.map(String)), () => win.tick()) } }
     }
     readonly property var cols: [["Name", "name", 0.56], ["Processor", "cpu", 0.16], ["Memory", "mem", 0.16], ["ID", "pid", 0.12]]
     Row { x: 26; y: 172; height: 28; Repeater { model: win.cols; Label { required property var modelData; width: (win.width - 52) * modelData[2]; height: 28; text: modelData[0]; font.pixelSize: 12; font.weight: Font.Medium; dim: win.sortKey !== modelData[1]; MouseArea { anchors.fill: parent; onClicked: win.sortKey = parent.modelData[1] } } } }

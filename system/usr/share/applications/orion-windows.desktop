@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Windows Apps
-Comment=Browse files inside Windows app support
+Name=C: Drive
+Comment=Browse the C: drive
 Exec=/usr/lib/orion/orion-windows
 Icon=orion-windows
 Categories=System;
 Terminal=false
 StartupWMClass=orion-windows
-Keywords=wine;exe;
+Keywords=exe;c drive;

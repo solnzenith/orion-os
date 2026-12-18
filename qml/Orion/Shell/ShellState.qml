@@ -56,7 +56,7 @@ QtObject {
     signal mediaKey(string key)
     signal session(string action)             // lock | logout | sleep | restart | shutdown
 
-    readonly property var pinned: Theme.s.pinned || ["orion-files", "firefox-esr", "orion-store", "orion-settings", "orion-terminal", "orion-notes", "orion-calculator", "orion-photos", "orion-media", "orion-monitor", "orion-paint", "orion-clock", "orion-snip", "orion-camera", "org.gnome.DiskUtility", "orion-android"]
+    readonly property var pinned: Theme.s.pinned || ["orion-files", "firefox-esr", "orion-store", "orion-settings", "orion-terminal", "orion-notes", "orion-calculator", "orion-photos", "orion-media", "orion-monitor", "orion-paint", "orion-clock", "orion-snip", "orion-camera", "org.gnome.DiskUtility"]
     readonly property var dock: Theme.s.dock || ["orion-files", "firefox-esr", "orion-store", "orion-notes", "orion-photos", "orion-terminal", "orion-settings"]
 
     function toggle(p) { panel = panel === p ? "" : p }

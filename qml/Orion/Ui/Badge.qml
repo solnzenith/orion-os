@@ -1,5 +1,5 @@
 import QtQuick
-// Marks an app that isn't a Windows one: "Linux" or "Android". Windows apps are the default and carry no mark.
+// Marks an app that isn't a Windows one: "Android". Windows apps are the default and carry no mark.
 Rectangle {
     property string text: ""
     visible: text !== ""

@@ -8,7 +8,7 @@ PKG = "application/x-ms-dos-executable;application/x-msdownload;application/vnd.
 apps = [  # id, name, exec, comment, categories, mime, keywords
     ("files", "Files", "orion-app files %f", "Browse your files", "System;FileManager;", "inode/directory", "explorer;finder;folders;documents"),
     ("settings", "Settings", "orion-app settings", "Wi-Fi, display, sound, apps and more", "Settings;", "", "control panel;preferences;wifi;bluetooth;wallpaper;display;sound"),
-    ("store", "Store", "orion-app store", "Get apps", "System;PackageManager;", "x-scheme-handler/appstream", "app store;install;download;software"),
+    ("store", "Store", "orion-app store", "Get apps", "System;PackageManager;", "x-scheme-handler/appstream", "app store;install;download;software;microsoft store"),
     ("terminal", "Terminal", "foot", "Command line", "System;TerminalEmulator;", "", "console;shell;cmd;powershell;command prompt"),
     ("notes", "Notes", "orion-app notes %f", "Write and edit text", "Utility;TextEditor;", TEXT, "notepad;text;editor"),
     ("calculator", "Calculator", "orion-app calculator", "Do sums", "Utility;Calculator;", "", "math;sum"),
@@ -19,7 +19,7 @@ apps = [  # id, name, exec, comment, categories, mime, keywords
     ("paint", "Paint", "orion-app paint %f", "Draw and mark up pictures", "Graphics;", "", "draw;sketch"),
     ("snip", "Screenshot", "orion-snip", "Capture part of the screen", "Utility;", "", "snipping tool;capture;screen"),
     ("camera", "Camera", "orion-camera", "Take photos", "AudioVideo;", "", "webcam;photo"),
-    ("windows", "Windows Apps", "/usr/lib/orion/orion-windows", "Browse files inside Windows app support", "System;", "", "wine;exe"),
+    ("windows", "C: Drive", "/usr/lib/orion/orion-windows", "Browse the C: drive", "System;", "", "exe;c drive"),
     ("android", "Android", "/usr/lib/orion/orion-android", "Open the Android home screen", "System;", "", "waydroid;apk;phone"),
     ("welcome", "Welcome", "orion-app welcome", "First steps with Orion", "System;", "", ""),
     ("install", "App Installer", "orion-app install %f", "Installs app files", "System;", PKG, ""),
@@ -29,7 +29,7 @@ for i, name, ex, com, cat, mime, kw in apps:
     t = f"[Desktop Entry]\nType=Application\nName={name}\nComment={com}\nExec={ex}\nIcon=orion-{"logo" if i == "welcome" else i}\nCategories={cat}\nTerminal=false\nStartupWMClass={wm.get(i, 'orion-' + i)}\n"
     if mime: t += f"MimeType={mime};\n"
     if kw: t += f"Keywords={kw};\n"
-    if i in ("install", "welcome"): t += "NoDisplay=true\n"
+    if i in ("install", "welcome", "android"): t += "NoDisplay=true\n"
     (d / f"orion-{i}.desktop").write_text(t, newline="\n")
 out = ["[Default Applications]"]
 for i, *_, mime, _kw in apps:

@@ -10,12 +10,12 @@ qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates q
 fonts-inter fonts-jetbrains-mono fonts-noto-core fonts-noto-color-emoji fonts-noto-cjk papirus-icon-theme adwaita-icon-theme gsettings-desktop-schemas dconf-gsettings-backend gnome-themes-extra sound-theme-freedesktop
 xdg-utils xdg-user-dirs xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr shared-mime-info desktop-file-utils libglib2.0-bin libgtk-3-bin libnotify-bin
 # Sound, network, power
-pipewire pipewire-pulse pipewire-alsa libspa-0.2-bluetooth wireplumber pulseaudio-utils rtkit alsa-ucm-conf
-network-manager wpasupplicant wireless-regdb bluez rfkill upower power-profiles-daemon brightnessctl
+pipewire pipewire-bin pipewire-pulse pipewire-alsa libspa-0.2-bluetooth wireplumber pulseaudio-utils rtkit alsa-ucm-conf
+network-manager wpasupplicant wireless-regdb bluez rfkill upower power-profiles-daemon thermald brightnessctl
 # Files and disks
 udisks2 gvfs gvfs-backends gvfs-fuse ntfs-3g exfatprogs dosfstools e2fsprogs btrfs-progs parted libarchive-tools 7zip gnome-disk-utility
 # App support
-flatpak waydroid libfuse2t64 rpm2cpio cpio icoutils
+icoutils cpio
 # Apps
 firefox-esr mpv python3 pciutils procps iproute2 curl nano bash-completion less
 # Installer

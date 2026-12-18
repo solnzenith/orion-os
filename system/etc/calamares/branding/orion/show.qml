@@ -2,7 +2,7 @@ import QtQuick
 Rectangle {
     color: "#15171c"
     property int n: 0
-    readonly property var lines: [["Orion is copying to your PC", "This usually takes under ten minutes."], ["Bring your apps", "Open a Windows .exe or an Android .apk and Orion installs it."], ["One key away", "Press the Windows key to search apps, files and the web."], ["Light on memory", "Orion compresses memory so older PCs can keep more open."]]
+    readonly property var lines: [["Orion is copying to your PC", "This usually takes under ten minutes."], ["Bring your apps", "Open any .exe or .msi and Orion installs it."], ["One key away", "Press the Windows key to search apps, files and the web."], ["Light on memory", "Orion compresses memory so older PCs can keep more open."]]
     function onActivate() {}
     function onLeave() {}
     Timer { interval: 7000; running: true; repeat: true; onTriggered: { parent.n = (parent.n + 1) % 4 } }

@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -I
+"""Makes the browser say "Windows", so download pages offer the version that Orion can run.
+Sites read the browser's version from the same line, so this is written again whenever the browser is updated (see 52orion-updates)."""
+import pathlib, re, subprocess
+out = pathlib.Path("/etc/firefox-esr/orion-identity.js")
+v = re.match(r"(?:\d+:)?(\d+)\.", subprocess.run(["dpkg-query", "-W", "-f", "${Version}", "firefox-esr"], capture_output=True, text=True).stdout)
+if v:
+    n = v[1] + ".0"
+    text = "// Written by orion-browser. Changes made here are lost.\n" + "".join(f'pref("{k}", "{t}");\n' for k, t in (
+        ("general.useragent.override", f"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:{n}) Gecko/20100101 Firefox/{n}"),
+        ("general.platform.override", "Win32"), ("general.oscpu.override", "Windows NT 10.0; Win64; x64"), ("general.appversion.override", "5.0 (Windows)")))
+    if not out.exists() or out.read_text() != text: out.parent.mkdir(parents=True, exist_ok=True); out.write_text(text); out.chmod(0o644)

@@ -6,7 +6,10 @@
   orion-installer fetch <url> <name>      download to ~/Downloads, then install
   orion-installer winget <app id>         get a Windows app from the Store catalogue
   orion-installer setup windows|android   prepare a compatibility layer
-  orion-installer look                    fonts, colours and light or dark for Windows apps
+  orion-installer look                    fonts, colours, graphics and light or dark for Windows apps
+  orion-installer links                   tell the browser which links (discord://) belong to Windows apps
+  orion-installer open-link <address>     hand such a link to its app
+  orion-installer plain <desktop id>      switch an app between the graphics chip and the safe way of drawing
   orion-installer tool claude-code|codex  a coding assistant for the terminal
   orion-installer apps                    everything the user can remove
   orion-installer remove <desktop id>
@@ -66,8 +69,9 @@ def percent(line):
 KINDS = {".exe": "windows", ".msi": "windows", ".bat": "windows", ".lnk": "windows", ".apk": "android", ".xapk": "android", ".apks": "android", ".apkm": "android",
          ".deb": "deb", ".rpm": "rpm", ".appimage": "appimage", ".flatpakref": "flatpak", ".flatpak": "flatpak", ".jar": "java", ".run": "script", ".sh": "script",
          ".dmg": "mac", ".pkg": "mac", ".app": "mac", ".ipa": "ios", ".snap": "snap", ".msix": "windows", ".appx": "windows", ".msixbundle": "windows", ".appxbundle": "windows"}
-NOPE = {"mac": "Mac apps can't run on Orion. There's no dependable way to run them outside macOS.", "ios": "iPhone and iPad apps can't run on Orion. Apple only lets them run on its own devices.",
-        "snap": "Orion uses Flatpak instead of Snap. Look for a Windows version of this app in the Store."}
+NOPE = {"mac": "This is the Mac version. Orion runs Windows apps.", "ios": "iPhone and iPad apps can't run on Orion. Apple only lets them run on its own devices.",
+        "android": "This is an Android app. Orion runs Windows apps."}
+NOPE.update({k: "This is the Linux version. Orion runs Windows apps." for k in ("deb", "rpm", "appimage", "flatpak", "script", "snap")})
 
 def nice(name):
     stem = re.sub(r"\.(exe|msi|apk|xapk|apks|apkm|deb|rpm|appimage|flatpakref|flatpak|jar|run|sh|dmg|pkg|ipa|snap|msix|appx|msixbundle|appxbundle|bat|lnk)$", "", name, flags=re.I)
@@ -103,12 +107,6 @@ def android_ready():
     cfg = pathlib.Path("/var/lib/waydroid/waydroid.cfg"); img = pathlib.Path("/var/lib/waydroid/images/system.img")
     return cfg.exists() and (img.exists() or pathlib.Path("/usr/share/waydroid-extra/images/system.img").exists())
 
-def field(path, *names):
-    out = {}
-    for n in names:
-        r = subprocess.run(["dpkg-deb", "-f", str(path), n], capture_output=True, text=True); out[n] = r.stdout.strip()
-    return out
-
 def inspect(path):
     if not path.exists(): raise Stop("That file isn't there any more.")
     kind = KINDS.get(path.suffix.lower())
@@ -117,7 +115,8 @@ def inspect(path):
         kind = "windows" if magic[:2] == b"MZ" else "appimage" if magic[:4] == b"\x7fELF" and magic[8:10] == b"AI" else None
     info = {"file": str(path), "name": nice(path.name), "kind": kind, "size": path.stat().st_size, "ok": True, "action": "Install", "note": "", "setup": None, "warn": ""}
     if kind is None: return {**info, "ok": False, "note": "Orion doesn't recognise this as an app."}
-    if kind in NOPE: return {**info, "ok": False, "note": NOPE[kind]}
+    if kind in NOPE and not (kind == "android" and android_ready()):
+        return {**info, "ok": False, "find": kind != "ios", "note": NOPE[kind] + ("" if kind == "ios" else " Get the one for Windows: an .exe or .msi from the app's website, or from the Store.")}
     if kind == "windows":
         info["label"] = "Windows app"
         if path.suffix.lower() == ".exe":
@@ -131,18 +130,7 @@ def inspect(path):
         info["label"] = "Android app"; abis = apk_abis(path)
         if abis and not abis & {"x86_64", "x86"}:
             info["warn"] = "This app only includes code for ARM phones, so it probably won't start on this PC. If the maker offers an x86_64 or universal version, use that."
-        if not android_ready(): info["setup"] = "android"
-    elif kind == "deb":
-        info["label"] = "Linux app (Debian package)"; f = field(path, "Package", "Version", "Description", "Architecture")
-        if not f["Package"]: return {**info, "ok": False, "note": "This package is damaged. Download it again."}
-        if f["Architecture"] not in ("amd64", "all", "i386"): return {**info, "ok": False, "note": f"This is for {f['Architecture']} computers, not this PC."}
-        info.update(name=f["Package"].replace("-", " ").title(), version=f["Version"], note=f["Description"].split("\n")[0])
-    elif kind == "flatpak":
-        info["label"] = "Linux app (Flatpak)"
-        if path.suffix.lower() == ".flatpakref":
-            c = configparser.ConfigParser(strict=False); c.read_string(path.read_text(errors="replace")); info["name"] = c.get("Flatpak Ref", "Title", fallback=info["name"])
-    elif kind == "script": info.update(label="Linux script", action="Run in Terminal", warn="Scripts can change anything in your files. Only run one you trust.")
-    else: info["label"] = {"rpm": "Linux app (Fedora package)", "appimage": "Linux app (AppImage)", "java": "Java app"}[kind]
+    else: info["label"] = "Java app"
     return info
 
 # ── Windows ─────────────────────────────────────────────────────────────────
@@ -154,7 +142,20 @@ def setup_windows():
     subprocess.run([WINE, "wineserver", "--wait"], env=env_windows(), timeout=300)
     if not (PREFIX / "system.reg").exists(): raise Stop("Windows app support couldn't be set up. " + (tail[-1] if tail else ""))
     own_folders()
-    dress()
+    graphics(); dress()
+
+def graphics():
+    """Puts DXVK into the Windows folder: it turns Direct3D into Vulkan, which is many times faster than Wine's own way. orion-windows decides who uses it."""
+    src, mark = pathlib.Path("/usr/share/orion/dxvk"), PREFIX / "orion-dxvk"
+    if not (PREFIX / "system.reg").exists() or not (src / "version").exists(): return
+    want = (src / "version").read_text()
+    if mark.exists() and mark.read_text() == want: return
+    for arch, folder in (("x64", "system32"), ("x32", "syswow64")):
+        dest = PREFIX / "drive_c/windows" / folder
+        if not dest.is_dir(): continue
+        for f in (src / arch).glob("*.dll"):
+            new = dest / (f.name + ".orion-new"); shutil.copyfile(f, new); os.replace(new, dest / f.name)      # a program that has the old one open keeps it
+    mark.write_text(want)
 
 # What Windows 11 looks like without a dark theme, which most classic programs can't follow: white and very light grey, hairlines, no bevels.
 COLOURS = {"Window": "255 255 255", "WindowText": "0 0 0", "WindowFrame": "200 204 210", "ButtonFace": "243 243 243", "ButtonHilight": "255 255 255", "ButtonLight": "243 243 243",
@@ -173,7 +174,7 @@ def dress():
         except (OSError, ValueError): pass
     light, accent = int(not s.get("dark", True)), ACCENTS.get(s.get("accent"), ACCENTS["betelgeuse"])
     inf = next(iter(sorted(pathlib.Path("/opt").glob("wine-*/share/wine/wine.inf"))), None)     # a newer Wine puts its own settings back
-    mark, want = PREFIX / "orion-look", f"2 {light} {accent} {int(inf.stat().st_mtime) if inf else 0}"
+    mark, want = PREFIX / "orion-look", f"3 {light} {accent} {int(inf.stat().st_mtime) if inf else 0}"
     if mark.exists() and mark.read_text() == want: return
     font = lambda weight: "hex:" + struct.pack("<5i8B64s", -12, 0, 0, 0, weight, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI".encode("utf-16-le")).hex(",")
     abgr = "ff" + accent[4:6] + accent[2:4] + accent[0:2]
@@ -183,6 +184,8 @@ def dress():
         r"HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics": {**{k: font(400) for k in ("MenuFont", "MessageFont", "StatusFont", "IconFont", "SmCaptionFont", "CaptionFont")}, "MenuHeight": "-330", "ScrollWidth": "-225", "ScrollHeight": "-225"},
         r"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize": {"AppsUseLightTheme": light, "SystemUsesLightTheme": light, "EnableTransparency": 0},
         r"HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM": {"AccentColor": int(abgr, 16), "ColorizationColor": int("c4" + accent, 16), "ColorPrevalence": 0},
+        # Windows' privacy switches. Apps read them before they ask for the microphone or the camera.
+        **{rf"{root}\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\{what}": {"Value": "Allow"} for root in ("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE") for what in ("microphone", "microphone\\NonPackaged", "webcam", "webcam\\NonPackaged")},
         r"HKEY_CURRENT_USER\Software\Wine\WineBrowser": {"Browsers": "/usr/lib/orion/orion-link"},
         r"HKEY_CURRENT_USER\Software\Wine\Explorer": {"ShowSystray": 0},
         r"HKEY_CURRENT_USER\Software\Wine\WineDbg": {"ShowCrashDialog": 0},
@@ -190,11 +193,15 @@ def dress():
         r"HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements": {n: "Orion UI" + w for n, w in (("Segoe UI", ""), ("Segoe UI Variable", ""), ("Segoe UI Variable Text", ""), ("Segoe UI Variable Display", ""), ("Segoe UI Variable Small", ""), ("Segoe UI Light", " Light"), ("Segoe UI Semilight", " Semilight"), ("Segoe UI Semibold", " Semibold"))},
         r"HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes": {**{n: "Orion UI Dialog" for n in ("MS Shell Dlg", "MS Shell Dlg 2", "MS Sans Serif", "Microsoft Sans Serif", "Tahoma")}, "Segoe UI": "Orion UI"},
     }
+    if reg_write(keys): mark.write_text(want)
+
+def reg_write(keys):
+    esc = lambda v: v.replace("\\", "\\\\").replace('"', '\\"')
     text = "Windows Registry Editor Version 5.00\n"
     for key, values in keys.items():
-        text += f"\n[{key}]\n" + "".join(f'"{n}"=' + (f"dword:{v:08x}" if isinstance(v, int) else v if v.startswith("hex:") else '"' + v + '"') + "\n" for n, v in values.items())
+        text += f"\n[{key}]\n" + "".join((f'"{n}"=' if n else "@=") + (f"dword:{v:08x}" if isinstance(v, int) else v if v.startswith("hex:") else '"' + esc(v) + '"') + "\n" for n, v in values.items())
     reg = PREFIX / "orion.reg"; reg.write_text(text)
-    if subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0: mark.write_text(want)
+    return subprocess.run([WINE, "wine", "regedit", "/S", str(reg)], env=env_windows(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
 
 def unix_path(win):
     """C:\\Program Files\\X -> real path, ignoring case like Windows does."""
@@ -401,6 +408,11 @@ def msix(path, info):
             unpack(z, [n for n in z.namelist() if not re.match(r"Appx(Metadata|BlockMap|Signature)|\[Content", n)], root, 0, label)
     exe = root / urllib.parse.unquote(app.get("Executable")).replace("\\", "/")
     if not exe.exists(): raise Stop("This package is packed in a way Orion doesn't know yet.")
+    # On Windows, the system itself learns the app's links (claude://) from this manifest.
+    target = "C:\\" + str(exe.resolve().relative_to((PREFIX / "drive_c").resolve())).replace("/", "\\"); keys = {}
+    for n in {x.get("Name", "").lower() for x in tag("Protocol")}:
+        if ours(n): keys[rf"HKEY_CURRENT_USER\Software\Classes\{n}"] = {"": "URL:" + n, "URL Protocol": ""}; keys[rf"HKEY_CURRENT_USER\Software\Classes\{n}\shell\open\command"] = {"": f'"{target}" "%1"'}
+    if keys: reg_write(keys); add_links(n.rsplit("\\", 1)[-1] for n in keys if "\\shell" not in n)
     return shown, exe, root
 
 def reg_apps():
@@ -417,16 +429,48 @@ def reg_apps():
     return out
 
 LINKS = ENTRIES / "orion-windows-links.desktop"
+NOT_OURS = {"http", "https", "file", "mailto", "ftp", "ldap", "news", "nntp", "telnet", "javascript", "data", "about", "ms-settings"}      # the desktop has its own answer to these
+def ours(n): return bool(re.fullmatch(r"[a-z][a-z0-9+.\-]{2,60}", n)) and n not in NOT_OURS
+
+def classes():
+    """Links that Windows programs registered as theirs, the way Windows expects: name -> command. Apps do this when installed or when they first run."""
+    out, mine = {}, set(); val = lambda v: re.sub(r"\\(.)", r"\1", v)
+    for f in ("system.reg", "user.reg"):      # the second one wins, as on Windows
+        try: text = (PREFIX / f).read_text(errors="replace")
+        except OSError: continue
+        for sec in re.split(r"\n(?=\[)", text):
+            m = re.match(r"\[Software\\\\Classes\\\\([^\\\]]+)(\\\\shell\\\\open\\\\command)?\]", sec, re.I)
+            if not m: continue
+            if m[2]:
+                if c := re.search(r'^@=(?:str\(2\):)?"(.*)"$', sec, re.M): out[m[1].lower()] = val(c[1])
+            elif re.search(r'^"URL Protocol"=', sec, re.M | re.I): mine.add(m[1].lower())
+    return {n: c for n, c in out.items() if n in mine and ours(n) and "winebrowser" not in c.lower()}
+def own_links(): return list(classes())
+
 def add_links(names):
     """Let the browser hand links such as discord:// or claude:// to the Windows app. Sign-in needs this."""
-    names = {n.lower() for n in names if re.fullmatch(r"[A-Za-z][A-Za-z0-9+.\-]{2,40}", n)} - {"http", "https", "file", "mailto", "ftp"}
+    names = {n for n in (n.lower() for n in names) if ours(n)}
     if not names: return
     old = set(re.findall(r"x-scheme-handler/([^;\s]+)", LINKS.read_text())) if LINKS.exists() else set()
     if names <= old: return
     ENTRIES.mkdir(parents=True, exist_ok=True)
-    LINKS.write_text("[Desktop Entry]\nType=Application\nName=Windows app links\nNoDisplay=true\nExec=/usr/lib/orion/orion-windows --link %u\nMimeType=" + "".join(f"x-scheme-handler/{n};" for n in sorted(old | names)) + "\n")
-    for n in names: subprocess.run(["xdg-mime", "default", LINKS.name, f"x-scheme-handler/{n}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    LINKS.write_text("[Desktop Entry]\nType=Application\nName=Windows app\nNoDisplay=true\nExec=/usr/lib/orion/orion-windows --link %u\nIcon=orion-windows\nMimeType=" + "".join(f"x-scheme-handler/{n};" for n in sorted(old | names)) + "\n")
     subprocess.run(["update-desktop-database", str(ENTRIES)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for n in names: subprocess.run(["xdg-mime", "default", LINKS.name, f"x-scheme-handler/{n}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def open_link(url):
+    """Start the app a link belongs to exactly as its icon does. Through Wine's own way it would miss the options that make its window show up."""
+    name = url.split(":", 1)[0].lower()
+    if ":" not in url or not ours(name): raise Stop("Orion doesn't know which app this link belongs to.")
+    if m := re.match(r'\s*(?:"([^"]+)"|(.+?\.exe))(?=\s|$)(.*)$', classes().get(name, ""), re.I):
+        win = m[1] or m[2]; exe = unix_path(win)
+        if not exe and (v := re.match(r"(.*)\\app-[^\\]+\\([^\\]+)$", win)) and (root := unix_path(v[1])):      # the app has updated itself since
+            exe = max((e for e in root.glob("app-*/*") if e.name.lower() == v[2].lower()), key=lambda e: e.stat().st_mtime, default=None)
+        if exe:
+            args = [a or b for a, b in re.findall(r'"([^"]*)"|(\S+)', m[3])]
+            args = [re.sub(r"%[1lL]", lambda _: url, a) for a in args if not re.fullmatch(r"%[2-9*]", a)]
+            os.execv("/usr/lib/orion/orion-windows", ["orion-windows", str(exe), *args])
+    os.chdir(PREFIX); os.execve(WINE, [WINE, "wine", "start", url], env_windows())
 
 def winget(ident):
     """One click from the Store: find the maker's installer, check it, install it without questions."""
@@ -455,7 +499,11 @@ def winget(ident):
     return {"apps": [{"id": i, "name": n} for i, n in got], "kind": "windows"}
 
 def install_windows(path, info, quiet=(), extra=()):
-    setup_windows()
+    setup_windows(); graphics()
+    try: return place_windows(path, info, quiet, extra)
+    finally: subprocess.Popen(["sh", "-c", "sleep 35; exec /usr/lib/orion/orion-installer links"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)      # Wine writes its registry down every half minute
+
+def place_windows(path, info, quiet, extra):
     if path.is_relative_to(HOME) and not any(path.is_relative_to(d) for d in (PREFIX, HOME / "Downloads", HOME / "Documents/Windows apps")):
         room = PREFIX / "incoming"; room.mkdir(exist_ok=True); copy = pathlib.Path(shutil.copy2(path, room))   # other folders are out of sight for Windows programs
         try: return run_installer(copy, info, quiet, extra)
@@ -546,60 +594,12 @@ def install_android(path, info):
         time.sleep(1)
     raise Stop("Android didn't accept this app. It may need an ARM phone or a newer Android version.")
 
-# ── Linux ───────────────────────────────────────────────────────────────────
+# ── Java ────────────────────────────────────────────────────────────────────
 def admin(label, *args):
     say(stage=label, progress=-1)
     code, tail = run([*ADMIN, *args], label, percent)
     if code in (126, 127): raise Stop("This needs your permission, and the request was cancelled.")
     if code: raise Stop(next((l for l in reversed(tail) if l.startswith("E:")), tail[-1] if tail else "The package manager reported an error."))
-
-def desktop_ids():
-    out = {}
-    for d in (ENTRIES, pathlib.Path("/usr/share/applications"), DATA / "flatpak/exports/share/applications"):
-        for f in d.glob("*.desktop"):
-            t = f.read_text(errors="replace")
-            if "NoDisplay=true" not in t and (m := re.search(r"^Name=(.+)$", t, re.M)): out[f.stem] = m[1]
-    return out
-
-def install_deb(path, info): admin(f"Installing {info['name']}", "install-deb", str(path.resolve()))
-
-def install_rpm(path, info):
-    say(stage="Converting the package", progress=-1)
-    with tempfile.TemporaryDirectory() as t:
-        root = pathlib.Path(t) / "root"; root.mkdir()
-        a = subprocess.Popen(["rpm2cpio", str(path)], stdout=subprocess.PIPE)
-        if subprocess.run(["cpio", "-idm", "--no-absolute-filenames", "--quiet"], stdin=a.stdout, cwd=root).returncode: raise Stop("This package is damaged or uses a format Orion can't read.")
-        for lib64 in (root / "usr/lib64", root / "lib64"):
-            if lib64.exists(): shutil.copytree(lib64, root / "usr/lib/x86_64-linux-gnu", symlinks=True, dirs_exist_ok=True); shutil.rmtree(lib64)
-        (root / "DEBIAN").mkdir()
-        (root / "DEBIAN/control").write_text(f"Package: {slugify(info['name'])}-rpm\nVersion: 1.0\nArchitecture: amd64\nMaintainer: Orion\nDescription: {info['name']} (converted from {path.name})\n")
-        deb = pathlib.Path(t) / "converted.deb"; subprocess.run(["dpkg-deb", "--root-owner-group", "-b", str(root), str(deb)], check=True, stdout=subprocess.DEVNULL)
-        os.chmod(t, 0o755); admin(f"Installing {info['name']}", "install-deb", str(deb))
-
-def install_appimage(path, info):
-    say(stage=f"Adding {info['name']}", progress=-1)
-    dest = HOME / "Applications" / path.name; dest.parent.mkdir(exist_ok=True)
-    if path.resolve() != dest.resolve(): shutil.copy2(path, dest)
-    dest.chmod(0o755); name, icon, wm = info["name"], "application-x-executable", None
-    with tempfile.TemporaryDirectory() as t:
-        subprocess.run([str(dest), "--appimage-extract"], cwd=t, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        sq = pathlib.Path(t) / "squashfs-root"
-        for d in sq.glob("*.desktop"):
-            txt = d.read_text(errors="replace"); name = (re.search(r"^Name=(.+)$", txt, re.M) or [0, name])[1]; wm = (re.search(r"^StartupWMClass=(.+)$", txt, re.M) or [0, None])[1]
-            ic = (re.search(r"^Icon=(.+)$", txt, re.M) or [0, ""])[1]
-            art = [p for e in ("svg", "png") for p in sq.glob(f"{ic}.{e}")] or [p for p in sq.rglob(f"{ic}.png")]
-            if art: icon = DATA / f"orion/icons/{slugify(name)}{art[0].suffix}"; icon.parent.mkdir(parents=True, exist_ok=True); shutil.copy(art[0].resolve(), icon)
-            break
-    return [(entry("appimage-" + slugify(name), name, q(dest), icon, "AppImage", wm, ["X-Orion-Kind=appimage", f"X-Orion-File={dest}"]), name)]
-
-def flathub():
-    subprocess.run(["flatpak", "remote-add", "--user", "--if-not-exists", "flathub", "/usr/share/orion/flathub.flatpakrepo"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-def install_flatpak(ref, name):
-    flathub(); label = f"Installing {name}"; say(stage=label, progress=-1)
-    args = ["--from", str(ref)] if str(ref).endswith(".flatpakref") else ["--bundle", str(ref)] if str(ref).endswith(".flatpak") else ["flathub", str(ref)]
-    code, tail = run(["flatpak", "install", "--user", "-y", "--or-update", *args], label, percent)
-    if code: raise Stop(next((l for l in reversed(tail) if "rror" in l), "The app couldn't be downloaded. Check your connection."))
 
 def install_java(path, info):
     if not shutil.which("java"): admin("Getting Java", "apt-install", "default-jre")
@@ -609,17 +609,10 @@ def install_java(path, info):
     subprocess.Popen(["java", "-jar", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return [(slug, info["name"])]
 
-def install_script(path, info):
-    subprocess.Popen(["foot", "-H", "sh", "-c", 'chmod u+x "$1"; cd "$(dirname "$1")"; "$1"', "sh", str(path.resolve())], start_new_session=True)
-    return []
-
 def install(path):
     info = inspect(path)
     if not info["ok"]: raise Stop(info["note"])
-    k, before = info["kind"], desktop_ids()
-    if k == "flatpak": install_flatpak(path, info["name"]); got = None
-    else: got = globals()["install_" + k](path, info)
-    if got is None: got = [(i, n) for i, n in desktop_ids().items() if i not in before]
+    k = info["kind"]; got = {"windows": install_windows, "android": install_android, "java": install_java}[k](path, info)
     return {"apps": [{"id": i, "name": n} for i, n in got], "kind": k}
 
 def fetch(url, name):
@@ -690,15 +683,31 @@ def remove_tool(key):
 # ── Installed apps ──────────────────────────────────────────────────────────
 CORE = {"firefox-esr", "foot", "footclient", "foot-server", "org.gnome.DiskUtility", "calamares-install-debian", "install-debian", "wayfire"}
 HIDDEN = re.compile(r"waydroid\.(com\.android\.|org\.lineageos\.|org\.chromium\.webview)")   # Android's own spare parts; Orion has these apps already
+def program(text):
+    """The .exe behind one of Orion's launchers."""
+    m = re.search(r'^Exec=\S+ "(.+)"$', text, re.M)
+    if not m: return None
+    p = pathlib.Path(re.sub(r"\\(.)", r"\1", m[1]).replace("%%", "%"))
+    return unix_path(read_lnk(p)["target"]) if p.suffix.lower() == ".lnk" and p.exists() else p
+PLAIN = PREFIX / "orion-plain"      # one program name per line, see orion-windows
+def plain():
+    try: return set(PLAIN.read_text().split("\n")) - {""}
+    except OSError: return set()
+def toggle_plain(app):
+    if app == "--none": PLAIN.unlink(missing_ok=True); return False
+    e = program((ENTRIES / f"{app}.desktop").read_text(errors="replace"))
+    if not e: raise Stop("Orion can't find this app's program.")
+    now = plain() ^ {e.name.lower()}; PLAIN.write_text("".join(n + "\n" for n in sorted(now))); return e.name.lower() in now
+
 def installed():
-    out = []
+    out, slow = [], plain()
     for d, kind in ((ENTRIES, None), (DATA / "flatpak/exports/share/applications", "flatpak"), (pathlib.Path("/usr/share/applications"), "system")):
         for f in sorted(d.glob("*.desktop")):
             t = f.read_text(errors="replace"); g = lambda k: (re.search(rf"^{k}=(.+)$", t, re.M) or [0, ""])[1]
             if "NoDisplay=true" in t or f.stem.startswith("orion-") or f.stem in CORE or not g("Name"): continue
             k = g("X-Orion-Kind") or ("android" if f.stem.startswith("waydroid.") else kind)
             if k == "android" and HIDDEN.match(f.stem): continue
-            if k: out.append({"id": f.stem, "name": g("Name"), "icon": g("Icon"), "kind": k, "winget": g("X-Orion-Winget")})
+            if k: out.append({"id": f.stem, "name": g("Name"), "icon": g("Icon"), "kind": k, "winget": g("X-Orion-Winget"), "plain": bool(slow and k == "windows" and (e := program(t)) and e.name.lower() in slow)})
     return sorted(out, key=lambda a: a["name"].lower())
 
 def remove(app):
@@ -727,10 +736,12 @@ def remove(app):
 def main(a):
     if a[0] == "inspect": return inspect(pathlib.Path(a[1]).expanduser())
     if a[0] == "install": return {"done": True, **install(pathlib.Path(a[1]).expanduser().resolve())}
-    if a[0] == "flathub": install_flatpak(a[1], a[2] if len(a) > 2 else a[1]); return {"done": True, "apps": [{"id": a[1], "name": a[2] if len(a) > 2 else a[1]}]}
     if a[0] == "fetch": return {"done": True, **install(fetch(a[1], a[2]))}
     if a[0] == "setup": (setup_windows if a[1] == "windows" else setup_android)(); return {"done": True}
-    if a[0] == "look": dress(); return {"done": True}
+    if a[0] == "look": graphics(); dress(); add_links(own_links()); return {"done": True}
+    if a[0] == "links": add_links(own_links()); return {"done": True}
+    if a[0] == "open-link": open_link(a[1]); return {"done": True}
+    if a[0] == "plain": return {"done": True, "plain": toggle_plain(a[1])}
     if a[0] == "winget": return {"done": True, **winget(a[1])}
     if a[0] == "tool": return {"done": True, **install_tool(a[1])}
     if a[0] == "apps": return {"apps": installed()}

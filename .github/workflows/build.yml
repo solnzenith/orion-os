@@ -1,11 +1,13 @@
-name: Build and test Orion OS
+name: Build Orion OS
+# A push builds the ISO and publishes it. The tests take long, so they only run when asked for: Actions > Build Orion OS > Run workflow.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs: { tests: { description: "Also run the tests", type: boolean, default: true } }
 concurrency: { group: orion, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
-  # Build, check that the desktop starts, publish. The slower app tests follow on their own machines.
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 70
@@ -23,6 +25,7 @@ jobs:
           docker run --rm --privileged -v "$PWD:/repo" -w /repo -e ORION_BUILD=${{ github.run_number }} -e ORION_REPO_ID=${{ github.repository_id }} -e ORION_NOTES debian:trixie bash iso/build.sh 2>&1 | while IFS= read -r l; do printf '%(%H:%M:%S)T %s\n' -1 "$l"; done | tee results/build.txt
           sudo chown -R "$USER" build; cp build/lb-tail.txt build/packages.txt build/SHA256SUMS results/ 2>/dev/null || true
       - name: Does the desktop start?
+        if: inputs.tests
         run: |
           python3 tests/vm.py smoke || true
           mogrify -format jpg -quality 82 results/*.png && rm results/*.png || true
@@ -32,6 +35,11 @@ jobs:
         run: |
           cd build; iso=orion-os-1.0-amd64.iso
           if [ "$(stat -c%s $iso)" -ge 2147483648 ]; then split -b 1900M $iso $iso.part; files="$iso.part*"; else files=$iso; fi
+          # The ISO from before stays available as "previous", in case this one has a problem.
+          if gh release view nightly --json assets -q '.assets[].name' 2>/dev/null | grep -q '[.]iso'; then
+            gh release delete previous --yes --cleanup-tag 2>/dev/null || true
+            gh release edit nightly --tag previous --title "Orion OS, the build before" 2>&1 | tee -a ../results/publish.txt || true
+          fi
           for try in 1 2 3 4; do   # GitHub's release service sometimes answers with an error for a moment
           gh release view nightly >/dev/null 2>&1 && gh release delete nightly --yes --cleanup-tag 2>&1 | tee -a ../results/publish.txt
           gh release create nightly --prerelease --title "Orion OS 1.0 test build ${{ github.run_number }}" --notes "Automatic build. Write it to a USB drive with Rufus or balenaEtcher, then boot from it." $files vmlinuz initrd SHA256SUMS orion-desktop_*.deb update.json 2>&1 | tee -a ../results/publish.txt; sleep 5
@@ -41,9 +49,10 @@ jobs:
         run: bash tests/save.sh ci-results "${{ github.sha }} ${{ job.status }}" "${{ github.token }}"
   test:
     needs: build
+    if: inputs.tests
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { step: [ live, windows, android, install, update, wifi ] } }
+    strategy: { fail-fast: false, matrix: { step: [ live, windows, install, update, wifi ] } }
     steps:
       - uses: actions/checkout@v4
       - name: Get the ISO

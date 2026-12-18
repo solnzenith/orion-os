@@ -4,30 +4,57 @@
   orion-idle <app id of every Windows and Android window that is open>
 
 Many Windows programs only hide when you close them, and go on using memory out of sight. Here, closed means closed,
-unless "Keep running after I close them" is on in Settings. Leaves with 3 when something is too young to judge."""
-import json, os, pathlib, signal, subprocess, sys, time
-still = {a.lower()[:15] for a in sys.argv[1:]}          # Linux keeps the first 15 letters of a program's name
+unless "Keep running after I close them" is on in Settings. Ending an app that is in use is far worse than leaving one
+running, so an app goes only after it has had no window for several minutes and plays or records no sound.
+Leaves with 3 when it should look again."""
+import json, os, pathlib, re, signal, subprocess, sys, time
+GRACE = 240      # seconds without a window
+still = {a.lower() for a in sys.argv[1:]}
 try: s = json.loads((pathlib.Path.home() / ".config/orion/settings.json").read_text())
 except (OSError, ValueError): s = {}
 WINE = {"wineserver", "services.exe", "winedevice.exe", "explorer.exe", "plugplay.exe", "svchost.exe", "rpcss.exe", "conhost.exe", "wineboot.exe", "start.exe"}   # these leave by themselves
-tick, up, young = os.sysconf("SC_CLK_TCK"), time.clock_gettime(time.CLOCK_BOOTTIME), False
+note = pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "orion-idle.json"; now = time.clock_gettime(time.CLOCK_BOOTTIME); again = False
+
+def names(p):
+    """Every name a process goes by. Chrome-like apps rename themselves ("CrBrowserMain"), so the command line counts too."""
+    out = {(p / "comm").read_text().strip().lower()}
+    for a in (p / "cmdline").read_bytes().split(b"\0")[:3]:
+        a = a.decode("utf-8", "replace").replace("\\", "/").rsplit("/", 1)[-1].lower()
+        if a.endswith(".exe") or a == "wineserver": out.add(a)
+    return out
+def busy():
+    """Processes that play or record sound right now."""
+    out = set()
+    for what in ("sink-inputs", "source-outputs"):
+        try: r = subprocess.run(["pactl", "list", what], capture_output=True, text=True, timeout=5, env={**os.environ, "LC_ALL": "C"}).stdout
+        except (OSError, subprocess.SubprocessError): continue
+        for part in r.split("\n\n"):
+            if "Corked: yes" not in part: out |= {int(n) for n in re.findall(r'application\.process\.id = "(\d+)"', part)}
+    return out
+
 apps = {}
 for p in pathlib.Path("/proc").iterdir():
     if not p.name.isdigit(): continue
     try:
         if p.stat().st_uid != os.getuid(): continue
-        tag = next((e for e in (p / "environ").read_bytes().split(b"\0") if e.startswith(b"ORION_APP=")), None)
-        if tag: apps.setdefault(tag, []).append((int(p.name), (p / "comm").read_text().strip().lower(), up - int((p / "stat").read_text().rsplit(")", 1)[1].split()[19]) / tick))
-    except (OSError, ValueError, IndexError): pass
+        tag = next((e[10:].decode("utf-8", "replace") for e in (p / "environ").read_bytes().split(b"\0") if e.startswith(b"ORION_APP=")), None)
+        if tag: apps.setdefault(tag.lower(), []).append((int(p.name), names(p)))
+    except (OSError, ValueError): pass
 if not s.get("keepWindows"):
+    try: gone = json.loads(note.read_text())
+    except (OSError, ValueError): gone = {}
+    later, sound = {}, busy()
     for tag, procs in apps.items():
-        own = [x for x in procs if x[1] not in WINE]
-        if not own or any(name in still for _, name, _ in own): continue
-        if max(age for *_, age in own) < 180: young = True; continue
-        for pid, *_ in own:
+        own = [(pid, n) for pid, n in procs if not n & WINE and any(x.endswith(".exe") for x in n)]
+        if not own or tag in still or any(n & still for _, n in own) or sound & {pid for pid, _ in own}: continue
+        since = gone.get(tag, now)
+        if now - since < GRACE: later[tag] = since; again = True; continue
+        for pid, _ in own:
             try: os.kill(pid, signal.SIGTERM)
             except OSError: pass
-        print("ended", tag.decode(errors="replace")[10:], len(own))
+        print("ended", tag, len(own))
+    try: note.write_text(json.dumps(later))
+    except OSError: pass
 if not any(a.startswith("waydroid") for a in still) and subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", "orion-installer"], stdout=subprocess.DEVNULL).returncode:
     subprocess.run(["/usr/lib/orion/orion-android", "rest"])
-sys.exit(3 if young else 0)
+sys.exit(3 if again else 0)

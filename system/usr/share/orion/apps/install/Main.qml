@@ -2,7 +2,7 @@ import QtQuick
 import Orion.Core
 import Orion.Ui
 
-// Opens when you double-click an app file: .exe, .msi, .apk, .deb, .rpm, AppImage, Flatpak…
+// Opens when you double-click an app file: .exe, .msi and the like. For a Linux or Mac file it points to the Windows version.
 AppWindow {
     id: win
     width: 480; height: 430; minimumWidth: 480; minimumHeight: 380
@@ -70,6 +70,7 @@ AppWindow {
         anchors { right: parent.right; bottom: parent.bottom; margins: 22 }
         spacing: 8
         Btn { visible: win.phase === "ready" || win.phase === "error"; text: win.phase === "ready" && win.info.ok ? "Cancel" : "Close"; onClicked: win.close() }
+        Btn { visible: win.phase === "ready" && !!win.info.find; text: "Find it in the Store"; primary: true; onClicked: { Sys.launch(["orion-app", "store", "--search", win.info.name]); win.close() } }
         Btn { visible: win.phase === "ready" && win.info.ok; text: win.info ? win.info.action : ""; primary: true; onClicked: win.begin() }
         Btn { visible: win.phase === "error" && (win.info !== null || win.setupOnly !== ""); text: "Try again"; primary: true; onClicked: win.begin() }
         Btn { visible: win.phase === "done"; text: "Close"; onClicked: win.close() }

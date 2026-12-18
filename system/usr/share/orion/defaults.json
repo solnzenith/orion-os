@@ -7,5 +7,9 @@
   "dockMagnify": true,
   "dockAutohide": false,
   "clock24": false,
-  "dnd": false
+  "dnd": false,
+  "pointerSpeed": 0.4,
+  "touchpadSpeed": 0.3,
+  "pointerAccel": true,
+  "wheelSpeed": 1.0
 }

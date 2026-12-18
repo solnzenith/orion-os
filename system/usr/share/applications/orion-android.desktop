@@ -8,3 +8,4 @@ Categories=System;
 Terminal=false
 StartupWMClass=orion-android
 Keywords=waydroid;apk;phone;
+NoDisplay=true

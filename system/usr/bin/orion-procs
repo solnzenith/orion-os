@@ -1,12 +1,20 @@
 #!/usr/bin/python3 -I
-"""pid, cpu ticks, private memory in bytes, owned by me, name. One line per process, kernel threads left out."""
+"""pid, cpu ticks, private memory in bytes, owned by me, name, app. One line per process, kernel threads left out.
+The last one is set for everything that a Windows app started, so Task Manager can show the app as one line."""
 import os
 page, me = os.sysconf("SC_PAGE_SIZE"), os.getuid()
+LOADERS = ("orion-app", "python3", "wine-preloader", "wine64-preloader")
+base = lambda b: b.decode("utf-8", "replace").replace("\\", "/").rsplit("/", 1)[-1]
 for pid in filter(str.isdigit, os.listdir("/proc")):
     try:
         s = open(f"/proc/{pid}/stat").read(); name = s[s.index("(") + 1:s.rindex(")")]; f = s[s.rindex(")") + 2:].split()
-        m = open(f"/proc/{pid}/statm").read().split(); cmd = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+        m = open(f"/proc/{pid}/statm").read().split(); cmd = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0"); mine = os.stat(f"/proc/{pid}").st_uid == me; app = ""
         if not cmd[0]: continue
-        if name in ("orion-app", "python3", "wine-preloader", "wine64-preloader") and len(cmd) > 1 and cmd[1]: name = ("orion " + cmd[1].decode("utf-8", "replace")) if name == "orion-app" else cmd[1].decode("utf-8", "replace").replace("\\", "/").split("/")[-1]
-        print(pid, int(f[11]) + int(f[12]), (int(m[1]) - int(m[2])) * page, int(os.stat(f"/proc/{pid}").st_uid == me), name, sep="\t")
+        if base(cmd[0]).lower().endswith(".exe"): name = base(cmd[0])      # Chrome-like apps call themselves CrBrowserMain
+        elif name in LOADERS and len(cmd) > 1 and cmd[1]: name = "orion " + cmd[1].decode("utf-8", "replace") if name == "orion-app" else base(cmd[1])
+        if mine:
+            try: app = next((e[10:].decode("utf-8", "replace") for e in open(f"/proc/{pid}/environ", "rb").read().split(b"\0") if e.startswith(b"ORION_APP=")), "")
+            except OSError: pass
+            if app and not name.lower().endswith(".exe"): app = ""       # Wine's own server and helpers belong to every app
+        print(pid, int(f[11]) + int(f[12]), (int(m[1]) - int(m[2])) * page, int(mine), name, app.replace("\t", " "), sep="\t")
     except (OSError, ValueError, IndexError): pass

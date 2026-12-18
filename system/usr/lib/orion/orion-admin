@@ -56,11 +56,7 @@ def back():
     if apt("--allow-downgrades", "install", str(debs[0])): sys.exit("E: The earlier version couldn't be put back.")
     shutil.rmtree(CACHE / "current", ignore_errors=True); (CACHE / "previous").rename(CACHE / "current"); say("@restart")
 v, a = sys.argv[1], sys.argv[2:]
-if v == "install-deb":
-    p = pathlib.Path(a[0]).resolve()
-    if p.suffix != ".deb" or not p.is_file(): sys.exit("E: not a package file")
-    refresh(); sh(*APT, "install", str(p))
-elif v == "apt-install": refresh(); sh(*APT, "install", *map(pkg, a))
+if v == "apt-install": refresh(); sh(*APT, "install", *map(pkg, a))
 elif v == "apt-remove":
     if KEEP.match(pkg(a[0])): sys.exit("E: Orion needs this package")
     sh(*APT, "remove", "--autoremove", a[0])

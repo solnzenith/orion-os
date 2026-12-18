@@ -17,7 +17,8 @@ if s.get("kbLayout"): layout, variant = s["kbLayout"], s.get("kbVariant", "")
 motion, dark = s.get("animations", True), s.get("dark", True)
 lock = int(s.get("lockMinutes", 10))
 vals = {
-    "LAYOUT": layout, "VARIANT": variant, "SCALE": s.get("scale", 1.0), "SPEED": s.get("pointerSpeed", 0.0),
+    "LAYOUT": layout, "VARIANT": variant, "SCALE": s.get("scale", 1.0), "SPEED": s.get("pointerSpeed", 0.4), "PADSPEED": s.get("touchpadSpeed", 0.3), "WHEEL": s.get("wheelSpeed", 1.0),
+    "ACCEL": "adaptive" if s.get("pointerAccel", True) else "flat", "LEFT": str(s.get("leftHanded", False)).lower(),
     "NATURAL": str(s.get("naturalScroll", True)).lower(), "TAP": str(s.get("tapToClick", True)).lower(),
     "LOCK": lock * 60 if lock else 10 ** 7, "DPMS": lock * 60 + 60 if lock else -1,
     "OPEN": "zoom" if motion else "none", "MINIMIZE": "squeezimize" if motion else "none", "DURATION": 190 if motion else 1,

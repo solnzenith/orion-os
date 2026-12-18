@@ -4,7 +4,9 @@
 // qml/Orion/Ui/AppWindow.qml. Every floating window also gets round corners and a fine outline, and
 // the grey frame Wine paints where real Windows has an invisible resize edge is painted over with the app's own colours next to it. Grown from Wayfire 0.9's "decoration" plugin,
 // Copyright (c) 2018 Ilia Bozhinov and the Wayfire contributors, MIT licence.
+#include <algorithm>
 #include <cairo.h>
+#include <cctype>
 #include <cmath>
 #include <fstream>
 #include <linux/input-event-codes.h>
@@ -464,6 +466,7 @@ class orion_decorator_t : public wf::custom_data_t
     uint32_t tiled = 0;
     uint32_t born = 0;
     bool drew = false;                            // the app has put something in its window
+    bool judged = false;                          // and it is known whether that is more than one flat colour
     wf::option_wrapper_t<wf::color_t> bar_color{"orion-deco/bar_color"};
     wf::wl_idle_call again, resync;
     bool light = false;
@@ -488,9 +491,10 @@ class orion_decorator_t : public wf::custom_data_t
         arm();
     }
     void unwatch() { on_commit.disconnect(); on_gone.disconnect(); timer.disconnect(); again.disconnect(); resync.disconnect(); surface = nullptr; }
+    // Reading pixels back makes the graphics chip wait, which shows as a hitch in whatever is moving.
     void arm()   // soon after the window first draws, seldom after that, never while nothing changes
     {
-        if (!timer.is_connected()) timer.set_timeout(looks < 4 ? 60 : looks < 20 ? 300 : 2000, [=] () { looks++; look(); });
+        if (!timer.is_connected()) timer.set_timeout(looks < 4 ? 60 : looks < 12 ? 300 : !judged ? 1000 : 15000, [=] () { looks++; look(); });
     }
     void look()
     {
@@ -554,6 +558,22 @@ class orion_decorator_t : public wf::custom_data_t
             else if (frame && frame->veil) { frame->veil.reset(); view->damage(); }
         }
 
+        // Some graphics drivers leave an app's window empty for good. Tell orion-windows, which knows another way to draw it.
+        if (!judged)
+        {
+            bool flat = (w >= 300) && (h >= 200);
+            const rgb first = pixel(w / 2, h / 2);
+            for (int i = 1; flat && (i <= 8); i++) flat = (pixel(w * i / 9, 20 + (h - 40) * i / 9) == first) && (pixel(w * i / 9, h - 20 - (h - 40) * i / 9) == first);
+            if (!flat) judged = true;
+            else if (wf::get_current_time() - born > 25000)
+            {
+                judged = true;
+                const std::string id = view->get_app_id();
+                const bool tame = is_windows_app(id) && std::all_of(id.begin(), id.end(), [] (unsigned char c) { return std::isalnum(c) || (c == '.') || (c == '-') || (c == '_'); });
+                if (tame) wf::get_core().run("/usr/lib/orion/orion-windows --plain " + id);
+            } else { again.run_once([=] () { arm(); }); }
+        }
+
         // The colour most of the app's top edge has. A picture or a game has no such colour: keep the last one.
         std::map<rgb, int> votes;
         for (int i = 1; i <= 7; i++) votes[pixel(w * i / 8, std::min(h - 1, 3 + over[1]))]++;
@@ -602,7 +622,7 @@ class orion_decorator_t : public wf::custom_data_t
     wf::signal::connection_t<wf::view_activated_state_signal> on_active = [=] (auto) { if (bar) bar->redraw(); sync(); };
     wf::signal::connection_t<wf::view_geometry_changed_signal> on_geometry = [=] (auto) { sync(); };
     wf::signal::connection_t<wf::view_fullscreen_signal> on_fullscreen = [=] (auto) { sync(); };
-    wf::signal::connection_t<wf::view_mapped_signal> on_mapped = [=] (auto) { looks = 0; drew = false; born = wf::get_current_time(); sync(); };
+    wf::signal::connection_t<wf::view_mapped_signal> on_mapped = [=] (auto) { looks = 0; drew = judged = false; born = wf::get_current_time(); sync(); };
 
   public:
     const bool has_bar;

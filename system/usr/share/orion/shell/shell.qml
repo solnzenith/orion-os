@@ -83,12 +83,12 @@ ShellRoot {
             if (e.noDisplay || !e.name || seen[e.id] || /^(waydroid\.(com\.android\.|org\.lineageos\.|org\.chromium\.webview)|waydroid$)/i.test(e.id)) continue
             seen[e.id] = true
             const name = e.id === "firefox-esr" ? "Firefox" : e.name, l = name.charAt(0).toUpperCase()
-            const os = e.id.startsWith("waydroid.") ? "Android" : /^(orion-|win-|firefox-esr$|org\.gnome\.DiskUtility$)/.test(e.id) ? "" : "Linux"
+            const os = e.id.startsWith("waydroid.") ? "Android" : ""
             out.push({ id: e.id, name: name, os: os, wm: (e.startupClass || "").toLowerCase(), generic: e.genericName || e.comment || "", icon: e.icon, keywords: (e.keywords || []).join(" "), categories: (e.categories || []).join(" "), letter: /[A-Z]/.test(l) ? l : "#", raw: e })
         }
         return out.sort((a, b) => a.name.localeCompare(b.name))
     }
-    // Windows and Android stop by themselves a little after their last window closes.
+    // Windows and Android apps that nobody uses are ended a while after their last window closes, see orion-idle.
     property var foreign: []
     function watchForeign() {
         const now = [...new Set(ToplevelManager.toplevels.values.map(t => (t.appId || "").toLowerCase()).filter(i => i.endsWith(".exe") || i.startsWith("waydroid")))]

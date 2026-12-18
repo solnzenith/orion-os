@@ -7,7 +7,6 @@ AppWindow {
     id: win
     width: 1040; height: 680; minimumWidth: 760
     appTitle: "Store"; showTitle: false
-    readonly property string api: "https://flathub.org/api/v2/"
     property string tab: "home"
     property string query: ""
     property var lists: ({})
@@ -21,13 +20,10 @@ AppWindow {
 
     readonly property var cats: [["home", "Discover", "star"], ["Game", "Games", "play"], ["Network", "Internet", "globe"], ["Office", "Work", "file"], ["Graphics", "Graphics", "palette"], ["AudioVideo", "Music and video", "music"], ["Development", "Developer", "code"], ["Education", "Learning", "info"]]
     readonly property string catalog: "/usr/lib/orion/orion-catalog"
-    // Windows is the normal kind of app here. These two are the exceptions and carry a mark.
-    readonly property bool linux: tab === "linux"
-    readonly property bool android: tab === "android"
     readonly property var tools: [
-        { id: "tool-claude-code", name: "Claude Code for Terminal", summary: "The command-line version. The Claude app has its own.", icon: "orion-terminal", os: "Linux" },
-        { id: "tool-codex", name: "Codex", summary: "OpenAI's coding assistant, in the terminal", icon: "orion-terminal", os: "Linux" }]
-    function realId(id) { return id.startsWith("winget:") ? installed[id.toLowerCase()] || id : id.startsWith("apk:") ? "waydroid." + id.slice(4) : id }
+        { id: "tool-claude-code", name: "Claude Code for Terminal", summary: "The command-line version. The Claude app has its own.", icon: "orion-terminal" },
+        { id: "tool-codex", name: "Codex", summary: "OpenAI's coding assistant, in the terminal", icon: "orion-terminal" }]
+    function realId(id) { return id.startsWith("winget:") ? installed[id.toLowerCase()] || id : id }
     function ask(args, ok) {
         loading = true
         Sys.run([catalog, ...args], (c, out) => {
@@ -37,45 +33,20 @@ AppWindow {
             offline = ""; ok(r)
         })
     }
-    function get(url, ok, body) {
-        const x = new XMLHttpRequest()
-        x.onreadystatechange = () => {
-            if (x.readyState !== XMLHttpRequest.DONE) return
-            loading = false
-            if (x.status === 200) { offline = ""; try { ok(JSON.parse(x.responseText)) } catch (e) { console.warn("store:", e) } }
-            else offline = "The Store can't be reached. Check your internet connection."
-        }
-        loading = true
-        x.open(body ? "POST" : "GET", url)
-        if (body) x.setRequestHeader("Content-Type", "application/json")
-        x.send(body ? JSON.stringify(body) : undefined)
-    }
-    function tidy(h) { return { id: h.app_id || h.id, name: h.name, summary: h.summary || "", icon: h.icon || "", dev: h.developer_name || "", os: "Linux" } }
     function put(k, v) { const l = Object.assign({}, lists); l[k] = v; lists = l }
     function load(t) {
-        if (t === "android") { if (!lists.android) droid("") }
-        else if (t === "linux") { if (!lists.linux) get(api + "collection/popular?page=1&per_page=30", r => put("linux", tools.concat(r.hits.map(tidy)))) }
-        else if (t === "mine") readMine()
-        else if (!lists[t]) ask(["shelf", t], r => put(t, r))
+        if (t === "mine") readMine()
+        else if (!lists[t]) ask(["shelf", t], r => put(t, t === "Development" ? r.concat(tools) : r))
     }
-    function droid(q) { get("https://search.f-droid.org/api/search_apps?q=" + encodeURIComponent(q || "simple"), r => put("android", r.apps.slice(0, 30).map(a => ({ id: "apk:" + a.url.split("/").pop(), name: a.name, summary: a.summary, icon: a.icon, os: "Android" })))) }
     function search(q) {
         query = q; app = null
         if (!q.trim()) { results = []; return }
-        if (android) return droid(q)
-        if (linux) return get(api + "search", r => { if (query === q) results = tools.filter(a => a.name.toLowerCase().includes(q.trim().toLowerCase())).concat(r.hits.slice(0, 40).map(tidy)) }, { query: q.trim() })
-        ask(["search", q.trim()], r => { if (query === q) results = r })
+        ask(["search", q.trim()], r => { if (query === q) results = r.concat(tools.filter(a => a.name.toLowerCase().includes(q.trim().toLowerCase()))) })
     }
-    function elsewhere(t) { const q = query; app = null; results = []; tab = t; page.contentY = 0; search(q) }
     function show(a) {
-        if (a.id.startsWith("apk:") || a.id.startsWith("tool-")) return
+        if (a.id.startsWith("tool-")) return
         app = a
-        if (a.id.startsWith("winget:")) return ask(["show", a.id.slice(7)], d => { if (app && app.id === a.id) app = Object.assign({}, a, d, { id: a.id, icon: a.icon || d.icon }) })
-        get(api + "appstream/" + a.id, d => {
-            const shots = (d.screenshots || []).map(s => { const z = s.sizes.slice().sort((p, q) => p.width - q.width); return (z.find(v => Number(v.width) >= 700) || z[z.length - 1]).src })
-            if (app && app.id === a.id) app = Object.assign({}, app, { name: d.name, summary: d.summary, dev: d.developer_name || "", icon: app.icon || d.icon || "", about: String(d.description || "").replace(/<li>/g, "• ").replace(/<\/(p|li|ul)>/g, "\n").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\n{3,}/g, "\n\n").trim(), shots: shots, version: d.releases && d.releases[0] ? d.releases[0].version : "", license: d.project_license || "" })
-            get(api + "summary/" + a.id, s => { if (app && app.id === a.id) app = Object.assign({}, app, { size: s.download_size }) })
-        })
+        ask(["show", a.id.slice(7)], d => { if (app && app.id === a.id) app = Object.assign({}, a, d, { id: a.id, icon: a.icon || d.icon }) })
     }
     function readMine() {
         Sys.run(["/usr/lib/orion/orion-installer", "apps"], (c, out) => {
@@ -96,23 +67,18 @@ AppWindow {
     }
     function install(a) {
         if (a.id.startsWith("tool-")) return work(a.id, ["tool", a.id.slice(5)])
-        if (a.id.startsWith("winget:")) return work(a.id, ["winget", a.id.slice(7)])
-        if (a.id.startsWith("apk:")) {
-            const p = a.id.slice(4); job(a.id, { progress: -1, stage: "Finding the latest version" })
-            return get("https://f-droid.org/api/v1/packages/" + p, r => work(a.id, ["fetch", "https://f-droid.org/repo/" + p + "_" + r.suggestedVersionCode + ".apk", p + ".apk"]))
-        }
-        work(a.id, ["flathub", a.id, a.name])
+        work(a.id, ["winget", a.id.slice(7)])
     }
     Component.onCompleted: {
         readMine(); load("home")
         const a = Sys.args, s = a.indexOf("--search"), d = a.indexOf("--app")
         if (s >= 0) search(a[s + 1])
-        if (d >= 0) show({ id: a[d + 1].includes(":") || a[d + 1].split(".").length > 2 ? a[d + 1] : "winget:" + a[d + 1], name: a[d + 1], summary: "", icon: "" })
+        if (d >= 0) show({ id: a[d + 1].includes(":") ? a[d + 1] : "winget:" + a[d + 1], name: a[d + 1], summary: "", icon: "" })
     }
 
     bar: Component { Item {
         IconBtn { x: 168; anchors.verticalCenter: parent.verticalCenter; icon: "left"; tip: "Back"; visible: win.app !== null; onClicked: win.app = null }
-        Field { anchors.centerIn: parent; width: 380; implicitHeight: 30; icon: "search"; placeholderText: win.android ? "Search Android apps" : win.linux ? "Search Linux apps" : "Search thousands of Windows apps"; onAccepted: win.search(text); Component.onCompleted: { const s = Sys.args.indexOf("--search"); if (s >= 0) text = Sys.args[s + 1]; forceActiveFocus() } onTextChanged: if (!text) win.search("") }
+        Field { anchors.centerIn: parent; width: 380; implicitHeight: 30; icon: "search"; placeholderText: "Search thousands of apps"; onAccepted: win.search(text); Component.onCompleted: { const s = Sys.args.indexOf("--search"); if (s >= 0) text = Sys.args[s + 1]; forceActiveFocus() } onTextChanged: if (!text) win.search("") }
         Spinner { visible: win.loading; size: 18; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } }
     } }
 
@@ -120,10 +86,6 @@ AppWindow {
         x: 8; width: 188; y: -34; height: parent.height + 26; radius: 10; color: Theme.side; z: -1
         Column { x: 6; y: 42; width: parent.width - 12; spacing: 1
             Repeater { model: win.cats; NavItem { required property var modelData; icon: modelData[2]; text: modelData[1]; active: win.tab === modelData[0] && !win.query; onClicked: win.pick(modelData[0]) } }
-            Item { width: 1; height: 10 }
-            Label { text: "Not Windows"; dim: true; font.pixelSize: 11; leftPadding: 12; height: 24 }
-            NavItem { icon: "phone"; text: "Android apps"; active: win.android; onClicked: win.pick("android") }
-            NavItem { icon: "terminal"; text: "Linux apps"; active: win.linux; onClicked: win.pick("linux") }
             Item { width: 1; height: 10 }
             NavItem { icon: "check"; text: "Installed"; active: win.tab === "mine"; onClicked: win.pick("mine") }
         }
@@ -187,39 +149,21 @@ AppWindow {
                 Label { x: 50; height: 60; text: win.offline }
                 Btn { anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter } text: "Try again"; onClicked: win.query ? win.search(win.query) : win.load(win.tab) }
             }
-            Shelf { visible: win.query !== "" && !win.android; title: win.results.length ? "Results for “" + win.query + "”" : win.loading ? "Searching" : "Nothing found for “" + win.query + "”"; apps: win.results }
-            Row {
-                visible: win.query !== "" && !win.loading && !win.android && !win.linux; spacing: 8
-                Label { text: "Not what you wanted? Look in"; dim: true; height: 30 }
-                Btn { text: "Android apps"; implicitHeight: 30; onClicked: win.elsewhere("android") }
-                Btn { text: "Linux apps"; implicitHeight: 30; onClicked: win.elsewhere("linux") }
-            }
+            Shelf { visible: win.query !== ""; title: win.results.length ? "Results for “" + win.query + "”" : win.loading ? "Searching" : "Nothing found for “" + win.query + "”"; apps: win.results }
             Column {
                 visible: !win.query && win.tab === "home"; width: parent.width; spacing: 12
-                Label { text: "Windows apps, straight from their makers"; font.pixelSize: 22; font.weight: Font.Bold; height: 34 }
+                Label { text: "Apps, straight from their makers"; font.pixelSize: 22; font.weight: Font.Bold; height: 34 }
                 Label { width: parent.width; dim: true; wrapMode: Text.Wrap; lineHeight: 1.3; text: "One click downloads and installs the app's own Windows version. An .exe or .msi from any website works the same way: open it. Games with strict anti-cheat and apps that need their own drivers don't work." }
                 Shelf { title: ""; apps: win.lists.home || [] }
             }
-            Shelf { visible: !win.query && !["home", "linux", "android", "mine"].includes(win.tab); title: (win.cats.find(c => c[0] === win.tab) || ["", ""])[1]; apps: win.lists[win.tab] || [] }
-            Column {
-                visible: !win.query && win.linux; width: parent.width; spacing: 12
-                Label { text: "Linux apps"; font.pixelSize: 18; font.weight: Font.DemiBold; height: 30 }
-                Label { width: parent.width; dim: true; wrapMode: Text.Wrap; lineHeight: 1.3; text: "Orion can also run apps made for Linux. They are marked “Linux” everywhere, so you always know which version you have." }
-                Shelf { title: ""; apps: win.lists.linux || [] }
-            }
-            Column {
-                visible: win.android; width: parent.width; spacing: 12
-                Label { text: "Android apps"; font.pixelSize: 18; font.weight: Font.DemiBold; height: 30 }
-                Label { width: parent.width; dim: true; wrapMode: Text.Wrap; lineHeight: 1.3; text: "Open any .apk file to install it, or pick a free app from F-Droid here. The first one also downloads Android, about 1 GB." }
-                Shelf { title: ""; apps: win.lists.android || [] }
-            }
+            Shelf { visible: !win.query && !["home", "mine"].includes(win.tab); title: (win.cats.find(c => c[0] === win.tab) || ["", ""])[1]; apps: win.lists[win.tab] || [] }
             Column {
                 visible: !win.query && win.tab === "mine"; width: parent.width; spacing: 10
                 Label { text: "Installed"; font.pixelSize: 18; font.weight: Font.DemiBold; height: 30 }
                 Label { visible: !win.mine.length; text: "Apps you install will be listed here."; dim: true }
                 Card { visible: win.mine.length > 0; width: parent.width
                     Repeater { model: win.mine
-                        SettingRow { id: mr; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: win.jobs[modelData.id] ? win.jobs[modelData.id].error || win.jobs[modelData.id].stage : { windows: "Windows app", android: "Android app", java: "Java app" }[modelData.kind] || "Linux app"
+                        SettingRow { id: mr; required property var modelData; image: modelData.icon || "orion-install"; title: modelData.name; note: win.jobs[modelData.id] ? win.jobs[modelData.id].error || win.jobs[modelData.id].stage : { windows: "Windows app", android: "Android app", java: "Java app" }[modelData.kind] || "App"
                             Row { spacing: 6; Btn { text: "Open"; implicitHeight: 30; onClicked: Sys.launch(["gtk-launch", mr.modelData.id]) } Btn { text: "Remove"; danger: true; implicitHeight: 30; busy: !!win.jobs[mr.modelData.id] && !win.jobs[mr.modelData.id].error; onClicked: { gone.target = mr.modelData; gone.open() } } } } } }
             }
         }

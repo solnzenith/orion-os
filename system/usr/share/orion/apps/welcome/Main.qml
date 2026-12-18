@@ -51,8 +51,7 @@ AppWindow {
         Title { text: "Get your apps" }
         Text2 { text: "The Store installs Windows apps in one click. An .exe from any website works too: open it and follow its steps." }
         Card { width: parent.width
-            SettingRow { icon: "window"; title: "Windows apps"; note: "Ready to go"; Btn { text: "Open the Store"; primary: true; onClicked: Sys.launch(["orion-app", "store"]) } }
-            SettingRow { icon: "phone"; title: "Android apps"; note: "Downloads Android once, about 1 GB"; Btn { text: "Turn on"; onClicked: Sys.launch(["orion-app", "install", "--setup", "android"]) } } }
+            SettingRow { icon: "window"; title: "Windows apps"; note: "Ready to go"; Btn { text: "Open the Store"; primary: true; onClicked: Sys.launch(["orion-app", "store"]) } } }
         Item { width: 1; height: 2 }
         Btn { anchors.horizontalCenter: parent.horizontalCenter; text: "Done"; implicitHeight: 40; onClicked: win.finish() }
     }
