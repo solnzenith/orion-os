@@ -1,4 +1,4 @@
-name: Offer 1.0.14 as an update
+name: Offer 1.0.15 as an update
 # Once, and only this version: the owner asked to publish it without the update test.
 on: { push: { branches: [publish-1.0.13] } }
 permissions: { contents: write }
@@ -10,9 +10,9 @@ jobs:
     steps:
       - run: |
           set -euo pipefail
-          deb=orion-desktop_1.0.14_amd64.deb; sum=f8e07dbb006990c9cf21630243619711c757f4d370093d76ce408fc25ddd8095
+          deb=orion-desktop_1.0.15_amd64.deb; sum=b20019e7e7bcb309474e39ed041c240eaa97966b6364ff0b3cf49f8bf938240e
           gh release download nightly -p "$deb" -p update.json
           echo "$sum  $deb" | sha256sum -c
-          test "$(jq -r '.version + " " + .deb + " " + .sha256' update.json)" = "1.0.14 $deb $sum"
+          test "$(jq -r '.version + " " + .deb + " " + .sha256' update.json)" = "1.0.15 $deb $sum"
           gh release upload updates "$deb" --clobber
           gh release upload updates update.json --clobber   # last, so nobody is told about a file that isn't there yet
