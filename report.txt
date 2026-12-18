@@ -1,0 +1,30 @@
+[   0.0] ===== update
+[  11.0] serial shell: True
+[  19.2] PASS orion is a package
+[  19.2]     orion-desktop	1.0.11
+[  22.1] PASS looks for updates
+[  22.1]     {"orion": {"have": "1.0.11", "new": "", "notes": "", "online": true}, "packages": 0, "apps": 0, "live": true, "back": false}
+[  44.7] PASS update installs
+[  44.9]     @step Checking for updates
+[  45.0]     @step Updating system software
+[  45.0]     @step Downloading Orion 1.0.11.1
+[  45.0]     @step Installing the new Orion
+[  45.0]     W: Couldn't identify type of root file system 'overlay' for fsck hook
+[  45.0]     @restart
+[  45.0]     took 22s
+[  45.0] PASS new version in place
+[  45.0]     orion-desktop	1.0.11.1
+[  45.1] PASS home files untouched
+[  45.1]     Documents/keep.txt: OK
+[  45.1]     .config/orion/settings.json: OK
+[  45.1] PASS own changes in /etc kept
+[  45.2] PASS desktop still running
+[  45.2]     {"panel":"","apps":20,"windows":[],"dock":["orion-files","firefox-esr","orion-store","orion-notes","orion-photos","orion-terminal","orion-settings"],"notes":0,"wired":true,"ssid":"","networks":[]}
+[  45.5] PASS trial session refuses
+[  45.5]     E: This is the trial session. Install Orion first, then it can update itself.
+[  45.5] PASS tampered update refused
+[  47.7] PASS damaged download refused
+[  47.7]     E: the Orion update was damaged on the way. Try again.
+[  49.8] PASS go back works
+[  49.9]     @step Going back to the earlier Orion
+[  49.9]     @restart
