@@ -1,0 +1,60 @@
+xorriso : NOTE : -as mkisofs: Ignored option '-cache-inodes'
+Added to ISO image: directory '/'='/binary'
+xorriso : UPDATE :     581 files added in 1 seconds
+xorriso : UPDATE :     581 files added in 1 seconds
+xorriso : NOTE : Copying to System Area: 512 bytes from file '/usr/lib/grub/i386-pc/boot_hybrid.img'
+xorriso : UPDATE :  6.37% done
+xorriso : UPDATE :  41.94% done
+ISO image produced: 943840 sectors
+Written to medium : 943840 sectors at LBA 0
+Writing to 'stdio:orion-amd64.hybrid.iso' completed successfully.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be REMOVED:
+  isolinux* libburn4t64* libisoburn1t64* libisofs6t64* libjte2* xorriso*
+0 upgraded, 0 newly installed, 6 to remove and 0 not upgraded.
+After this operation, 2693 kB disk space will be freed.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 176272 files and directories currently installed.)
+Removing isolinux (3:6.04~git20190206.bf6db5b4+dfsg1-3.1) ...
+Removing xorriso (1.5.6-1.2+b1) ...
+Removing libisoburn1t64:amd64 (1.5.6-1.2+b1) ...
+Removing libburn4t64:amd64 (1.5.6-1.1+b1) ...
+Removing libisofs6t64:amd64 (1.5.6.pl01-1.1+b1) ...
+Removing libjte2:amd64 (1.22-4+b2) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+[2026-12-18 10:29:10] lb binary_onie 
+[2026-12-18 10:29:10] lb binary_netboot 
+[2026-12-18 10:29:10] lb binary_tar 
+[2026-12-18 10:29:10] lb binary_hdd 
+[2026-12-18 10:29:10] lb binary_zsync 
+[2026-12-18 10:29:10] lb chroot_prep remove dpkg tmpfs sysv-rc hosts resolv hostname apt
+[2026-12-18 10:29:10] lb chroot_apt remove
+P: Deconfiguring file /etc/apt/apt.conf
+[2026-12-18 10:29:10] lb chroot_hostname remove
+P: Deconfiguring file /etc/hostname
+P: Deconfiguring file /bin/hostname
+[2026-12-18 10:29:11] lb chroot_resolv remove
+P: Deconfiguring file /etc/resolv.conf
+[2026-12-18 10:29:11] lb chroot_hosts remove
+P: Deconfiguring file /etc/hosts
+[2026-12-18 10:29:11] lb chroot_sysv-rc remove
+P: Deconfiguring file /usr/sbin/policy-rc.d
+[2026-12-18 10:29:11] lb chroot_tmpfs remove
+[2026-12-18 10:29:11] lb chroot_dpkg remove
+P: Deconfiguring file /sbin/start-stop-daemon
+[2026-12-18 10:29:11] lb chroot_prep remove devpts proc selinuxfs sysfs
+[2026-12-18 10:29:11] lb chroot_sysfs remove
+P: Begin unmounting /sys...
+[2026-12-18 10:29:11] lb chroot_selinuxfs remove
+[2026-12-18 10:29:11] lb chroot_proc remove
+P: Begin unmounting /proc...
+[2026-12-18 10:29:11] lb chroot_devpts remove
+P: Begin unmounting /dev/pts...
+P: Binary stage completed
+P: Begin unmounting filesystems...
+P: Saving caches...
+[2026-12-18 10:29:11] lb source 
+P: Source stage disabled, skipping
+P: Build completed successfully

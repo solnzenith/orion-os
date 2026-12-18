@@ -1,0 +1,3 @@
+https://github.com/solnzenith/orion-os/releases/tag/previous
+https://github.com/solnzenith/orion-os/releases/tag/nightly
+Orion OS 1.0 test build 15 6
