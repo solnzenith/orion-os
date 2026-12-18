@@ -1,0 +1,122 @@
+== opera
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+{"stage": "Setting up Windows app support. This happens once.", "progress": -1}
+{"done": true}
+setup 19s
+search: [{"id": "winget:Opera.OperaGX", "name": "Opera GX Stable", "summary": "From Opera", "icon": "", "version": "142.0.6098.52", "tested": false, "blocked": "", "dev": "Opera"}]
+{"stage": "Installing Opera GX Stable", "progress": -1}
+{"stage": "Trying another way to install Opera GX Stable", "progress": -1}
+{"done": true, "apps": [{"id": "win-opera-gx-stable", "name": "Opera GX Stable"}], "kind": "windows"}
+install 38s
+[Desktop Entry]
+Type=Application
+Name=Opera GX Stable
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable/opera.exe"
+Icon=/home/t/opera/.local/share/orion/icons/win-opera-gx-stable.png
+Terminal=false
+StartupWMClass=opera.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable
+X-Orion-Winget=Opera.OperaGX
+total 453808
+drwxr-xr-x 6 t t      4096 Dec 18 10:12 .
+drwxr-xr-x 3 t t      4096 Dec 18 10:12 ..
+-rw-r--r-- 1 t t       225 Dec 16 13:19 142.0.6098.52.manifest
+drwxr-xr-x 2 t t      4096 Dec 16 14:14 Assets
+-rw-r--r-- 1 t t    149104 Dec 16 14:14 CChromaEditorLibrary64.dll
+-rw-r--r-- 1 t t    485384 Dec 16 14:14 CUESDK.x64_2017.dll
+drwxr-xr-x 2 t t      4096 Dec 16 14:14 MEIPreload
+-rw-r--r-- 1 t t      3072 Dec 16 13:12 Resources.pri
+-rw-r--r-- 1 t t   4230208 Dec 16 14:14 assistant_package
+-rw-r--r-- 1 t t   4764592 Dec 16 14:14 d3dcompiler_47.dll
+-rw-r--r-- 1 t t  26586056 Dec 16 14:14 dxcompiler.dll
+-rw-r--r-- 1 t t      4220 Dec 16 14:15 files_list
+-rw-r--r-- 1 t t      2662 Dec 16 13:19 headless_command_resources.pak
+-rw-r--r-- 1 t t  10727216 Dec 16 13:12 icudtl.dat
+-rw-r--r-- 1 t t    651208 Dec 16 14:15 installer_helper_64.exe
+-rw-r--r-- 1 t t    477128 Dec 16 14:14 libEGL.dll
+-rw-r--r-- 1 t t    477128 Dec 16 14:14 libGLESv2.dll
+drwxr-xr-x 2 t t      4096 Dec 16 14:14 localization
+-rw-r--r-- 1 t t   2868168 Dec 16 14:15 notification_helper.exe
+-rw-r--r-- 1 t t   3754952 Dec 16 14:15 opera.exe
+-rw-r--r-- 1 t t      1471 Dec 16 14:15 opera.exe.sig
+-rw-r--r-- 1 t t  71568527 Dec 16 13:23 opera.pak
+-rw-r--r-- 1 t t       317 Dec 16 13:12 opera.visualelementsmanifest.xml
+-rw-r--r-- 1 t t   2071670 Dec 16 13:23 opera_100_percent.pak
+-rw-r--r-- 1 t t   2000540 Dec 16 13:23 opera_125_percent.pak
+-rw-r--r-- 1 t t   2312036 Dec 16 13:23 opera_150_percent.pak
+-rw-r--r-- 1 t t   3695414 Dec 16 13:23 opera_200_percent.pak
+-rw-r--r-- 1 t t   3737025 Dec 16 13:23 opera_250_percent.pak
+-rw-r--r-- 1 t t     14004 Dec 16 13:12 opera_autoupdate.licenses
+-rw-r--r-- 1 t t         6 Dec 16 13:12 opera_autoupdate.version
+-rw-r--r-- 1 t t 302554568 Dec 16 14:15 opera_browser.dll
+-rw-r--r-- 1 t t      1471 Dec 16 14:15 opera_browser.dll.sig
+-rw-r--r-- 1 t t   4028872 Dec 16 14:15 opera_crashreporter.exe
+-rw-r--r-- 1 t t   2752456 Dec 16 14:15 opera_elf.dll
+-rw-r--r-- 1 t t   3762120 Dec 16 14:15 opera_gx_splash.exe
+drwxr-xr-x 3 t t      4096 Dec 16 14:14 resources
+-rw-r--r-- 1 t t       693 Dec 16 13:32 root_files_list
+-rw-r--r-- 1 t t    356424 Dec 16 13:18 snapshot_blob.bin
+-rw-r--r-- 1 t t    714024 Dec 16 13:22 v8_context_snapshot.bin
+-rw-r--r-- 1 t t   5606856 Dec 16 14:15 vk_swiftshader.dll
+-rw-r--r-- 1 t t       106 Dec 16 13:13 vk_swiftshader_icd.json
+-rw-r--r-- 1 t t    951240 Dec 16 14:15 vulkan-1.dll
+-rw-r--r-- 1 t t   2628552 Dec 16 14:15 win10_share_handler.dll
+-rw-r--r-- 1 t t    655304 Dec 16 14:15 win8_importing.dll
+486M	/home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable
+[Desktop Entry]
+Type=Application
+Name=Opera GX Stable
+Comment=Windows app
+Exec=/usr/lib/orion/orion-windows "/home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable/opera.exe"
+Icon=/home/t/opera/.local/share/orion/icons/win-opera-gx-stable.png
+Terminal=false
+StartupWMClass=opera.exe
+X-Orion-Kind=windows
+X-Orion-Folder=/home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable
+X-Orion-Winget=Opera.OperaGX
+15: Loading… - Opera|
+20: Welcome to Opera GX - Opera|
+25: Welcome to Opera GX - Opera|
+timeout 900 runuser -u t -- /repo/tests/probe.sh case opera 41
+runuser -u t -- /repo/tests/probe.sh case opera 41
+/bin/bash /repo/tests/probe.sh case opera 41
+python3 -c  import os,socket s=socket.socket(socket.AF_UNIX);s.bind(os.environ['XDG_RUNTIME_DIR']+'/orion-wine/link');s.listen() while 1:     c,_=s.accept();open('/repo/results/opera-links.txt','ab').write(c.recv(9000)+b'\n')
+bwrap --unshare-user --new-session --dev-bind / / --tmpfs /media --tmpfs /mnt --tmpfs /home/t/opera --bind /home/t/opera/.local/share/orion/windows /home/t/opera/.local/share/orion/windows --bind /home/t/opera/Downloads /home/t/opera/Downloads --bind /home/t/o
+sh -c /usr/lib/orion/orion-windows "/home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable/opera.exe" 
+start.exe /exec /home/t/opera/.local/share/orion/windows/drive_c/users/t/AppData/Local/Programs/Opera GX Stable/opera.exe --in-process-gpu --disable-features=MediaFoundationVideoCapture,CalculateNativeWinOcclusion --disable-gpu
+C:\users\t\AppData\Local\Programs\Opera GX Stable\opera.exe --in-process-gpu --disable-features=MediaFoundationVideoCapture,CalculateNativeWinOcclusion --disable-gpu --disable-smooth-scrolling
+C:\users\t\AppData\Local\Programs\Opera GX Stable\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=C:\users\t\AppData\Roaming\Opera Software\Opera GX Stable /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=C:\users\t\AppDa
+C:\users\t\AppData\Local\Programs\Opera GX Stable\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --use-angle=d3d11-warp-webgl --use-gl=angle --enable-quic --no-pre-read-main-dll --start-stack-p
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+0380:err:ole:ensure_mta Failed, hr 0x800401f0.
+0380:err:ole:ensure_mta Failed, hr 0x800401f0.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+0568:err:ole:ensure_mta Failed, hr 0x800401f0.
+0568:err:ole:ensure_mta Failed, hr 0x800401f0.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+[216:220:1218/101315.057:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown
+[216:220:1218/101315.058:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown
+ERROR: ld.so: object '/usr/lib/orion/liborion-share.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+0318:err:ole:ensure_mta Failed, hr 0x800401f0.
+0318:err:ole:ensure_mta Failed, hr 0x800401f0.
+07c0:err:ole:ensure_mta Failed, hr 0x800401f0.
+07c0:err:ole:ensure_mta Failed, hr 0x800401f0.
+[216:376:1218/101321.434:ERROR:components\system_cpu\cpu_probe_win.cc:112] PdhAddEnglishCounter failed for '\Hyper-V Hypervisor Logical Processor(_Total)\% Total Run Time': Error (0x13D) while retrieving error. (0xC0000B
+[216:220:1218/101326.640:ERROR:opera\opera_components\autoupdate\nonelevated_process_bearer.cc:53] Unable to get autoupdater executable path!
+[216:376:1218/101336.434:ERROR:components\system_cpu\cpu_probe_win.cc:112] PdhAddEnglishCounter failed for '\Hyper-V Hypervisor Logical Processor(_Total)\% Total Run Time': Error (0x13D) while retrieving error. (0xC0000B
+[216:220:1218/101346.641:ERROR:opera\opera_components\autoupdate\nonelevated_process_bearer.cc:53] Unable to get autoupdater executable path!
+[216:220:1218/101346.652:ERROR:opera\opera_components\autoupdate\last_resort_process_runner_impl.cc:71] No autoupdate executable found!
