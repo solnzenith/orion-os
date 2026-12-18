@@ -14,7 +14,7 @@
   orion-installer apps                    everything the user can remove
   orion-installer remove <desktop id>
 """
-import getpass, base64, configparser, hashlib, json, mmap, os, pathlib, re, shlex, shutil, struct, subprocess, sys, tarfile, tempfile, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
+import base64, contextlib, fcntl, getpass, hashlib, json, mmap, os, pathlib, re, shlex, shutil, struct, subprocess, sys, tarfile, tempfile, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
 
 HOME = pathlib.Path.home()
 DATA = HOME / ".local/share"
@@ -64,6 +64,20 @@ def percent(line):
     n = re.search(r"(\d+)/(\d+)", line)
     v = int(m[1]) / 100
     return (int(n[1]) - 1 + v) / int(n[2]) if n and int(n[2]) else v
+
+turn = False
+@contextlib.contextmanager
+def one_at_a_time():
+    """Windows installers refuse to run next to each other, and two at once can't tell whose shortcuts are whose. Others wait here."""
+    global turn
+    if turn: yield; return
+    (DATA / "orion").mkdir(parents=True, exist_ok=True)
+    with open(DATA / "orion/install.lock", "w") as f:
+        try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError: say(stage="Waiting for another app to finish installing", progress=-1); fcntl.flock(f, fcntl.LOCK_EX)
+        turn = True
+        try: yield
+        finally: turn = False
 
 # ── What is this file? ──────────────────────────────────────────────────────
 KINDS = {".exe": "windows", ".msi": "windows", ".bat": "windows", ".lnk": "windows", ".apk": "android", ".xapk": "android", ".apks": "android", ".apkm": "android",
@@ -135,6 +149,9 @@ def inspect(path):
 
 # ── Windows ─────────────────────────────────────────────────────────────────
 def setup_windows():
+    with one_at_a_time(): prepare_windows()
+
+def prepare_windows():
     if (PREFIX / "system.reg").exists(): return
     PREFIX.mkdir(parents=True, exist_ok=True)
     say(stage="Setting up Windows app support. This happens once.", progress=-1)
@@ -415,17 +432,27 @@ def msix(path, info):
     if keys: reg_write(keys); add_links(n.rsplit("\\", 1)[-1] for n in keys if "\\shell" not in n)
     return shown, exe, root
 
+UNINSTALL = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
 def reg_apps():
-    """Programs that registered themselves the way Windows expects: name -> main program."""
+    """Programs that registered themselves the way Windows expects: name -> (main program, folder), either may be "".
+    Asks Wine, whose own files are up to half a minute behind, and reads those only if it doesn't answer."""
+    texts, tmp = [], PREFIX / "drive_c/orion-apps.reg"
+    for key in (rf"HKLM\{UNINSTALL}", r"HKLM\Software\Wow6432Node" + UNINSTALL[8:], rf"HKCU\{UNINSTALL}"):
+        tmp.unlink(missing_ok=True)
+        try: subprocess.run([WINE, "wine", "reg", "export", key, r"C:\orion-apps.reg", "/y"], env=env_windows(), cwd=PREFIX, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=40)
+        except subprocess.TimeoutExpired: break
+        if tmp.exists(): b = tmp.read_bytes(); texts.append(b.decode("utf-16" if b[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", "replace").replace("\r\n", "\n"))
+    tmp.unlink(missing_ok=True)
+    if not texts:
+        for f in ("system.reg", "user.reg"):
+            with contextlib.suppress(OSError): texts.append((PREFIX / f).read_text(errors="replace"))
     out = {}
-    for f in ("system.reg", "user.reg"):
-        try: text = (PREFIX / f).read_text(errors="replace")
-        except OSError: continue
-        for sec in re.split(r"\n\[", text):
-            if "\\Uninstall\\" not in sec.split("\n", 1)[0]: continue
-            g = lambda k: (re.search(rf'^"{k}"="(.*)"$', sec, re.M) or [0, ""])[1].replace("\\\\", "\\").replace('\\"', '"')
+    for text in texts:
+        for sec in re.split(r"\n(?=\[)", text):
+            if "\\Uninstall\\" not in sec.split("\n", 1)[0].replace("\\\\", "\\"): continue
+            g = lambda k: re.sub(r"\\(.)", r"\1", (re.search(rf'^"{k}"="(.*)"$', sec, re.M) or [0, ""])[1])
             name, ico = g("DisplayName"), re.sub(r",-?\d+$", "", g("DisplayIcon")).strip('"')
-            if name and ico.lower().endswith(".exe") and not re.search(r"unins", ico, re.I): out[name] = ico
+            if name: out[name] = (ico if ico.lower().endswith(".exe") and not re.search(r"unins", ico, re.I) else "", g("InstallLocation").strip('"'))
     return out
 
 LINKS = ENTRIES / "orion-windows-links.desktop"
@@ -499,9 +526,10 @@ def winget(ident):
     return {"apps": [{"id": i, "name": n} for i, n in got], "kind": "windows"}
 
 def install_windows(path, info, quiet=(), extra=()):
-    setup_windows(); graphics()
-    try: return place_windows(path, info, quiet, extra)
-    finally: subprocess.Popen(["sh", "-c", "sleep 35; exec /usr/lib/orion/orion-installer links"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)      # Wine writes its registry down every half minute
+    with one_at_a_time():
+        setup_windows(); graphics()
+        try: return place_windows(path, info, quiet, extra)
+        finally: subprocess.Popen(["sh", "-c", "sleep 35; exec /usr/lib/orion/orion-installer links"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)      # Wine writes its registry down every half minute
 
 def place_windows(path, info, quiet, extra):
     if path.is_relative_to(HOME) and not any(path.is_relative_to(d) for d in (PREFIX, HOME / "Downloads", HOME / "Documents/Windows apps")):
@@ -510,8 +538,7 @@ def place_windows(path, info, quiet, extra):
         finally: copy.unlink(missing_ok=True)
     return run_installer(path, info, quiet, extra)
 
-def run_installer(path, info, quiet, extra):
-    known = reg_apps()
+def run_installer(path, info, quiet, extra, again=False):
     direct = msix(path, info) if re.search(r"\.(msix|appx)(bundle)?$", path.name, re.I) else squirrel(path, info)
     if direct:
         name, exe, root, *art = direct; add_links([slugify(name).split("-")[0]])
@@ -524,31 +551,92 @@ def run_installer(path, info, quiet, extra):
         slug = add_windows_entry(info["name"], dest, extra)
         if not extra: subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return [(slug, info["name"])]
-    before = links()
+    before, known, old, begun = links(), reg_apps(), app_folders(), time.time()
     say(stage=f"Installing {info['name']}" if quiet else f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
     cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path), *quiet]
-    log = open(DATA / "orion/windows-install.log", "wb")
-    p = subprocess.Popen(cmd, env=env_windows(path), cwd=str(path.parent), stdout=log, stderr=log)
-    ended, fresh, stable = None, {}, 0
+    log, mark = DATA / "orion/windows-install.log", f"ORION_INSTALL={os.getpid()}-{int(begun)}"
+    env = {**env_windows(path), "WINEDEBUG": os.environ.get("ORION_WINEDEBUG", "err+all,fixme-all"), mark.split("=")[0]: mark.split("=")[1]}
+    with open(log, "wb") as f: p = subprocess.Popen(cmd, env=env, cwd=str(path.parent), stdin=subprocess.DEVNULL, stdout=f, stderr=f)
+    ended, stable, last = None, 0, None
+    def fresh():      # installed again counts too
+        out = {}
+        for k, v in links().items():
+            with contextlib.suppress(OSError):
+                if k not in before or v.stat().st_mtime >= begun - 1: out[k] = v
+        return out
     while True:
         time.sleep(1)
-        now = {k: v for k, v in links().items() if k not in before}
-        stable = stable + 1 if now and now.keys() == fresh.keys() else 0; fresh = now
-        if p.poll() is not None: ended = ended or time.time()
-        # Some installers (Discord) hand over to the app and never exit, so settle on the shortcuts instead.
-        if fresh and stable >= (3 if ended else 12): break
-        if ended and time.time() - ended > 25: break
-    if fresh and extra:   # from the Store: one app, so one entry
-        l = max(fresh.values(), key=lambda l: (info["name"].lower() in l.stem.lower(), -len(l.stem)))
-        return [(add_windows_entry(info["name"], l, extra), info["name"])]
-    if fresh: return [(add_windows_entry(l.stem, l), l.stem) for l in fresh.values()]
-    new = {k: unix_path(v) for k, v in reg_apps().items() if k not in known}
-    if any(new.values()): return [(add_windows_entry(info["name"], next(v for v in new.values() if v), extra), info["name"])]
-    if direct := unwrap(path, info) if p.returncode else None:
+        now = fresh(); stable = stable + 1 if now and now.keys() == last else 0; last = now.keys()
+        # Many installers start a second program that does the work, and leave. It is over when that one has gone as well.
+        ended = None if p.poll() is None or helpers(mark) else ended or time.time()
+        # Some (Discord) hand over to the app and never exit, so settle on the shortcuts instead.
+        if stable >= (2 if ended else 20): break
+        if ended and time.time() - ended > 5: break
+        if quiet and time.time() - begun > 2400: p.kill(); raise Stop("The app's installer got stuck, so Orion stopped it. Try again after a restart.")
+    if got := outcome(info, fresh(), known, old, extra): return got
+    code = p.poll() or 0
+    if code in DONE: return []
+    if not again and (direct := unwrap(path, info)):
         name, exe, root, art = direct
         return [(add_windows_entry(name, exe, [f"X-Orion-Folder={root}", *extra], art), name)]
-    if p.returncode: raise Stop("The installer closed before it finished. If you cancelled it, you can open the file again.")
-    return []
+    if quiet:      # some installers only work when they can show their window
+        return run_installer(path, info, (), extra, True)
+    report(info, code, log)
+    raise Stop(WHY.get(code, f"The installer closed before it finished (code {code}). If you closed it yourself, open it again.") + " Details are in Documents, under Orion reports.")
+
+DONE = {0, 105, 194}      # Linux keeps the last byte of Windows' answer: these are 1641 and 3010, "installed, restart to finish"
+WHY = {66: "The installer was closed before it finished.", 67: "The app's own installer failed (Windows error 1603). It may need something Orion doesn't have.", 82: "Another installer was still busy. Wait a minute and try again.",
+       83: "This installer file can't be opened. Download it again.", 97: "This app is made for another kind of PC."}
+QUIET_PARTS = {"wineserver", "services.exe", "winedevice.exe", "explorer.exe", "plugplay.exe", "svchost.exe", "rpcss.exe", "conhost.exe", "wineboot.exe", "tabtip.exe", "sh", "cat"}
+def helpers(mark):
+    """Is anything this installer started still at work?"""
+    for d in pathlib.Path("/proc").iterdir():
+        if not d.name.isdigit(): continue
+        try:
+            if mark.encode() not in (d / "environ").read_bytes().split(b"\0"): continue
+            cmd = (d / "cmdline").read_bytes().split(b"\0"); name = cmd[0].decode("utf-8", "replace").replace("\\", "/").rsplit("/", 1)[-1].lower()
+            if name and name not in QUIET_PARTS and not (name == "msiexec.exe" and any(a.lower() == b"/v" for a in cmd)): return True      # /V is Windows' own installer service
+        except OSError: pass
+    return False
+
+def app_folders():
+    home, c = local_appdata(), PREFIX / "drive_c"; out = set()
+    for r in (c / "Program Files", c / "Program Files (x86)", home / "Programs", home, home.parent / "Roaming"):
+        with contextlib.suppress(OSError): out |= {d for d in r.iterdir() if d.is_dir() and not re.match(r"(temp|programs|common files|microsoft.*|package cache|crashdumps|squirreltemp|virtualstore|d3dscache)$", d.name, re.I)}
+    return out
+
+def biggest_exe(folder, name):
+    """The program in a folder that is most likely the app itself."""
+    if not folder or not folder.is_dir(): return None
+    exes = [e for pat in ("*.exe", "*/*.exe", "*/*/*.exe") for e in folder.glob(pat) if e.is_file() and not re.search(r"unins|setup|install|update|crash|helper|service|redist|report|elevat", e.name, re.I)]
+    return max(exes, key=lambda e: (plainly(e.stem) == plainly(name), -len(e.relative_to(folder).parts), e.stat().st_size), default=None)
+def plainly(n): return re.sub(r"[^a-z0-9+]", "", re.sub(r"\(.*?\)|\b(version|x64|x86|64-?bit|32-?bit|user)\b|\bv?\d+([._]\d+)+\b", "", n.lower()))
+
+def outcome(info, fresh, known, old, extra):
+    """What did the installer add? Whatever it answered, an app that is there is installed."""
+    name = info["name"]; one = lambda exe, n=name: [(add_windows_entry(n, exe, extra), n)]
+    if fresh and extra: return one(max(fresh.values(), key=lambda l: (name.lower() in l.stem.lower(), -len(l.stem))))      # from the Store: one app, so one entry
+    if fresh: return [(add_windows_entry(l.stem, l), l.stem) for l in fresh.values()]
+    def program_of(n, ico, where):
+        exe = unix_path(ico); return exe if exe and exe.is_file() else biggest_exe(unix_path(where), n)
+    apps = reg_apps(); new = {n: v for n, v in apps.items() if n not in known}
+    for group in ({n: v for n, v in new.items() if plainly(n) == plainly(name)}, new):
+        for n, v in group.items():
+            if exe := program_of(n, *v): return one(exe)
+    for d in sorted(app_folders() - old, key=lambda d: plainly(d.name) != plainly(name)):
+        if exe := biggest_exe(d, name): return one(exe)
+    # It was here already, perhaps from a try that Orion wrongly took for a failure.
+    for k, l in links().items():
+        if plainly(k) == plainly(name): return one(l)
+    for n, v in apps.items():
+        if plainly(n) == plainly(name) and (exe := program_of(n, *v)): return one(exe)
+    return None
+
+def report(info, code, log):
+    d = HOME / "Documents/Orion reports"; d.mkdir(parents=True, exist_ok=True)
+    try: text = log.read_text(errors="replace")[-60000:]
+    except OSError: text = ""
+    (d / f"{slugify(info['name'])}.txt").write_text(f"{info['name']}\nInstaller answered {code}\n{time.ctime()}\nOrion {pathlib.Path('/usr/share/orion/version').read_text().strip() if pathlib.Path('/usr/share/orion/version').exists() else '?'}\n\n{text}")
 
 # ── Android ─────────────────────────────────────────────────────────────────
 def setup_android():

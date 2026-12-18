@@ -12,7 +12,7 @@ GRACE = 240      # seconds without a window
 still = {a.lower() for a in sys.argv[1:]}
 try: s = json.loads((pathlib.Path.home() / ".config/orion/settings.json").read_text())
 except (OSError, ValueError): s = {}
-WINE = {"wineserver", "services.exe", "winedevice.exe", "explorer.exe", "plugplay.exe", "svchost.exe", "rpcss.exe", "conhost.exe", "wineboot.exe", "start.exe"}   # these leave by themselves
+WINE = {"wineserver", "services.exe", "winedevice.exe", "explorer.exe", "plugplay.exe", "svchost.exe", "rpcss.exe", "conhost.exe", "wineboot.exe", "start.exe", "msiexec.exe", "dllhost.exe", "rundll32.exe"}   # these leave by themselves
 note = pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "orion-idle.json"; now = time.clock_gettime(time.CLOCK_BOOTTIME); again = False
 
 def names(p):
@@ -32,6 +32,8 @@ def busy():
             if "Corked: yes" not in part: out |= {int(n) for n in re.findall(r'application\.process\.id = "(\d+)"', part)}
     return out
 
+# An installer at work can carry the mark of whichever app woke Windows' services first. Leave everything alone until it is done.
+if subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", r"orion-installer (install|winget|setup)"], stdout=subprocess.DEVNULL).returncode == 0: sys.exit(3)
 apps = {}
 for p in pathlib.Path("/proc").iterdir():
     if not p.name.isdigit(): continue
@@ -55,6 +57,6 @@ if not s.get("keepWindows"):
         print("ended", tag, len(own))
     try: note.write_text(json.dumps(later))
     except OSError: pass
-if not any(a.startswith("waydroid") for a in still) and subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", "orion-installer"], stdout=subprocess.DEVNULL).returncode:
+if not any(a.startswith("waydroid") for a in still):
     subprocess.run(["/usr/lib/orion/orion-android", "rest"])
 sys.exit(3 if again else 0)
