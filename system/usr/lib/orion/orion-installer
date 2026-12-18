@@ -180,7 +180,7 @@ COLOURS = {"Window": "255 255 255", "WindowText": "0 0 0", "WindowFrame": "200 2
     "HotTrackingColor": "0 103 192", "Menu": "255 255 255", "MenuBar": "255 255 255", "MenuText": "0 0 0", "MenuHilight": "0 120 215", "InfoWindow": "255 255 255", "InfoText": "60 64 72", "Scrollbar": "243 243 243",
     "AppWorkSpace": "236 238 241", "Background": "14 17 24", "ActiveTitle": "243 243 243", "GradientActiveTitle": "243 243 243", "TitleText": "0 0 0", "InactiveTitle": "243 243 243", "GradientInactiveTitle": "243 243 243", "InactiveTitleText": "131 136 146",
     "ActiveBorder": "211 214 219", "InactiveBorder": "211 214 219"}     # the last two are how the title-bar plugin knows Wine's own frame: keep them the same there
-ACCENTS = {"betelgeuse": "ff8552", "rigel": "7fa8ff", "nebula": "ec7fb4", "bellatrix": "5fcdbd", "saiph": "b29bff", "meissa": "e9c46a"}
+ACCENTS = {"betelgeuse": "ff8552", "rigel": "4cb4ff", "nebula": "ec7fb4", "bellatrix": "5fcdbd", "saiph": "b29bff", "meissa": "e9c46a"}
 
 def dress():
     """Fonts, colours and light or dark for Windows programs. Does nothing when they are right already."""
@@ -189,7 +189,7 @@ def dress():
     for p in (pathlib.Path("/usr/share/orion/defaults.json"), HOME / ".config/orion/settings.json"):
         try: s.update(json.loads(p.read_text()))
         except (OSError, ValueError): pass
-    light, accent = int(not s.get("dark", True)), ACCENTS.get(s.get("accent"), ACCENTS["betelgeuse"])
+    light, accent = int(not s.get("dark", True)), ACCENTS.get(s.get("accent"), ACCENTS["rigel"])
     inf = next(iter(sorted(pathlib.Path("/opt").glob("wine-*/share/wine/wine.inf"))), None)     # a newer Wine puts its own settings back
     mark, want = PREFIX / "orion-look", f"3 {light} {accent} {int(inf.stat().st_mtime) if inf else 0}"
     if mark.exists() and mark.read_text() == want: return
@@ -391,7 +391,7 @@ def squirrel(path, info):
     return title, start if start.exists() else exe, root, exe
 
 def unwrap(path, info):
-    """Last resort when a maker's installer gives up: look inside it for the app itself. Covers Electron's usual installer and Chrome's."""
+    """Last resort when a maker's installer gives up: look inside it for the app itself. Covers Electron's usual installer, Chrome's and Opera's."""
     with tempfile.TemporaryDirectory(dir=PREFIX) as t:
         t = pathlib.Path(t); todo = [path]; say(stage=f"Trying another way to install {info['name']}", progress=-1)
         for step in range(9):
@@ -400,6 +400,12 @@ def unwrap(path, info):
             subprocess.run(["7z", "x", "-y", "-bd", f"-o{d}", str(f)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if not d.is_dir(): continue
             chrome = next(d.rglob("Chrome-bin/chrome.exe"), None); app = next((p.parent.parent for p in d.rglob("resources/app.asar")), None)
+            # Opera's own installer stops itself under Wine as soon as it starts its second half (code 3).
+            if opera := next((p.parent for p in d.rglob("opera_browser.dll") if (p.parent / "opera.exe").exists()), None):
+                root = local_appdata() / "Programs" / info["name"]; shutil.rmtree(root, ignore_errors=True); root.parent.mkdir(parents=True, exist_ok=True); shutil.move(opera, root)
+                for extra in ("installer.exe", "opera_autoupdate.exe", "assistant"):      # these would only run into the same wall
+                    x = root / extra; shutil.rmtree(x, ignore_errors=True) if x.is_dir() else x.unlink(missing_ok=True)
+                exe = root / "opera.exe"; return info["name"], exe, root, exe
             got, root = (chrome.parent, local_appdata() / "Google/Chrome/Application") if chrome else (app, local_appdata() / "Programs" / slugify(info["name"]))
             if got:
                 shutil.rmtree(root, ignore_errors=True); root.parent.mkdir(parents=True, exist_ok=True); shutil.move(got, root)
@@ -499,6 +505,14 @@ def open_link(url):
             os.execv("/usr/lib/orion/orion-windows", ["orion-windows", str(exe), *args])
     os.chdir(PREFIX); os.execve(WINE, [WINE, "wine", "start", url], env_windows())
 
+def from_store(name):
+    """The Store's id for an app of exactly this name, if it has one."""
+    r = subprocess.run(["/usr/lib/orion/orion-catalog", "search", name], capture_output=True, text=True)
+    try: found = json.loads(r.stdout)
+    except ValueError: return None
+    want = plainly(name).replace(" ", "")
+    return next((a["id"][7:] for a in found if len(want) > 2 and not a.get("blocked") and want in (plainly(a["name"]), plainly(a["id"].split(".", 1)[-1]))), None) if isinstance(found, list) else None
+
 def winget(ident):
     """One click from the Store: find the maker's installer, check it, install it without questions."""
     r = subprocess.run(["/usr/lib/orion/orion-catalog", "show", ident], capture_output=True, text=True)
@@ -551,6 +565,9 @@ def run_installer(path, info, quiet, extra, again=False):
         slug = add_windows_entry(info["name"], dest, extra)
         if not extra: subprocess.Popen(["/usr/lib/orion/orion-windows", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return [(slug, info["name"])]
+    if STUCK.match(path.name) and (direct := unwrap(path, info)):
+        name, exe, root, art = direct
+        return [(add_windows_entry(name, exe, [f"X-Orion-Folder={root}", *extra], art), name)]
     before, known, old, begun = links(), reg_apps(), app_folders(), time.time()
     say(stage=f"Installing {info['name']}" if quiet else f"Running the {info['name']} installer. Follow its steps if a window opens.", progress=-1)
     cmd = [WINE, "wine", *(["msiexec", "/i"] if path.suffix.lower() == ".msi" else []), str(path), *quiet]
@@ -697,10 +714,18 @@ def install_java(path, info):
     subprocess.Popen(["java", "-jar", str(dest)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return [(slug, info["name"])]
 
+STUCK = re.compile(r"opera", re.I)      # installers known to stop themselves under Wine: unpacked instead, see unwrap
 def install(path):
     info = inspect(path)
     if not info["ok"]: raise Stop(info["note"])
-    k = info["kind"]; got = {"windows": install_windows, "android": install_android, "java": install_java}[k](path, info)
+    k = info["kind"]
+    if STUCK.match(path.name) and (ident := from_store(info["name"])): return winget(ident)      # its small starter can't work here
+    try: got = {"windows": install_windows, "android": install_android, "java": install_java}[k](path, info)
+    except Stop:
+        # Many downloads are only a small starter that fetches the real thing. The Store knows where the complete package is.
+        ident = from_store(info["name"]) if k == "windows" else None
+        if not ident: raise
+        say(stage=f"Getting the complete {info['name']} from its maker instead", progress=-1); return winget(ident)
     return {"apps": [{"id": i, "name": n} for i, n in got], "kind": k}
 
 def fetch(url, name):

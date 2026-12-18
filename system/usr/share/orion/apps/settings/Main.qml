@@ -166,7 +166,7 @@ AppWindow {
                 Card { width: parent.width
                     Repeater { model: [["Name", win.facts.host], ["Processor", win.facts.cpu], ["Memory", win.facts.mem], ["Graphics", win.facts.gpu], ["Storage", win.facts.disk], ["Kernel", win.facts.kernel], ["On for", win.facts.up]].filter(r => r[1])
                         SettingRow { id: fr; required property var modelData; implicitHeight: 44; title: modelData[0]; Label { width: Math.min(implicitWidth, 420); text: fr.modelData[1]; dim: true } } } }
-                Label { width: parent.width; topPadding: 8; dim: true; font.pixelSize: 12; wrapMode: Text.Wrap; text: "Built on Debian, Wayfire, Quickshell, Wine, Waydroid and Flatpak. Orion is not affiliated with any of them." }
+                Label { width: parent.width; topPadding: 8; dim: true; font.pixelSize: 12; wrapMode: Text.Wrap; text: "Built on Debian, Wayfire, Quickshell, Wine and DXVK. Orion is not affiliated with any of them." }
             }
             Item { width: 1; height: 30 }
         }

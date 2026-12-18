@@ -8,9 +8,10 @@ Item {
     property string message: ""
     property bool busy: false
     property bool entry: false
+    property bool peek: false
     signal submit(string password)
     signal power(string action)
-    function fail(text) { message = text; pw.text = ""; shake.restart(); pw.forceActiveFocus() }
+    function fail(text) { message = text; pw.text = ""; peek = false; shake.restart(); pw.forceActiveFocus() }
     function reveal() { entry = true; pw.forceActiveFocus() }
 
     Wallpaper { anchors.fill: parent }
@@ -56,18 +57,19 @@ Item {
                 color: "#33ffffff"; border.color: pw.activeFocus ? "#99ffffff" : "#40ffffff"
                 TextInput {
                     id: pw
-                    anchors { fill: parent; leftMargin: 18; rightMargin: 46 }
+                    anchors { fill: parent; leftMargin: 18; rightMargin: 80 }
                     verticalAlignment: TextInput.AlignVCenter
-                    echoMode: TextInput.Password; color: "#ffffff"; font.pixelSize: 15; font.family: Theme.font; clip: true
+                    echoMode: root.peek ? TextInput.Normal : TextInput.Password; onTextChanged: if (!text) root.peek = false; color: "#ffffff"; font.pixelSize: 15; font.family: Theme.font; clip: true
                     enabled: !root.busy
-                    onAccepted: root.submit(text)
+                    onAccepted: { root.peek = false; root.submit(text) }
                     Keys.onEscapePressed: { text = ""; root.entry = false; root.forceActiveFocus() }
                     Label { visible: !pw.text; anchors.verticalCenter: parent.verticalCenter; text: "Password"; color: "#b3ffffff"; font.pixelSize: 14 }
                 }
+                IconBtn { visible: pw.text !== "" && !root.busy; size: 32; iconSize: 17; radius: 16; anchors { right: parent.right; rightMargin: 42; verticalCenter: parent.verticalCenter } icon: root.peek ? "eyeoff" : "eye"; tip: root.peek ? "Hide password" : "Show password"; ink: "#ffffff"; onClicked: { root.peek = !root.peek; pw.forceActiveFocus() } }
                 Rectangle { anchors.right: parent.right; anchors.rightMargin: 5; width: 32; height: 32; radius: 16; anchors.verticalCenter: parent.verticalCenter; color: pw.text ? Theme.accent : "transparent"
                     Icon { visible: !root.busy; anchors.centerIn: parent; name: "right"; size: 16; color: pw.text ? Theme.accentInk : "#ffffff" }
                     Spinner { visible: root.busy; anchors.centerIn: parent; size: 18; color: "#ffffff" }
-                    MouseArea { anchors.fill: parent; onClicked: root.submit(pw.text) } }
+                    MouseArea { anchors.fill: parent; onClicked: { root.peek = false; root.submit(pw.text) } } }
             }
         }
         Label { anchors.horizontalCenter: parent.horizontalCenter; text: root.message; color: "#ffffff"; height: 20 }

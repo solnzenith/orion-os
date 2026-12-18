@@ -1,62 +1,42 @@
-# Three stars rise into Orion's belt, then breathe while the system starts.
-Window.SetBackgroundTopColor(0.043, 0.051, 0.071);
-Window.SetBackgroundBottomColor(0.075, 0.090, 0.133);
+# The logo settles in on black, then a ring turns under it until the desktop is there.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
 
 w = Window.GetWidth(); h = Window.GetHeight();
-cx = Window.GetX() + w / 2; cy = Window.GetY() + h * 0.44;
+cx = Window.GetX() + w / 2; cy = Window.GetY() + h / 2;
+k = 1; big = "";
+if (h >= 1500) { k = 2; big = "-2x"; }           # sharp on dense screens
+
+STEPS = 75;                                      # one turn of the ring, a second and a half
+logo_img = Image("logo" + big + ".png"); logo = Sprite(logo_img); logo.SetOpacity(0);
+logo.SetPosition(Math.Int(cx - logo_img.GetWidth() / 2), Math.Int(cy - h * 0.06 - logo_img.GetHeight() / 2), 10);
+for (i = 0; i < STEPS; i++) ring_img[i] = Image("ring" + big + "-" + i + ".png");
+ring = Sprite(ring_img[0]); ring.SetOpacity(0);
+ring.SetPosition(Math.Int(cx - ring_img[0].GetWidth() / 2), Math.Int(cy + h * 0.24), 10);
 
 fun ease(t) { if (t < 0) t = 0; if (t > 1) t = 1; return 1 - (1 - t) * (1 - t) * (1 - t); }
 
-# Background dust: a fixed scatter that twinkles.
-dust_img = Image("dust.png");
-for (i = 0; i < 46; i++) {
-    dust[i].s = Sprite(dust_img);
-    dust[i].x = Math.Random() * w; dust[i].y = Math.Random() * h; dust[i].p = Math.Random() * 6.28; dust[i].k = 0.15 + Math.Random() * 0.4;
-    dust[i].s.SetPosition(Window.GetX() + dust[i].x, Window.GetY() + dust[i].y, 1);
-    dust[i].s.SetOpacity(0);
-}
-
-star_img[0] = Image("star.png"); star_img[1] = Image("star-warm.png"); star_img[2] = Image("star.png");
-dx[0] = -62; dy[0] = 42; dx[1] = 0; dy[1] = 0; dx[2] = 62; dy[2] = -42;
-for (i = 0; i < 3; i++) { star[i] = Sprite(star_img[i]); star[i].SetOpacity(0); }
-
-word_img = Image("word.png"); word = Sprite(word_img); word.SetOpacity(0);
-
-track_img = Image("track.png").Scale(180, 3); track = Sprite(track_img); track.SetOpacity(0);
-track.SetPosition(cx - 90, cy + 190, 5);
-bar_img = Image("bar.png"); bar = Sprite(); bar.SetOpacity(0);
-progress = 0; shown = 0;
-
-t = 0;
-fun refresh() {
-    t = t + 0.02;                                     # about 50 frames a second
-    for (i = 0; i < 46; i++) dust[i].s.SetOpacity(dust[i].k * (0.6 + 0.4 * Math.Sin(t * 1.3 + dust[i].p)) * ease(t / 1.2));
-    for (i = 0; i < 3; i++) {
-        p = ease((t - 0.10 - i * 0.20) / 0.9);
-        pulse = 1; if (t > 1.5) pulse = 0.80 + 0.20 * Math.Sin((t - 1.5) * 2.6 - i * 0.9);
-        star[i].SetPosition(cx + dx[i] - star_img[i].GetWidth() / 2, cy + dy[i] - star_img[i].GetHeight() / 2 + (1 - p) * 60, 10);
-        star[i].SetOpacity(p * pulse);
+n = 0; hide = 0;
+fun refresh() {                                  # about 50 times a second
+    n++;
+    if (n < 60) logo.SetOpacity(ease(n / 35));
+    if (n > 25) {
+        ring.SetImage(ring_img[(n - 25) % STEPS]);
+        if (hide) ring.SetOpacity(0); else ring.SetOpacity(ease((n - 25) / 30));
     }
-    q = ease((t - 0.9) / 0.8);
-    word.SetPosition(cx - word_img.GetWidth() / 2, cy + 104 + (1 - q) * 14, 10); word.SetOpacity(q);
-    track.SetOpacity(q);
-    shown = shown + (progress - shown) * 0.08;
-    bw = Math.Int(180 * shown);
-    if (bw > 2) { bar.SetImage(bar_img.Scale(bw, 3)); bar.SetPosition(cx - 90, cy + 190, 6); bar.SetOpacity(q); }
 }
 Plymouth.SetRefreshFunction(refresh);
-fun on_progress(time, value) { if (value > progress) progress = value; }
-Plymouth.SetBootProgressFunction(on_progress);
 
 msg = Sprite();
-fun on_message(text) { i = Image.Text(text, 0.75, 0.78, 0.84); msg.SetImage(i); msg.SetPosition(cx - i.GetWidth() / 2, h * 0.88, 20); }
+fun on_message(text) { i = Image.Text(text, 0.75, 0.78, 0.84); msg.SetImage(i); msg.SetPosition(cx - i.GetWidth() / 2, h * 0.9, 20); }
 Plymouth.SetMessageFunction(on_message);
 ask = Sprite(); dots = Sprite();
-fun on_password(prompt, bullets) {
-    a = Image.Text(prompt, 0.92, 0.93, 0.95); ask.SetImage(a); ask.SetPosition(cx - a.GetWidth() / 2, cy + 215, 20);
+fun on_password(prompt, bullets) {               # an encrypted disk: the ring makes room for the question
+    hide = 1;
+    a = Image.Text(prompt, 0.92, 0.93, 0.95); ask.SetImage(a); ask.SetPosition(cx - a.GetWidth() / 2, cy + h * 0.22, 20); ask.SetOpacity(1);
     s = ""; for (i = 0; i < bullets; i++) s += "* ";
-    d = Image.Text(s, 1, 0.52, 0.32); dots.SetImage(d); dots.SetPosition(cx - d.GetWidth() / 2, cy + 245, 20);
+    d = Image.Text(s, 0.30, 0.71, 1); dots.SetImage(d); dots.SetPosition(cx - d.GetWidth() / 2, cy + h * 0.22 + 34 * k, 20); dots.SetOpacity(1);
 }
 Plymouth.SetDisplayPasswordFunction(on_password);
-fun on_normal() { ask.SetOpacity(0); dots.SetOpacity(0); }
+fun on_normal() { hide = 0; ask.SetOpacity(0); dots.SetOpacity(0); }
 Plymouth.SetDisplayNormalFunction(on_normal);

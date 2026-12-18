@@ -1,6 +1,6 @@
 #!/bin/sh
 # Screenshot of a region (default), or the whole screen with --full. Saved, copied, and shown.
 dir="$HOME/Pictures/Screenshots"; mkdir -p "$dir"; f="$dir/$(date +'%Y-%m-%d %H.%M.%S').png"
-if [ "$1" = "--full" ]; then grim "$f"; else area=$(slurp -d -b 00000055 -c ff8552ff -w 2) || exit 0; sleep 0.1; grim -g "$area" "$f"; fi || exit 1
+if [ "$1" = "--full" ]; then grim "$f"; else area=$(slurp -d -b 00000055 -c 4cb4ffff -w 2) || exit 0; sleep 0.1; grim -g "$area" "$f"; fi || exit 1
 wl-copy -t image/png <"$f"
 [ "$(notify-send -a Screenshot -i orion-snip -A open=Open 'Screenshot saved' 'It is also on your clipboard.')" = open ] && exec orion-app photos "$f"

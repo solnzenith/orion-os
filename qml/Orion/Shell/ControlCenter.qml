@@ -112,7 +112,7 @@ Panel {
                 Label { x: 42; width: parent.width - 130; height: 44; text: modelData.ssid; font.weight: modelData.active ? Font.DemiBold : Font.Normal }
                 Label { visible: !!modelData.active; anchors.right: parent.right; anchors.rightMargin: 12; height: 44; text: "Connected"; color: Theme.accentText; font.pixelSize: 12 }
                 Icon { visible: modelData.secure && !modelData.active; anchors.right: parent.right; anchors.rightMargin: 14; y: 15; name: "lock"; size: 14; color: Theme.dim }
-                Field { id: pw; visible: net.open; x: 10; y: 46; width: parent.width - 98; echoMode: TextInput.Password; placeholderText: st.wifiError || "Password"; onVisibleChanged: if (visible) forceActiveFocus(); onAccepted: st.joinWifi(modelData.ssid, text)
+                Field { id: pw; visible: net.open; x: 10; y: 46; width: parent.width - 98; secret: true; placeholderText: st.wifiError || "Password"; onVisibleChanged: if (visible) forceActiveFocus(); onAccepted: st.joinWifi(modelData.ssid, text)
                     Connections { target: st; function onWifiErrorChanged() { if (st.wifiError && net.open) { pw.text = ""; pw.forceActiveFocus() } } } }
                 Btn { visible: net.open; anchors.right: parent.right; anchors.rightMargin: 10; y: 46; text: "Join"; primary: true; busy: st.wifiBusy; onClicked: st.joinWifi(modelData.ssid, pw.text) }
             }

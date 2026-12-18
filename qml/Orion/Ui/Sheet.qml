@@ -31,7 +31,7 @@ C.Popup {
         spacing: 12
         Label { width: parent.width; text: root.title; font.pixelSize: 17; font.weight: Font.DemiBold; wrapMode: Text.Wrap }
         Label { width: parent.width; visible: root.body !== ""; text: root.body; dim: true; wrapMode: Text.Wrap; lineHeight: 1.25 }
-        Field { id: input; visible: root.ask; width: parent.width; echoMode: root.secret ? TextInput.Password : TextInput.Normal; onAccepted: root.go() }
+        Field { id: input; visible: root.ask; width: parent.width; secret: root.secret; onAccepted: root.go() }
         Column { id: slot; width: parent.width }
         Row {
             anchors.right: parent.right

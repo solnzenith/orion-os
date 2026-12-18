@@ -9,9 +9,9 @@ QtObject {
 
     // Accents are named after Orion's stars.
     readonly property var accents: [
+        { id: "rigel",      name: "Rigel",      color: "#4cb4ff" },
         { id: "betelgeuse", name: "Betelgeuse", color: "#ff8552" },
-        { id: "rigel",      name: "Rigel",      color: "#7fa8ff" },
-        { id: "nebula",     name: "Nebula",     color: "#ec7fb4" },
+                { id: "nebula",     name: "Nebula",     color: "#ec7fb4" },
         { id: "bellatrix",  name: "Bellatrix",  color: "#5fcdbd" },
         { id: "saiph",      name: "Saiph",      color: "#b29bff" },
         { id: "meissa",     name: "Meissa",     color: "#e9c46a" }
@@ -20,7 +20,7 @@ QtObject {
         for (let i = 0; i < accents.length; i++) if (accents[i].id === s.accent) return accents[i].color
         return accents[0].color
     }
-    readonly property color accentInk: "#1a1210"
+    readonly property color accentInk: "#0b1320"
     readonly property color accentText: dark ? Qt.lighter(accent, 1.12) : Qt.darker(accent, 1.65)
 
     readonly property color bg:      dark ? "#15171c" : "#f3f4f6"

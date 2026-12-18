@@ -118,6 +118,11 @@ for p in picks:
 for q in ("discord", "vs code", "photoshop", "vlc"): print(q, "->", [a["id"] for a in json.loads(subprocess.run([C, "search", q], capture_output=True, text=True).stdout)][:6])
 EOF
             ;;
+        opera)   # its own installer stops with code 3: does the complete package work without it?
+            echo "search: $(/usr/lib/orion/orion-catalog search OperaGX | head -c 600)"
+            t=$SECONDS; timeout 600 $I winget Opera.OperaGX | grep -v '"progress": 0' | cut -c1-300; echo "install $((SECONDS-t))s"
+            e=$(ls "$HOME"/.local/share/applications/win-*.desktop | head -1); cat "$e"; x=$(sed -n 's/^X-Orion-Folder=//p' "$e"); ls -la "$x" | head -70; du -sh "$x"; cat "$HOME/Documents/Orion reports/"*.txt 2>/dev/null | head -60
+            launch "" 1; for i in 15 20 25; do sleep $i; shot "a$i"; echo "$i: $(xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | tr '\n' '|')"; done; ps -eo args | grep -i '[o]pera' | cut -c1-260 | head; tail -30 "$out/$n-run1.log" | cut -c1-220 ;;
         several) for a in Notepad++.Notepad++ 7zip.7zip Telegram.TelegramDesktop Spotify.Spotify Google.Chrome Microsoft.VisualStudioCode Valve.Steam Notion.Notion AnyDesk.AnyDesk; do t=$SECONDS; echo "-- $a"; timeout 300 $I winget "$a" | tail -1 | cut -c1-300; echo "$((SECONDS-t))s"; tail -4 "$HOME/.local/share/orion/windows-install.log"; done
             $I apps; for e in "$HOME"/.local/share/applications/win-*.desktop; do k=$(basename "$e" .desktop); grep -E '^(Exec|Icon|StartupWMClass)=' "$e"; setsid sh -c "$(sed -n 's/^Exec=//p' "$e" | head -1)" >/dev/null 2>&1 & sleep 22; xdotool search --onlyvisible --name . getwindowname 2>/dev/null | sort -u | head -5; shot "$k"; /usr/lib/orion/orion-wine wineserver -k; sleep 2; done ;;
     esac

@@ -24,5 +24,5 @@ slideshowAPI: 2
 style:
   SidebarBackground: "#1b1e24"
   SidebarText: "#a0a7b4"
-  SidebarTextCurrent: "#1a1210"
-  SidebarBackgroundCurrent: "#ff8552"
+  SidebarTextCurrent: "#0b1320"
+  SidebarBackgroundCurrent: "#4cb4ff"

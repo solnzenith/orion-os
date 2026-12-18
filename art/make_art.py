@@ -81,26 +81,23 @@ for base, amp, s, c in ((800, 38, 2, "#cbb7bd"), (880, 34, 8, "#a3949f"), (965, 
 p.end(); save(img, "dawn.jpg")
 
 # Slate: plain and calm for small or old screens.
-img, p = sky([(0, "#262b35"), (1, "#15181f")]); glow(p, 960, 480, 900, "#4a5468", .28)
-for i, (x, y, r) in enumerate(((906, 576, 8), (960, 540, 11), (1014, 504, 8))):
-    p.setPen(Qt.PenStyle.NoPen); p.setBrush(QColor("#ff8552" if i == 1 else "#c9cfda")); p.drawEllipse(QPointF(x, y), r, r)
-p.end(); save(img, "slate.jpg")
+def logo(p, x, y, size):
+    from PySide6.QtSvg import QSvgRenderer
+    QSvgRenderer(str(pathlib.Path(__file__).resolve().parent.parent / "qml/Orion/Shell/logo.svg")).render(p, QRectF(x - size / 2, y - size / 2, size, size))
+img, p = sky([(0, "#1c2430"), (1, "#10141b")]); glow(p, 960, 500, 900, "#2f5f9a", .22); p.setOpacity(.9); logo(p, 960, 520, 150); p.end(); save(img, "slate.jpg")
 
-# Boot images: soft star sprites the Plymouth script fades and moves.
-def sprite(path, size, color, core):
-    i = QImage(size, size, QImage.Format.Format_ARGB32); i.fill(Qt.GlobalColor.transparent); p = QPainter(i); p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    glow(p, size / 2, size / 2, size / 2, color, .55); p.setPen(Qt.PenStyle.NoPen); p.setBrush(QColor(color)); p.drawEllipse(QPointF(size / 2, size / 2), core, core); p.end(); i.save(str(path))
-sprite(ply / "star.png", 96, "#e6ecf8", 9); sprite(ply / "star-warm.png", 120, "#ff8552", 12); sprite(ply / "dust.png", 12, "#aebbd6", 1.2)
-i = QImage(4, 4, QImage.Format.Format_ARGB32); i.fill(QColor("#ff8552")); i.save(str(ply / "bar.png")); i.fill(QColor(255, 255, 255, 36)); i.save(str(ply / "track.png"))
+# Boot images: the logo, and a ring that fills and empties while it turns, one picture for each step.
+def blank(n): i = QImage(n, n, QImage.Format.Format_ARGB32); i.fill(Qt.GlobalColor.transparent); return i
+for name, k in (("", 1), ("-2x", 2)):
+    i = blank(168 * k); p = QPainter(i); p.setRenderHint(QPainter.RenderHint.Antialiasing); logo(p, 84 * k, 84 * k, 168 * k); p.end(); i.save(str(ply / f"logo{name}.png"))
+    for f in range(STEPS := 75):
+        t = f / STEPS; ease = lambda v: v * v * (3 - 2 * v)
+        head, tail = ease(min(1, t / .62)), ease(max(0, (t - .38) / .62)); start = 360 * t + 360 * tail; sweep = 14 + 300 * (head - tail)
+        i = blank(44 * k); p = QPainter(i); p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        pen = QPen(QColor("#ffffff"), 3.6 * k); pen.setCapStyle(Qt.PenCapStyle.RoundCap); p.setPen(pen)
+        p.drawArc(QRectF(5 * k, 5 * k, 34 * k, 34 * k), int((90 - start) * 16), int(-sweep * 16)); p.end(); i.save(str(ply / f"ring{name}-{f}.png"))
 
-def text(path, s, px, color, weight=500, spacing=0):
-    from PySide6.QtGui import QFont, QFontMetricsF
-    f = QFont("Inter"); f.setPixelSize(px); f.setWeight(QFont.Weight(weight)); f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, spacing)
-    m = QFontMetricsF(f); i = QImage(int(m.horizontalAdvance(s)) + 8, int(m.height()) + 4, QImage.Format.Format_ARGB32); i.fill(Qt.GlobalColor.transparent)
-    p = QPainter(i); p.setFont(f); p.setPen(QColor(color)); p.drawText(i.rect(), Qt.AlignmentFlag.AlignCenter, s); p.end(); i.save(str(path))
-text(ply / "word.png", "Orion", 40, "#eceef2", 600, 1)
-
-img = QImage(1920, 1080, QImage.Format.Format_RGB32); img.fill(QColor("#0b0d12")); p = QPainter(img); p.setRenderHint(QPainter.RenderHint.Antialiasing); field(p, 260, 4, .05, .35)
-for x, y, r, c in ((888, 318, 11, "#e6ecf8"), (960, 270, 15, "#ff8552"), (1032, 222, 11, "#e6ecf8")): glow(p, x, y, r * 5, c, .35); p.setPen(Qt.PenStyle.NoPen); p.setBrush(QColor(c)); p.drawEllipse(QPointF(x, y), r, r)
+# Boot menu background
+img = QImage(1920, 1080, QImage.Format.Format_RGB32); img.fill(QColor("#000000")); p = QPainter(img); p.setRenderHint(QPainter.RenderHint.Antialiasing); logo(p, 960, 320, 170)
 p.end(); img.save(str(grub / "background.png"))
 print("art done")

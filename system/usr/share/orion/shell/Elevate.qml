@@ -28,7 +28,7 @@ Item {
                 Label { width: parent.width; text: flow ? flow.message : ""; dim: true; wrapMode: Text.Wrap; lineHeight: 1.2 }
                 Field {
                     id: pw
-                    width: parent.width; placeholderText: "Your password"; echoMode: flow && flow.responseVisible ? TextInput.Normal : TextInput.Password
+                    width: parent.width; placeholderText: "Your password"; secret: !(flow && flow.responseVisible)
                     onVisibleChanged: if (visible) { text = ""; forceActiveFocus() }
                     onAccepted: go()
                     function go() { if (flow) { flow.submit(text); text = "" } }
