@@ -291,6 +291,7 @@ def install():
     for step in ("locale", "keyboard", "partition"): v.keys("alt", "n"); time.sleep(5); v.shot(step)
     v.click(500, 166); time.sleep(2); v.shot("erase"); v.keys("alt", "n"); time.sleep(4); v.shot("users")
     v.type("Sam\t"); time.sleep(0.5); v.type("\t\torion123\torion123"); time.sleep(1.5); v.shot("users-filled")
+    v.keys("alt", "n"); time.sleep(3); v.shot("android-choice")
     v.keys("alt", "n"); time.sleep(4); v.shot("summary"); v.keys("alt", "i"); time.sleep(3); v.shot("confirm"); v.keys("alt", "i"); t = time.time()
     for i in range(60):
         time.sleep(10)
@@ -304,6 +305,7 @@ def install():
     check("installed system", (0 if v.ready() else 1, "")); check("what is installed", v.sh("cat /etc/os-release | head -3; lsblk -f; df -h /; getent passwd 1000; cat /etc/hostname /etc/default/locale; systemctl is-active greetd; systemctl --failed --no-legend; systemd-analyze; dpkg-query -W orion-desktop; ls /boot/efi/EFI; swapon --show"), 45)
     check("sign-in screen log", v.sh("cat /run/orion-greeter/log | tail -20; journalctl -b --no-pager -u greetd -o cat | tail -12"), 34)
     v.keys("spc"); time.sleep(1); v.keys("backspace"); v.type("orion123\n"); time.sleep(14); v.shot("desktop"); time.sleep(10); v.shot("later")
+    check("Android left out, as chosen by default", v.sh("! dpkg -s waydroid >/dev/null 2>&1 && echo yes"))
     check("signed in as the new person", v.sh("pgrep -u 1000 -x quickshell && ! ls -d /run/live 2>/dev/null; loginctl list-sessions --no-legend; journalctl -b -p 3 --no-pager -o cat | tail -15; free -m"), 26); v.stop()
 
 def updates(v):

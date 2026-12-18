@@ -67,6 +67,10 @@ elif v == "apt-remove":
 elif v == "update": update()
 elif v == "orion-back": back()
 elif v == "android-setup":
+    if not shutil.which("waydroid"):   # left out when Orion was installed: add it now
+        subprocess.run(["apt-get", "update", "-q"], stdout=subprocess.DEVNULL)
+        r = subprocess.run(["apt-get", "install", "-y", "-q", "waydroid"], env={**os.environ, "DEBIAN_FRONTEND": "noninteractive"}).returncode
+        if r: sys.exit(r)
     subprocess.run(["modprobe", "binder_linux", "devices=binder,hwbinder,vndbinder"], stderr=subprocess.DEVNULL)
     r = subprocess.run(["waydroid", "init", "-s", "VANILLA"]).returncode
     if r: sys.exit(r)
