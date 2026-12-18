@@ -1,0 +1,108 @@
+[   0.0] ===== install
+[  32.8] serial shell: True
+[  38.0] PASS uefi
+[  38.0]     NAME  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+[  38.0]     fd0     2:0    1    4K  0 disk 
+[  38.0]     loop0   7:0    0  1.7G  1 loop /run/live/rootfs/filesystem.squashfs
+[  38.0]     sr0    11:0    1  1.8G  1 rom  /run/live/medium
+[  38.0]     zram0 253:0    0  3.8G  0 disk [SWAP]
+[  38.0]     vda   254:0    0   30G  0 disk
+[ 690.5] PASS installer log
+[ 690.5]     2026-12-18 - 06:50:05 [2]:     WARNING: Invalid osprober count, labels and buttons not updated. 
+[ 690.5]     2026-12-18 - 06:50:05 [2]:     WARNING: System is EFI but there's no EFI system partition, DISABLING alongside and replace features. 
+[ 690.5]     2026-12-18 - 00:50:30 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x55af2aaa6790) without calling endResetModel first
+[ 690.5]     2026-12-18 - 00:50:30 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x55af2aaa6790) without calling beginResetModel first
+[ 690.5]     2026-12-18 - 00:50:30 [2]:     WARNING: system is EFI but no EFI system partitions found. 
+[ 690.5]     2026-12-18 - 00:50:30 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x55af2aaa6790) without calling endResetModel first
+[ 690.5]     2026-12-18 - 00:50:30 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x55af2aaa6790) without calling beginResetModel first
+[ 690.5]     2026-12-18 - 00:50:30 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x55af2aaa6790) without calling endResetModel first
+[ 690.5]     2026-12-18 - 00:50:30 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x55af2aaa6790) without calling beginResetModel first
+[ 690.5]     2026-12-18 - 00:50:46 [2]: WARNING (Qt): QObject::setParent: Cannot set parent, new parent is in a different thread
+[ 690.5]     2026-12-18 - 00:50:46 [2]: WARNING (Qt): QLayout: Attempting to add QLayout "" to QWidget "", which already has a layout
+[ 690.5]     2026-12-18 - 00:50:46 [2]: WARNING (Qt): QObject::setParent: Cannot set parent, new parent is in a different thread
+[ 690.5]     2026-12-18 - 00:50:53 [6]:     Starting job "Managing auto-mount settings…" ( 1 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:53 [6]:     Starting job "Clearing all temporary mounts…" ( 2 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:53 [6]:     Starting job "Clear mounts for partitioning operations on /dev/vda" ( 3 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:53 [2]:     WARNING: this system does not seem to have LVM2 tools. 
+[ 690.5]     2026-12-18 - 00:50:53 [2]:     WARNING: this system does not seem to have LVM2 tools. 
+[ 690.5]     2026-12-18 - 00:50:53 [6]:     Starting job "Creating new gpt partition table on /dev/vda…" ( 4 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:54 [6]:     Starting job "Create new 300MiB partition on /dev/vda (vda)" ( 5 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:55 [6]:     Starting job "Set flags on partition /dev/vda1" ( 6 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:56 [6]:     Starting job "Create new 30417MiB partition on /dev/vda (vda) with entries root" ( 7 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:58 [6]:     Starting job "Set partition information" ( 8 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:58 [6]:     Starting job "Managing auto-mount settings…" ( 9 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:58 [6]:     Starting job "mount" ( 10 / 31 ) 
+[ 690.5]     2026-12-18 - 00:50:58 [6]:     Starting job "unpackfs" ( 11 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:50 [6]:     Starting job "Generate machine-id." ( 12 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:50 [6]:     Starting job "fstab" ( 13 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:50 [6]:     Starting job "Setting timezone to America/Chicago…" ( 14 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:50 [6]:     Starting job "Setting keyboard model to pc105, layout as us-…" ( 15 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:50 [6]:     Starting job "localecfg" ( 16 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "Configuring <pre>sudo</pre> users…" ( 17 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "Preparing groups…" ( 18 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "Create user sam" ( 19 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "Set password for user sam" ( 20 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "Set password for user root" ( 21 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "Set hostname orion" ( 22 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "networkcfg" ( 23 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:51 [6]:     Starting job "hwclock" ( 24 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:52 [6]:     Starting job "Performing contextual processes' job…" ( 25 / 31 ) 
+[ 690.5]     2026-12-18 - 00:51:55 [6]:     Starting job "Running shell processes…" ( 26 / 31 ) 
+[ 690.5]     2026-12-18 - 00:52:32 [6]:     Starting job "Configuring LUKS key file." ( 27 / 31 ) 
+[ 690.5]     2026-12-18 - 00:52:32 [6]:     Starting job "Running shell processes…" ( 28 / 31 ) 
+[ 690.5]     2026-12-18 - 00:52:43 [6]:     Starting job "grubcfg" ( 29 / 31 ) 
+[ 690.5]     2026-12-18 - 00:52:43 [6]:     Starting job "bootloader" ( 30 / 31 ) 
+[ 690.5]     2026-12-18 - 00:52:44 [6]:     Starting job "Unmounting file systems…" ( 31 / 31 ) 
+[ 690.5]     NAME   FSTYPE   FSVER            LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+[ 690.5]     fd0                                                                                        
+[ 690.5]     loop0  squashfs 4.0                                                               0   100% /run/live/rootfs/filesystem.squashfs
+[ 690.5]     sr0    iso9660  Joliet Extension ORION 2026-12-18-06-36-57-00                     0   100% /run/live/medium
+[ 690.5]     zram0  swap     1                zram0 abc21c43-6bd2-482d-bbb0-3bef3872a7a6                [SWAP]
+[ 690.5]     vda                                                                                        
+[ 690.5]     ├─vda1 vfat     FAT32                  7CEA-3736                                           
+[ 690.5]     └─vda2 ext4     1.0                    82eb0583-b3ed-4b50-a855-a380e9969269
+[ 738.5] PASS installed system
+[ 738.6] PASS what is installed
+[ 738.6]     PRETTY_NAME="Orion OS 1.0"
+[ 738.6]     NAME="Orion OS"
+[ 738.6]     VERSION="1.0"
+[ 738.6]     NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+[ 738.6]     fd0                                                                           
+[ 738.6]     sr0                                                                           
+[ 738.6]     zram0  swap   1     zram0 815108aa-2c56-43c6-a9c9-48d6b0ad60c1                [SWAP]
+[ 738.6]     vda                                                                           
+[ 738.6]     ├─vda1 vfat   FAT32       7CEA-3736                             292.3M     2% /boot/efi
+[ 738.6]     └─vda2 ext4   1.0         82eb0583-b3ed-4b50-a855-a380e9969269   22.9G    16% /
+[ 738.6]     Filesystem      Size  Used Avail Use% Mounted on
+[ 738.6]     /dev/vda2        30G  4.7G   23G  17% /
+[ 738.6]     sam:x:1000:1000:Sam:/home/sam:/bin/bash
+[ 738.6]     orion
+[ 738.6]     LANG=en_US.UTF-8
+[ 738.6]     LC_ADDRESS=en_US.UTF-8
+[ 738.6]     LC_IDENTIFICATION=en_US.UTF-8
+[ 738.6]     LC_MEASUREMENT=en_US.UTF-8
+[ 738.6]     LC_MONETARY=en_US.UTF-8
+[ 738.6]     LC_NAME=en_US.UTF-8
+[ 738.6]     LC_NUMERIC=en_US.UTF-8
+[ 738.6]     LC_PAPER=en_US.UTF-8
+[ 738.6]     LC_TELEPHONE=en_US.UTF-8
+[ 738.6]     LC_TIME=en_US.UTF-8
+[ 738.6]     active
+[ 738.6]     Startup finished in 2.547s (kernel) + 2.354s (userspace) = 4.901s 
+[ 738.6]     graphical.target reached after 2.227s in userspace.
+[ 738.6]     dpkg-query: no packages found matching orion-desktop
+[ 738.6]     boot
+[ 738.6]     Orion
+[ 738.6]     NAME       TYPE      SIZE USED PRIO
+[ 738.6]     /dev/zram0 partition 3.8G   0B  100
+[ 738.6] PASS sign-in screen log
+[ 738.6]     cat: /run/orion-greeter/log: No such file or directory
+[ 738.6]     Started greetd.service - Greeter daemon.
+[ 738.6]     pam_unix(greetd-greeter:session): session opened for user _greetd(uid=101) by _greetd(uid=0)
+[ 765.3] PASS Android left out, as chosen by default
+[ 765.3]     yes
+[ 765.4] PASS signed in as the new person
+[ 765.4]     I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[ 765.4]                    total        used        free      shared  buff/cache   available
+[ 765.4]     Mem:            3915         352        3619           4         127        3563
+[ 765.4]     Swap:           3914           0        3914
